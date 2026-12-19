@@ -37,6 +37,16 @@ export PATCH_PREFIX ?= change-under-test_
 export PATCH_GLOB ?= $(PATCH_PREFIX)*.diff
 
 
+# Rust aggregate checks are explicit and isolated from the Apple build bootstrap.
+RUST_CANDIDATE_GOALS := rust-inventory rust-candidate rust-candidate-test rust-kernel
+ifneq ($(filter $(RUST_CANDIDATE_GOALS),$(MAKECMDGOALS)),)
+ifneq ($(filter-out $(RUST_CANDIDATE_GOALS),$(MAKECMDGOALS)),)
+$(error Do not mix candidate Rust checks and native XNU build goals)
+endif
+include $(SRCROOT)/rust-xnu/Makefile
+else
+include $(SRCROOT)/makedefs/MakeInc.rust
+
 skip:
 	@echo "Skipping $(RC_ProjectName)"
 
@@ -391,3 +401,5 @@ analyze:
 # required target in coordination with other aliases
 empty:
 	$(_v)$(MKDIR) $(DSTROOT)/AppleInternal
+
+endif # explicit Rust candidate checks versus original Apple build

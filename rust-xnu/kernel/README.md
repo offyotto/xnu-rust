@@ -1,0 +1,120 @@
+# Shared kernel Rust build boundary
+
+This is the **one aggregate for connected production-callsite candidates**, not
+another implementation of their algorithms. The normal XNU build still selects
+the original C/C++/assembly. None of these files or architectures is a verified
+kernel replacement. `components.json` is the source-gate/link contract, not a
+completion score; `native_kernel_targets` is intentionally empty.
+
+## Entry points
+
+From the XNU source root, with Rust, Cargo, Clang, LLVM binutils and LLD on PATH:
+
+```sh
+make rust-inventory
+make rust-candidate-test
+make rust-candidate RUST_TARGET=x86_64-unknown-none
+make rust-candidate RUST_TARGET=aarch64-unknown-none-softfloat
+# Isolated packed-pointer codegen audit, NOT an enabled tagging configuration:
+make rust-candidate RUST_TARGET=aarch64-unknown-none-softfloat RUST_TAGGED=1 \
+  RUST_OUTPUT="$PWD/rust-xnu/target/aggregate-arm64-tagged"
+# Explicit subset; an incompatible/missing component is an error, never a skip:
+make rust-candidate RUST_TARGET=x86_64-unknown-none RUST_COMPONENTS=inet
+```
+
+This workspace's installed toolchain can be selected with `../../with-rust`
+in front of `make`; `CARGO_HOME="$PWD/../../cargo-home"` contains the offline
+build-std dependencies. The tool does not install/download packages. It uses
+bundled Rust source with `-Zbuild-std=core,compiler_builtins` and the supplied
+compiler's `RUSTC_BOOTSTRAP=1` support. This experimental toolchain requirement
+is itself an open native-release boundary. Ambient `RUSTFLAGS`, encoded flags,
+compiler wrappers and target overrides are rejected rather than silently mixed
+with the audited recipe.
+
+`make rust-kernel` and native `make XNU_RUST_ENABLE=1` fail before any Apple SDK
+bootstrap. There is **no approval flag or local verification bypass**. A later
+review must change the native policy with actual evidence, not invent a success
+file or disable a protection. Do not pass the historical source macros directly
+to native builds: individual leaf adapters are not a complete target approval.
+
+## What one build does
+
+1. Validate every manifest crate, product feature and source input. Enumerate
+   all tracked production conditionals with Rust gate names and fail on an
+   unregistered gate or source path. This covers already-gated callsites, **not**
+   source paths with no Rust counterpart; the complete upstream ledger stays open.
+2. Generate a private Cargo package under the output directory with only selected
+   local rlib dependencies, default features off, and one shared abort-to-native
+   `panic` handler from `runtime.rs`. Do not combine leaf `kernel/` staticlibs:
+   those are standalone test fixtures with their own panic/core copies.
+3. Build integer-only freestanding ELF candidates with no red zone, frame pointers,
+   no auto-vectorization, no unwind tables, static relocation and AArch64 x18
+   reserved, including rebuilt core/compiler_builtins. Never fake a float ABI by
+   disabling required Apple target features.
+4. Relocatably link **every selected C export as a root** and discard unreachable
+   sections. Audit the resulting object, including reachable core/compiler_builtins
+   code. Check all expected exports, exact approved external hooks/services,
+   no FP/SIMD/SVE/SME/reserved-x18 operands, no unrecognized instructions, no
+   unwind/TLS sections and no allocation/unwind/TLS runtime. One panic handler
+   is required if its native panic boundary remains reachable. The complete
+   staticlib is an intermediate, not approved for wholesale kernel force-loading.
+5. For selected UTF/inet components, compile the actual changed C translation
+   units using the existing worker's SDK-declaration shims, confirm their Rust
+   references, and link them to this **same whole aggregate**. C allocator shim
+   hooks remain unresolved and visible. This is not an authentic Apple-header TU
+   compile. Other subsystems retain their separate exact-body/ABI tests; the
+   aggregate does not claim their complete native TUs compile.
+6. Write `audit.json` with exact source hashes, compiler/version/flags, exports,
+   unresolved dependencies and concrete object hashes. `candidate-config.h`
+   selects exactly the matching gates and rejects mismatched/unsupported ABI
+   conditions. It is explicitly an isolated ELF harness header, not a production
+   `config/MASTER` header. No executable or boot image is generated.
+
+The generated `xnu-rust-candidate.o` is a checked **Rust-side dependency object**;
+its unresolved kernel services are not stubbed. `xnu-rust-with-callers.o` adds
+the selected actual BSD C callers with documented declaration adaptations.
+Neither is a native XNU link, and neither should be shipped or loaded.
+
+## Component contract for the next worker
+
+Add a manifest record only after its product inputs exist in the integration
+checkout. Each record names:
+
+- stable component name, normal rlib package and only product FFI features;
+- every source gate and exact production source/header containing its conditionals;
+- exact prefixed C exports (version ABI variants in their symbol names);
+- exact unresolved native hook names, or none if immutable callback tables are used;
+- architecture restriction and required original configuration values.
+
+No worker should introduce a production panic handler, allocator, independent
+core archive or exported unprefixed legacy definition without reconciling this
+aggregate first. C/C++ continues to own authenticated storage, native object
+layout, locks, allocator policies, entitlement/right checks, traps and all
+unported control flow. A source gate's macro name is not a replacement claim.
+
+To extend a component, run its exact-source differential/ABI tests, then both
+applicable aggregate builds and `make rust-candidate-test`. Update allowed hooks
+only after reviewing the matching native declaration; do not wildcard runtime
+symbol names or weaken the fail-closed audit for an unexplained reference.
+
+## Architecture and security boundaries, all still open
+
+| Variant | Current evidence / activation |
+|---|---|
+| Bare x86_64 ELF | Connected LP64 aggregate relocation/object checks only; ARM-only gates reported disabled |
+| Bare AArch64 softfloat ELF | All baseline gates; ordinary codegen checks; isolated tagged mode is not native kernel execution |
+| Apple x86_64 and ordinary ARM64 | Prior workers have Mach-O leaf codegen/ABI excerpts; stock Rust Darwin targets are user-space targets, **not approved kernel targets** |
+| ARM64e / authenticated callbacks | Rejected; real PAC/ABI/compiler integration not verified |
+| PPL / SPTM / protected text | Rejected; no protection or linker policy may be disabled to enable Rust |
+| Native memory tagging / sanitizers / coverage | Rejected; isolated tagged symbol/layout evidence is not runtime approval |
+| x86_64h | Not silently treated as ordinary x86_64; specialization/dispatch unverified |
+| Historical ARM/i386/arm64_32 and non-LP64 | Not omitted from scope; no verified aggregate ABI or product input, rejected |
+| XNU DEBUG / DEVELOPMENT / RELEASE and machines | No actual Apple SDK/KDK full native build/link verified in this environment |
+
+Other open boundaries: actual native C/C++ headers and all whole translation
+units, linker section placement and image construction, relocation policy,
+loader/kernelcache, compiler runtime availability, stack bounds, object/layout
+and callback ABI on Apple, scheduler/interrupt/exception context, concurrency,
+performance, hardware memory ordering and boot/security regressions. Public
+upstream source remains the reference, and unavailable proprietary input is not
+replaced by a fabricated stub or declared complete.
