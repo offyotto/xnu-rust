@@ -1,0 +1,13 @@
+In file included from iokit/Kernel/IOMultiMemoryDescriptor.cpp:29:
+In file included from iokit/IOKit/IOLib.h:49:
+In file included from iokit/IOKit/system.h:36:
+In file included from osfmk/kern/thread.h:88:
+In file included from osfmk/mach/mach_types.h:80:
+In file included from osfmk/mach/host_info.h:66:
+In file included from osfmk/mach/message.h:912:
+In file included from osfmk/kern/debug.h:32:
+In file included from osfmk/kern/kcdata.h:243:
+/usr/include/string.h:26:10: fatal error: 'bits/libc-header-start.h' file not found
+   26 | #include <bits/libc-header-start.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.

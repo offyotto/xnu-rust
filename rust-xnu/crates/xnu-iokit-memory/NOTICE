@@ -1,0 +1,6 @@
+Derived from Apple XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea:
+ iokit/Kernel/IODMACommand.cpp (Copyright 2005-2006 Apple Computer, Inc.)
+ iokit/Kernel/IOMultiMemoryDescriptor.cpp (Copyright 1998-2000 Apple Computer, Inc.)
+ iokit/Kernel/IOSubMemoryDescriptor.cpp (Copyright 1998-2007 Apple Inc.)
+Originals and modifications are subject to Apple Public Source License 2.0.
+See repository APPLE_LICENSE. Supplied AS IS, without warranty.

@@ -37,6 +37,8 @@
 #include <IOKit/IOReturn.h>
 #include <IOKit/IOLib.h>
 #include <IOKit/IODMACommand.h>
+#include "../../rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h"
+
 #include <IOKit/IOMapper.h>
 #include <IOKit/IOMemoryDescriptor.h>
 #include <IOKit/IOBufferMemoryDescriptor.h>
@@ -396,6 +398,41 @@ IODMACommand::free()
 IOReturn
 IODMACommand::setMemoryDescriptor(const IOMemoryDescriptor *mem, bool autoPrepare)
 {
+#if XNU_RUST_IOKIT_MEMORY
+	static_assert(kIOReturnBusy == (int32_t) 0xe00002d5, "private status ABI");
+	static const xnu_iokit_dma_set_ops ops = {
+		[](void *ctx) -> const void * { return static_cast<IODMACommand *>(ctx)->fMemory.get(); },
+		[](void *ctx) -> uint32_t { return static_cast<IODMACommand *>(ctx)->fActive; },
+		[](void *ctx) -> int32_t { return static_cast<IODMACommand *>(ctx)->complete(); },
+		[](void *ctx) -> int32_t { return static_cast<IODMACommand *>(ctx)->clearMemoryDescriptor(); },
+		[](void *ctx, const void *memory) -> int32_t {
+			IODMACommand *cmd = static_cast<IODMACommand *>(ctx);
+			const IOMemoryDescriptor *md = static_cast<const IOMemoryDescriptor *>(memory);
+			bzero(&cmd->fMDSummary, sizeof(cmd->fMDSummary));
+			IOReturn err = md->dmaCommandOperation(kIOMDGetCharacteristics | (kMapped == MAPTYPE(cmd->fMappingOptions)),
+				&cmd->fMDSummary, sizeof(cmd->fMDSummary));
+			if (err) {
+				return err;
+			}
+			ppnum_t highPage = cmd->fMDSummary.fHighestPage ? cmd->fMDSummary.fHighestPage : gIOLastPage;
+			if ((kMapped == MAPTYPE(cmd->fMappingOptions)) && cmd->fMapper) {
+				cmd->fInternalState->fCheckAddressing = false;
+			} else {
+				cmd->fInternalState->fCheckAddressing = (cmd->fNumAddressBits && (highPage >= (1UL << (cmd->fNumAddressBits - PAGE_SHIFT))));
+			}
+			cmd->fInternalState->fNewMD = true;
+			cmd->fMemory.reset(const_cast<IOMemoryDescriptor *>(md), OSRetain);
+			cmd->fInternalState->fSetActiveNoMapper = (!cmd->fMapper);
+			if (cmd->fInternalState->fSetActiveNoMapper) {
+				md->dmaCommandOperation(kIOMDSetDMAActive, cmd, 0);
+			}
+			return kIOReturnSuccess;
+		},
+		[](void *ctx) -> int32_t { return static_cast<IODMACommand *>(ctx)->prepare(); }
+	};
+	return xnu_iokit_dma_set(this, mem, autoPrepare, &ops);
+#else
+
 	IOReturn err = kIOReturnSuccess;
 
 	if (mem == fMemory) {
@@ -449,11 +486,29 @@ IODMACommand::setMemoryDescriptor(const IOMemoryDescriptor *mem, bool autoPrepar
 	}
 
 	return err;
+#endif
 }
 
 IOReturn
 IODMACommand::clearMemoryDescriptor(bool autoComplete)
 {
+#if XNU_RUST_IOKIT_MEMORY
+	static_assert(kIOReturnNotReady == (int32_t) 0xe00002d8, "private status ABI");
+	static const xnu_iokit_dma_clear_ops ops = {
+		[](void *ctx) -> uint32_t { return static_cast<IODMACommand *>(ctx)->fActive; },
+		[](void *ctx) -> uint32_t { return static_cast<IODMACommand *>(ctx)->fMemory ? 1 : 0; },
+		[](void *ctx) -> int32_t { return static_cast<IODMACommand *>(ctx)->complete(); },
+		[](void *ctx) {
+			IODMACommand *cmd = static_cast<IODMACommand *>(ctx);
+			if (cmd->fInternalState->fSetActiveNoMapper) {
+				cmd->fMemory->dmaCommandOperation(kIOMDSetDMAInactive, cmd, 0);
+			}
+			cmd->fMemory.reset();
+		}
+	};
+	return xnu_iokit_dma_clear(this, autoComplete, &ops);
+#else
+
 	if (fActive && !autoComplete) {
 		return kIOReturnNotReady;
 	}
@@ -469,6 +524,7 @@ IODMACommand::clearMemoryDescriptor(bool autoComplete)
 	}
 
 	return kIOReturnSuccess;
+#endif
 }
 
 const IOMemoryDescriptor *
@@ -1056,6 +1112,66 @@ IODMACommand::prepare(UInt64 offset, UInt64 length, bool flushCache, bool synchr
 IOReturn
 IODMACommand::complete(bool invalidateCache, bool synchronize)
 {
+#if XNU_RUST_IOKIT_MEMORY
+	static_assert(kWalkComplete == 0x40 && kWalkSyncIn == 1, "private walk ABI");
+	struct Context {
+		IODMACommand *cmd;
+		OSSharedPtr<IOMemoryDescriptor> copyMD;
+	} context = { this, {} };
+	static const xnu_iokit_dma_complete_ops ops = {
+		[](void *ctx) -> uint32_t { return static_cast<Context *>(ctx)->cmd->fActive; },
+		[](void *ctx) -> uint32_t { return --static_cast<Context *>(ctx)->cmd->fActive; },
+		[](void *ctx) {
+			Context *c = static_cast<Context *>(ctx);
+			c->copyMD = c->cmd->fInternalState->fCopyMD;
+		},
+		[](void *ctx) -> uint32_t { return IS_NONCOHERENT(static_cast<Context *>(ctx)->cmd->fMappingOptions); },
+		[](void *ctx) {
+			Context *c = static_cast<Context *>(ctx);
+			IODMACommandInternal *state = c->cmd->fInternalState;
+			if (c->copyMD) {
+				c->copyMD->performOperation(kIOMemoryIncoherentIOFlush, 0, state->fPreparedLength);
+			} else {
+				OSSharedPtr<IOMemoryDescriptor> md = c->cmd->fMemory;
+				md->performOperation(kIOMemoryIncoherentIOFlush, state->fPreparedOffset, state->fPreparedLength);
+			}
+		},
+		[](void *ctx) -> uint32_t { return static_cast<Context *>(ctx)->cmd->fInternalState->fCursor; },
+		[](void *ctx, uint32_t op) -> int32_t { return static_cast<Context *>(ctx)->cmd->walkAll(op); },
+		[](void *ctx) -> uint32_t { return static_cast<Context *>(ctx)->cmd->fInternalState->fLocalMapperAllocValid; },
+		[](void *ctx) -> int32_t {
+			Context *c = static_cast<Context *>(ctx);
+			IODMACommand *cmd = c->cmd;
+			IODMACommandInternal *state = cmd->fInternalState;
+			IOMDDMAMapArgs mapArgs;
+			bzero(&mapArgs, sizeof(mapArgs));
+			mapArgs.fMapper = cmd->fMapper.get();
+			mapArgs.fCommand = cmd;
+			mapArgs.fAlloc = state->fLocalMapperAlloc;
+			mapArgs.fAllocLength = state->fLocalMapperAllocLength;
+			OSSharedPtr<IOMemoryDescriptor> md = c->copyMD;
+			if (md) {
+				mapArgs.fOffset = 0;
+			} else {
+				md = cmd->fMemory;
+				mapArgs.fOffset = state->fPreparedOffset;
+			}
+			IOReturn ret = md->dmaCommandOperation(kIOMDDMAUnmap, &mapArgs, sizeof(mapArgs));
+			state->fLocalMapperAlloc = 0;
+			state->fLocalMapperAllocValid = false;
+			state->fLocalMapperAllocLength = 0;
+			if (state->fMapSegments) {
+				IODeleteData(state->fMapSegments, IODMACommandMapSegment, state->fMapSegmentsCount);
+				state->fMapSegments = NULL;
+				state->fMapSegmentsCount = 0;
+			}
+			return ret;
+		},
+		[](void *ctx) { static_cast<Context *>(ctx)->cmd->fInternalState->fPrepared = false; }
+	};
+	return xnu_iokit_dma_complete(&context, invalidateCache, synchronize, &ops);
+#else
+
 	IODMACommandInternal * state = fInternalState;
 	IOReturn               ret   = kIOReturnSuccess;
 	OSSharedPtr<IOMemoryDescriptor> copyMD;
@@ -1115,6 +1231,7 @@ IODMACommand::complete(bool invalidateCache, bool synchronize)
 	}
 
 	return ret;
+#endif
 }
 
 IOReturn
