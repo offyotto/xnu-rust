@@ -7,6 +7,7 @@ unsafe extern "C" {
     fn net_test_drop(seed: u64, rounds: u32) -> i32;
     fn net_test_panics() -> i32;
     fn net_test_append(seed: u64, rounds: u32) -> i32;
+    fn net_test_pullup(seed: u64, rounds: u32, copyup: i32) -> i32;
 }
 #[test]
 fn chain_copy_trim_lengths_locations_and_aliases() {
@@ -52,4 +53,15 @@ fn native_allocation_partial_append_and_readonly_storage() {
         0,
         "C harness failing line"
     );
+}
+
+#[test]
+fn pullup_copyup_header_ownership_and_failure_cleanup() {
+    for mode in 0..=1 {
+        assert_eq!(
+            unsafe { net_test_pullup(0xc1539d781a, 30_000, mode) },
+            0,
+            "C harness failing line"
+        );
+    }
 }

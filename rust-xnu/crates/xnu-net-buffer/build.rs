@@ -15,6 +15,8 @@ const MBUF: &[(&str, &str)] = &[
     ("m_length2", "unsigned int"),
     ("m_getptr", "struct mbuf *"),
     ("m_append", "int"),
+    ("m_pullup", "struct mbuf *"),
+    ("m_copyup", "__private_extern__ struct mbuf *"),
 ];
 const SOCKBUF: &[(&str, &str)] = &[
     ("sbreserve", "int"),
@@ -109,6 +111,24 @@ fn main() {
                 "M_START",
                 "M_SIZE",
                 "M_TRAILINGSPACE",
+                "MGET",
+                "M_COPY_PKTHDR",
+                "M_DONTWAIT",
+                "mtod",
+                "M_EOR",
+                "M_PROTO1",
+                "M_PROTO2",
+                "M_PROTO3",
+                "M_LOOP",
+                "M_PROTO5",
+                "M_BCAST",
+                "M_MCAST",
+                "M_FRAG",
+                "M_FIRSTFRAG",
+                "M_LASTFRAG",
+                "M_PROMISC",
+                "M_HASFCS",
+                "M_COPYFLAGS",
             ][..],
         ),
         (
@@ -127,6 +147,19 @@ fn main() {
             headers += &macro_def(&src, name);
         }
         if path.ends_with("mbuf.h") {
+            for name in [
+                "m_mtod_lower_bound",
+                "m_mtod_current",
+                "m_mtod_end",
+                "m_mtod_upper_bound",
+            ] {
+                headers += function(
+                    &src,
+                    name,
+                    "__stateful_pure static inline caddr_t __header_bidi_indexable",
+                );
+                headers.push('\n');
+            }
             headers += function(&src, "m_capacity", "static inline int");
             headers.push('\n');
             headers += function(&src, "m_has_mtype", "static inline bool");
@@ -134,6 +167,16 @@ fn main() {
         }
     }
     headers += &macro_def(&pinned(root, "bsd/sys/malloc.h"), "M_WAITOK");
+    headers += &macro_def(&pinned(root, "bsd/sys/malloc.h"), "M_NOWAIT");
+    let original_mbuf = pinned(root, "bsd/kern/uipc_mbuf.c");
+    for name in ["_M_GET", "_MGET"] {
+        headers += &macro_def(&original_mbuf, name);
+    }
+    fs::write(
+        out.join("pinned-services.h"),
+        function(&original_mbuf, "m_copy_pkthdr", "void"),
+    )
+    .unwrap();
     fs::write(out.join("pinned-headers.h"), headers).unwrap();
     let cf = env::var("XNU_NET_TEST_CONTENT_FILTER").unwrap_or_else(|_| "1".into());
     assert!(cf == "0" || cf == "1");
@@ -165,6 +208,12 @@ fn main() {
             changed.contains(&block),
             "actual adapter include gate absent"
         );
+        if source == "uipc_mbuf.c" {
+            assert!(
+                changed.find("#define _MGET(").unwrap() < changed.find(&block).unwrap(),
+                "native allocator macros must precede adapter"
+            );
+        }
         for (name, ret) in entries {
             let before = function(&original, name, ret);
             let after = function(&changed, name, ret);

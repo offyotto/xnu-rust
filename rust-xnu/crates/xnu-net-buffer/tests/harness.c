@@ -8,6 +8,7 @@
 #include <signal.h>
 
 uint32_t sb_max = 8388608, sb_efficiency = 8;
+int max_protohdr = 64;
 static _Thread_local uint32_t free_serial;
 static _Thread_local int expect_panic;
 void bcopy(const void *src, void *dst, size_t len) { memmove(dst, src, len); }
@@ -41,6 +42,8 @@ extern void P##m_copydata(struct mbuf *,int,int,void *); \
 extern void P##m_cat(struct mbuf *,struct mbuf *); \
 extern void P##m_adj(struct mbuf *,int); \
 extern int P##m_append(struct mbuf *,int,caddr_t); \
+extern struct mbuf *P##m_pullup(struct mbuf *,int); \
+extern struct mbuf *P##m_copyup(struct mbuf *,int,int); \
 extern unsigned int P##m_length(struct mbuf *); \
 extern int P##m_chain_capacity(const struct mbuf *); \
 extern struct mbuf *P##m_last(struct mbuf *); \
@@ -58,6 +61,8 @@ struct ops {
     void (*cat)(struct mbuf *,struct mbuf *);
     void (*adj)(struct mbuf *,int);
     int (*append)(struct mbuf *,int,caddr_t);
+    struct mbuf *(*pullup)(struct mbuf *,int);
+    struct mbuf *(*copyup)(struct mbuf *,int,int);
     unsigned (*length)(struct mbuf *);
     int (*capacity)(const struct mbuf *);
     struct mbuf *(*last)(struct mbuf *);
@@ -70,12 +75,13 @@ struct ops {
     void (*free)(struct sockbuf *,struct mbuf *);
     void (*drop)(struct sockbuf *);
 };
-#define OPS(P) {P##m_copydata,P##m_cat,P##m_adj,P##m_append,P##m_length,P##m_chain_capacity,P##m_last,P##m_fixhdr,P##m_length2,P##m_getptr,P##sbreserve,P##sbspace,P##sballoc,P##sbfree,P##sbdroprecord}
+#define OPS(P) {P##m_copydata,P##m_cat,P##m_adj,P##m_append,P##m_pullup,P##m_copyup,P##m_length,P##m_chain_capacity,P##m_last,P##m_fixhdr,P##m_length2,P##m_getptr,P##sbreserve,P##sbspace,P##sballoc,P##sbfree,P##sbdroprecord}
 static const struct ops all[3] = {OPS(reference_),OPS(default_),OPS(candidate_)};
 #define N 12
 struct fixture {
     struct mbuf m[N]; struct sockbuf sb; struct socket so; struct protosw pr;
     int alloc_calls, alloc_successes, alloc_waits[N], alloc_types[N];
+    int alloc_optimized, logs[3], frees_chain;
 };
 static _Thread_local struct fixture *alloc_fixture;
 static _Thread_local int alloc_next, alloc_limit;
@@ -90,6 +96,28 @@ struct mbuf *m_get(int wait, int type) {
     f->alloc_successes++;
     return m;
 }
+struct mbuf *m_get_common(int wait, short type, int header) {
+    if (header || !alloc_fixture) abort();
+    alloc_fixture->alloc_optimized++;
+    return m_get(wait,type);
+}
+void m_freem(struct mbuf *m) {
+    if (alloc_fixture) alloc_fixture->frees_chain++;
+    while(m) m=m_free(m);
+}
+void os_log_info(void *unused, const char *fmt, ...) {
+    (void)unused;
+    if (!alloc_fixture) abort();
+    if (strstr(fmt,"negative")) alloc_fixture->logs[0]++;
+    else if (strstr(fmt,"too big")) alloc_fixture->logs[1]++;
+    else if (strstr(fmt,"out of bounds")) alloc_fixture->logs[2]++;
+    else abort();
+}
+void m_tag_delete_chain(struct mbuf *m) { m->m_pkthdr.tag=0; }
+void m_classifier_init(struct mbuf *m, uint32_t mask) { m->m_pkthdr.classifier=mask; }
+void m_tag_init(struct mbuf *m, int clear) { if (clear) m->m_pkthdr.tag=0; }
+void m_scratch_init(struct mbuf *m) { m->m_pkthdr.scratch=0; }
+#include "pinned-services.h"
 #define CHECK(x) do { if (!(x)) return __LINE__; } while (0)
 static uint64_t rng(uint64_t *seed) { *seed ^= *seed<<13; *seed ^= *seed>>7; *seed ^= *seed<<17; return *seed; }
 static int idx(const struct fixture *f,const struct mbuf *m) { return m ? (int)(m-f->m) : -1; }
@@ -97,7 +125,7 @@ static int same(const struct fixture *a,const struct fixture *b) {
     for (int i=0;i<N;i++) {
         const struct mbuf *m=&a->m[i],*n=&b->m[i];
         if (m->guard0!=n->guard0 || m->guard1!=n->guard1 || m->m_len!=n->m_len || m->m_flags!=n->m_flags || m->m_type!=n->m_type ||
-            m->readonly!=n->readonly || (uintptr_t)m->m_ext.ext_buf-(uintptr_t)m->m_dat != (uintptr_t)n->m_ext.ext_buf-(uintptr_t)n->m_dat || m->m_pkthdr.len!=n->m_pkthdr.len || m->m_pkthdr.checksum_guard!=n->m_pkthdr.checksum_guard || m->m_ext.ext_size!=n->m_ext.ext_size || m->freed!=n->freed ||
+            m->readonly!=n->readonly || (uintptr_t)m->m_ext.ext_buf-(uintptr_t)m->m_dat != (uintptr_t)n->m_ext.ext_buf-(uintptr_t)n->m_dat || m->m_pkthdr.len!=n->m_pkthdr.len || memcmp(&m->m_pkthdr,&n->m_pkthdr,sizeof(m->m_pkthdr)) || m->m_ext.ext_size!=n->m_ext.ext_size || m->freed!=n->freed ||
             idx(a,m->m_next)!=idx(b,n->m_next) || idx(a,m->m_nextpkt)!=idx(b,n->m_nextpkt) ||
             m->m_data-(uintptr_t)m->m_dat != n->m_data-(uintptr_t)n->m_dat || memcmp(m->m_dat,n->m_dat,MLEN)) return 0;
     }
@@ -108,6 +136,7 @@ static int same(const struct fixture *a,const struct fixture *b) {
     if (a->pr.mem!=b->pr.mem || a->so.total!=b->so.total || a->so.unsent!=b->so.unsent || a->so.guard!=b->so.guard || a->so.event_count!=b->so.event_count ||
         memcmp(a->so.events,b->so.events,sizeof(a->so.events))) return 0;
     if (a->sb.sb_so!=&a->so || b->sb.sb_so!=&b->so || a->so.so_proto!=&a->pr || b->so.so_proto!=&b->pr || a->pr.owner!=&a->so || b->pr.owner!=&b->so) return 0;
+    if (a->alloc_optimized!=b->alloc_optimized || a->frees_chain!=b->frees_chain || memcmp(a->logs,b->logs,sizeof(a->logs))) return 0;
     if (a->alloc_calls!=b->alloc_calls || a->alloc_successes!=b->alloc_successes || memcmp(a->alloc_waits,b->alloc_waits,sizeof(a->alloc_waits)) || memcmp(a->alloc_types,b->alloc_types,sizeof(a->alloc_types))) return 0;
     return 1;
 }
@@ -118,6 +147,7 @@ static void init(struct fixture *f,uint64_t seed,int count) {
         m->guard0=rng(&seed); m->guard1=rng(&seed); m->m_len=rng(&seed)%81;
         m->m_data=(uintptr_t)m->m_dat+rng(&seed)%17;
         m->m_pkthdr.len=(int)(rng(&seed)%1000); m->m_pkthdr.checksum_guard=(uint32_t)rng(&seed);
+        m->m_pkthdr.tag=(uint32_t)rng(&seed); m->m_pkthdr.classifier=(uint32_t)rng(&seed); m->m_pkthdr.scratch=(uint32_t)rng(&seed);
         m->m_next=i+1<count ? &f->m[i+1] : NULL;
         m->m_nextpkt=&f->m[rng(&seed)%N];
         m->m_type=1+rng(&seed)%15;
@@ -255,7 +285,7 @@ int net_test_drop(uint64_t seed,uint32_t rounds) {
 int net_test_panics(void) {
     /* Only documented fatal input validation, never arbitrary addresses. No
      * unwinding/longjmp crosses Rust: each child terminates at native panic. */
-    for (int v=0;v<3;v++) for (int kind=0;kind<5;kind++) {
+    for (int v=0;v<3;v++) for (int kind=0;kind<8;kind++) {
         pid_t child=fork(); CHECK(child>=0);
         if (!child) {
             struct fixture f; init(&f,1,1); f.m[0].m_len=1; f.m[0].m_flags=0;
@@ -265,6 +295,9 @@ int net_test_panics(void) {
             if (kind==2) all[v].copy(f.m,2,0,out);
             if (kind==3) all[v].copy(f.m,0,2,out);
             if (kind==4) all[v].fixhdr(f.m);
+            if (kind==5) all[v].pullup(NULL,0);
+            if (kind==6) all[v].copyup(f.m,-1,0);
+            if (kind==7) all[v].copyup(f.m,0,-1);
             _Exit(7);
         }
         int status; CHECK(waitpid(child,&status,0)==child);
@@ -302,6 +335,49 @@ int net_test_append(uint64_t seed,uint32_t rounds) {
             if (!len) CHECK(f[v].alloc_calls==0);
             for(int i=0;i<f[v].alloc_calls;i++) CHECK(f[v].alloc_waits[i]==M_WAITOK);
             for(int i=0;i<N;i++) CHECK(f[v].m[i].freed==0);
+        }
+        for(int v=1;v<3;v++) CHECK(results[0]==results[v] && same(&f[0],&f[v]));
+    }
+    return 0;
+}
+int net_test_pullup(uint64_t seed,uint32_t rounds,int copyup) {
+    for (uint32_t round=0;round<rounds;round++) {
+        struct fixture f[3]; uint64_t s=rng(&seed);
+        int count=1+rng(&seed)%8, len=(int)(rng(&seed)%(MLEN+5)), dstoff=(int)(rng(&seed)%(MHLEN+20));
+        int limit=(round%5)?1:0;
+        max_protohdr=(int)(rng(&seed)%(MHLEN+1));
+        if(round%11==0) len=0;
+        if(!copyup && round%17==0) len=-1;
+        if(round%3==0) dstoff=0;
+        uint8_t before[N*MLEN],after[N*MLEN]; int total=0,results[3];
+        for(int v=0;v<3;v++) {
+            init(&f[v],s,count);
+            for(int i=0;i<count;i++) f[v].m[i].m_ext.ext_size=MLEN;
+            if(round%19==0) {
+                f[v].m[0].m_flags &= ~M_EXT;
+                f[v].m[0].m_data=(uintptr_t)f[v].m[0].m_dat+((f[v].m[0].m_flags&M_PKTHDR)?MHLEN:MLEN);
+                f[v].m[0].m_len=0;
+            }
+            if(v==0) total=flatten(&f[v],before);
+            int old_header=f[v].m[0].m_pkthdr.len;
+            int had_header=f[v].m[0].m_flags&M_PKTHDR;
+            alloc_fixture=&f[v]; alloc_next=count; alloc_limit=limit; free_serial=0;
+            struct mbuf *result=copyup?all[v].copyup(f[v].m,len,dstoff):all[v].pullup(f[v].m,len);
+            alloc_fixture=NULL; results[v]=idx(&f[v],result);
+            CHECK(f[v].alloc_optimized==(copyup?0:f[v].alloc_calls));
+            for(int i=0;i<f[v].alloc_calls;i++) CHECK(f[v].alloc_waits[i]==M_DONTWAIT);
+            if(result) {
+                CHECK(len>=0 && result->m_len>=len && len<=total);
+                int found=0;
+                for(struct mbuf *m=result;m;m=m->m_next) {
+                    CHECK(!m->freed && m->m_len>=0 && found+m->m_len<=(int)sizeof(after));
+                    memcpy(after+found,(void *)m->m_data,(size_t)m->m_len); found+=m->m_len;
+                }
+                CHECK(found==total && !memcmp(after,before,(size_t)total));
+                CHECK(!had_header || ((result->m_flags&M_PKTHDR) && result->m_pkthdr.len==old_header));
+            } else {
+                for(int i=0;i<count+f[v].alloc_successes;i++) CHECK(f[v].m[i].freed!=0);
+            }
         }
         for(int v=1;v<3;v++) CHECK(results[0]==results[v] && same(&f[0],&f[v]));
     }
