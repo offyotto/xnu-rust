@@ -14,8 +14,8 @@ osfmk/ipc/ipc_kmsg.h	423	yes	xnu-ipc kmsg macro bridge	CONFIG_XNU_RUST_IPC_KMSG_
 osfmk/ipc/ipc_machdep.h	98	yes	none	none	no	unported;entire path remains in full rewrite scope
 osfmk/ipc/ipc_mqueue.c	1401	yes	none	none	no	unported;entire path remains in full rewrite scope
 osfmk/ipc/ipc_mqueue.h	213	yes	none	none	no	unported;entire path remains in full rewrite scope
-osfmk/ipc/ipc_notify.c	201	yes	none	none	no	unported;entire path remains in full rewrite scope
-osfmk/ipc/ipc_notify.h	269	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_notify.c	201	yes	xnu-ipc notify_ffi	CONFIG_XNU_RUST_IPC_NOTIFY	no	all 9 function bodies;MIG/kobject delivery/port services remain native
+osfmk/ipc/ipc_notify.h	269	yes	xnu-ipc notify_ffi emitter only	CONFIG_XNU_RUST_IPC_NOTIFY	no	no_senders_emit inline only;native token layout/public contracts retained
 osfmk/ipc/ipc_object.c	1282	yes	none	none	no	unported;entire path remains in full rewrite scope
 osfmk/ipc/ipc_object.h	603	yes	none	none	no	unported;entire path remains in full rewrite scope
 osfmk/ipc/ipc_policy.c	1629	yes	none	none	no	unported;entire path remains in full rewrite scope

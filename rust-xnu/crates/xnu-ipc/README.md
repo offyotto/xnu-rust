@@ -251,3 +251,54 @@ Private declaration-only cross ABI check (Clang; not an SDK translation unit):
 
 The documented cross `cargo build` command can select all three independent
 features as `--features kernel-ffi,kmsg-ffi,right-ffi`.
+
+## Notification routing and ownership candidate
+
+`notify-ffi` / `CONFIG_XNU_RUST_IPC_NOTIFY=1` replaces the control flow of all
+nine `ipc_notify.c` bodies, and `ipc_notify.h`'s no_senders_emit inline. The
+whole default C file and header are checked byte-identical to the immutable
+pin. Original callers in rights, ports, message cleanup and kernel objects
+now reach the gated candidate without any signature changes. Enable both
+rights and notification features/gates to select the complete connected pair.
+
+Native typed callbacks retain ip_active, policy and mandatory release assertion,
+MIG notification constructors, object refs, port locks, kernel-object delivery
+and native queue-full tests. Rust preserves notification eligibility (including
+its explicitly racy optimization), send-once vs ordinary reference ownership,
+no-senders prepare/emit token capture, reply-context clearing before any
+send-once outcome, and kobject/kernel-full routing. Port-destroyed never gains
+an active-port elision check. Delivery return codes remain intentionally ignored
+because the native services consume the passed rights independently of them.
+
+Four additional suites compare >30,000 valid transactions against pinned and
+gate-off C through real changed wrappers and inline header. They cover active/
+dead ports, native policy categories, kernel/full routing, make-send counters
+at boundaries, notification receive-right consumption, ignored MIG error
+returns, and death between no-senders preparation and emission. Independent
+assertions check token kind and reference/right conservation. Invalid internal
+policy/request states are not executed against C. Service callbacks model the
+real contracts; this is not native delivery, IPC concurrency or lifetime proof.
+The rights and notification host fixtures are separate differential harnesses;
+linked execution against the actual port/zone/MIG/waitq implementations remains
+an open integration gate, not silently substituted by a test fixture.
+
+```sh
+../../with-rust cargo test --manifest-path rust-xnu/Cargo.toml -p xnu-ipc \
+  --all-features --test notify_differential
+```
+
+For all candidate exports, the cross-codegen feature list is
+`kernel-ffi,kmsg-ffi,right-ffi,notify-ffi`. Apple-native translation/link,
+PAC/SMR/SMP validation, actual Mach messages, target runtime and boot remain
+unverified; this is still not a full Mach subsystem or kernel replacement.
+
+Combined Rust + C AddressSanitizer check for both lifecycle suites:
+
+```sh
+../../with-rust sh rust-xnu/crates/xnu-ipc/tests/check-lifecycle-asan.sh
+```
+
+This instruments the Rust candidates and host C oracles/adapters, not the
+shipped standard library or actual kernel. Leak detection is off for the traced
+host environment; Clang's unused test-helper warning is the only suppressed
+warning. Detailed lock/right/error contracts are in `rights-contracts.md`.

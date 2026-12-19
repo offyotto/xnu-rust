@@ -69,6 +69,9 @@
 #include <ipc/ipc_notify.h>
 #include <ipc/ipc_policy.h>
 
+#if defined(CONFIG_XNU_RUST_IPC_NOTIFY) && CONFIG_XNU_RUST_IPC_NOTIFY
+#include <ipc/ipc_notify_rust.inc>
+#else
 /*!
  * @abstract
  * Perform a check on whether forming a notification message
@@ -199,3 +202,4 @@ ipc_notify_send_once_and_unlock(ipc_port_t port)
 	}
 	/* send-once right consumed */
 }
+#endif /* CONFIG_XNU_RUST_IPC_NOTIFY */

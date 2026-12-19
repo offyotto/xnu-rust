@@ -16,7 +16,7 @@ in the coordination notes. Headers continue to define the real kernel ABI.
 | ipc_kmsg.c / ipc_kmsg.h | Original active by default. Separate opt-in Rust circle enqueue/remove/concat and QoS propagation now connect existing mqueue and deferred-reaper callers. Allocation, message ownership, descriptors, OOL, trailer/validation, signatures and right cleanup remain native. Real waitq/concurrent operation remains unverified. |
 | ipc_mqueue.c / ipc_mqueue.h | Original active. Send/receive ordering, limits, wakeups, sequence numbers, QoS and turnstile contracts require connected message-path work. |
 | mach_msg.c / mach_port.c / mach_kernelrpc.c | Original active. Userspace Mach syscall/trap errors, guards/policies, copyin/out and capabilities remain unchanged. Coordinate BSD and ARM64 trap owners. |
-| ipc_notify.c / ipc_notify.h | Original active. Notification message construction, rights ownership and queue interactions remain native. |
+| ipc_notify.c / ipc_notify.h | Original active by default. All nine C bodies plus no_senders_emit inline have an independent CONFIG_XNU_RUST_IPC_NOTIFY candidate. Native MIG message construction, actual port/queue operations and kobject service callbacks remain dependencies. |
 | ipc_importance.c / ipc_importance.h | Original active. Task/message importance inheritance, boosts and port interactions need scheduler coordination. |
 | ipc_voucher.c / ipc_voucher.h | Original active. Voucher managers, attribute controls, references, recipes and message semantics remain native. |
 | ipc_eventlink.c / ipc_eventlink.h | Original active. Pair lifecycle, wait/signal handoffs, timeouts and scheduler integration remain native. |

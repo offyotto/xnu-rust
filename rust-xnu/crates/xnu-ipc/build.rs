@@ -1,4 +1,5 @@
 mod build_kmsg;
+mod build_notify;
 mod build_right;
 
 use std::{
@@ -195,4 +196,5 @@ fn main() {
     println!("cargo:rustc-link-lib=static=xnu_ipc_entry_reference");
     build_kmsg::build(root, &manifest, &out);
     build_right::build(root, &manifest, &out);
+    build_notify::build(root, &manifest, &out);
 }

@@ -26,6 +26,8 @@ pub mod circle;
 pub mod kmsg;
 #[cfg(feature = "kmsg-ffi")]
 pub mod kmsg_ffi;
+#[cfg(feature = "notify-ffi")]
+pub mod notify_ffi;
 #[cfg(feature = "right-ffi")]
 pub mod right_ffi;
 
