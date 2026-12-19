@@ -6309,6 +6309,151 @@ SYSCTL_QUAD(_vfs_vnstats, OID_AUTO, num_newvnode_calls_nodead,
     CTLFLAG_RD | CTLFLAG_LOCKED,
     &newvnode_nodead, "");
 
+/* XNU_RUST_VNODE_ADAPTER_BEGIN */
+#ifndef XNU_RUST_VNODE
+#define XNU_RUST_VNODE 0
+#endif
+#if XNU_RUST_VNODE
+#include "vfs_vnode_rust.h"
+_Static_assert(VL_SUSPENDED == 1 && VL_DRAIN == 2 && VL_TERMINATE == 4 &&
+    VL_TERMWANT == 8 && VL_DEAD == 16 && VL_MARKTERM == 32 &&
+    VL_NEEDINACTIVE == 128 && VISDIRTY == 0x4000000, "Rust vnode flag contract");
+_Static_assert(VNODE_WITHID == 8 && VNODE_NODEAD == 32 && VNODE_NOSUSPEND == 64 &&
+    VNODE_ALWAYS == 0x400 && VNODE_DRAINO == 0x800 && VNODE_PAGER == 0x1000 &&
+    VNODE_NOBLOCK == 0x2000 && ENOENT == 2 && ENODEV == 19, "Rust vnode request contract");
+_Static_assert(sizeof(((vnode_t)0)->v_references) == 1 &&
+    sizeof(((vnode_t)0)->v_iocount) == 4 && sizeof(((vnode_t)0)->v_lflag) == 2,
+    "Rust vnode scalar width contract");
+_Static_assert(sizeof(struct xnu_rust_vnode_state) == 28 &&
+    sizeof(struct xnu_rust_vnode_hooks) == 18 * sizeof(void (*)(void)),
+    "Rust vnode ABI shape");
+static void
+rust_vnode_read(void *p, struct xnu_rust_vnode_state *out)
+{
+	vnode_t vp = p;
+	*out = (struct xnu_rust_vnode_state) {
+		.iocount = vp->v_iocount, .usecount = os_atomic_load(&vp->v_usecount, relaxed),
+		.lflag = vp->v_lflag, .flag = vp->v_flag, .vid = vp->v_id,
+		.references = vp->v_references,
+		.deadfs = (vp->v_type == VBAD) || (vp->v_data == NULL)
+	};
+}
+static int32_t
+rust_vnode_owner(void *p)
+{
+	return ((vnode_t)p)->v_owner == current_thread();
+}
+static int32_t
+rust_vnode_unmounting(void *p)
+{
+	vnode_t vp = p;
+	return vp->v_mount && vfs_isunmount(vp->v_mount);
+}
+static int32_t
+rust_vnode_istty(void *p)
+{
+	return vnode_istty((vnode_t)p);
+}
+static void
+rust_vnode_set_iocount(void *p, int32_t value)
+{
+	((vnode_t)p)->v_iocount = value;
+}
+static void
+rust_vnode_set_references(void *p, uint32_t value)
+{
+	((vnode_t)p)->v_references = (uint8_t)value;
+}
+static void
+rust_vnode_update_lflag(void *p, uint32_t set, uint32_t clear)
+{
+	vnode_t vp = p;
+	vp->v_lflag = (uint16_t)((vp->v_lflag | set) & ~clear);
+}
+static void
+rust_vnode_lock_convert(void *p)
+{
+	vnode_lock_convert((vnode_t)p);
+}
+static int32_t
+rust_vnode_sleep(void *p, uint32_t terminate, uint32_t interruptible)
+{
+	vnode_t vp = p;
+	if (terminate) {
+		return msleep(&vp->v_lflag, &vp->v_lock, PVFS | (interruptible ? PCATCH : 0),
+		           "vnode getiocount", NULL);
+	}
+	return msleep(&vp->v_iocount, &vp->v_lock, PVFS, "vnode_getiocount", NULL);
+}
+static void
+rust_vnode_list_remove(void *p)
+{
+	vnode_list_remove((vnode_t)p);
+}
+static void
+rust_vnode_trace(void *p, int32_t delta)
+{
+#ifdef CONFIG_IOCOUNT_TRACE
+	record_vp((vnode_t)p, delta);
+#else
+	(void)p;
+	(void)delta;
+#endif
+}
+static void
+rust_vnode_wakeup(void *p)
+{
+	wakeup(&((vnode_t)p)->v_iocount);
+}
+static void
+rust_vnode_inactive_unlock(void *p)
+{
+	vnode_t vp = p;
+	if (UBCINFOEXISTS(vp)) {
+		ubc_cs_free_and_vnode_unlock(vp);
+	} else {
+		vnode_unlock(vp);
+	}
+}
+static void
+rust_vnode_inactive(void *p, void *ctx)
+{
+	VNOP_INACTIVE((vnode_t)p, (vfs_context_t)ctx);
+}
+static void
+rust_vnode_lock_spin(void *p)
+{
+	vnode_lock_spin((vnode_t)p);
+}
+static void
+rust_vnode_reclaim(void *p)
+{
+	vnode_reclaim_internal((vnode_t)p, 1, 1, 0);
+}
+static void
+rust_vnode_async_add(void *p)
+{
+	vnode_async_list_add((vnode_t)p);
+}
+static void
+rust_vnode_list_add(void *p)
+{
+	vnode_list_add((vnode_t)p);
+}
+static const struct xnu_rust_vnode_hooks rust_vnode_hooks = {
+	.read = rust_vnode_read, .owner = rust_vnode_owner,
+	.unmounting = rust_vnode_unmounting, .istty = rust_vnode_istty,
+	.set_iocount = rust_vnode_set_iocount, .set_references = rust_vnode_set_references,
+	.update_lflag = rust_vnode_update_lflag, .lock_convert = rust_vnode_lock_convert,
+	.sleep = rust_vnode_sleep, .list_remove = rust_vnode_list_remove,
+	.trace = rust_vnode_trace, .wakeup = rust_vnode_wakeup,
+	.inactive_unlock = rust_vnode_inactive_unlock, .inactive = rust_vnode_inactive,
+	.lock_spin = rust_vnode_lock_spin, .reclaim = rust_vnode_reclaim,
+	.async_add = rust_vnode_async_add, .list_add = rust_vnode_list_add
+};
+#endif /* XNU_RUST_VNODE */
+/* XNU_RUST_VNODE_ADAPTER_END */
+
 int
 vnode_get(struct vnode *vp)
 {
@@ -6327,6 +6472,13 @@ vnode_get_locked(struct vnode *vp)
 #if DIAGNOSTIC
 	lck_mtx_assert(&vp->v_lock, LCK_MTX_ASSERT_OWNED);
 #endif
+#if XNU_RUST_VNODE
+	int result = xnu_rust_vnode_get_locked(&rust_vnode_hooks, vp);
+	if (result == XNU_RUST_VNODE_OVERFLOW) {
+		panic("v_iocount overflow");
+	}
+	return result;
+#else
 	if ((vp->v_iocount == 0) && (vp->v_lflag & (VL_TERMINATE | VL_DEAD))) {
 		return ENOENT;
 	}
@@ -6339,6 +6491,7 @@ vnode_get_locked(struct vnode *vp)
 	record_vp(vp, 1);
 #endif
 	return 0;
+#endif /* XNU_RUST_VNODE */
 }
 
 /*
@@ -6412,6 +6565,16 @@ vnode_put_internal_locked(vnode_t vp, bool from_pager)
 #if DIAGNOSTIC
 	lck_mtx_assert(&vp->v_lock, LCK_MTX_ASSERT_OWNED);
 #endif
+#if XNU_RUST_VNODE
+	int result = xnu_rust_vnode_put_locked(&rust_vnode_hooks, vp, from_pager, ctx);
+	if (result == XNU_RUST_VNODE_PUT_UNDERFLOW) {
+		panic("vnode_put(%p): iocount < 1", vp);
+	}
+	if (result == XNU_RUST_VNODE_DROP_UNDERFLOW) {
+		panic("vnode_dropiocount(%p): v_iocount < 1", vp);
+	}
+	return result;
+#else
 retry:
 	if (vp->v_iocount < 1) {
 		panic("vnode_put(%p): iocount < 1", vp);
@@ -6464,6 +6627,7 @@ retry:
 	vnode_list_add(vp);
 
 	return 0;
+#endif /* XNU_RUST_VNODE */
 }
 
 int
@@ -6684,6 +6848,10 @@ vnode_drain(vnode_t vp)
 errno_t
 vnode_getiocount(vnode_t vp, unsigned int vid, int vflags)
 {
+#if XNU_RUST_VNODE
+	_Static_assert(UNAGE_THRESHHOLD == 25 && UNAGE_DIRTYTHRESHHOLD == 6, "Rust vnode aging contract");
+	return xnu_rust_vnode_getiocount(&rust_vnode_hooks, vp, vid, (uint32_t)vflags);
+#else
 	int nodead = vflags & VNODE_NODEAD;
 	int nosusp = vflags & VNODE_NOSUSPEND;
 	int always = vflags & VNODE_ALWAYS;
@@ -6793,11 +6961,17 @@ vnode_getiocount(vnode_t vp, unsigned int vid, int vflags)
 	record_vp(vp, 1);
 #endif
 	return 0;
+#endif /* XNU_RUST_VNODE */
 }
 
 static void
 vnode_dropiocount(vnode_t vp)
 {
+#if XNU_RUST_VNODE
+	if (xnu_rust_vnode_dropiocount(&rust_vnode_hooks, vp) == XNU_RUST_VNODE_DROP_UNDERFLOW) {
+		panic("vnode_dropiocount(%p): v_iocount < 1", vp);
+	}
+#else
 	if (vp->v_iocount < 1) {
 		panic("vnode_dropiocount(%p): v_iocount < 1", vp);
 	}
@@ -6809,6 +6983,7 @@ vnode_dropiocount(vnode_t vp)
 	if ((vp->v_lflag & (VL_DRAIN | VL_SUSPENDED)) && (vp->v_iocount <= 1)) {
 		wakeup(&vp->v_iocount);
 	}
+#endif /* XNU_RUST_VNODE */
 }
 
 

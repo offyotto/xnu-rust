@@ -1,0 +1,12 @@
+source_path	symbols	rust_implementation	status	dependencies
+bsd/vfs/vfs_subr.c	vnode_get_locked	src/lib.rs::get_locked	partial-file gated candidate	original DIAGNOSTIC mutex assertion; C post-return overflow panic; private hooks
+bsd/vfs/vfs_subr.c	vnode_getiocount	src/lib.rs::get_iocount	partial-file gated candidate	original owner/current_thread; vfs_isunmount; tty; mutex conversion; msleep; vnode_list_remove; tracing
+bsd/vfs/vfs_subr.c	vnode_dropiocount	src/lib.rs::drop_iocount	partial-file gated candidate	original C underflow panic; tracing; wakeup channel
+bsd/vfs/vfs_subr.c	vnode_put_internal_locked	src/lib.rs::put_locked	partial-file gated candidate	original VFS context; hold/drop lifetime; lock; UBC unlock; VNOP_INACTIVE; reclaim; async cleaner; list operations
+bsd/vfs/vfs_subr.c	vget_internal and public get/put wrappers	unchanged C invoking gated entries	production call chain retained; compiled in host tests	public signatures; original writer/reference guard and flags
+bsd/vfs/vfs_vnode_rust.h	xnu_rust_vnode_state and xnu_rust_vnode_hooks	src/ffi.rs	new private adapter	no public vnode ABI layout changes; immutable callback table; opaque borrowed handle
+bsd/sys/vnode.h	public signatures; VNODE_* request flags	unchanged	ABI dependency	C static assertions against request contract; pinned constants in oracle
+bsd/sys/vnode_internal.h	vnode scalar widths; VL_* and VISDIRTY	unchanged	native-state dependency	native layout never overlaid by Rust; usecount snapshot is relaxed atomic read; no usecount mutation
+bsd/sys/errno.h	ENOENT and ENODEV	unchanged	ABI dependency	C compile-time value checks
+bsd/vfs/vfs_cache.c	vnode_getwithvid_drainok callers	unchanged	original active	namecache locking/SMR/auth remain unported; only existing downstream get path selects candidate
+bsd/vm/vnode_pager.c	vnode_getalways_from_pager and vnode_put_from_pager callers	unchanged	original active	existing pager/UBC ownership and async reclaim deferral preserved
