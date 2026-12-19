@@ -2,22 +2,22 @@
 
 Pinned Apple XNU: `f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`.
 This is **not a completed network stack migration or a bootable kernel**.
-Thirteen existing production entry points have opt-in Rust implementations;
+Fifteen existing production entry points have opt-in Rust implementations;
 original C remains the default and unlisted functions remain unported.
 
 ## Production entry and source selection
 
 - `CONFIG_XNU_RUST_MBUF_CHAIN=1`: `m_copydata`, `m_cat`, `m_adj`, `m_length`,
-  `m_chain_capacity`, `m_last`, `m_fixhdr`, `m_length2`, `m_getptr` in
+  `m_chain_capacity`, `m_last`, `m_fixhdr`, `m_length2`, `m_getptr`, `m_append` in
   `bsd/kern/uipc_mbuf.c` dispatch to the Rust `mbuf-ffi` feature.
-- `CONFIG_XNU_RUST_SOCKBUF=1`: `sbreserve`, `sbspace`, `sballoc`, `sbfree` in
+- `CONFIG_XNU_RUST_SOCKBUF=1`: `sbreserve`, `sbspace`, `sballoc`, `sbfree`, `sbdroprecord` in
   `bsd/kern/uipc_socket2.c` dispatch to the Rust `sockbuf-ffi` feature.
 - Features/gates are independent. Enable the matching Rust feature/archive
   and C gate together. Enabling a C gate without its archive fails linkage.
 - Existing UDP/TCP/IP/socket callers use the same public signatures. No
   alternate public APIs, packet formats or syscall contracts are introduced.
-  The unchanged actual `sbdroprecord` caller is compiled and tested through
-  both default and candidate accounting paths, including final record cleanup.
+  The actual public `sbdroprecord` entry exercises the connected Rust accounting
+  and record-drop path, native free callbacks and final record cleanup.
 - The production Makefiles do not yet select/link this crate. `kernel/` is a
   target-link probe with a local panic handler, not a full-kernel runtime.
   A combined kernel must supply one shared no-unwind panic implementation.
@@ -35,6 +35,7 @@ Rust uses opaque raw pointers and scalar C callbacks. It does **not** overlay
 `mbuf`, `sockbuf`, `socket`, packet headers, protocol, allocator, VM or lock
 structures. Native C handles field offsets, signed/authenticated pointers,
 `mtod`, data-bound calculations, `m_capacity`, `m_has_mtype`, `bcopy`, `m_free`,
+`m_get(M_WAITOK, type)`, `M_TRAILINGSPACE` and readonly-cluster policy,
 content filters and protocol/send-byte accounting. C asserts scalar widths.
 No buffer references over possibly uninitialized storage are formed in Rust.
 The copies retain native overlap semantics; Rust does not substitute memcpy.
@@ -58,6 +59,14 @@ interface is introduced. Interrupt/concurrency proofs remain open.
 - `m_length` trusts the first packet header; `m_length2` sums actual nodes.
   `m_getptr` retains exact-end location and unchanged output offset on failure.
   `m_fixhdr` retains its native `VERIFY(M_PKTHDR)` before entering Rust.
+- `m_append` consumes native writable trailing space, then allocates with the
+  native M_WAITOK/type. Allocation failure retains the successfully appended
+  prefix and increments packet length by actual bytes. Zero-length input does
+  not allocate; readonly external storage is not written. It may sleep exactly
+  where native m_get may sleep, so caller context requirements are unchanged.
+- `sbdroprecord` advances the record head before releasing nodes, calls Rust
+  sbfree before each native MFREE and retains native SB_EMPTY_FIXUP. It consumes
+  only the first record; later records and native allocator metadata stay valid.
 - `sbreserve` retains limit refusal/clamping, uint32 multiplication and lowwater
   clamping. `sbspace` performs unsigned subtraction then signed comparison,
   KCTL/preconnect limiting, zero clamping and native pending-filter subtraction.
@@ -92,8 +101,12 @@ replacement test of real zones/protocol atomics. No external packets are sent.
   headers/record links and native free ordering.
 - 100,000 reserve/space/accounting cases: limits, unsigned width edges, control
   mbuf types, KCTL/preconnect, filters, callback counts/order and sendhead.
-- 20,000 two-record lifecycles through unchanged `sbdroprecord`, accounting,
+- 20,000 two-record lifecycles through actual `sbdroprecord` entries, accounting,
   native free callback and actual `SB_EMPTY_FIXUP` macro.
+- 30,000 append cases with native M_TRAILINGSPACE/M_WRITABLE policy, exact
+  allocation wait/type logs, zero/no-space cases, successful growth and each
+  allocation-failure point. Partial payload/header changes and all pool nodes
+  are compared; native memory allocation is an injected model, not zone stress.
 - Independent flattened-byte and counter expectations supplement three-way
   C differential comparisons. Every node's payload, metadata/guards, links,
   data position and free marker is compared, along with counters and callbacks.

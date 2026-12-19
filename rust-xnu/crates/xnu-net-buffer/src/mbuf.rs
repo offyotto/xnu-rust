@@ -229,3 +229,51 @@ pub unsafe extern "C" fn xnu_rs_m_getptr(mut m: Mbuf, mut loc: i32, off: *mut i3
     }
     core::ptr::null_mut()
 }
+
+extern "C" {
+    fn xnu_mbuf_trailing_space(m: Mbuf) -> i32;
+    fn xnu_mbuf_mlen() -> i32;
+    fn xnu_mbuf_alloc_like(m: Mbuf) -> Mbuf;
+    fn xnu_mbuf_copyin(m: Mbuf, off: i32, src: *const c_void, count: i32);
+}
+
+/// # Safety
+/// m0 is a nonempty, finite, exclusively owned native chain; len is nonnegative
+/// and src covers len readable bytes. Native M_TRAILINGSPACE determines whether
+/// existing storage is writable. Allocation can sleep, as with native M_WAITOK.
+/// A false result retains the successfully appended prefix, not rollback.
+#[no_mangle]
+pub unsafe extern "C" fn xnu_rs_m_append(m0: Mbuf, len: i32, src: *const c_void) -> i32 {
+    let mut m = xnu_rs_m_last(m0);
+    let mut remainder = len;
+    let mut cp = src.cast::<u8>();
+    let mut space = xnu_mbuf_trailing_space(m);
+    if space > 0 {
+        if space > remainder {
+            space = remainder;
+        }
+        xnu_mbuf_copyin(m, xnu_mbuf_len(m), cp.cast(), space);
+        xnu_mbuf_set_len(m, xnu_mbuf_len(m).wrapping_add(space));
+        cp = cp.wrapping_add(space as usize);
+        remainder = remainder.wrapping_sub(space);
+    }
+    while remainder > 0 {
+        let n = xnu_mbuf_alloc_like(m);
+        if n.is_null() {
+            break;
+        }
+        xnu_mbuf_set_len(n, xnu_mbuf_mlen().min(remainder));
+        xnu_mbuf_copyin(n, 0, cp.cast(), xnu_mbuf_len(n));
+        cp = cp.wrapping_add(xnu_mbuf_len(n) as usize);
+        remainder = remainder.wrapping_sub(xnu_mbuf_len(n));
+        xnu_mbuf_set_next(m, n);
+        m = n;
+    }
+    if xnu_mbuf_has_header(m0) {
+        xnu_mbuf_set_header_len(
+            m0,
+            xnu_mbuf_header_len(m0).wrapping_add(len.wrapping_sub(remainder)),
+        );
+    }
+    i32::from(remainder == 0)
+}

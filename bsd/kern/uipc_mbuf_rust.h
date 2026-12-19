@@ -31,4 +31,9 @@ extern bool xnu_mbuf_can_coalesce(void *, void *);
 extern void xnu_mbuf_coalesce_copy(void *, void *);
 extern void *xnu_mbuf_free(void *);
 extern void xnu_mbuf_copydata_panic(uint32_t, void *, int32_t, int32_t) __attribute__((noreturn));
+extern int32_t xnu_rs_m_append(struct mbuf *, int32_t len, const void * __sized_by(len));
+extern int32_t xnu_mbuf_trailing_space(void *);
+extern int32_t xnu_mbuf_mlen(void);
+extern void *xnu_mbuf_alloc_like(void *);
+extern void xnu_mbuf_copyin(void *, int32_t, const void * __sized_by(count), int32_t count);
 #endif

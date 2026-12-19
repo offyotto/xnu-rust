@@ -49,3 +49,9 @@ void xnu_sockbuf_mem_sub(void *p, int32_t n) { struct sockbuf *sb = p; proto_mem
 void xnu_sockbuf_send_total_add(void *p, int32_t n) { struct sockbuf *sb = p; inp_incr_sndbytes_total(sb->sb_so, n); }
 void xnu_sockbuf_send_unsent_add(void *p, int32_t n) { struct sockbuf *sb = p; inp_incr_sndbytes_unsent(sb->sb_so, n); }
 void xnu_sockbuf_send_total_sub(void *p, int32_t n) { struct sockbuf *sb = p; inp_decr_sndbytes_total(sb->sb_so, n); }
+
+void *xnu_sockbuf_first(void *p) { return ((struct sockbuf *)p)->sb_mb; }
+void xnu_sockbuf_set_first(void *p, void *m) { ((struct sockbuf *)p)->sb_mb = m; }
+void *xnu_sockbuf_mbuf_next_record(void *p) { return ((struct mbuf *)p)->m_nextpkt; }
+void *xnu_sockbuf_mbuf_free(void *p) { struct mbuf *next; MFREE((struct mbuf *)p, next); return next; }
+void xnu_sockbuf_empty_fixup(void *p) { SB_EMPTY_FIXUP((struct sockbuf *)p); }

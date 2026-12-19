@@ -41,4 +41,10 @@ extern void xnu_sockbuf_mem_sub(void *, int32_t);
 extern void xnu_sockbuf_send_total_add(void *, int32_t);
 extern void xnu_sockbuf_send_unsent_add(void *, int32_t);
 extern void xnu_sockbuf_send_total_sub(void *, int32_t);
+extern void xnu_rs_sbdroprecord(struct sockbuf *);
+extern void *xnu_sockbuf_first(void *);
+extern void xnu_sockbuf_set_first(void *, void *);
+extern void *xnu_sockbuf_mbuf_next_record(void *);
+extern void *xnu_sockbuf_mbuf_free(void *);
+extern void xnu_sockbuf_empty_fixup(void *);
 #endif

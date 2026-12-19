@@ -36,8 +36,8 @@ for name in ['uipc_mbuf','uipc_socket2']:
             path=out/f'{name}-cf{cf}-gate{gate}.c'
             path.write_text(text)
             units.append((name,cf,gate,path))
-mbuf_exports=['m_copydata','m_cat','m_adj','m_length','m_chain_capacity','m_last','m_fixhdr','m_length2','m_getptr']
-sock_exports=['sbreserve','sbspace','sballoc','sbfree']
+mbuf_exports=['m_copydata','m_cat','m_adj','m_length','m_chain_capacity','m_last','m_fixhdr','m_length2','m_getptr','m_append']
+sock_exports=['sbreserve','sbspace','sballoc','sbfree','sbdroprecord']
 for target in args.target or ['aarch64-unknown-none-softfloat','x86_64-unknown-none','aarch64-apple-darwin','x86_64-apple-darwin']:
     env=os.environ.copy()
     env.update(RUSTC_BOOTSTRAP='1',CARGO_TARGET_DIR=str(out/'cargo'))
@@ -68,7 +68,7 @@ for target in args.target or ['aarch64-unknown-none-softfloat','x86_64-unknown-n
             link=out/f'{target}-cf{cf}-candidate.o'
             run(['ld.lld','-r',objs[('uipc_mbuf',cf,1)],objs[('uipc_socket2',cf,1)],archive,'-o',link])
             unresolved=symbols(link)
-            allowed={'m_free','panic','bcopy','memcpy','memset','memmove','memcmp','bcmp','sb_max','sb_efficiency','cfil_sock_data_space','proto_memacct_add','proto_memacct_sub','inp_incr_sndbytes_total','inp_incr_sndbytes_unsent','inp_decr_sndbytes_total'}
+            allowed={'m_free','m_get','m_mclhasreference','panic','bcopy','memcpy','memset','memmove','memcmp','bcmp','sb_max','sb_efficiency','cfil_sock_data_space','proto_memacct_add','proto_memacct_sub','inp_incr_sndbytes_total','inp_incr_sndbytes_unsent','inp_decr_sndbytes_total'}
             assert unresolved <= allowed,(target,unresolved-allowed)
             print('Relocatable candidate link unresolved native services:',sorted(unresolved))
     print(target,'codegen/ABI references passed; no SDK link or execution')

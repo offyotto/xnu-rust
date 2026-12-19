@@ -131,3 +131,31 @@ pub unsafe extern "C" fn xnu_rs_sbfree(sb: Ptr, m: Ptr) {
         xnu_sockbuf_clear_sendhead(sb);
     }
 }
+
+extern "C" {
+    fn xnu_sockbuf_first(sb: Ptr) -> Ptr;
+    fn xnu_sockbuf_set_first(sb: Ptr, first: Ptr);
+    fn xnu_sockbuf_mbuf_next_record(m: Ptr) -> Ptr;
+    fn xnu_sockbuf_mbuf_free(m: Ptr) -> Ptr;
+    fn xnu_sockbuf_empty_fixup(sb: Ptr);
+}
+
+/// # Safety
+/// sb is exclusively owned under the native socket lock; its record chains and
+/// accounting are valid. This consumes/frees the first record's nodes with
+/// native MFREE, after per-node accounting, and keeps later records alive.
+#[no_mangle]
+pub unsafe extern "C" fn xnu_rs_sbdroprecord(sb: Ptr) {
+    let mut m = xnu_sockbuf_first(sb);
+    if !m.is_null() {
+        xnu_sockbuf_set_first(sb, xnu_sockbuf_mbuf_next_record(m));
+        loop {
+            xnu_rs_sbfree(sb, m);
+            m = xnu_sockbuf_mbuf_free(m);
+            if m.is_null() {
+                break;
+            }
+        }
+    }
+    xnu_sockbuf_empty_fixup(sb);
+}

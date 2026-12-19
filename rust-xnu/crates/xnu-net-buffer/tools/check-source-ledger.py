@@ -21,10 +21,10 @@ for s in paths:
     counterpart='not ported in this checkpoint'
     gate='none'
     if s=='bsd/kern/uipc_mbuf.c':
-        counterpart='xnu-net-buffer/src/mbuf.rs: nine chain entries only; rest original'
+        counterpart='xnu-net-buffer/src/mbuf.rs: ten chain entries only; rest original'
         gate='CONFIG_XNU_RUST_MBUF_CHAIN=1; native C bridge and other functions remain'
     elif s=='bsd/kern/uipc_socket2.c':
-        counterpart='xnu-net-buffer/src/sockbuf.rs: sbreserve/sbspace/sballoc/sbfree only; rest original'
+        counterpart='xnu-net-buffer/src/sockbuf.rs: sbreserve/sbspace/sballoc/sbfree/sbdroprecord only; rest original'
         gate='CONFIG_XNU_RUST_SOCKBUF=1; native filters/accounting/layout remain'
     rows.append(f'{s}\tyes; default native build unchanged\t{counterpart}\t{gate}\tno')
 expected='\n'.join(rows)+'\n'

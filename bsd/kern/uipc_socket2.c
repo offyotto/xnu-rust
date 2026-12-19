@@ -1951,6 +1951,9 @@ sbdrop(struct sockbuf *sb, int len)
 void
 sbdroprecord(struct sockbuf *sb)
 {
+#if defined(CONFIG_XNU_RUST_SOCKBUF) && CONFIG_XNU_RUST_SOCKBUF
+	xnu_rs_sbdroprecord(sb);
+#else
 	struct mbuf *m, *mn;
 
 	m = sb->sb_mb;
@@ -1963,6 +1966,7 @@ sbdroprecord(struct sockbuf *sb)
 		} while (m);
 	}
 	SB_EMPTY_FIXUP(sb);
+#endif /* CONFIG_XNU_RUST_SOCKBUF */
 }
 
 /*
