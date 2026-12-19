@@ -70,6 +70,7 @@ unsafe extern "C" {
     fn xnu_ipc_right_port_lock(port: Handle);
     fn xnu_ipc_right_port_unlock(port: Handle);
     fn xnu_ipc_right_port_active(port: Handle) -> bool;
+    #[cfg(xnu_mach_assert)]
     fn xnu_ipc_right_port_valid(port: Handle) -> bool;
     fn xnu_ipc_right_port_held(port: Handle);
     fn xnu_ipc_right_require_active(port: Handle);
@@ -89,6 +90,7 @@ unsafe extern "C" {
     fn xnu_ipc_right_modified(space: Handle, name: u32, entry: Handle);
     fn xnu_ipc_right_dealloc(space: Handle, port: Handle, name: u32, entry: Handle);
     fn xnu_ipc_right_pset_lock(pset: Handle);
+    #[cfg(xnu_mach_assert)]
     fn xnu_ipc_right_pset_active(pset: Handle) -> bool;
     fn xnu_ipc_right_pset_destroy(space: Handle, pset: Handle);
     fn xnu_ipc_right_port_destroy(port: Handle);
@@ -115,6 +117,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_lookup_read(
     bitsp: *mut u32,
     objectp: *mut Handle,
 ) -> i32 {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
         let index = name_index(name);
         if index == 0 {
@@ -169,7 +175,13 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_lookup_write(
     name: u32,
     entryp: *mut Handle,
 ) -> i32 {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert!(!space.is_null());
         xnu_ipc_right_space_lock(space);
         if !xnu_ipc_right_space_active(space) {
@@ -197,7 +209,13 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_lookup_two_write(
     name2: u32,
     entryp2: *mut Handle,
 ) -> i32 {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert!(!space.is_null());
         xnu_ipc_right_space_lock(space);
         if !xnu_ipc_right_space_active(space) {
@@ -231,25 +249,46 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_reverse(
     namep: *mut u32,
     entryp: *mut Handle,
 ) -> bool {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert!(xnu_ipc_right_space_active(space));
         xnu_ipc_right_require_active(port);
         xnu_ipc_right_port_held(port);
         if xnu_ipc_right_in_space(port, space) {
             let name = xnu_ipc_right_receiver_name(port);
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert_ne!(name, 0);
             let entry = xnu_ipc_right_lookup(space, name);
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert!(!entry.is_null());
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert_ne!(xnu_ipc_right_entry_bits(entry) & RECEIVE, 0);
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert_eq!(xnu_ipc_right_entry_port(entry), port);
             namep.write(name);
             entryp.write(entry);
             return true;
         }
         if xnu_ipc_right_hash_lookup(space, port, namep, entryp) {
+            #[cfg(xnu_mach_assert)]
             let entry = entryp.read();
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert!(!entry.is_null());
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert_eq!(xnu_ipc_right_entry_bits(entry) & TYPE_MASK, SEND);
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert_eq!(xnu_ipc_right_entry_port(entry), port);
             return true;
         }
@@ -265,6 +304,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_request_cancel(
     name: u32,
     entry: Handle,
 ) -> Handle {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
         let request = xnu_ipc_right_entry_request(entry);
         if request != 0 {
@@ -279,6 +322,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_request_cancel(
 /// Valid entry in an active write-locked space.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rs_ipc_right_inuse(entry: Handle) -> bool {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe { xnu_ipc_right_entry_bits(entry) & TYPE_MASK != 0 }
 }
 
@@ -293,8 +340,16 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_check(
     entry: Handle,
     reason: u16,
 ) -> bool {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert!(xnu_ipc_right_space_active(space));
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert_eq!(xnu_ipc_right_entry_port(entry), port);
         xnu_ipc_right_port_lock(port);
         if xnu_ipc_right_port_active(port)
@@ -305,14 +360,24 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_check(
             return false;
         }
         let mut bits = xnu_ipc_right_entry_bits(entry);
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert_eq!(bits & RECEIVE, 0);
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert_ne!(bits & UREFS, 0);
         if bits & SEND != 0 {
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert_eq!(bits & TYPE_MASK, SEND);
             xnu_ipc_right_send_dec(port);
             xnu_ipc_right_hash_delete(space, port, name, entry);
         } else {
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert_eq!(bits & TYPE_MASK, SEND_ONCE);
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert_eq!(bits & UREFS, 1);
             xnu_ipc_right_sonce_dec(port);
         }
@@ -337,16 +402,28 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_check(
 /// entry's object reference; caller retains exclusive termination access.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rs_ipc_right_terminate(space: Handle, name: u32, entry: Handle) {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
         let kind = xnu_ipc_right_entry_bits(entry) & TYPE_MASK;
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert!(!xnu_ipc_right_space_active(space));
         match kind {
             DEAD_NAME => {
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert_eq!(xnu_ipc_right_entry_request(entry), 0);
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert!(xnu_ipc_right_entry_object(entry).is_null());
             }
             PORT_SET => {
                 let pset = xnu_ipc_right_entry_pset(entry);
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert_eq!(xnu_ipc_right_entry_request(entry), 0);
                 xnu_ipc_right_pset_lock(pset);
                 xnu_ipc_right_pset_destroy(space, pset);
@@ -363,12 +440,18 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_terminate(space: Handle, name: u32, en
                     xnu_ipc_right_no_senders_prepare(port, &mut ns);
                 }
                 if kind & RECEIVE != 0 {
+                    // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                    #[cfg(xnu_mach_assert)]
                     assert_eq!(xnu_ipc_right_receiver_name(port), name);
+                    // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                    #[cfg(xnu_mach_assert)]
                     assert!(xnu_ipc_right_in_space(port, space));
                     xnu_ipc_right_port_destroy(port);
                 } else if kind & SEND_ONCE != 0 {
                     xnu_ipc_right_sonce_notify_unlock(port);
                 } else {
+                    // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                    #[cfg(xnu_mach_assert)]
                     assert!(!xnu_ipc_right_in_space(port, space));
                     xnu_ipc_right_port_unlock(port);
                     xnu_ipc_right_release(port);
@@ -393,22 +476,38 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_terminate(space: Handle, name: u32, en
 /// successful destruction consumes entry/object rights; errors consume none.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rs_ipc_right_destroy(space: Handle, name: u32, entry: Handle) -> i32 {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
         let bits = xnu_ipc_right_entry_bits(entry);
         let kind = bits & TYPE_MASK;
+        // C assert: compiled only when the native MACH_ASSERT setting is 1.
+        #[cfg(xnu_mach_assert)]
         assert!(xnu_ipc_right_space_active(space));
         match kind {
             DEAD_NAME => {
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert_eq!(xnu_ipc_right_entry_request(entry), 0);
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert!(xnu_ipc_right_entry_object(entry).is_null());
                 xnu_ipc_right_dealloc(space, ptr::null_mut(), name, entry);
                 xnu_ipc_right_space_unlock(space);
             }
             PORT_SET => {
                 let pset = xnu_ipc_right_entry_pset(entry);
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert_eq!(xnu_ipc_right_entry_request(entry), 0);
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert!(!pset.is_null());
                 xnu_ipc_right_pset_lock(pset);
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert!(xnu_ipc_right_pset_active(pset));
                 xnu_ipc_right_dealloc(space, xnu_ipc_right_pset_object(pset), name, entry);
                 xnu_ipc_right_space_unlock(space);
@@ -437,6 +536,8 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_destroy(space: Handle, name: u32, entr
                 if xnu_ipc_right_port_active(port) {
                     request = xnu_rs_ipc_right_request_cancel(port, name, entry);
                 } else {
+                    // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                    #[cfg(xnu_mach_assert)]
                     assert_eq!(kind & RECEIVE, 0);
                     xnu_ipc_right_set_request(entry, 0);
                 }
@@ -450,11 +551,15 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_destroy(space: Handle, name: u32, entr
                 }
                 if kind & RECEIVE != 0 {
                     xnu_ipc_right_require_active(port);
+                    // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                    #[cfg(xnu_mach_assert)]
                     assert!(xnu_ipc_right_in_space(port, space));
                     xnu_ipc_right_port_destroy(port);
                 } else if kind & SEND_ONCE != 0 {
                     xnu_ipc_right_sonce_notify_unlock(port);
                 } else {
+                    // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                    #[cfg(xnu_mach_assert)]
                     assert!(!xnu_ipc_right_in_space(port, space));
                     xnu_ipc_right_port_unlock(port);
                     xnu_ipc_right_release(port);
@@ -481,12 +586,18 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_info(
     typep: *mut u32,
     urefsp: *mut u32,
 ) -> i32 {
+    // SAFETY: the unsafe native caller supplies the live space/port/entry
+    // and valid output slots described above. Native callbacks enforce the
+    // original SMR, lock and reference protocol; this block retains only opaque
+    // handles, never Rust object borrows across unlock, destruction or callbacks.
     unsafe {
         let mut bits = xnu_ipc_right_entry_bits(entry);
         let request = xnu_ipc_right_entry_request(entry);
         let port = xnu_ipc_right_entry_port(entry);
         let mut kind = 0;
         if bits & RECEIVE != 0 {
+            // C assert: compiled only when the native MACH_ASSERT setting is 1.
+            #[cfg(xnu_mach_assert)]
             assert!(xnu_ipc_right_port_valid(port));
             if request != 0 {
                 xnu_ipc_right_port_lock(port);
@@ -504,6 +615,8 @@ pub unsafe extern "C" fn xnu_rs_ipc_right_info(
                 xnu_ipc_right_space_unlock(space);
             } else {
                 bits = xnu_ipc_right_entry_bits(entry);
+                // C assert: compiled only when the native MACH_ASSERT setting is 1.
+                #[cfg(xnu_mach_assert)]
                 assert_eq!(bits & TYPE_MASK, DEAD_NAME);
                 xnu_ipc_right_space_unlock(space);
                 xnu_ipc_right_release(port);

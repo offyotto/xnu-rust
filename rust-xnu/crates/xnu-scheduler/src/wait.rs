@@ -25,22 +25,46 @@ extern "C" {
 struct T(*mut Thread);
 impl T {
     unsafe fn read(self, f: u32) -> u64 {
+        // SAFETY: the unsafe boundary caller supplies live thread/context
+        // handles, splsched and the documented thread-lock state. Native callbacks
+        // retain layout and lock authority (including lock-drop operations); only
+        // opaque handles are retained across them, and no callback may unwind.
         unsafe { xnu_sched_wait_read(self.0, f) }
     }
     unsafe fn write(self, f: u32, v: u64) {
+        // SAFETY: the unsafe boundary caller supplies live thread/context
+        // handles, splsched and the documented thread-lock state. Native callbacks
+        // retain layout and lock authority (including lock-drop operations); only
+        // opaque handles are retained across them, and no callback may unwind.
         unsafe { xnu_sched_wait_write(self.0, f, v) }
     }
     unsafe fn op(self, op: u32, v: u64) -> u64 {
+        // SAFETY: the unsafe boundary caller supplies live thread/context
+        // handles, splsched and the documented thread-lock state. Native callbacks
+        // retain layout and lock authority (including lock-drop operations); only
+        // opaque handles are retained across them, and no callback may unwind.
         unsafe { xnu_sched_wait_op(self.0, null_mut(), op, v) }
     }
     unsafe fn context(self, op: u32, context: *mut c_void) -> u64 {
+        // SAFETY: the unsafe boundary caller supplies live thread/context
+        // handles, splsched and the documented thread-lock state. Native callbacks
+        // retain layout and lock authority (including lock-drop operations); only
+        // opaque handles are retained across them, and no callback may unwind.
         unsafe { xnu_sched_wait_op(self.0, context, op, 0) }
     }
     unsafe fn increment(self, f: u32) {
         // C's native field assignment narrows the result to uint16/uint32.
+        // SAFETY: the unsafe boundary caller supplies live thread/context
+        // handles, splsched and the documented thread-lock state. Native callbacks
+        // retain layout and lock authority (including lock-drop operations); only
+        // opaque handles are retained across them, and no callback may unwind.
         unsafe { self.write(f, self.read(f).wrapping_add(1)) }
     }
     unsafe fn decrement(self, f: u32) {
+        // SAFETY: the unsafe boundary caller supplies live thread/context
+        // handles, splsched and the documented thread-lock state. Native callbacks
+        // retain layout and lock authority (including lock-drop operations); only
+        // opaque handles are retained across them, and no callback may unwind.
         unsafe { self.write(f, self.read(f).wrapping_sub(1)) }
     }
 }
@@ -50,6 +74,10 @@ impl T {
 /// original thread lock and preserves clear_wait_internal's lock-drop protocol.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_wait_timer_expire(thread: *mut Thread) {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         let t = T(thread);
         t.op(O_TIMER_ASSERT, 0);
@@ -68,6 +96,10 @@ pub unsafe extern "C" fn xnu_sched_wait_timer_expire(thread: *mut Thread) {
 /// current thread and native scheduler/ledger callbacks must remain valid.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_wait_unblock(thread: *mut Thread, wresult: i32) -> i32 {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         let t = T(thread);
         let current = T(xnu_sched_wait_current_thread());
@@ -159,6 +191,10 @@ pub unsafe extern "C" fn xnu_sched_wait_unblock(thread: *mut Thread, wresult: i3
 /// Same thread-lock/current-thread stability contract as thread_allowed_for_handoff.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_wait_allowed_handoff(thread: *mut Thread) -> i32 {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         let self_thread = T(xnu_sched_wait_current_thread());
         let t = T(thread);
@@ -175,6 +211,10 @@ pub unsafe extern "C" fn xnu_sched_wait_allowed_handoff(thread: *mut Thread) -> 
 /// removed, safe point cleared, TH_WAIT/TH_WAKING valid; IPC locks may be held.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_wait_go(thread: *mut Thread, result: i32, try_handoff: i32) {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         let self_thread = xnu_sched_wait_current_thread();
         let t = T(thread);
@@ -196,6 +236,10 @@ pub unsafe extern "C" fn xnu_sched_wait_go(thread: *mut Thread, result: i32, try
 /// assertion and fatal idle-thread checks are executed in the native adapter.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_wait_mark(thread: *mut Thread, original: i32) -> i32 {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         let t = T(thread);
         t.op(O_WAIT_ASSERT, 0);
@@ -245,6 +289,10 @@ pub unsafe extern "C" fn xnu_sched_wait_mark(thread: *mut Thread, original: i32)
 /// Called under the current thread's original interrupt-mask ownership rules.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_wait_interrupt_level(level: i32) -> i32 {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         let t = T(xnu_sched_wait_current_thread());
         let options = t.read(F_OPTIONS);
@@ -257,6 +305,10 @@ pub unsafe extern "C" fn xnu_sched_wait_interrupt_level(level: i32) -> i32 {
 }
 
 unsafe fn eligible(t: T, p: *mut c_void, non_rt: bool) -> bool {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         t.context(O_BOUND_OK, p) != 0
             && t.op(O_SMT_OK, 0) != 0
@@ -270,6 +322,10 @@ unsafe fn eligible(t: T, p: *mut c_void, non_rt: bool) -> bool {
 /// policy and unlocks, preserving the latter's pset/publication semantics.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_wait_remove_handoff(thread: *mut Thread) -> *mut Thread {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         let t = T(thread);
         t.op(O_LOCK, 0);
@@ -292,6 +348,10 @@ pub unsafe extern "C" fn xnu_sched_wait_prepare_handoff(
     thread: *mut Thread,
     option: u32,
 ) -> *mut Thread {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         if option as u64 & THREAD_HANDOFF_SETRUN_NEEDED == 0 {
             return xnu_sched_wait_remove_handoff(thread);
@@ -316,6 +376,10 @@ pub unsafe extern "C" fn xnu_sched_wait_prepare_handoff(
 /// scheduler mode (including default/none) is silently mapped to another one.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_wait_quantum_init(thread: *mut Thread, now: u64) {
+    // SAFETY: the unsafe boundary caller supplies live thread/context
+    // handles, splsched and the documented thread-lock state. Native callbacks
+    // retain layout and lock authority (including lock-drop operations); only
+    // opaque handles are retained across them, and no callback may unwind.
     unsafe {
         let t = T(thread);
         let mut quantum = match t.read(F_MODE) {

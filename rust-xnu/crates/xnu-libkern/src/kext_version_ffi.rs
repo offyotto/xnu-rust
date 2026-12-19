@@ -50,8 +50,9 @@ pub unsafe extern "C" fn xnu_kext_format_version(
     // Its complete prefix, including residual bytes after an invalid-stage
     // overwrite, is copied so every native output byte is preserved.
     let mut scratch = [0_u8; MAX_LENGTH];
-    let formatted = version::format_into(version, &mut scratch);
-    debug_assert!(formatted);
+    if !version::format_into(version, &mut scratch) {
+        return 0;
+    }
     // SAFETY: caller promises length writable bytes; MAX_LENGTH <= length,
     // pointer width is 64 while length is u32, and the scratch is disjoint.
     unsafe {

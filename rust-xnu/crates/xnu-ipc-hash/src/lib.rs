@@ -469,9 +469,7 @@ impl<'a> ReverseTable<'a> {
         let mut table = ReverseTable::empty(destination)?;
         for slot in self.entries.iter().filter(|entry| entry.index != 0) {
             // Unique source mappings and a non-smaller destination guarantee success.
-            table
-                .insert(slot.index)
-                .expect("validated table rehash invariant");
+            table.insert(slot.index)?;
         }
         Ok(table)
     }

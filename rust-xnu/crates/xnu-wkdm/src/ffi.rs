@@ -6,6 +6,9 @@
 //! value is still read from the source by the VM caller. Decoders have the legacy
 //! void return: valid streams decode normally; invalid streams leave output
 //! unchanged. Rust callers should use the checked API to receive errors.
+//! Because these adapters form Rust slices, output/scratch bytes must already
+//! be initialized. This is stronger than native C writable-buffer semantics;
+//! native activation needs an initialization proof or a raw/MaybeUninit adapter.
 
 use crate::{Profile, compress, decompress};
 use core::slice;
@@ -20,7 +23,9 @@ unsafe fn compress_raw(
     if source.is_null() || destination.is_null() || scratch.is_null() {
         return -1;
     }
-    // SAFETY: the exported caller contract requires these separate live regions.
+    // SAFETY: the unsafe caller supplies initialized, aligned, disjoint live
+    // input/output/scratch regions of the exact profile extents; writable
+    // regions are exclusive for this call, as required by the slice adapters.
     let (input, output, temporary) = unsafe {
         (
             slice::from_raw_parts(source, profile.words()),
@@ -35,7 +40,9 @@ unsafe fn decompress_raw(source: *const u32, destination: *mut u32, bytes: u32, 
     if source.is_null() || destination.is_null() {
         return;
     }
-    // SAFETY: the exported caller contract requires these separate live regions.
+    // SAFETY: the unsafe caller supplies initialized, aligned, disjoint live
+    // input/output/scratch regions of the exact profile extents; writable
+    // regions are exclusive for this call, as required by the slice adapters.
     let (input, output) = unsafe {
         (
             slice::from_raw_parts(source.cast::<u8>(), bytes as usize),
@@ -51,9 +58,9 @@ macro_rules! define_abi {
         ///
         /// # Safety
         /// `source` must point to one readable, aligned page of `u32`s for this
-        /// profile. `destination` must point to writable storage of at least
+        /// profile. `destination` must point to initialized writable storage of at least
         /// `Profile::max_encoded_bytes()` bytes. `scratch` must point to writable
-        /// storage of at least one page. The three regions must not overlap and
+        /// initialized storage of at least one page. The three regions must not overlap and
         /// must remain valid for this entire call. The caller serializes access.
         #[unsafe(no_mangle)]
         pub unsafe extern "C" fn $compress(
@@ -62,7 +69,9 @@ macro_rules! define_abi {
             scratch: *mut u32,
             budget: u32,
         ) -> i32 {
-            // SAFETY: requirements are forwarded unchanged to the common core.
+            // SAFETY: the unsafe export caller guarantees aligned initialized page/
+            // stream input and disjoint initialized exclusive output/scratch buffers
+            // of the documented profile extents, alive and serialized for the call.
             unsafe { compress_raw(source, destination, scratch, budget, $profile) }
         }
 
@@ -71,7 +80,7 @@ macro_rules! define_abi {
         /// # Safety
         /// `source` must point to `bytes` readable bytes comprising the complete
         /// compressed stream. `destination` must point to one writable, aligned
-        /// page of `u32`s for this profile. These two regions must not overlap and
+        /// initialized page of `u32`s for this profile. These two regions must not overlap and
         /// must remain valid for the call. The caller serializes access. The
         /// `scratch` argument is unused and may be null.
         #[unsafe(no_mangle)]
@@ -81,7 +90,9 @@ macro_rules! define_abi {
             _scratch: *mut u32,
             bytes: u32,
         ) {
-            // SAFETY: requirements are forwarded unchanged to the common core.
+            // SAFETY: the unsafe export caller guarantees aligned initialized page/
+            // stream input and disjoint initialized exclusive output/scratch buffers
+            // of the documented profile extents, alive and serialized for the call.
             unsafe { decompress_raw(source, destination, bytes, $profile) }
         }
     };

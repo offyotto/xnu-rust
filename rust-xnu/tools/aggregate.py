@@ -92,6 +92,8 @@ def validate_manifest(manifest):
         for source in component_inputs(component):
             if Path(source).is_absolute() or ".." in Path(source).parts or not (ROOT / source).is_file():
                 fail(name + ": missing production input " + source)
+        if not set(component.get("mach_assert_hooks", [])) <= set(component["hooks"]):
+            fail(name + ": assertion-only hook absent from hook contract")
         for hook in component["hooks"]:
             if not re.fullmatch(r"[a-zA-Z_]\w*", hook):
                 fail(name + ": invalid native hook name " + hook)
@@ -197,7 +199,7 @@ def component_requirements(selected):
     return requirements
 
 
-def config_header(manifest, selected, target, tagging):
+def config_header(manifest, selected, target, tagging, mach_assert=0):
     enabled = {g for c in selected for g in c["gates"]}
     lines = ["/* Generated for an isolated ELF candidate audit. NOT a kernel config. */",
              "#ifndef XNU_RUST_GENERATED_CONFIG_H", "#define XNU_RUST_GENERATED_CONFIG_H",
@@ -216,6 +218,9 @@ def config_header(manifest, selected, target, tagging):
     architecture = "__aarch64__" if target.startswith("aarch64") else "__x86_64__"
     lines += [f"#if !defined({architecture})", '#error "C/Rust architecture selection mismatch"', "#endif"]
     lines += [f"#if CONFIG_KERNEL_TAGGING != {int(tagging)}", '#error "C/Rust packed pointer ABI mismatch"', "#endif"]
+    lines += [f"#if defined(MACH_ASSERT) && MACH_ASSERT != {mach_assert}",
+              '#error "C/Rust MACH_ASSERT mismatch"', "#endif",
+              "#ifndef MACH_ASSERT", f"#define MACH_ASSERT {mach_assert}", "#endif"]
     requirements = component_requirements(selected)
     for macro, value in sorted(requirements.items()):
         lines += [f"#if !defined({macro}) || {macro} != {value}", f'#error "Required native condition {macro}={value} is absent"', "#endif"]
@@ -225,6 +230,11 @@ def config_header(manifest, selected, target, tagging):
             lines += [f"#if defined({gate}) && {gate} != {value}", f'#error "{gate} does not match linked aggregate"', "#endif", f"#ifndef {gate}", f"#define {gate} {value}", "#endif"]
     lines += ["#endif", ""]
     return "\n".join(lines)
+
+
+def required_native_hooks(selected, mach_assert):
+    return {hook for component in selected for hook in component["hooks"]
+            if mach_assert or hook not in component.get("mach_assert_hooks", [])}
 
 
 def generate_project(selected, directory, tagging):
@@ -348,6 +358,7 @@ def file_hashes(selected):
     for c in selected:
         paths.update(ROOT / p for p in component_inputs(c))
     paths.update((ROOT / "rust-xnu/tools").glob("*.py"))
+    paths.update((ROOT / "rust-xnu/build_support").glob("*.rs"))
     # Entire product workspace source/config input rather than only handpicked files.
     for p in (ROOT / "rust-xnu/crates").glob("*/**/*"):
         if p.is_file() and p.suffix in (".rs", ".toml", ".h", ".inc") and not any(x in p.parts for x in ("target", ".git")):
@@ -365,20 +376,20 @@ def build(args, manifest):
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     generate_project(selected, out / "project", args.tagged)
-    (out / "candidate-config.h").write_text(config_header(manifest, selected, args.target, args.tagged))
+    (out / "candidate-config.h").write_text(config_header(manifest, selected, args.target, args.tagged, args.mach_assert))
     flags = ["-C", "panic=abort", "-C", "no-redzone=yes", "-C", "force-frame-pointers=yes", "-C", "codegen-units=1",
              "-C", "force-unwind-tables=no", "-C", "no-vectorize-loops", "-C", "no-vectorize-slp", "-C", "relocation-model=static"]
     if args.target.startswith("aarch64"):
         flags += ["-Zfixed-x18"]
     env = os.environ.copy()
-    env.update(RUSTC_BOOTSTRAP="1", CARGO_ENCODED_RUSTFLAGS="\x1f".join(flags), CARGO_TARGET_DIR=str(out / "cargo"), CARGO_INCREMENTAL="0")
+    env.update(MACH_ASSERT=str(args.mach_assert), RUSTC_BOOTSTRAP="1", CARGO_ENCODED_RUSTFLAGS="\x1f".join(flags), CARGO_TARGET_DIR=str(out / "cargo"), CARGO_INCREMENTAL="0")
     run(["cargo", "build", "--manifest-path", out / "project/Cargo.toml", "--release", "--target", args.target,
          "-Zbuild-std=core,compiler_builtins", "--offline"], env=env)
     archive = out / "cargo" / args.target / "release/libxnu_kernel_aggregate.a"
     expected = expected_symbols(selected, args.tagged)
     known_exports = set(expected_symbols(manifest["components"], False)) | set(expected_symbols(manifest["components"], True))
-    hooks = {s for c in selected for s in c["hooks"]}
-    allowed = set(manifest["external_kernel_services"]) | hooks
+    hooks = required_native_hooks(selected, args.mach_assert)
+    allowed = set(manifest["external_kernel_services"]) | {s for c in selected for s in c["hooks"]}
     link_archive = out / "xnu-rust-link-input.a"
     omitted = prepare_link_input(archive, link_archive, known_exports, allowed)
     # Anchor every selected production ABI entry, discard only unreachable sections.
@@ -389,10 +400,10 @@ def build(args, manifest):
     defined, _ = symbol_table(obj)
     if defined & known_exports != set(expected):
         fail("Unselected or wrong-variant public exports survived the aggregate link")
-    report["native_caller_check"] = aggregate_callers.check(sys.modules[__name__], selected, args.target, out, args.tagged, expected, allowed)
+    report["native_caller_check"] = aggregate_callers.check(sys.modules[__name__], selected, args.target, out, args.tagged, expected, allowed, args.mach_assert)
     disabled = [c["name"] for c in manifest["components"] if c not in selected]
     report.update(schema=1, status="candidate_object_audited_not_kernel_linked", target=args.target,
-                  components=[c["name"] for c in selected], disabled_components=disabled, tagged=args.tagged,
+                  components=[c["name"] for c in selected], disabled_components=disabled, tagged=args.tagged, mach_assert=args.mach_assert,
                   production_gate_conditionals=len(gate_rows), expected_native_hooks=sorted(hooks),
                   native_kernel_verified=False, rustc=output(["rustc", "--version", "--verbose"]),
                   clang=output(["clang", "--version"]).splitlines()[0], linker=output(["ld.lld", "--version"]).strip(),
@@ -417,6 +428,8 @@ def main():
     b.add_argument("--target", required=True)
     b.add_argument("--components", default="all")
     b.add_argument("--tagged", action="store_true")
+    b.add_argument("--mach-assert", type=int, choices=(0, 1), default=0,
+                   help="native MACH_ASSERT value; independent of Rust debug/release")
     b.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     manifest = load_manifest()

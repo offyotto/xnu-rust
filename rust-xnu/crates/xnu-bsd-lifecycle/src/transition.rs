@@ -75,6 +75,10 @@ pub unsafe extern "C" fn xnu_rust_proc_transcommit(
     locked: c_int,
     ops: *const TransitionOps,
 ) {
+    // SAFETY: the unsafe boundary caller keeps the process and immutable ops
+    // table live; native process-lock ownership is established by locked or
+    // the lock callback. Callbacks preserve that lock across sleep/wake and
+    // cannot invalidate the table; no Rust process borrow crosses a sleep.
     unsafe {
         let o = &*ops;
         if locked == 0 {
@@ -95,6 +99,10 @@ pub unsafe extern "C" fn xnu_rust_proc_transcommit(
 /// Same process/table/lock requirements as `xnu_rust_proc_transstart`.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_rust_proc_transend(p: Proc, locked: c_int, ops: *const TransitionOps) {
+    // SAFETY: the unsafe boundary caller keeps the process and immutable ops
+    // table live; native process-lock ownership is established by locked or
+    // the lock callback. Callbacks preserve that lock across sleep/wake and
+    // cannot invalidate the table; no Rust process borrow crosses a sleep.
     unsafe {
         let o = &*ops;
         if locked == 0 {
@@ -110,6 +118,10 @@ pub unsafe extern "C" fn xnu_rust_proc_transend(p: Proc, locked: c_int, ops: *co
 }
 
 unsafe fn wake_waiters(p: Proc, o: &TransitionOps) {
+    // SAFETY: the unsafe boundary caller keeps the process and immutable ops
+    // table live; native process-lock ownership is established by locked or
+    // the lock callback. Callbacks preserve that lock across sleep/wake and
+    // cannot invalidate the table; no Rust process borrow crosses a sleep.
     unsafe {
         if (o.flags)(p) & o.waiter == o.waiter {
             (o.update_flags)(p, o.waiter, 0);
@@ -128,6 +140,10 @@ pub unsafe extern "C" fn xnu_rust_proc_transwait(
     locked: c_int,
     ops: *const TransitionOps,
 ) -> c_int {
+    // SAFETY: the unsafe boundary caller keeps the process and immutable ops
+    // table live; native process-lock ownership is established by locked or
+    // the lock callback. Callbacks preserve that lock across sleep/wake and
+    // cannot invalidate the table; no Rust process borrow crosses a sleep.
     unsafe {
         let o = &*ops;
         if locked == 0 {

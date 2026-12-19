@@ -39,9 +39,17 @@ pub unsafe extern "C" fn xnu_arm64_phystokv(
     pa: u64,
     out: *mut u64,
 ) -> u32 {
+    // SAFETY: the native wrapper supplies a live, aligned, immutable entry
+    // array for count elements within isize::MAX, including a nonnull empty
+    // array; that boundary contract guarantees this slice for this call.
     let entries = unsafe { core::slice::from_raw_parts(entries, count) };
+    // SAFETY: the native wrapper guarantees linear is aligned, initialized
+    // LinearMap storage, live and immutable for the call; only a Copy value
+    // is read, not a borrow retained across the boundary.
     match aperture::physical_to_virtual(entries, unsafe { *linear }, pa) {
         Ok(va) => {
+            // SAFETY: the native wrapper guarantees out is live aligned exclusive u64
+            // storage disjoint from inputs, so this success-only scalar write is valid.
             unsafe {
                 *out = va;
             }
@@ -61,11 +69,22 @@ pub unsafe extern "C" fn xnu_arm64_phystokv_range(
     max_len: *mut u64,
     out: *mut u64,
 ) -> u32 {
+    // SAFETY: the native wrapper supplies a live, aligned, immutable entry
+    // array for count elements within isize::MAX, including a nonnull empty
+    // array; that boundary contract guarantees this slice for this call.
     let entries = unsafe { core::slice::from_raw_parts(entries, count) };
-    match aperture::physical_to_virtual_range(entries, unsafe { *linear }, pa, page_size, unsafe {
-        &mut *max_len
-    }) {
+    // SAFETY: the native wrapper guarantees linear is aligned, initialized
+    // LinearMap storage, live and immutable for the call; only a Copy value
+    // is read, not a borrow retained across the boundary.
+    let linear = unsafe { *linear };
+    // SAFETY: the native wrapper guarantees max_len is initialized, aligned,
+    // exclusively writable u64 storage disjoint from entries, linear and out;
+    // the temporary mutable borrow ends within this call.
+    let max_len = unsafe { &mut *max_len };
+    match aperture::physical_to_virtual_range(entries, linear, pa, page_size, max_len) {
         Ok(va) => {
+            // SAFETY: the native wrapper guarantees out is live aligned exclusive u64
+            // storage disjoint from inputs, so this success-only scalar write is valid.
             unsafe {
                 *out = va;
             }
@@ -83,9 +102,17 @@ pub unsafe extern "C" fn xnu_arm64_static_vtop(
     va: u64,
     out: *mut u64,
 ) -> u32 {
+    // SAFETY: the native wrapper supplies a live, aligned, immutable entry
+    // array for count elements within isize::MAX, including a nonnull empty
+    // array; that boundary contract guarantees this slice for this call.
     let entries = unsafe { core::slice::from_raw_parts(entries, count) };
+    // SAFETY: the native wrapper guarantees linear is aligned, initialized
+    // LinearMap storage, live and immutable for the call; only a Copy value
+    // is read, not a borrow retained across the boundary.
     match aperture::virtual_to_physical(entries, unsafe { *linear }, va) {
         Ok(pa) => {
+            // SAFETY: the native wrapper guarantees out is live aligned exclusive u64
+            // storage disjoint from inputs, so this success-only scalar write is valid.
             unsafe {
                 *out = pa;
             }

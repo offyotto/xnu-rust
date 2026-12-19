@@ -9,7 +9,7 @@ def no_platform_includes(text):
     return "\n".join(line for line in text.splitlines() if not line.startswith("#include <"))
 
 
-def check(a, selected, target, out, tagging, expected, allowed):
+def check(a, selected, target, out, tagging, expected, allowed, mach_assert=0):
     root = a.ROOT
     names = {c["name"] for c in selected}
     units = []
@@ -67,7 +67,7 @@ extern int snprintf(char *, size_t, const char *, ...);
     # not a tiny ABI-only library with a separate panic or a partial link.
     a.run(["ld.lld", "-r", "--gc-sections", *[f"--undefined={s}" for s in [*expected, *native_entries]], *objects, out / "xnu-rust-candidate.o", "-o", linked])
     caller_allowed = allowed | {"bsd_harness_allocate", "bsd_harness_deallocate"}
-    hooks = {s for c in selected for s in c["hooks"]}
+    hooks = a.required_native_hooks(selected, mach_assert)
     result = a.audit_object(linked, [*expected, *native_entries], caller_allowed, target, hooks)
     result.update(status="actual_BSD_C_to_shared_aggregate_relocatable_link_not_SDK_kernel", sources=sources,
                   native_entries=native_entries, sdk_declarations="explicit_test_shims", allocator="unresolved_harness_hooks")

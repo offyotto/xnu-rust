@@ -91,6 +91,7 @@ fn invariant_violations_panic() {
         || {
             RefCount::new(2).release_last();
         },
+        #[cfg(xnu_mach_assert)]
         || {
             let _ = MaskedRefCount::<3>::new(1, 8);
         },
@@ -424,4 +425,14 @@ fn percpu_preserves_source_debug_child_accounting() {
     assert_eq!(group.snapshot().children, u32::MAX);
     assert_eq!(group.snapshot().count, 0);
     rc.destroy();
+}
+
+// Native assert policy is independent of Cargo's debug_assertions/profile.
+#[test]
+fn native_mach_assert_policy() {
+    let result = std::panic::catch_unwind(|| MaskedRefCount::<3>::new(1, 8).raw());
+    #[cfg(xnu_mach_assert)]
+    assert!(result.is_err());
+    #[cfg(not(xnu_mach_assert))]
+    assert_eq!(result.unwrap(), 8);
 }

@@ -54,7 +54,9 @@ pub enum QueueError {
 /// `head` must be valid, aligned and exclusively writable. Reinitializing a
 /// nonempty queue abandons its contents, just as the C macro does.
 pub unsafe fn initialize(head: *mut QueueEntry) {
-    // SAFETY: validity/exclusivity are required by the caller.
+    // SAFETY: the unsafe caller guarantees a live aligned stationary head
+    // or embedded link field at the documented offset and the required shared
+    // read/exclusive-write access; these raw field accesses remain in it.
     unsafe {
         (*head).next = head;
         (*head).prev = head;
@@ -75,6 +77,8 @@ pub unsafe fn is_empty(head: *const QueueEntry) -> bool {
 /// # Safety
 /// `head` must be a live initialized queue head, without concurrent mutation.
 pub unsafe fn first(head: *const QueueEntry) -> *mut QueueEntry {
+    // SAFETY: the caller supplies a live initialized aligned queue head
+    // and excludes concurrent mutation, so reading this pointer field is valid.
     unsafe { (*head).next }
 }
 
@@ -83,6 +87,8 @@ pub unsafe fn first(head: *const QueueEntry) -> *mut QueueEntry {
 /// # Safety
 /// `head` must be a live initialized queue head, without concurrent mutation.
 pub unsafe fn last(head: *const QueueEntry) -> *mut QueueEntry {
+    // SAFETY: the caller supplies a live initialized aligned queue head
+    // and excludes concurrent mutation, so reading this pointer field is valid.
     unsafe { (*head).prev }
 }
 
@@ -107,6 +113,10 @@ unsafe fn validate(
     object: *mut QueueEntry,
     offset: usize,
 ) -> Result<(), QueueError> {
+    // SAFETY: the unsafe entry caller guarantees live stationary aligned
+    // heads/member objects, exclusive queue mutation and the real embedded
+    // link offset (zero for linkage pointers). field handles the head sentinel
+    // and rejects null; consistency checks run on caller-valid live neighbors.
     unsafe {
         let entry = field(head, object, offset)?;
         let next = field(head, (*entry).next, offset)?;
@@ -127,6 +137,10 @@ unsafe fn insert_before(
     if object == head || object == current {
         return Err(QueueError::HeadIsElement);
     }
+    // SAFETY: the unsafe entry caller guarantees live stationary aligned
+    // heads/member objects, exclusive queue mutation and the real embedded
+    // link offset (zero for linkage pointers). field handles the head sentinel
+    // and rejects null; consistency checks run on caller-valid live neighbors.
     unsafe {
         let entry = field(head, object, offset)?;
         let current_link = field(head, current, offset)?;
@@ -153,6 +167,10 @@ unsafe fn insert_after(
     if object == head || object == current {
         return Err(QueueError::HeadIsElement);
     }
+    // SAFETY: the unsafe entry caller guarantees live stationary aligned
+    // heads/member objects, exclusive queue mutation and the real embedded
+    // link offset (zero for linkage pointers). field handles the head sentinel
+    // and rejects null; consistency checks run on caller-valid live neighbors.
     unsafe {
         let entry = field(head, object, offset)?;
         let current_link = field(head, current, offset)?;
@@ -178,6 +196,10 @@ unsafe fn remove(
     if object == head {
         return Err(QueueError::HeadIsElement);
     }
+    // SAFETY: the unsafe entry caller guarantees live stationary aligned
+    // heads/member objects, exclusive queue mutation and the real embedded
+    // link offset (zero for linkage pointers). field handles the head sentinel
+    // and rejects null; consistency checks run on caller-valid live neighbors.
     unsafe {
         validate(head, object, offset)?;
         let entry = field(head, object, offset)?;
@@ -204,6 +226,10 @@ unsafe fn rebase(
     if new.is_null() {
         return Err(QueueError::NullLink);
     }
+    // SAFETY: the unsafe entry caller guarantees live stationary aligned
+    // heads/member objects, exclusive queue mutation and the real embedded
+    // link offset (zero for linkage pointers). field handles the head sentinel
+    // and rejects null; consistency checks run on caller-valid live neighbors.
     unsafe {
         validate(old, old, offset)?;
         let next = (*old).next;
@@ -233,6 +259,10 @@ pub mod linkage {
     /// Entry and its non-null neighbors must be live QueueEntry objects with
     /// no concurrent mutation. Null neighbor pointers are returned as errors.
     pub unsafe fn validate(entry: *mut QueueEntry) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::validate(entry, entry, 0) }
     }
 
@@ -245,6 +275,10 @@ pub mod linkage {
         head: *mut QueueEntry,
         entry: *mut QueueEntry,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::insert_after(head, entry, head, 0) }
     }
 
@@ -256,6 +290,10 @@ pub mod linkage {
         head: *mut QueueEntry,
         entry: *mut QueueEntry,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::insert_before(head, entry, head, 0) }
     }
 
@@ -268,6 +306,10 @@ pub mod linkage {
         entry: *mut QueueEntry,
         predecessor: *mut QueueEntry,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::insert_after(predecessor, entry, predecessor, 0) }
     }
 
@@ -278,6 +320,10 @@ pub mod linkage {
     /// stationary and exclusively accessible.
     pub unsafe fn remove(entry: *mut QueueEntry) -> Result<(), QueueError> {
         // A null sentinel cannot equal an actual head or entry; offset is zero.
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::remove(ptr::null_mut(), entry, 0) }
     }
 
@@ -287,6 +333,10 @@ pub mod linkage {
     /// Head and linked entries must satisfy this module's invariants, and the
     /// entire queue must be exclusively accessible.
     pub unsafe fn dequeue_head(head: *mut QueueEntry) -> Result<*mut QueueEntry, QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe {
             let entry = first(head);
             if entry == head {
@@ -302,6 +352,10 @@ pub mod linkage {
     /// # Safety
     /// Same requirements as dequeue_head.
     pub unsafe fn dequeue_tail(head: *mut QueueEntry) -> Result<*mut QueueEntry, QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe {
             let entry = last(head);
             if entry == head {
@@ -324,6 +378,10 @@ pub mod linkage {
         if head == entry {
             return Err(QueueError::HeadIsElement);
         }
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe {
             validate(head)?;
             validate(entry)?;
@@ -343,6 +401,10 @@ pub mod linkage {
         if head == entry {
             return Err(QueueError::HeadIsElement);
         }
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe {
             validate(head)?;
             validate(entry)?;
@@ -358,6 +420,10 @@ pub mod linkage {
     /// Old is a valid linkage queue; new is a different live writable head.
     /// Every affected queue/entry is stationary and exclusively accessible.
     pub unsafe fn move_queue(old: *mut QueueEntry, new: *mut QueueEntry) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { rebase(old, new, 0, true) }
     }
 
@@ -368,6 +434,9 @@ pub mod linkage {
     /// a sentinel; offset must be the correct `offset_of!(T, field)` value.
     /// The pointer must retain provenance for the entire containing allocation.
     pub unsafe fn enclosing<T>(link: *mut QueueEntry, offset: usize) -> *mut T {
+        // SAFETY: the caller guarantees link is the aligned embedded QueueEntry
+        // at offset inside a live T allocation, so subtraction stays in that same
+        // allocation and reconstructs the enclosing address without dereferencing.
         unsafe { link.cast::<u8>().sub(offset).cast::<T>() }
     }
 }
@@ -388,6 +457,10 @@ pub mod elements {
         object: *mut QueueEntry,
         offset: usize,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::validate(head, object, offset) }
     }
 
@@ -400,6 +473,10 @@ pub mod elements {
         object: *mut QueueEntry,
         offset: usize,
     ) -> Result<*mut QueueEntry, QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::field(head, object, offset) }
     }
 
@@ -414,6 +491,10 @@ pub mod elements {
         current: *mut QueueEntry,
         offset: usize,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::insert_before(head, object, current, offset) }
     }
 
@@ -427,6 +508,10 @@ pub mod elements {
         current: *mut QueueEntry,
         offset: usize,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::insert_after(head, object, current, offset) }
     }
 
@@ -439,6 +524,10 @@ pub mod elements {
         object: *mut QueueEntry,
         offset: usize,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { insert_before(head, object, head, offset) }
     }
 
@@ -451,6 +540,10 @@ pub mod elements {
         object: *mut QueueEntry,
         offset: usize,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { insert_after(head, object, head, offset) }
     }
 
@@ -464,6 +557,10 @@ pub mod elements {
         object: *mut QueueEntry,
         offset: usize,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { super::remove(head, object, offset) }
     }
 
@@ -476,6 +573,10 @@ pub mod elements {
         head: *mut QueueEntry,
         offset: usize,
     ) -> Result<*mut QueueEntry, QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe {
             let object = first(head);
             if object != head {
@@ -493,6 +594,10 @@ pub mod elements {
         head: *mut QueueEntry,
         offset: usize,
     ) -> Result<*mut QueueEntry, QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe {
             let object = last(head);
             if object != head {
@@ -514,6 +619,10 @@ pub mod elements {
         new: *mut QueueEntry,
         offset: usize,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe { rebase(old, new, offset, false) }
     }
 
@@ -527,6 +636,10 @@ pub mod elements {
         from: *mut QueueEntry,
         offset: usize,
     ) -> Result<(), QueueError> {
+        // SAFETY: the unsafe entry caller guarantees live stationary aligned
+        // heads/member objects, exclusive queue mutation and the real embedded
+        // link offset (zero for linkage pointers). field handles the head sentinel
+        // and rejects null; consistency checks run on caller-valid live neighbors.
         unsafe {
             if is_empty(from) {
                 return Err(QueueError::EmptySource);
@@ -556,6 +669,10 @@ impl Cursor {
     /// Head is live and initialized. All reachable objects satisfy the selected
     /// layout's invariants and remain live until visited or the cursor dropped.
     pub unsafe fn new(head: *mut QueueEntry, offset: usize, reverse: bool) -> Self {
+        // SAFETY: the cursor caller keeps the head/cached successor and their
+        // embedded fields live and serialized; offset is the actual link offset.
+        // The sentinel is tested before an element access, and returned elements
+        // may be removed only after the cursor has saved the next link.
         let next = unsafe {
             if reverse {
                 last(head)
@@ -581,6 +698,10 @@ impl Cursor {
             return Ok(None);
         }
         let object = self.next;
+        // SAFETY: the cursor caller keeps the head/cached successor and their
+        // embedded fields live and serialized; offset is the actual link offset.
+        // The sentinel is tested before an element access, and returned elements
+        // may be removed only after the cursor has saved the next link.
         unsafe {
             let link = field(self.head, object, self.offset)?;
             self.next = if self.reverse {

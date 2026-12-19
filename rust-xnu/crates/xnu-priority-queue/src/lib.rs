@@ -333,6 +333,9 @@ pub trait Comparator<E: Entry> {
 pub type CompareFn = unsafe fn(*mut GenericEntry, *mut GenericEntry) -> i32;
 impl Comparator<GenericEntry> for CompareFn {
     unsafe fn compare(&self, a: *mut GenericEntry, b: *mut GenericEntry) -> i32 {
+        // SAFETY: Comparator callers supply live initialized aligned entries
+        // and exclude conflicting writes while comparing; the comparator contract
+        // forbids freeing nodes, link mutation or reentry through the callback.
         unsafe { self(a, b) }
     }
 }
@@ -343,6 +346,9 @@ pub struct DeadlineOrder;
 impl Comparator<DeadlineEntry> for DeadlineOrder {
     unsafe fn compare(&self, a: *mut DeadlineEntry, b: *mut DeadlineEntry) -> i32 {
         // Deliberately returns -1 (not 0) on equality, as the source macro does.
+        // SAFETY: Comparator callers supply live initialized aligned entries
+        // and exclude conflicting writes while comparing; the comparator contract
+        // forbids freeing nodes, link mutation or reentry through the callback.
         if unsafe { (*a).deadline < (*b).deadline } {
             1
         } else {
@@ -356,6 +362,9 @@ impl Comparator<DeadlineEntry> for DeadlineOrder {
 pub struct SchedulerOrder;
 impl Comparator<SchedulerEntry> for SchedulerOrder {
     unsafe fn compare(&self, a: *mut SchedulerEntry, b: *mut SchedulerEntry) -> i32 {
+        // SAFETY: Comparator callers supply live initialized aligned entries
+        // and exclude conflicting writes while comparing; the comparator contract
+        // forbids freeing nodes, link mutation or reentry through the callback.
         unsafe { (*b).comparison_key() - (*a).comparison_key() }
     }
 }
@@ -365,6 +374,9 @@ impl Comparator<SchedulerEntry> for SchedulerOrder {
 pub struct StableOrder;
 impl Comparator<StableEntry> for StableOrder {
     unsafe fn compare(&self, a: *mut StableEntry, b: *mut StableEntry) -> i32 {
+        // SAFETY: Comparator callers supply live initialized aligned entries
+        // and exclude conflicting writes while comparing; the comparator contract
+        // forbids freeing nodes, link mutation or reentry through the callback.
         let (a, b) = unsafe { (&*a, &*b) };
         let different_keys = b.comparison_key() - a.comparison_key();
         if different_keys != 0 {
@@ -478,6 +490,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
             encoding::is_representable(entry.expose_provenance()),
             "entry address does not fit XNU child encoding"
         );
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             Self::list_clear(entry);
             Self::set_child(entry, ptr::null_mut());
@@ -493,6 +510,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     pub unsafe fn pop(&mut self) -> Option<ptr::NonNull<E>> {
         self.assert_live();
         let root = ptr::NonNull::new(self.root)?;
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             self.remove_root(root.as_ptr());
         }
@@ -507,6 +529,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     pub unsafe fn remove(&mut self, entry: *mut E) -> bool {
         self.assert_live();
         assert!(!entry.is_null());
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             if entry == self.root {
                 self.remove_root(entry);
@@ -527,6 +554,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     pub unsafe fn entry_increased(&mut self, entry: *mut E) -> bool {
         self.assert_live();
         assert!(!entry.is_null());
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             if MIN {
                 self.sift_down(entry)
@@ -545,6 +577,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     pub unsafe fn entry_decreased(&mut self, entry: *mut E) -> bool {
         self.assert_live();
         assert!(!entry.is_null());
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             if MIN {
                 self.sift_up(entry)
@@ -571,6 +608,10 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
         let mut tail = head;
         // Poison before callbacks: an unwind cannot leave dangling live roots.
         self.root = ptr::with_exposed_provenance_mut(DESTROYED);
+        // SAFETY: the caller keeps every not-yet-visited node live and pinned
+        // and grants exclusive heap access. Successor links are saved before the
+        // callback may free its node, and the callback cannot invalidate other nodes
+        // or reenter the heap.
         unsafe {
             while !head.is_null() {
                 let child = Self::child(head);
@@ -592,6 +633,10 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     }
 
     unsafe fn child(entry: *mut E) -> *mut E {
+        // SAFETY: the caller supplies a live aligned entry and serialized
+        // access; sealed Entry::links_address identifies its link field. insert checks
+        // pointer representability and exposes provenance before packed child
+        // addresses are stored and reconstructed by the matching encoding.
         ptr::with_exposed_provenance_mut(encoding::unpack(unsafe {
             (*Self::links(entry)).child_and_key
         }))
@@ -599,6 +644,10 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
 
     unsafe fn set_child(entry: *mut E, child: *mut E) {
         let links = Self::links(entry);
+        // SAFETY: the caller supplies a live aligned entry and serialized
+        // access; sealed Entry::links_address identifies its link field. insert checks
+        // pointer representability and exposes provenance before packed child
+        // addresses are stored and reconstructed by the matching encoding.
         unsafe {
             (*links).child_and_key =
                 encoding::pack((*links).child_and_key, child.expose_provenance());
@@ -606,6 +655,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     }
 
     unsafe fn list_clear(entry: *mut E) {
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             (*Self::links(entry)).next = ptr::null_mut();
             (*Self::links(entry)).prev = ptr::null_mut();
@@ -619,6 +673,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
         if b.is_null() || a == b {
             return a;
         }
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             let cmp = self.comparator.compare(a, b);
             let (parent, child) = if if MIN { cmp < 0 } else { cmp > 0 } {
@@ -641,6 +700,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     #[inline(never)]
     unsafe fn meld_pairs(&self, mut entry: *mut E) -> *mut E {
         let mut pairs = ptr::null_mut();
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             // Pair left to right and build a reverse list using prev links.
             loop {
@@ -674,9 +738,16 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     }
 
     unsafe fn list_remove(entry: *mut E) {
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             let previous = (*Self::links(entry)).prev;
             let next = (*Self::links(entry)).next;
+            // C assert: follows MACH_ASSERT, not the Rust optimization profile.
+            #[cfg(xnu_mach_assert)]
             assert!(!previous.is_null(), "unlinked entry passed to heap removal");
             if Self::child(previous) == entry {
                 Self::set_child(previous, next);
@@ -691,11 +762,21 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     }
 
     unsafe fn insert_subtree(&mut self, entry: *mut E) -> bool {
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         self.root = unsafe { self.merge_pair(self.root, entry) };
         self.root == entry
     }
 
     unsafe fn remove_root(&mut self, root: *mut E) {
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             let child = Self::child(root);
             if !child.is_null() {
@@ -708,6 +789,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
     }
 
     unsafe fn remove_non_root(&mut self, entry: *mut E) {
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             Self::list_remove(entry);
             let child = Self::child(entry);
@@ -723,6 +809,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
         if entry == self.root {
             return true;
         }
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             Self::list_remove(entry);
             self.insert_subtree(entry)
@@ -731,6 +822,11 @@ impl<E: Entry, C: Comparator<E>, const MIN: bool> Queue<E, C, MIN> {
 
     unsafe fn sift_down(&mut self, entry: *mut E) -> bool {
         let was_root = self.root == entry;
+        // SAFETY: the public unsafe queue contract supplies live pinned aligned
+        // members and exclusive link mutation; Entry identifies the actual embedded
+        // links and comparator callbacks preserve membership/lifetimes. Private
+        // helpers are reached only with the corresponding nonnull member/subtree
+        // established by their caller and preserve packed child provenance.
         unsafe {
             if !was_root {
                 self.remove_non_root(entry);
@@ -761,6 +857,9 @@ pub unsafe fn container_of<T, E>(entry: *mut E, offset: usize) -> *mut T {
     if entry.is_null() {
         ptr::null_mut()
     } else {
+        // SAFETY: the caller guarantees entry is the designated embedded field
+        // at offset in a live containing allocation; subtracting offset remains
+        // within that allocation and does not dereference a reconstructed pointer.
         unsafe { entry.cast::<u8>().sub(offset).cast() }
     }
 }

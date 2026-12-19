@@ -49,7 +49,9 @@ pub unsafe extern "C" fn xnu_mpsc_queue_init(queue: *mut Queue) {
 /// requirements of `Queue::append`, including preemption control.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_mpsc_queue_append(queue: *const Queue, node: *mut Chain) -> bool {
-    // SAFETY: forwarded C intrusive queue ownership contract.
+    // SAFETY: the unsafe entry caller keeps the initialized queue pinned
+    // and every pending node live; producers own detached nodes and consumers
+    // are serialized, with atomic link publication governing reclamation.
     unsafe { Pin::new_unchecked(&*queue).append(NonNull::new_unchecked(node)) }
 }
 
@@ -63,7 +65,9 @@ pub unsafe extern "C" fn xnu_mpsc_queue_append_list(
     first: *mut Chain,
     last: *mut Chain,
 ) -> bool {
-    // SAFETY: forwarded C intrusive list ownership contract.
+    // SAFETY: the unsafe entry caller keeps the initialized queue pinned
+    // and every pending node live; producers own detached nodes and consumers
+    // are serialized, with atomic link publication governing reclamation.
     unsafe {
         Pin::new_unchecked(&*queue)
             .append_list(NonNull::new_unchecked(first), NonNull::new_unchecked(last))
@@ -88,7 +92,9 @@ pub unsafe extern "C" fn mpsc_queue_dequeue_batch(
         unsafe { tail_out.write(batch.last.as_ptr()) };
         batch.first.expect("nonempty batch").as_ptr()
     } else {
-        // SAFETY: same tail_out contract.
+        // SAFETY: the unsafe entry caller keeps the initialized queue pinned
+        // and every pending node live; producers own detached nodes and consumers
+        // are serialized, with atomic link publication governing reclamation.
         unsafe { tail_out.write(ptr::null_mut()) };
         ptr::null_mut()
     }

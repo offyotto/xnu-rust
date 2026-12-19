@@ -211,8 +211,11 @@ object helpers are used, not guessed structure offsets. The KMSG-destination
 send-once exception is preserved exactly. `check` leaves the dead port reference
 for its caller; `info` releases it; terminate/destroy consume exactly the
 original references. No new borrow survives any callback, release or unlock.
-The Rust assertions on invalid internal invariants are unconditional; this
-strengthens trapping in configurations where ordinary C assertions are off.
+The 35 direct translations of native `assert()` in this right-lifecycle
+boundary are controlled by `cfg(xnu_mach_assert)`, set by the build script from
+`MACH_ASSERT=0` or `1` (unset defaults to `0`). This is independent of Cargo
+debug/release profiles. Assertion operands are not evaluated at `0`. Native
+unreachable/panic hooks and the separate entry free-list checks remain fatal.
 
 `c-oracle` additionally enables this bridge. The build reads immutable pinned
 source and checks the **whole default ipc_right.c file** is unchanged after

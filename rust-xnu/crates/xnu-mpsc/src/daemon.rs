@@ -289,7 +289,9 @@ impl DaemonQueue {
         if self.state.snapshot() & CANCELED != 0 {
             return Err(StateError::EnqueueAfterCancellation);
         }
-        // SAFETY: forwarded intrusive queue contract.
+        // SAFETY: the unsafe entry caller keeps the initialized queue pinned
+        // and every pending node live; producers own detached nodes and consumers
+        // are serialized, with atomic link publication governing reclamation.
         if unsafe { self.queue().append(node) } {
             self.state.on_empty_to_nonempty()
         } else {

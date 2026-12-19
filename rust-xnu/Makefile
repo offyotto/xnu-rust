@@ -5,6 +5,8 @@ RUST_TARGET ?= x86_64-unknown-none
 RUST_COMPONENTS ?= all
 RUST_OUTPUT ?= $(SRCROOT)/rust-xnu/target/aggregate-$(RUST_TARGET)
 RUST_TAGGED ?= 0
+# Must equal the native configuration, not the Cargo optimization profile.
+MACH_ASSERT ?= 0
 RUST_AGGREGATE_TOOL := $(SRCROOT)/rust-xnu/tools/aggregate.py
 
 ifneq ($(RUST_TAGGED),0)
@@ -18,7 +20,7 @@ rust-inventory:
 	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) inventory
 
 rust-candidate:
-	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) build --target "$(RUST_TARGET)" --components "$(RUST_COMPONENTS)" --out "$(RUST_OUTPUT)" $(if $(filter 1,$(RUST_TAGGED)),--tagged,)
+	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) build --target "$(RUST_TARGET)" --components "$(RUST_COMPONENTS)" --out "$(RUST_OUTPUT)" --mach-assert "$(MACH_ASSERT)" $(if $(filter 1,$(RUST_TAGGED)),--tagged,)
 
 rust-candidate-test:
 	$(RUST_PYTHON) $(SRCROOT)/rust-xnu/tools/test_aggregate.py

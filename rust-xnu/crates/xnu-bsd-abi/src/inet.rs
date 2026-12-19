@@ -20,12 +20,17 @@ pub unsafe extern "C" fn xnu_rust_inet_aton(
     destination: *mut c_void,
 ) -> i32 {
     let parsed = {
+        // SAFETY: the exported function requires a live immutable NUL-terminated
+        // source; the caller keeps it valid for this call, as CStr::from_ptr needs.
         let text = unsafe { CStr::from_ptr(source) };
         inet::inet_aton(text.to_bytes())
     };
     match parsed {
         Ok(address) => {
             if !destination.is_null() {
+                // SAFETY: the FFI caller guarantees the native source/destination extents
+                // and disjointness; address/text scratch is local initialized storage, and
+                // the family/capacity checks bound each copy, including the trailing NUL.
                 unsafe { ptr::copy_nonoverlapping(address.as_ptr(), destination.cast(), 4) };
             }
             1
@@ -52,11 +57,16 @@ pub unsafe extern "C" fn xnu_rust_inet_pton(
     }
     let mut address = [0u8; 16];
     let parsed = {
+        // SAFETY: the exported function requires a live immutable NUL-terminated
+        // source; the caller keeps it valid for this call, as CStr::from_ptr needs.
         let text = unsafe { CStr::from_ptr(source) };
         inet::inet_pton(family, text.to_bytes(), &mut address)
     };
     match parsed {
         Ok(length) => {
+            // SAFETY: the FFI caller guarantees the native source/destination extents
+            // and disjointness; address/text scratch is local initialized storage, and
+            // the family/capacity checks bound each copy, including the trailing NUL.
             unsafe { ptr::copy_nonoverlapping(address.as_ptr(), destination.cast(), length) };
             1
         }
@@ -81,6 +91,9 @@ pub unsafe extern "C" fn xnu_rust_inet_ntop(
 ) -> *const c_char {
     let capacity = capacity as usize;
     if capacity != 0 {
+        // SAFETY: the FFI caller grants destination capacity writable bytes;
+        // no reference to uninitialized output is formed, and the native length
+        // contract keeps pointer arithmetic inside that allocation.
         unsafe { ptr::write_bytes(destination, 0, capacity) };
     }
     let length = match family {
@@ -90,10 +103,16 @@ pub unsafe extern "C" fn xnu_rust_inet_ntop(
     };
     let mut address = [0u8; 16];
     // Copy after zeroing, exactly as C reads after memset even on aliasing.
+    // SAFETY: the FFI caller guarantees the native source/destination extents
+    // and disjointness; address/text scratch is local initialized storage, and
+    // the family/capacity checks bound each copy, including the trailing NUL.
     unsafe { ptr::copy_nonoverlapping(source.cast(), address.as_mut_ptr(), length) };
     let mut text = [0u8; inet::INET6_ADDRSTRLEN];
     match inet::inet_ntop(family, &address[..length], &mut text) {
         Ok(written) if written < capacity => {
+            // SAFETY: the FFI caller guarantees the native source/destination extents
+            // and disjointness; address/text scratch is local initialized storage, and
+            // the family/capacity checks bound each copy, including the trailing NUL.
             unsafe { ptr::copy_nonoverlapping(text.as_ptr(), destination.cast(), written + 1) };
             destination
         }
@@ -117,6 +136,9 @@ pub unsafe extern "C" fn xnu_rust_inet_ntoa_r(
     if capacity != 0 {
         let text = inet::inet_ntoa(address.to_ne_bytes());
         let copied = text.as_bytes().len().min(capacity - 1);
+        // SAFETY: the FFI caller guarantees the native source/destination extents
+        // and disjointness; address/text scratch is local initialized storage, and
+        // the family/capacity checks bound each copy, including the trailing NUL.
         unsafe {
             ptr::copy_nonoverlapping(text.as_bytes().as_ptr(), destination.cast(), copied);
             destination.add(copied).write(0);

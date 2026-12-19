@@ -102,6 +102,9 @@ pub unsafe extern "C" fn xnu_iokit_object_try_retain(
 ) -> u32 {
     // SAFETY: caller guarantees AtomicU32 alignment, storage and atomic access.
     try_retain(
+        // SAFETY: the FFI caller guarantees raw is live aligned u32 storage,
+        // initialized before publication and accessed only with compatible atomics;
+        // the shared AtomicU32 view lasts only for this operation.
         unsafe { &*raw.cast::<AtomicU32>() },
         collection != 0,
         debug != 0,
@@ -121,6 +124,9 @@ pub unsafe extern "C" fn xnu_iokit_object_release(
 ) -> u32 {
     // SAFETY: caller guarantees AtomicU32 alignment, storage and atomic access.
     release(
+        // SAFETY: the FFI caller guarantees raw is live aligned u32 storage,
+        // initialized before publication and accessed only with compatible atomics;
+        // the shared AtomicU32 view lasts only for this operation.
         unsafe { &*raw.cast::<AtomicU32>() },
         collection != 0,
         when,

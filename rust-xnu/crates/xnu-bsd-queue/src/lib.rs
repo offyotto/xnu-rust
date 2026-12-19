@@ -177,6 +177,9 @@ macro_rules! adapter {
             /// # Safety
             /// Node must point to live storage satisfying the adapter contract.
             unsafe fn entry(node: *mut Self::Node) -> *mut $entry<Self::Node> {
+                // SAFETY: the unsafe Adapter implementation guarantees OFFSET is the
+                // aligned embedded entry inside this same allocation; the caller guarantees
+                // node is live, so this byte offset never leaves its allocated object.
                 unsafe { node.cast::<u8>().add(Self::OFFSET).cast() }
             }
         }

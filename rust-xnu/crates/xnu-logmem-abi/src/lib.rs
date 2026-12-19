@@ -29,8 +29,10 @@ extern "C" {
 }
 
 fn layout(view: &View) -> Layout {
-    // Native initialization rejects unsupported or unverified geometry. A page
-    // quantum of one obtains just the tree geometry, not a storage ABI layout.
+    // The candidate ABI requires min <= max < cap < 31. Native initialization
+    // only asserts its geometry, so keep this new bridge restriction fail-closed
+    // even with MACH_ASSERT=0. This is not a translated upstream C assertion.
+    // Page quantum one obtains tree geometry, not a native storage ABI layout.
     assert!(view.capacity_order < 31 && view.maximum_order < view.capacity_order);
     Layout::new(
         view.capacity_order as u32,
@@ -56,6 +58,8 @@ unsafe fn counter(view: &View, index: usize) -> &AtomicU32 {
 /// If `locked == 0`, the caller serializes metadata access. Otherwise real native
 /// hooks acquire/release the descriptor spinlock. No concurrent non-atomic
 /// accesses to counters are permitted. All view fields remain immutable.
+/// Geometry must satisfy minimum_order <= maximum_order < capacity_order < 31;
+/// this narrower candidate restriction is checked even with MACH_ASSERT=0.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_logmem_allocate(
     context: *mut c_void,
@@ -63,7 +67,9 @@ pub unsafe extern "C" fn xnu_logmem_allocate(
     amount: *mut usize,
     locked: u32,
 ) -> *mut c_void {
-    // SAFETY: boundary contracts above; no mutable view of the descriptor.
+    // SAFETY: the native caller keeps the descriptor, immutable View, exact
+    // bitmap extent and aligned counters live; metadata is exclusively locked
+    // or caller-serialized, and all shared counters use compatible atomics.
     unsafe {
         let view = &*view;
         counter(view, 0).fetch_add(1, Ordering::Relaxed);
@@ -121,7 +127,9 @@ pub unsafe extern "C" fn xnu_logmem_release(
     amount: usize,
     locked: u32,
 ) -> u32 {
-    // SAFETY: boundary contracts above. No exclusive payload/descriptor borrow.
+    // SAFETY: the native caller keeps the descriptor, immutable View, exact
+    // bitmap extent and aligned counters live; metadata is exclusively locked
+    // or caller-serialized, and all shared counters use compatible atomics.
     unsafe {
         let view = &*view;
         let geometry = layout(view);

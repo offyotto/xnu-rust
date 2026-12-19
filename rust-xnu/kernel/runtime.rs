@@ -16,5 +16,8 @@ unsafe extern "C" {
 fn panic(_: &core::panic::PanicInfo<'_>) -> ! {
     // Constant text, no formatting allocation, locks, scheduler or Rust unwind.
     // This preserves the fatal invariant path, not an error-return substitute.
+    // SAFETY: the panic callback has the declared C ABI and never returns;
+    // the caller passes only a static NUL-terminated message or the native
+    // failure code/null diagnostic pair, with no Rust unwind across the ABI.
     unsafe { kernel_panic(c"Rust kernel invariant failure".as_ptr()) }
 }

@@ -94,6 +94,22 @@ class AggregateContract(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0, triple)
                 self.assertIn("Native kernel/Apple activation", result.stderr)
 
+    def test_mach_assert_contract(self):
+        selected = a.select(self.manifest, "ipc-right", "x86_64-unknown-none", False)
+        debug_hooks = {"xnu_ipc_right_port_valid", "xnu_ipc_right_pset_active"}
+        self.assertTrue(debug_hooks.isdisjoint(a.required_native_hooks(selected, 0)))
+        self.assertTrue(debug_hooks <= a.required_native_hooks(selected, 1))
+        for value in (0, 1):
+            header = self.out / "assert-config.h"
+            header.write_text(a.config_header(self.manifest, selected, "x86_64-unknown-none", False, value))
+            command = ["clang", "--target=x86_64-none-elf", "-x", "c", "-fsyntax-only", "-ffreestanding",
+                       "-DXNU_RUST_CANDIDATE_ONLY=1", "-include", str(header), "-"]
+            for actual in (value, 1 - value):
+                result = subprocess.run([*command, "-DMACH_ASSERT=" + str(actual)], input="int probe;\n", text=True, capture_output=True)
+                self.assertEqual(result.returncode == 0, actual == value)
+                if actual != value:
+                    self.assertIn("C/Rust MACH_ASSERT mismatch", result.stderr)
+
     def object(self, text, target="x86_64-none-elf", extra=()):
         source = self.out / "probe.c"
         source.write_text(text)

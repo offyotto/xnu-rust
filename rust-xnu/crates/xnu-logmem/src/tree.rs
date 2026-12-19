@@ -103,7 +103,8 @@ impl<'map> BuddyTree<'map> {
         while block > top {
             let buddy = if block & 1 == 1 { block + 1 } else { block - 1 };
             let buddy_allocated = self.marked(buddy);
-            block = Self::parent(block).expect("nonroot buddy node");
+            // block > top >= 0 proves this node is nonroot.
+            block = (block - 1) / 2;
             if buddy_allocated {
                 break;
             }

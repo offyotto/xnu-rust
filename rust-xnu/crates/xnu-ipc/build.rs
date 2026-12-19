@@ -1,3 +1,6 @@
+#[path = "../../build_support/mach_assert.rs"]
+mod mach_assert;
+
 mod build_kmsg;
 mod build_notify;
 mod build_right;
@@ -27,6 +30,7 @@ fn pinned(root: &Path, path: &str) -> String {
     String::from_utf8(output.stdout).unwrap()
 }
 fn main() {
+    mach_assert::configure();
     println!("cargo:rerun-if-env-changed=CC");
     println!("cargo:rerun-if-env-changed=AR");
     if env::var_os("CARGO_FEATURE_C_ORACLE").is_none() {

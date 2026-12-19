@@ -1,5 +1,9 @@
+#[path = "../../build_support/mach_assert.rs"]
+mod mach_assert;
+
 use std::{env, fs, path::Path, process::Command};
 fn main() {
+    mach_assert::configure();
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-env-changed=CC");
     println!("cargo:rerun-if-env-changed=AR");

@@ -41,33 +41,63 @@ struct Kernel;
 // SAFETY: the C adapters implement the Hooks contract using original XNU APIs.
 unsafe impl Hooks for Kernel {
     unsafe fn priority(t: *mut Thread) -> i32 {
+        // SAFETY: the unsafe native caller supplies live stationary runqueue/
+        // thread/link storage with the original pset/runqueue lock held; native
+        // Hooks preserve layout, ownership and non-reentry, and these temporary
+        // accesses do not outlive the boundary call.
         unsafe { xnu_sched_thread_priority(t) }
     }
     unsafe fn links(t: *mut Thread) -> *mut QueueEntry {
+        // SAFETY: the unsafe native caller supplies live stationary runqueue/
+        // thread/link storage with the original pset/runqueue lock held; native
+        // Hooks preserve layout, ownership and non-reentry, and these temporary
+        // accesses do not outlive the boundary call.
         unsafe { xnu_sched_thread_links(t) }
     }
     unsafe fn thread(e: *mut QueueEntry) -> *mut Thread {
+        // SAFETY: the unsafe native caller supplies live stationary runqueue/
+        // thread/link storage with the original pset/runqueue lock held; native
+        // Hooks preserve layout, ownership and non-reentry, and these temporary
+        // accesses do not outlive the boundary call.
         unsafe { xnu_sched_thread_from_links(e) }
     }
     unsafe fn validate(t: *mut Thread) {
+        // SAFETY: the unsafe native caller supplies live stationary runqueue/
+        // thread/link storage with the original pset/runqueue lock held; native
+        // Hooks preserve layout, ownership and non-reentry, and these temporary
+        // accesses do not outlive the boundary call.
         unsafe {
             xnu_sched_thread_validate(t);
         }
     }
     unsafe fn assert_runq_nonnull(t: *mut Thread) {
+        // SAFETY: the unsafe native caller supplies live stationary runqueue/
+        // thread/link storage with the original pset/runqueue lock held; native
+        // Hooks preserve layout, ownership and non-reentry, and these temporary
+        // accesses do not outlive the boundary call.
         unsafe {
             thread_assert_runq_nonnull(t);
         }
     }
     unsafe fn clear_runq(t: *mut Thread) {
+        // SAFETY: the unsafe native caller supplies live stationary runqueue/
+        // thread/link storage with the original pset/runqueue lock held; native
+        // Hooks preserve layout, ownership and non-reentry, and these temporary
+        // accesses do not outlive the boundary call.
         unsafe {
             thread_clear_runq(t);
         }
     }
     fn urgent(p: i32) -> bool {
+        // SAFETY: the native urgency callback takes only a scalar priority and
+        // has the declared C ABI; no foreign memory is borrowed by this query.
         unsafe { xnu_sched_priority_urgent(p) != 0 }
     }
     unsafe fn stats_change(s: *mut RunQueueStats, n: i32) {
+        // SAFETY: the unsafe native caller supplies live stationary runqueue/
+        // thread/link storage with the original pset/runqueue lock held; native
+        // Hooks preserve layout, ownership and non-reentry, and these temporary
+        // accesses do not outlive the boundary call.
         unsafe {
             xnu_sched_stats_change(s, n);
         }
@@ -83,6 +113,9 @@ fn fatal<T>(result: Result<T, Error>) -> T {
                 Error::Empty => (3, core::ptr::null_mut()),
                 Error::Count => (4, core::ptr::null_mut()),
             };
+            // SAFETY: the error code is a defined native failure kind and entry is
+            // a diagnostic raw pointer; the nonreturning C trap accepts null for
+            // non-link failures and does not unwind into Rust.
             unsafe { xnu_sched_fail(code, entry) }
         }
     }
@@ -92,6 +125,10 @@ fn fatal<T>(result: Result<T, Error>) -> T {
 /// Same contract as run_queue::initialize; C layout must match rust_sched.h.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_runq_init(rq: *mut RunQueue) {
+    // SAFETY: the unsafe native caller supplies live stationary runqueue/
+    // thread/link storage with the original pset/runqueue lock held; native
+    // Hooks preserve layout, ownership and non-reentry, and these temporary
+    // accesses do not outlive the boundary call.
     unsafe {
         run_queue::initialize(rq);
     }
@@ -104,18 +141,30 @@ pub unsafe extern "C" fn xnu_sched_runq_enqueue(
     thread: *mut Thread,
     options: u32,
 ) -> i32 {
+    // SAFETY: the unsafe native caller supplies live stationary runqueue/
+    // thread/link storage with the original pset/runqueue lock held; native
+    // Hooks preserve layout, ownership and non-reentry, and these temporary
+    // accesses do not outlive the boundary call.
     unsafe { i32::from(fatal(run_queue::enqueue::<Kernel>(rq, thread, options))) }
 }
 /// # Safety
 /// Same contract as `run_queue::dequeue::<Kernel>` and the original C caller.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_runq_dequeue(rq: *mut RunQueue, options: u32) -> *mut Thread {
+    // SAFETY: the unsafe native caller supplies live stationary runqueue/
+    // thread/link storage with the original pset/runqueue lock held; native
+    // Hooks preserve layout, ownership and non-reentry, and these temporary
+    // accesses do not outlive the boundary call.
     unsafe { fatal(run_queue::dequeue::<Kernel>(rq, options)) }
 }
 /// # Safety
 /// Same contract as `run_queue::remove::<Kernel>` and the original C caller.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_runq_remove(rq: *mut RunQueue, thread: *mut Thread) {
+    // SAFETY: the unsafe native caller supplies live stationary runqueue/
+    // thread/link storage with the original pset/runqueue lock held; native
+    // Hooks preserve layout, ownership and non-reentry, and these temporary
+    // accesses do not outlive the boundary call.
     unsafe {
         fatal(run_queue::remove::<Kernel>(rq, thread));
     }
@@ -124,6 +173,10 @@ pub unsafe extern "C" fn xnu_sched_runq_remove(rq: *mut RunQueue, thread: *mut T
 /// Same contract as `run_queue::peek::<Kernel>` and the original C caller.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_runq_peek(rq: *const RunQueue) -> *mut Thread {
+    // SAFETY: the unsafe native caller supplies live stationary runqueue/
+    // thread/link storage with the original pset/runqueue lock held; native
+    // Hooks preserve layout, ownership and non-reentry, and these temporary
+    // accesses do not outlive the boundary call.
     unsafe { fatal(run_queue::peek::<Kernel>(rq)) }
 }
 /// # Safety
@@ -131,6 +184,10 @@ pub unsafe extern "C" fn xnu_sched_runq_peek(rq: *const RunQueue) -> *mut Thread
 /// yet published to any reader. Initialization is not a concurrent operation.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_timer_init(timer: *mut Timer) {
+    // SAFETY: the native caller supplies live aligned initialized Timer
+    // storage (exclusive unpublished storage for init). Published fields have
+    // one serialized writer and compatible same-width atomic readers; the
+    // temporary atomic view is bounded to this FFI call.
     unsafe {
         timer.write(Timer::new());
     }
@@ -142,9 +199,17 @@ pub unsafe extern "C" fn xnu_sched_timer_init(timer: *mut Timer) {
 unsafe fn timer_timestamp<'a>(timer: *mut Timer) -> &'a core::sync::atomic::AtomicU64 {
     // This helper's lifetime is kept private and used only during each FFI
     // call; the caller must keep the original allocation alive for that call.
+    // SAFETY: the native caller supplies live aligned initialized Timer
+    // storage (exclusive unpublished storage for init). Published fields have
+    // one serialized writer and compatible same-width atomic readers; the
+    // temporary atomic view is bounded to this FFI call.
     unsafe { core::sync::atomic::AtomicU64::from_ptr(&raw mut (*timer).tstamp) }
 }
 unsafe fn timer_accumulator<'a>(timer: *mut Timer) -> &'a core::sync::atomic::AtomicU64 {
+    // SAFETY: the native caller supplies live aligned initialized Timer
+    // storage (exclusive unpublished storage for init). Published fields have
+    // one serialized writer and compatible same-width atomic readers; the
+    // temporary atomic view is bounded to this FFI call.
     unsafe { core::sync::atomic::AtomicU64::from_ptr(&raw mut (*timer).all_bits) }
 }
 /// # Safety
@@ -152,6 +217,10 @@ unsafe fn timer_accumulator<'a>(timer: *mut Timer) -> &'a core::sync::atomic::At
 /// scheduler writer. All concurrent readers use the gate's atomic protocol.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_timer_start(timer: *mut Timer, timestamp: u64) {
+    // SAFETY: the native caller supplies live aligned initialized Timer
+    // storage (exclusive unpublished storage for init). Published fields have
+    // one serialized writer and compatible same-width atomic readers; the
+    // temporary atomic view is bounded to this FFI call.
     unsafe {
         timer_timestamp(timer).store(timestamp, core::sync::atomic::Ordering::Relaxed);
     }
@@ -161,6 +230,10 @@ pub unsafe extern "C" fn xnu_sched_timer_start(timer: *mut Timer, timestamp: u64
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_timer_stop(timer: *mut Timer, timestamp: u64) {
     use core::sync::atomic::Ordering::Relaxed;
+    // SAFETY: the native caller supplies live aligned initialized Timer
+    // storage (exclusive unpublished storage for init). Published fields have
+    // one serialized writer and compatible same-width atomic readers; the
+    // temporary atomic view is bounded to this FFI call.
     unsafe {
         let last = timer_timestamp(timer).load(Relaxed);
         let accumulator = timer_accumulator(timer);
@@ -172,6 +245,10 @@ pub unsafe extern "C" fn xnu_sched_timer_stop(timer: *mut Timer, timestamp: u64)
 /// Same single-writer / atomic-reader contract as xnu_sched_timer_start.
 #[no_mangle]
 pub unsafe extern "C" fn xnu_sched_timer_update(timer: *mut Timer, timestamp: u64) {
+    // SAFETY: the native caller supplies live aligned initialized Timer
+    // storage (exclusive unpublished storage for init). Published fields have
+    // one serialized writer and compatible same-width atomic readers; the
+    // temporary atomic view is bounded to this FFI call.
     unsafe {
         xnu_sched_timer_stop(timer, timestamp);
         xnu_sched_timer_start(timer, timestamp);
@@ -185,6 +262,8 @@ pub unsafe extern "C" fn xnu_sched_stats_update(
     timestamp: u64,
     old_count: i32,
 ) {
+    // SAFETY: the native caller holds the runqueue/pset lock and guarantees
+    // live aligned initialized stats, making this mutation exclusive.
     unsafe {
         (*stats).change(timestamp, old_count);
     }
@@ -214,6 +293,10 @@ pub unsafe extern "C" fn clutch_insert(
     effective_pri: u8,
     options: u32,
 ) {
+    // SAFETY: the unsafe native caller supplies live stationary runqueue/
+    // thread/link storage with the original pset/runqueue lock held; native
+    // Hooks preserve layout, ownership and non-reentry, and these temporary
+    // accesses do not outlive the boundary call.
     unsafe {
         fatal(
             clutch::insert(
@@ -252,6 +335,10 @@ pub unsafe extern "C" fn clutch_remove(
     pri_entry: *mut SchedulerEntry,
     time_entry: *mut QueueEntry,
 ) {
+    // SAFETY: the unsafe native caller supplies live stationary runqueue/
+    // thread/link storage with the original pset/runqueue lock held; native
+    // Hooks preserve layout, ownership and non-reentry, and these temporary
+    // accesses do not outlive the boundary call.
     unsafe {
         fatal(
             clutch::remove(runq, run_entry, priq, pri_entry, time_entry).map_err(|error| {
