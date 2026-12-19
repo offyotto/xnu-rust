@@ -1192,6 +1192,9 @@ ipc_kmsg_clean(ipc_kmsg_t kmsg, mach_msg_size_t dsc_count)
 #define PERSONA_ID_NONE ((uint32_t)-1)
 #endif
 
+#if defined(CONFIG_XNU_RUST_IPC_KMSG_QUEUE) && CONFIG_XNU_RUST_IPC_KMSG_QUEUE
+#include <ipc/ipc_kmsg_rust.inc>
+#else
 /*
  *	Routine:	ipc_kmsg_enqueue_qos
  *	Purpose:
@@ -1262,6 +1265,8 @@ ipc_kmsg_override_qos(
 
 	return false;
 }
+
+#endif /* CONFIG_XNU_RUST_IPC_KMSG_QUEUE */
 
 /*
  *	Routine:	ipc_kmsg_destroy
@@ -1338,7 +1343,11 @@ bool
 ipc_kmsg_delayed_destroy_queue(
 	ipc_kmsg_queue_t        queue)
 {
+#if defined(CONFIG_XNU_RUST_IPC_KMSG_QUEUE) && CONFIG_XNU_RUST_IPC_KMSG_QUEUE
+	return ipc_kmsg_queue_concat_rust(&current_thread()->ith_messages, queue);
+#else
 	return circle_queue_concat_tail(&current_thread()->ith_messages, queue);
+#endif
 }
 
 /*
