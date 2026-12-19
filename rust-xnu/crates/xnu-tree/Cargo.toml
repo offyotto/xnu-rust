@@ -1,0 +1,11 @@
+[package]
+name = "xnu-tree"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0 AND BSD-2-Clause"
+description = "Allocation-free XNU intrusive splay and packed-parent red-black trees"
+
+[features]
+default = []
+# Native-host-only tests against the pinned original tree.h macro algorithms.
+c-oracle = []

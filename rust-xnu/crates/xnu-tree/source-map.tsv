@@ -1,0 +1,3 @@
+upstream_path	rust_path	status	verification	remaining
+libkern/libkern/tree.h	src/lib.rs;src/rb.rs;src/splay.rs	mechanisms_ported_not_integrated	Host reference-model/invariant and pinned-C differential tests; no_std cross checks	Per-callsite adapters/lifetime/synchronization; C ABI exports where needed; Apple link/boot/performance
+bsd/sys/tree.h	src/lib.rs	forwarded_interface_covered_not_integrated	All forwarded tree mechanisms available through Rust modules	Header/caller migration and build-system selection
