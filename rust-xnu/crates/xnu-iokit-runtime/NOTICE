@@ -1,0 +1,5 @@
+Derived from Apple XNU at f6217f891ac0bb64f3d375211650a4c1ff8ca1ea:
+  libkern/c++/OSObject.cpp (Copyright (c) 2000 Apple Inc.)
+  iokit/Kernel/IOService.cpp (Copyright (c) 1998-2021 Apple Inc.)
+Originals and modifications are subject to the Apple Public Source License
+Version 2.0. See the repository APPLE_LICENSE. Supplied AS IS without warranty.

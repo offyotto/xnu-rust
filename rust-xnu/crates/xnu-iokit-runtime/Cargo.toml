@@ -1,0 +1,10 @@
+[package]
+name = "xnu-iokit-runtime"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0"
+description = "ABI-preserving IOKit object lifetime and service property matching migration"
+
+[features]
+default = []
+c-reference = []

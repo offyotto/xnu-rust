@@ -67,6 +67,11 @@
 #include <sys/kdebug.h>
 #include <string.h>
 
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+#include "../../rust-xnu/crates/xnu-iokit-runtime/include/xnu_iokit_runtime.h"
+#endif
+
+
 #include <machine/pal_routines.h>
 
 #define LOG kprintf
@@ -7637,10 +7642,86 @@ IOResources::setProperties( OSObject * properties )
  * Keys may be a string or OSCollection of IOStrings
  */
 
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+/* BEGIN XNU_RUST_IOKIT_MATCH_ADAPTERS
+ * Keep object layout, casts, locks and virtual calls in C++. Rust only owns
+ * the matching/cleanup control flow; it never reconstructs a C++ vtable.
+ */
+namespace {
+struct IORustPropertyContext {
+	IOService *service;
+	OSDictionary *matching;
+	const char *cKey;
+	const OSString *stringKey;
+	bool stringKeyMode;
+};
+static const void *
+iokitRustLookup(void *opaque)
+{
+	auto *context = static_cast<IORustPropertyContext *>(opaque);
+	return context->stringKeyMode ? context->matching->getObject(context->stringKey)
+	       : context->matching->getObject(context->cKey);
+}
+static void *
+iokitRustCopyProperty(void *opaque)
+{
+	auto *context = static_cast<IORustPropertyContext *>(opaque);
+	return context->stringKeyMode ? context->service->copyProperty(context->stringKey)
+	       : context->service->copyProperty(context->cKey);
+}
+static uint32_t
+iokitRustEqual(const void *value, const void *property)
+{
+	return static_cast<const OSObject *>(value)->isEqualTo(
+		static_cast<const OSObject *>(property));
+}
+static void
+iokitRustRelease(void *object)
+{
+	static_cast<OSObject *>(object)->release();
+}
+static const xnu_iokit_property_ops iokitRustPropertyOps = {
+	iokitRustLookup, iokitRustCopyProperty, iokitRustEqual, iokitRustRelease
+};
+struct IORustPropertiesContext {
+	IOService *service;
+	OSDictionary *matching;
+	OSCollection *keys;
+};
+static void *
+iokitRustCreateIterator(void *opaque)
+{
+	auto *context = static_cast<IORustPropertiesContext *>(opaque);
+	return OSCollectionIterator::withCollection(context->keys);
+}
+static const void *
+iokitRustNextString(void *opaque)
+{
+	return OSDynamicCast(OSString,
+	           static_cast<OSCollectionIterator *>(opaque)->getNextObject());
+}
+static uint32_t
+iokitRustCompare(void *opaque, const void *key)
+{
+	auto *context = static_cast<IORustPropertiesContext *>(opaque);
+	return context->service->compareProperty(context->matching,
+	           static_cast<const OSString *>(key));
+}
+static const xnu_iokit_properties_ops iokitRustPropertiesOps = {
+	iokitRustCreateIterator, iokitRustNextString, iokitRustCompare, iokitRustRelease
+};
+} // namespace
+/* END XNU_RUST_IOKIT_MATCH_ADAPTERS */
+#endif
+
 bool
 IOService::compareProperty( OSDictionary * matching,
     const char *   key )
 {
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+	IORustPropertyContext context = { this, matching, key, NULL, false };
+	return xnu_iokit_compare_property(&context, &iokitRustPropertyOps) != 0;
+#else
 	OSObject *  value;
 	OSObject *  prop;
 	bool        ok;
@@ -7657,6 +7738,7 @@ IOService::compareProperty( OSDictionary * matching,
 	}
 
 	return ok;
+#endif
 }
 
 
@@ -7664,6 +7746,10 @@ bool
 IOService::compareProperty( OSDictionary *   matching,
     const OSString * key )
 {
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+	IORustPropertyContext context = { this, matching, NULL, key, true };
+	return xnu_iokit_compare_property(&context, &iokitRustPropertyOps) != 0;
+#else
 	OSObject *  value;
 	OSObject *  prop;
 	bool        ok;
@@ -7680,6 +7766,7 @@ IOService::compareProperty( OSDictionary *   matching,
 	}
 
 	return ok;
+#endif
 }
 
 #ifndef __clang_analyzer__
@@ -7692,6 +7779,11 @@ bool
 IOService::compareProperties( OSDictionary * matching,
     OSCollection * keys )
 {
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+	IORustPropertiesContext context = { this, matching, keys };
+	return xnu_iokit_compare_properties(matching != NULL, keys,
+	           &context, &iokitRustPropertiesOps) != 0;
+#else
 	OSCollectionIterator *      iter;
 	const OSString *            key;
 	bool                        ok = true;
@@ -7712,6 +7804,7 @@ IOService::compareProperties( OSDictionary * matching,
 	keys->release(); // !! consume a ref !!
 
 	return ok;
+#endif
 }
 #endif // __clang_analyzer__
 
