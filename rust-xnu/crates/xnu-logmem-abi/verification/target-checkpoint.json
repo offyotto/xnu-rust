@@ -1,0 +1,45 @@
+{
+  "x86_64-unknown-none": {
+    "exports_verified": 11,
+    "reachable_global_definitions": 37,
+    "panic_handlers": 1,
+    "unresolved_kernel_services": [
+      "bzero",
+      "lck_spin_init",
+      "lck_spin_lock",
+      "lck_spin_unlock",
+      "page_mask",
+      "panic"
+    ],
+    "disassembly_sha256": "ff4b483f9997d3a1144671cf9b214cf49637ff84de91d8665752c44dfad03001"
+  },
+  "aarch64-unknown-none-softfloat": {
+    "exports_verified": 11,
+    "reachable_global_definitions": 38,
+    "panic_handlers": 1,
+    "unresolved_kernel_services": [
+      "bzero",
+      "lck_spin_init",
+      "lck_spin_lock",
+      "lck_spin_unlock",
+      "page_mask",
+      "panic"
+    ],
+    "disassembly_sha256": "13427d41b14596842ff279d36f4f466ecd5b989e502dfda33d4178ebd1e6117e"
+  },
+  "x86_64-apple-darwin": {
+    "status": "Mach-O codegen/private ABI only; not kernel ABI or link approved"
+  },
+  "aarch64-apple-darwin": {
+    "status": "Mach-O codegen/private ABI only; not kernel ABI or link approved"
+  },
+  "inputs": {
+    "libkern/os/log_mem.c": "aae56a9f0553604b0e697bb2cfe22b1da7fbcd4b54bd82b3b88ce9831541059b",
+    "libkern/os/log_mem.h": "6fb515e76d4a35b3364582e013d688776bc88f55df20bc0b3db28db6b3415e46",
+    "libkern/os/log_mem_rust.h": "beb3c3d82e793d90574e74c784aa72b6a6407801a12e22c2365890a1aede3b4d",
+    "rust-xnu/crates/xnu-logmem-abi/src/lib.rs": "8e84df17d22d2643e531e7c166774d1abb1a8bccd9b15c02260327d941768699",
+    "rust-xnu/crates/xnu-logmem/src/tree.rs": "84c6b1fc8e5dbcc7c2a71c9426c816a321b6e4754a11614e15a2b214388bc65b",
+    "rust-xnu/kernel/runtime.rs": "a8e6f3b777829a559c2b0ee1aca7b6b0742dfa3e18d422baaf162f34a3a599f4",
+    "rust-xnu/tools/aggregate.py": "611862d2aa9ed3e1030d56339da2f1f631cfd806dc6243fd5e8353207766cabc"
+  }
+}

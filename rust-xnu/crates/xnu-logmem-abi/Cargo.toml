@@ -1,0 +1,13 @@
+[package]
+name = "xnu-logmem-abi"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0"
+description = "Native locking and atomic-counter boundary for the XNU log allocator"
+
+[dependencies]
+xnu-logmem = { path = "../xnu-logmem" }
+
+[features]
+default = []
+c-reference = []

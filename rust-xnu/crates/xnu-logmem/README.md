@@ -112,3 +112,13 @@ prebuilt Rust libraries for the Apple targets.
   kernel entry points have been replaced.
 - Cross-codegen is **not** an Apple SDK/KDK link, target execution or boot test.
   Those steps and full-kernel parity remain outstanding.
+
+## Native allocator follow-on (worker30)
+
+The same safe tree algorithm is now factored into `BuddyTree`, used by both
+`LogMemory` and `xnu-logmem-abi`. Its low-level `release(offset, size)` checks
+geometry but relies on the caller for allocation ownership. It does not create
+payload references or replace the checked `Allocation` ownership interface.
+See the sibling ABI crate for the default-off actual native entry switch,
+real-lock/native-counter contract and tests. Apple kernel verification remains
+open. No new unsafe code was added to this safe crate.
