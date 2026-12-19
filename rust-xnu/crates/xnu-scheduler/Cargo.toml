@@ -1,0 +1,17 @@
+[package]
+name = "xnu-scheduler"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0 AND BSD-3-Clause AND BSD-4-Clause"
+description = "Connected XNU run queues, clutch linkage and runnable-time accounting"
+
+[features]
+default = []
+kernel-abi = []
+kernel-tagging = ["xnu-priority-queue/kernel-tagging"]
+c-reference = ["kernel-abi"]
+
+[dependencies]
+xnu-libkern = { path = "../xnu-libkern" }
+xnu-bitmap = { path = "../xnu-bitmap" }
+xnu-priority-queue = { path = "../xnu-priority-queue" }

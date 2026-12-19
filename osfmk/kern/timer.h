@@ -113,8 +113,25 @@ static inline
 uint64_t
 timer_grab(timer_t timer)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	/* Match the Rust single-writer/relaxed-reader accumulator protocol. */
+	return __atomic_load_n(&timer->all_bits, __ATOMIC_RELAXED);
+#else
 	return timer->all_bits;
+#endif
 }
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+/* Resource snapshots were never an atomic pair; retain that contract while
+ * avoiding plain accesses racing the Rust scheduler's field-wise atomics. */
+static inline void
+timer_copy(timer_t dst, timer_t src)
+{
+	uint64_t timestamp = __atomic_load_n(&src->tstamp, __ATOMIC_RELAXED);
+	uint64_t accumulated = __atomic_load_n(&src->all_bits, __ATOMIC_RELAXED);
+	__atomic_store_n(&dst->tstamp, timestamp, __ATOMIC_RELAXED);
+	__atomic_store_n(&dst->all_bits, accumulated, __ATOMIC_RELAXED);
+}
+#endif
 #else /* defined(__LP64__) */
 uint64_t timer_grab(timer_t timer);
 #endif /* !defined(__LP64__) */
