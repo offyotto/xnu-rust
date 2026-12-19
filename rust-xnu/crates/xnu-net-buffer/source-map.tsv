@@ -1,0 +1,17 @@
+upstream_path	upstream_entry	rust_counterpart	candidate_gate	state
+bsd/kern/uipc_mbuf.c	m_copydata	src/mbuf.rs:xnu_rs_m_copydata	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; original default
+bsd/kern/uipc_mbuf.c	m_cat	src/mbuf.rs:xnu_rs_m_cat	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; original default
+bsd/kern/uipc_mbuf.c	m_adj	src/mbuf.rs:xnu_rs_m_adj	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; original default
+bsd/kern/uipc_mbuf.c	m_length	src/mbuf.rs:xnu_rs_m_length	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; original default
+bsd/kern/uipc_mbuf.c	m_chain_capacity	src/mbuf.rs:xnu_rs_m_chain_capacity	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; original default
+bsd/kern/uipc_mbuf.c	m_last	src/mbuf.rs:xnu_rs_m_last	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; original default
+bsd/kern/uipc_mbuf.c	m_fixhdr	src/mbuf.rs:xnu_rs_m_fixhdr	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; native VERIFY retained
+bsd/kern/uipc_mbuf.c	m_length2	src/mbuf.rs:xnu_rs_m_length2	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; original default
+bsd/kern/uipc_mbuf.c	m_getptr	src/mbuf.rs:xnu_rs_m_getptr	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; original default
+bsd/kern/uipc_socket2.c	sbreserve	src/sockbuf.rs:xnu_rs_sbreserve	CONFIG_XNU_RUST_SOCKBUF	candidate; original default
+bsd/kern/uipc_socket2.c	sbspace	src/sockbuf.rs:xnu_rs_sbspace	CONFIG_XNU_RUST_SOCKBUF	candidate; native content filter retained
+bsd/kern/uipc_socket2.c	sballoc	src/sockbuf.rs:xnu_rs_sballoc	CONFIG_XNU_RUST_SOCKBUF	candidate; native protocol accounting retained
+bsd/kern/uipc_socket2.c	sbfree	src/sockbuf.rs:xnu_rs_sbfree	CONFIG_XNU_RUST_SOCKBUF	candidate; native protocol accounting retained
+bsd/kern/uipc_socket2.c	sbdroprecord	unchanged C caller tested through Rust sbfree	CONFIG_XNU_RUST_SOCKBUF	caller validation only; not a Rust replacement
+bsd/kern/uipc_mbuf.c	all unlisted functions	original C	none	unimplemented in Rust by this checkpoint
+bsd/kern/uipc_socket2.c	all unlisted functions	original C	none	unimplemented in Rust by this checkpoint
