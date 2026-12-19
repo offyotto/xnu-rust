@@ -7,3 +7,5 @@
 pub mod transition;
 
 pub mod fork;
+
+pub mod wait4;

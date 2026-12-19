@@ -107,42 +107,74 @@ impl Default for Output {
 }
 type Run = unsafe extern "C" fn(*const Input, *mut Output);
 extern "C" {
+    fn fork_only0_run(i: *const Input, o: *mut Output);
+    fn transition_only0_run(i: *const Input, o: *mut Output);
     fn reference0_run(i: *const Input, o: *mut Output);
     fn integrated0_run(i: *const Input, o: *mut Output);
     fn disabled0_run(i: *const Input, o: *mut Output);
     fn integrated0_abi_size(which: i32) -> usize;
     fn integrated0_abi_offset(which: i32) -> usize;
+    fn fork_only1_run(i: *const Input, o: *mut Output);
+    fn transition_only1_run(i: *const Input, o: *mut Output);
     fn reference1_run(i: *const Input, o: *mut Output);
     fn integrated1_run(i: *const Input, o: *mut Output);
     fn disabled1_run(i: *const Input, o: *mut Output);
     fn integrated1_abi_size(which: i32) -> usize;
     fn integrated1_abi_offset(which: i32) -> usize;
+    fn fork_only2_run(i: *const Input, o: *mut Output);
+    fn transition_only2_run(i: *const Input, o: *mut Output);
     fn reference2_run(i: *const Input, o: *mut Output);
     fn integrated2_run(i: *const Input, o: *mut Output);
     fn disabled2_run(i: *const Input, o: *mut Output);
     fn integrated2_abi_size(which: i32) -> usize;
     fn integrated2_abi_offset(which: i32) -> usize;
+    fn fork_only3_run(i: *const Input, o: *mut Output);
+    fn transition_only3_run(i: *const Input, o: *mut Output);
     fn reference3_run(i: *const Input, o: *mut Output);
     fn integrated3_run(i: *const Input, o: *mut Output);
     fn disabled3_run(i: *const Input, o: *mut Output);
     fn integrated3_abi_size(which: i32) -> usize;
     fn integrated3_abi_offset(which: i32) -> usize;
 }
-const RUNS: [[Run; 3]; 4] = [
-    [reference0_run, integrated0_run, disabled0_run],
-    [reference1_run, integrated1_run, disabled1_run],
-    [reference2_run, integrated2_run, disabled2_run],
-    [reference3_run, integrated3_run, disabled3_run],
+const RUNS: [[Run; 5]; 4] = [
+    [
+        reference0_run,
+        integrated0_run,
+        disabled0_run,
+        fork_only0_run,
+        transition_only0_run,
+    ],
+    [
+        reference1_run,
+        integrated1_run,
+        disabled1_run,
+        fork_only1_run,
+        transition_only1_run,
+    ],
+    [
+        reference2_run,
+        integrated2_run,
+        disabled2_run,
+        fork_only2_run,
+        transition_only2_run,
+    ],
+    [
+        reference3_run,
+        integrated3_run,
+        disabled3_run,
+        fork_only3_run,
+        transition_only3_run,
+    ],
 ];
 fn compare(config: usize, input: &Input) -> Output {
     let mut expected = Output::default();
     unsafe {
         RUNS[config][0](input, &mut expected);
     }
-    for variant in [1, 2] {
+    for (variant, run) in RUNS[config].iter().enumerate().skip(1) {
         let mut actual = Output::default();
         unsafe {
-            RUNS[config][variant](input, &mut actual);
+            run(input, &mut actual);
         }
         assert_eq!(
             expected, actual,
@@ -411,7 +443,7 @@ fn native_panic_and_assertion_policy_preserved() {
     use std::os::unix::process::ExitStatusExt;
     for mode in ["kind", "global", "user", "notransit", "holder"] {
         let mut messages = Vec::new();
-        for variant in 0..3 {
+        for variant in 0..5 {
             let output = std::process::Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "fatal_probe", "--nocapture"])
                 .env("XNU22_FATAL_MODE", mode)
