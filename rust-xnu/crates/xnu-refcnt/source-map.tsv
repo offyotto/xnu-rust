@@ -1,0 +1,6 @@
+upstream_path	coverage	remaining
+libkern/os/refcnt.c	ordinary/floor/try/locked/masked algorithms; debug ancestor and log dispatch mechanisms; complete per-CPU live/dead counting and waiter state transitions	C ABI symbols/aliases; kernel panic, CPU topology/preemption, per-CPU allocation/free, boot-arg parsing, btlog/backtrace and scheduler bindings; runtime kernel validation
+libkern/os/refcnt.h	Rust interfaces corresponding to public ordinary and per-CPU contracts plus private raw/masked APIs	C header ABI wrappers, callsite group macros, compiler diagnostics, production caller migration
+libkern/os/refcnt_internal.h	counter representation and ordinary/raw/masked wrapper behavior; Rust debug group interfaces	debug struct and group ABI layouts, Mach-O refgroup section and implicit parent/callsite group creation, external aliases
+libkern/os/atomic_private.h	host-test RMW macro semantic adaptation and memory-order association only	not a port of this atomic support header or architecture implementations
+config/Libkern.exports	identified refcount internal-to-external symbol alias associations only	production alias/export integration remains unmodified

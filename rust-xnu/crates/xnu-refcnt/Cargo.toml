@@ -1,0 +1,10 @@
+[package]
+name = "xnu-refcnt"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0"
+description = "XNU atomic, masked and scalable reference-count mechanisms"
+
+[features]
+default = []
+c-reference = []
