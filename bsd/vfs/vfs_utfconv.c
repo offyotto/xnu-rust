@@ -42,6 +42,10 @@
 #include <assert.h>
 #endif
 
+#if defined(XNU_RUST_UTFCONV) && XNU_RUST_UTFCONV
+#include "vfs_utfconv_rust.h"
+#endif
+
 /*
  * UTF-8 (Unicode Transformation Format)
  *
@@ -89,6 +93,9 @@
 int
 unicode_combinable(u_int16_t character)
 {
+#if defined(XNU_RUST_UTFCONV) && XNU_RUST_UTFCONV
+	return xnu_rust_unicode_combinable(character);
+#endif
 	const u_int8_t *bitmap = __CFUniCharCombiningBitmap;
 	u_int8_t value;
 
@@ -115,6 +122,9 @@ unicode_combinable(u_int16_t character)
 int
 unicode_decomposeable(u_int16_t character)
 {
+#if defined(XNU_RUST_UTFCONV) && XNU_RUST_UTFCONV
+	return xnu_rust_unicode_decomposeable(character);
+#endif
 	const u_int8_t *bitmap = __CFUniCharDecomposableBitmap;
 	u_int8_t value;
 
@@ -202,6 +212,11 @@ const char hexdigits[16] = {
 size_t
 utf8_encodelen(const u_int16_t * ucsp, size_t ucslen, u_int16_t altslash, int flags)
 {
+#if defined(XNU_RUST_UTFCONV) && XNU_RUST_UTFCONV
+	if (((uintptr_t)ucsp & 1) == 0 && xnu_utfconv_rust_range(ucsp, ucslen & ~(size_t)1)) {
+		return xnu_rust_utf8_encodelen(ucsp, ucslen, altslash, flags);
+	}
+#endif
 	u_int16_t ucs_ch;
 	u_int16_t * chp = NULL;
 	u_int16_t sequence[8];
@@ -270,6 +285,13 @@ int
 utf8_encodestr(const u_int16_t * ucsp, size_t ucslen, u_int8_t * utf8p,
     size_t * utf8len, size_t buflen, u_int16_t altslash, int flags)
 {
+#if defined(XNU_RUST_UTFCONV) && XNU_RUST_UTFCONV
+	if (((uintptr_t)ucsp & 1) == 0 && xnu_utfconv_rust_disjoint(ucsp,
+	    ucslen & ~(size_t)1, utf8p, buflen)) {
+		return xnu_rust_utf8_encodestr(ucsp, ucslen, utf8p, utf8len,
+		           buflen, altslash, flags);
+	}
+#endif
 	u_int8_t * bufstart;
 	u_int8_t * bufend;
 	u_int16_t ucs_ch;
@@ -439,6 +461,13 @@ int
 utf8_decodestr(const u_int8_t* utf8p, size_t utf8len, u_int16_t* ucsp,
     size_t *ucslen, size_t buflen, u_int16_t altslash, int flags)
 {
+#if defined(XNU_RUST_UTFCONV) && XNU_RUST_UTFCONV
+	if (((uintptr_t)ucsp & 1) == 0 && (buflen & 1) == 0 &&
+	    xnu_utfconv_rust_disjoint(utf8p, utf8len, ucsp, buflen)) {
+		return xnu_rust_utf8_decodestr(utf8p, utf8len, ucsp, ucslen,
+		           buflen, altslash, flags);
+	}
+#endif
 	u_int16_t* bufstart;
 	u_int16_t* bufend;
 	unsigned int ucs_ch;
@@ -661,6 +690,11 @@ toolong:
 int
 utf8_validatestr(const u_int8_t* utf8p, size_t utf8len)
 {
+#if defined(XNU_RUST_UTFCONV) && XNU_RUST_UTFCONV
+	if (xnu_utfconv_rust_range(utf8p, utf8len)) {
+		return xnu_rust_utf8_validatestr(utf8p, utf8len);
+	}
+#endif
 	unsigned int byte;
 	u_int32_t ch;
 	unsigned int ucs_ch;
@@ -778,6 +812,13 @@ int
 utf8_normalizestr(const u_int8_t* instr, size_t inlen, u_int8_t* outstr,
     size_t *outlen, size_t buflen, int flags)
 {
+#if defined(XNU_RUST_UTFCONV) && XNU_RUST_UTFCONV
+	if (xnu_utfconv_rust_disjoint(instr, inlen, outstr, buflen)) {
+		return xnu_rust_utf8_normalizestr(instr, inlen, outstr, outlen,
+		           buflen, flags, xnu_utfconv_rust_allocate,
+		           xnu_utfconv_rust_deallocate);
+	}
+#endif
 	u_int16_t unicodebuf[32];
 	u_int16_t* unistr = NULL;
 	size_t unicode_bytes;

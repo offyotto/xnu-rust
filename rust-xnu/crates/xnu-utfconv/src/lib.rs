@@ -104,6 +104,34 @@ impl Conversion {
     }
 }
 
+/// Output storage used by the conversion engines. Implementations must retain
+/// writes and enforce their own bounds. The engines only read a previously
+/// written index, allowing an FFI adapter to track initialized storage without
+/// forming references to uninitialized C output buffers.
+///
+/// The existing slice APIs remain the ordinary interface. This trait exists for
+/// kernel adapters, which can also preserve untouched output tails exactly.
+pub trait Output<T: Copy> {
+    /// Number of writable elements, not bytes.
+    fn capacity(&self) -> usize;
+    /// Store an element at a checked index.
+    fn write(&mut self, index: usize, value: T);
+    /// Read an index initialized by an earlier `write` in the same operation.
+    fn read(&self, index: usize) -> T;
+}
+
+impl<T: Copy> Output<T> for [T] {
+    fn capacity(&self) -> usize {
+        self.len()
+    }
+    fn write(&mut self, index: usize, value: T) {
+        self[index] = value;
+    }
+    fn read(&self, index: usize) -> T {
+        self[index]
+    }
+}
+
 const ALT_NULL: u16 = 0x2400;
 const HANGUL_SBASE: u16 = 0xac00;
 const HANGUL_LBASE: u16 = 0x1100;
@@ -237,20 +265,22 @@ fn combine(base: u16, combining: u16) -> u16 {
     lookup16(&PRECOMP_DESTINATION[offset..offset + length * 2], base)
 }
 
-fn priority_sort(characters: &mut [u16]) {
+fn priority_sort<O: Output<u16> + ?Sized>(output: &mut O, start: usize, end: usize) {
     // Stable bubble sort exactly matches the original's class-zero barriers.
-    // Such barriers are not equivalent to a single sort_by_key operation.
-    if characters.len() < 2 {
+    if end - start < 2 {
         return;
     }
     loop {
         let mut changes = false;
-        let mut p2 = combining_class(characters[0]);
-        for index in 1..characters.len() {
+        let mut p2 = combining_class(output.read(start));
+        for index in start + 1..end {
             let p1 = p2;
-            p2 = combining_class(characters[index]);
+            p2 = combining_class(output.read(index));
             if p1 > p2 && p2 != 0 {
-                characters.swap(index - 1, index);
+                let previous = output.read(index - 1);
+                let current = output.read(index);
+                output.write(index - 1, current);
+                output.write(index, previous);
                 p2 = p1;
                 changes = true;
             }
@@ -261,16 +291,21 @@ fn priority_sort(characters: &mut [u16]) {
     }
 }
 
-fn push(character: u16, output: &mut [u16], written: &mut usize, combining: &mut usize) {
+fn push<O: Output<u16> + ?Sized>(
+    character: u16,
+    output: &mut O,
+    written: &mut usize,
+    combining: &mut usize,
+) {
     if unicode_combinable(character) {
         *combining += 1;
     } else if *combining > 0 {
         if *combining > 1 {
-            priority_sort(&mut output[*written - *combining..*written]);
+            priority_sort(output, *written - *combining, *written);
         }
         *combining = 0;
     }
-    output[*written] = character;
+    output.write(*written, character);
     *written += 1;
 }
 
@@ -360,11 +395,21 @@ pub fn utf8_encodelen(input: &[u16], altslash: u16, flags: u32) -> usize {
 /// A requested terminator is written whenever the output slice is nonempty.
 /// An empty output with a requested terminator safely returns `NameTooLong`.
 pub fn utf8_encodestr(input: &[u16], output: &mut [u8], altslash: u16, flags: u32) -> Conversion {
+    utf8_encodestr_into(input, output, altslash, flags)
+}
+
+/// Buffer-adapter variant of [`utf8_encodestr`]. Reads no output storage.
+pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
+    input: &[u16],
+    output: &mut O,
+    altslash: u16,
+    flags: u32,
+) -> Conversion {
     let nullterm = flags & UTF_NO_NULL_TERM == 0;
-    if nullterm && output.is_empty() {
+    if nullterm && output.capacity() == 0 {
         return Conversion::new(0, Some(Error::NameTooLong));
     }
-    let limit = output.len() - usize::from(nullterm);
+    let limit = output.capacity() - usize::from(nullterm);
     let mut written = 0;
     let mut error = None;
     let mut next = 0;
@@ -422,10 +467,10 @@ pub fn utf8_encodestr(input: &[u16], output: &mut [u8], altslash: u16, flags: u3
                         error = Some(Error::NameTooLong);
                         break;
                     }
-                    output[written] = 0xf0 | (pair >> 18) as u8;
-                    output[written + 1] = 0x80 | ((pair >> 12) & 0x3f) as u8;
-                    output[written + 2] = 0x80 | ((pair >> 6) & 0x3f) as u8;
-                    output[written + 3] = 0x80 | (pair & 0x3f) as u8;
+                    output.write(written, 0xf0 | (pair >> 18) as u8);
+                    output.write(written + 1, 0x80 | ((pair >> 12) & 0x3f) as u8);
+                    output.write(written + 2, 0x80 | ((pair >> 6) & 0x3f) as u8);
+                    output.write(written + 3, 0x80 | (pair & 0x3f) as u8);
                     written += 4;
                     next += 1;
                     continue;
@@ -437,7 +482,7 @@ pub fn utf8_encodestr(input: &[u16], output: &mut [u8], altslash: u16, flags: u3
                         error = Some(Error::NameTooLong);
                         break;
                     }
-                    output[written] = character as u8;
+                    output.write(written, character as u8);
                     written += 1;
                     continue;
                 }
@@ -451,11 +496,13 @@ pub fn utf8_encodestr(input: &[u16], output: &mut [u8], altslash: u16, flags: u3
             error = Some(Error::NameTooLong);
             break;
         }
-        output[written..written + count].copy_from_slice(&bytes[..count]);
+        for (offset, &byte) in bytes[..count].iter().enumerate() {
+            output.write(written + offset, byte);
+        }
         written += count;
     }
     if nullterm {
-        output[written] = 0;
+        output.write(written, 0);
     }
     Conversion::new(written, error)
 }
@@ -502,11 +549,21 @@ fn scalar(input: &[u8]) -> Option<(u32, usize)> {
 /// the legacy API. Truncated illegal sequences are bounded to the input slice
 /// when escaping; no bytes beyond its declared length are consulted.
 pub fn utf8_decodestr(input: &[u8], output: &mut [u16], altslash: u16, flags: u32) -> Conversion {
+    utf8_decodestr_into(input, output, altslash, flags)
+}
+
+/// Buffer-adapter variant of [`utf8_decodestr`]. Only reads initialized output.
+pub fn utf8_decodestr_into<O: Output<u16> + ?Sized>(
+    input: &[u8],
+    output: &mut O,
+    altslash: u16,
+    flags: u32,
+) -> Conversion {
     let mut position = 0;
     let mut written = 0;
     let mut combining = 0;
     while position < input.len() && input[position] != 0 {
-        if written == output.len() {
+        if written == output.capacity() {
             return Conversion::new(written * 2, Some(Error::NameTooLong));
         }
         let byte = input[position];
@@ -526,16 +583,16 @@ pub fn utf8_decodestr(input: &[u8], output: &mut [u16], altslash: u16, flags: u3
                     if flags & UTF_ESCAPE_ILLEGAL == 0 {
                         return Conversion::new(written * 2, Some(Error::Invalid));
                     }
-                    if output.len() - written < 3 {
+                    if output.capacity() - written < 3 {
                         return Conversion::new(written * 2, Some(Error::NameTooLong));
                     }
                     if combining > 1 {
-                        priority_sort(&mut output[written - combining..written]);
+                        priority_sort(output, written - combining, written);
                     }
                     combining = 0;
-                    output[written] = u16::from(b'%');
-                    output[written + 1] = u16::from(HEX[usize::from(byte >> 4)]);
-                    output[written + 2] = u16::from(HEX[usize::from(byte & 15)]);
+                    output.write(written, u16::from(b'%'));
+                    output.write(written + 1, u16::from(HEX[usize::from(byte >> 4)]));
+                    output.write(written + 2, u16::from(HEX[usize::from(byte & 15)]));
                     written += 3;
                     position += 1;
                     continue;
@@ -550,10 +607,10 @@ pub fn utf8_decodestr(input: &[u8], output: &mut [u16], altslash: u16, flags: u3
                     &mut written,
                     &mut combining,
                 );
-                if written == output.len() {
+                if written == output.capacity() {
                     return Conversion::new(written * 2, Some(Error::NameTooLong));
                 }
-                output[written] = (offset & 0x3ff) as u16 + 0xdc00;
+                output.write(written, (offset & 0x3ff) as u16 + 0xdc00);
                 written += 1;
                 continue;
             }
@@ -563,7 +620,7 @@ pub fn utf8_decodestr(input: &[u8], output: &mut [u16], altslash: u16, flags: u3
                     let mut sequence = [0; 8];
                     let count = decompose(character, &mut sequence);
                     for &unit in &sequence[..count] {
-                        if written == output.len() {
+                        if written == output.capacity() {
                             return Conversion::new(written * 2, Some(Error::NameTooLong));
                         }
                         push(unit, output, &mut written, &mut combining);
@@ -572,7 +629,7 @@ pub fn utf8_decodestr(input: &[u8], output: &mut [u16], altslash: u16, flags: u3
                 }
             } else if flags & UTF_PRECOMPOSED != 0 && written != 0 && unicode_combinable(character)
             {
-                let composite = combine(output[written - 1], character);
+                let composite = combine(output.read(written - 1), character);
                 if composite != 0 {
                     written -= 1;
                     character = composite;
@@ -588,11 +645,12 @@ pub fn utf8_decodestr(input: &[u8], output: &mut [u16], altslash: u16, flags: u3
         push(character, output, &mut written, &mut combining);
     }
     if combining > 1 {
-        priority_sort(&mut output[written - combining..written]);
+        priority_sort(output, written - combining, written);
     }
     if flags & UTF_REVERSE_ENDIAN != 0 {
-        for unit in &mut output[..written] {
-            *unit = unit.swap_bytes();
+        for index in 0..written {
+            let unit = output.read(index);
+            output.write(index, unit.swap_bytes());
         }
     }
     Conversion::new(written * 2, None)
@@ -656,6 +714,17 @@ pub fn utf8_normalizestr(
     scratch: &mut [u16],
     flags: u32,
 ) -> Conversion {
+    utf8_normalizestr_into(input, output, scratch, flags)
+}
+
+/// Buffer-adapter variant of [`utf8_normalizestr`]. Scratch is initialized Rust
+/// storage, while output may be backed by initially uninitialized kernel memory.
+pub fn utf8_normalizestr_into<O: Output<u8> + ?Sized>(
+    input: &[u8],
+    output: &mut O,
+    scratch: &mut [u16],
+    flags: u32,
+) -> Conversion {
     let allowed = UTF_DECOMPOSED | UTF_PRECOMPOSED | UTF_NO_NULL_TERM | UTF_ESCAPE_ILLEGAL;
     if flags & !allowed != 0 || (flags & (UTF_DECOMPOSED | UTF_PRECOMPOSED)).count_ones() != 1 {
         return Conversion::new(0, Some(Error::Invalid));
@@ -666,7 +735,7 @@ pub fn utf8_normalizestr(
         if byte == 0 {
             break;
         }
-        if written == output.len() {
+        if written == output.capacity() {
             error = Some(Error::NameTooLong);
             break;
         }
@@ -679,7 +748,7 @@ pub fn utf8_normalizestr(
                         utf8_decodestr(input, &mut scratch[..needed], 0, flags & !UTF_NO_NULL_TERM);
                     error = decoded.error;
                     if error.is_none() {
-                        let encoded = utf8_encodestr(
+                        let encoded = utf8_encodestr_into(
                             &scratch[..decoded.written / 2],
                             output,
                             0,
@@ -692,12 +761,12 @@ pub fn utf8_normalizestr(
             }
             break;
         }
-        output[written] = byte;
+        output.write(written, byte);
         written += 1;
     }
     if flags & UTF_NO_NULL_TERM == 0 {
-        if let Some(terminator) = output.get_mut(written) {
-            *terminator = 0;
+        if written < output.capacity() {
+            output.write(written, 0);
         } else {
             error = Some(Error::NameTooLong);
         }

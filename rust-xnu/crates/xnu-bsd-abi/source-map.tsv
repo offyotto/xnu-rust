@@ -1,0 +1,6 @@
+upstream_path	public_surface	status	remaining_dependencies
+bsd/vfs/vfs_utfconv.c	unicode_combinable;unicode_decomposeable;utf8_encodelen;utf8_encodestr;utf8_decodestr;utf8_validatestr;utf8_normalizestr	candidate production gate;host C/Rust differential-tested;default original active	C fallback;allocator callbacks;panic runtime;kernel build/link/boot
+bsd/vfs/vfs_utfconvdata.h	Unicode 3.2 data	reused xnu-utfconv tables;pinned equality checked	C fallback still uses original tables
+bsd/sys/utfconv.h	seven C public entry declarations	unchanged;actual declarations included in integration compile	SDK ABI/configurations;export installation
+bsd/vfs/vfs_xattr.c	xattr_validatename;vn_getxattr/vn_setxattr/vn_removexattr	original active;real validation body compiled against changed public entry	whole translation-unit compile;authorization/vnode/MAC/syscall runtime
+bsd/dev/dtrace/fasttrap.c	utf8_validatestr consumer	original active;public ABI unchanged	native DTrace compile/runtime

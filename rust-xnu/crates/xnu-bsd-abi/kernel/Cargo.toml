@@ -1,0 +1,17 @@
+[package]
+name = "xnu-bsd-kernel"
+version = "0.1.0"
+edition = "2024"
+license-file = "../../../../../APPLE_LICENSE"
+
+[workspace]
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+xnu-bsd-abi = { path = ".." }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
