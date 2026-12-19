@@ -1,0 +1,5 @@
+upstream_path	upstream_scope	rust_implementation	status
+osfmk/ipc/ipc_hash.c	All six defined functions; Robin Hood insertion/lookup/backshift deletion; space hashed count	src/lib.rs	ported;host exact-state differential verified;production IPC integration pending
+osfmk/ipc/ipc_hash.h	Six lookup/insert/delete contracts; no implementation exists here for ipc_hash_info declaration	src/lib.rs	Rust contracts implemented;C ABI exports and real space/table adapters pending
+osfmk/ipc/ipc_entry.h	ie_object/ie_bits/ie_request/ie_dist/ie_index data semantics;distance constants;generation macros only	src/lib.rs	partial header coverage;SMR/PAC/unions/allocator/right lifecycle unported here
+osfmk/mach/port.h	MACH_PORT_INDEX/MACH_PORT_GEN/MACH_PORT_MAKE only	src/lib.rs	macros ported and original-header differential verified;other header content not claimed
