@@ -61,9 +61,18 @@
 #include <kern/thread.h>
 #include <kern/sched_prim.h>
 #include <kern/timer.h>
+#include <kern/rust_sched.h>
 
 #include <machine/config.h>
 
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+_Static_assert(sizeof(struct timer) == 16, "Rust timer LP64 size");
+_Static_assert(__builtin_offsetof(struct timer, all_bits) == 8, "Rust timer all_bits offset");
+void timer_init(timer_t timer) { xnu_sched_timer_init(timer); }
+void timer_start(timer_t timer, uint64_t tstamp) { xnu_sched_timer_start(timer, tstamp); }
+void timer_stop(timer_t timer, uint64_t tstamp) { xnu_sched_timer_stop(timer, tstamp); }
+void timer_update(timer_t timer, uint64_t tstamp) { xnu_sched_timer_update(timer, tstamp); }
+#else
 void
 timer_init(timer_t timer)
 {
@@ -106,3 +115,5 @@ timer_update(timer_t timer, uint64_t tstamp)
 	timer_advance(timer, tstamp - timer->tstamp);
 	timer->tstamp = tstamp;
 }
+
+#endif /* CONFIG_RUST_SCHEDULER */

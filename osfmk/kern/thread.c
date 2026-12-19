@@ -1019,7 +1019,11 @@ thread_copy_resource_info(
 	dst_thread->p_switch = src_thread->p_switch;
 	dst_thread->ps_switch = src_thread->ps_switch;
 	dst_thread->sched_time_save = src_thread->sched_time_save;
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	timer_copy(&dst_thread->runnable_timer, &src_thread->runnable_timer);
+#else
 	dst_thread->runnable_timer = src_thread->runnable_timer;
+#endif
 	dst_thread->vtimer_user_save = src_thread->vtimer_user_save;
 	dst_thread->vtimer_prof_save = src_thread->vtimer_prof_save;
 	dst_thread->vtimer_rlim_save = src_thread->vtimer_rlim_save;

@@ -1,0 +1,69 @@
+source	covered_slice	counterpart	status	remaining
+libkern/c++/priority_queue.cpp	reuse two heap kinds for clutch transaction	xnu-priority-queue	prior-port-reused;clutch-differential	original object remains for other kernel consumers
+libkern/os/refcnt.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+libkern/os/refcnt.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/arm/counter.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/arm/thread.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/arm64/cswitch.s	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/arm64/locore.s	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/arm64/pcb.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/conf/Makefile.template	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/conf/files	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/i386/pcb.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/ast.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/ast.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/circle_queue.h	runqueue-used insert/remove/head-tail semantics	src/run_queue.rs via xnu-libkern	host-C-differential	concat/rotate/iteration remaining in original header
+osfmk/kern/counter.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/counter_common.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/machine.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/machine.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/mk_timer.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/mpsc_queue.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/mpsc_queue.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/mpsc_ring.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/mpsc_ring.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/policy_internal.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/priority.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/priority_queue.h	reuse stable/scheduler heap layout and operations	xnu-priority-queue	prior-port-reused;clutch-interoperability	other kernel consumers and tagged hardware
+osfmk/kern/processor.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/processor.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/queue.h	reuse existing QueueEntry and linkage operations	xnu-libkern	prior-port-reused	native caller validation/lock audit outside these slices
+osfmk/kern/recount.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/recount.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched.h	run_queue;runq_stats layout and constants	src/run_queue.rs;src/accounting.rs	C/Rust-layout-asserted	all other declarations and runtime semantics
+osfmk/kern/sched_amp.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_amp_common.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_amp_common.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_average.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_clutch.c	three-link blocks in sched_clutch_thread_insert/remove	src/clutch.rs;src/abi.rs	candidate-production-gate;host-C++-differential	all policy/hierarchy/edge/count decisions;native runtime
+osfmk/kern/sched_clutch.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_common.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_common.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_dualq.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_hygiene.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_prim.c	run_queue_{init,enqueue,dequeue,remove,peek};sched_stats_handle_runq_change	src/run_queue.rs;src/accounting.rs;src/abi.rs	candidate-production-gate;host-C-differential	all other sched_prim functions;native runtime
+osfmk/kern/sched_prim.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_rt.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_rt.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/sched_urgency.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread.c	resource-info timer copy only	timer.h timer_copy adapter	candidate-C-boundary	entire lifecycle/scheduler thread implementation
+osfmk/kern/thread.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_act.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_call.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_call.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_group.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_group.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_kernel_state.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_policy.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_test_context.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/thread_test_context.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/timer.c	LP64 init/start/stop/update	src/accounting.rs;src/abi.rs	candidate-production-gate;host-C-differential	32-bit carry/checkword helper;native concurrency/runtime
+osfmk/kern/timer.h	LP64 layout;gated grab/copy atomic reader boundary	src/accounting.rs;src/abi.rs	candidate-production-gate;target-C-layout	32-bit read retry;full native configs
+osfmk/kern/timer_call.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/timer_call.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/timer_queue.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/turnstile.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/turnstile.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/waitq.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/kern/waitq.h	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary
+osfmk/x86_64/counter.c	none in this checkpoint	none	original-active	full path remains open or delegated architectural boundary

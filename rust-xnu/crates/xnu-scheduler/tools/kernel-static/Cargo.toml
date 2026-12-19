@@ -1,0 +1,14 @@
+[package]
+name = "xnu-scheduler-kernel-static"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[workspace]
+[lib]
+crate-type = ["staticlib"]
+[dependencies]
+xnu-scheduler = { path = "../..", features = ["kernel-abi"] }
+[features]
+kernel-tagging = ["xnu-scheduler/kernel-tagging"]
+[profile.release]
+panic = "abort"

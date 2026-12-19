@@ -52,6 +52,7 @@
 
 #include <kern/processor.h>
 #include <kern/sched_prim.h>
+#include <kern/rust_sched.h>
 #include <kern/sched_rt.h>
 
 #if CONFIG_SCHED_EDGE
@@ -2755,6 +2756,18 @@ sched_clutch_thread_insert(
 	 * - A queue linkage used for timesharing operations of threads at the scheduler tick
 	 */
 
+	/* XNU_RUST_SCHEDULER_CLUTCH_INSERT_BEGIN */
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	_Static_assert(sizeof(struct priority_queue_sched_stable_max) == 8, "Rust stable queue size");
+	_Static_assert(sizeof(struct priority_queue_sched_max) == 8, "Rust priority queue size");
+	_Static_assert(sizeof(struct priority_queue_entry_stable) == 32, "Rust stable entry size");
+	_Static_assert(sizeof(struct priority_queue_entry_sched) == 24, "Rust priority entry size");
+	xnu_sched_clutch_links_insert(&clutch_bucket->scb_thread_runq, &thread->th_clutch_runq_link,
+	    &clutch_bucket->scb_clutchpri_prioq, &thread->th_clutch_pri_link,
+	    &clutch_bucket->scb_thread_timeshare_queue, &thread->th_clutch_timeshare_link,
+	    current_timestamp, thread->sched_pri,
+	    sched_thread_sched_pri_promoted(thread) ? thread->sched_pri : thread->base_pri, options);
+#else
 	/* Insert thread into the clutch_bucket stable priority runqueue using sched_pri */
 	thread->th_clutch_runq_link.stamp = current_timestamp;
 	priority_queue_entry_set_sched_pri(&clutch_bucket->scb_thread_runq, &thread->th_clutch_runq_link, thread->sched_pri,
@@ -2768,6 +2781,9 @@ sched_clutch_thread_insert(
 
 	/* Insert thread into timesharing queue of the clutch bucket */
 	enqueue_tail(&clutch_bucket->scb_thread_timeshare_queue, &thread->th_clutch_timeshare_link);
+
+#endif
+	/* XNU_RUST_SCHEDULER_CLUTCH_INSERT_END */
 
 	/* Increment the urgency counter for the root if necessary */
 	sched_clutch_root_urgency_inc(root_clutch, thread);
@@ -2827,11 +2843,19 @@ sched_clutch_thread_remove(
 
 	/* Decrement the urgency counter for the root if necessary */
 	sched_clutch_root_urgency_dec(root_clutch, thread);
+	/* XNU_RUST_SCHEDULER_CLUTCH_REMOVE_BEGIN */
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	xnu_sched_clutch_links_remove(&clutch_bucket->scb_thread_runq, &thread->th_clutch_runq_link,
+	    &clutch_bucket->scb_clutchpri_prioq, &thread->th_clutch_pri_link, &thread->th_clutch_timeshare_link);
+#else
 	/* Remove thread from the clutch_bucket */
 	priority_queue_remove(&clutch_bucket->scb_thread_runq, &thread->th_clutch_runq_link);
 	remqueue(&thread->th_clutch_timeshare_link);
 
 	priority_queue_remove(&clutch_bucket->scb_clutchpri_prioq, &thread->th_clutch_pri_link);
+
+#endif
+	/* XNU_RUST_SCHEDULER_CLUTCH_REMOVE_END */
 
 	/*
 	 * Warning: After this point, the thread's scheduling fields may be

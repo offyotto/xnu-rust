@@ -98,6 +98,7 @@
 #include <kern/restartable.h>
 #include <kern/sched.h>
 #include <kern/sched_prim.h>
+#include <kern/rust_sched.h>
 #include <kern/sched_rt.h>
 #include <kern/sfi.h>
 #include <kern/syscall_subr.h>
@@ -3973,6 +3974,40 @@ sched_timeshare_initial_quantum_size(thread_t thread)
 	}
 }
 
+/* XNU_RUST_SCHEDULER_RUNQ_BEGIN */
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+_Static_assert(NRQS == 96, "Rust run queue priority count");
+_Static_assert(sizeof(struct run_queue) == 816, "Rust run queue LP64 size");
+_Static_assert(__builtin_offsetof(struct run_queue, bitmap) == 8, "Rust bitmap offset");
+_Static_assert(__builtin_offsetof(struct run_queue, count) == 24, "Rust count offset");
+_Static_assert(__builtin_offsetof(struct run_queue, urgency) == 28, "Rust urgency offset");
+_Static_assert(__builtin_offsetof(struct run_queue, queues) == 32, "Rust queue offset");
+_Static_assert(__builtin_offsetof(struct run_queue, runq_stats) == 800, "Rust stats offset");
+_Static_assert(sizeof(queue_chain_t) == 16, "Rust queue entry LP64 size");
+_Static_assert(__builtin_offsetof(struct queue_entry, prev) == 8, "Rust queue previous offset");
+_Static_assert(SCHED_TAILQ == 1 && SCHED_HEADQ == 2, "Rust scheduler option bits");
+
+int xnu_sched_thread_priority(thread_t thread) { return thread->sched_pri; }
+queue_entry_t xnu_sched_thread_links(thread_t thread) { return &thread->runq_links; }
+thread_t xnu_sched_thread_from_links(queue_entry_t entry) { return cqe_element(entry, struct thread, runq_links); }
+void xnu_sched_thread_validate(thread_t thread) { assert_thread_magic(thread); }
+int xnu_sched_priority_urgent(int priority) { return SCHED(priority_is_urgent)(priority); }
+void xnu_sched_stats_change(struct runq_stats *stats, int old_count) { SCHED_STATS_RUNQ_CHANGE(stats, old_count); }
+void xnu_sched_fail(uint32_t code, queue_entry_t entry)
+{
+    if (code == 1) {
+        __queue_element_linkage_invalid(entry);
+    }
+    panic("Rust scheduler invariant failure %u", code);
+}
+
+/* No locks, interrupts or thread->runq publication are changed here. */
+void run_queue_init(run_queue_t rq) { xnu_sched_runq_init(rq); }
+thread_t run_queue_dequeue(run_queue_t rq, sched_options_t options) { return xnu_sched_runq_dequeue(rq, options); }
+boolean_t run_queue_enqueue(run_queue_t rq, thread_t thread, sched_options_t options) { return xnu_sched_runq_enqueue(rq, thread, options); }
+void run_queue_remove(run_queue_t rq, thread_t thread) { xnu_sched_runq_remove(rq, thread); }
+thread_t run_queue_peek(run_queue_t rq) { return xnu_sched_runq_peek(rq); }
+#else
 /*
  *	run_queue_init:
  *
@@ -4129,6 +4164,9 @@ run_queue_peek(
 		return THREAD_NULL;
 	}
 }
+
+#endif /* CONFIG_RUST_SCHEDULER */
+/* XNU_RUST_SCHEDULER_RUNQ_END */
 
 /*
  *	realtime_setrun:
@@ -7067,8 +7105,12 @@ sched_stats_handle_runq_change(struct runq_stats *stats, int old_count)
 {
 	uint64_t timestamp = mach_absolute_time();
 
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	xnu_sched_stats_update(stats, timestamp, old_count);
+#else
 	stats->count_sum += (timestamp - stats->last_change_timestamp) * old_count;
 	stats->last_change_timestamp = timestamp;
+#endif
 }
 
 /*
