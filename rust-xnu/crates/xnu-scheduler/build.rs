@@ -4,6 +4,9 @@ fn main() {
         "src",
         "tests",
         "tools/build_reference.py",
+        "tools/build_wait_reference.py",
+        "../../../osfmk/kern/rust_sched_wait.h",
+        "../../../osfmk/kern/rust_sched_wait_adapter.inc",
         "../../../osfmk/kern/sched_prim.c",
         "../../../osfmk/kern/sched_clutch.c",
         "../../../osfmk/kern/timer.c",
@@ -41,6 +44,13 @@ fn main() {
         status.success(),
         "building pinned scheduler source/reference bridge failed"
     );
+    let status = Command::new("python3")
+        .arg("tools/build_wait_reference.py")
+        .arg(manifest.join("../../.."))
+        .arg(&out)
+        .status()
+        .expect("python3 builds pinned wait/handoff reference");
+    assert!(status.success(), "wait/handoff source oracle build failed");
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=scheduler_reference");
     println!("cargo:rustc-link-lib=stdc++");

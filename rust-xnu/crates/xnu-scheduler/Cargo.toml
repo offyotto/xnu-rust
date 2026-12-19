@@ -3,7 +3,7 @@ name = "xnu-scheduler"
 version = "0.1.0"
 edition = "2021"
 license = "APSL-2.0 AND BSD-3-Clause AND BSD-4-Clause"
-description = "Connected XNU run queues, clutch linkage and runnable-time accounting"
+description = "Connected XNU queues, wait/wake/handoff transactions and scheduler accounting"
 
 [features]
 default = []

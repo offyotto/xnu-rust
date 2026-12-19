@@ -1,7 +1,8 @@
 # Connected scheduler checkpoint
 
 This is part of the **complete XNU Rust rewrite**, not a completed scheduler or
-kernel. Base is merged `5a345532d834a502421400b895854bfd1a501e9d`; original
+kernel. Runqueue base was `5a345532d834a502421400b895854bfd1a501e9d`;
+wait/wake/quantum continuation starts from integrated `1fe031b`; original
 behavior is pinned at `f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`.
 
 `CONFIG_RUST_SCHEDULER=1` selects Rust from the **existing production C entry
@@ -31,6 +32,55 @@ Reuses **xnu-libkern** queue linkage/checks/cleanup, **xnu-bitmap**, and
 **xnu-refcnt** implements reference ownership, not run counts; its mechanisms
 are not duplicated or misused. Its prepare/block/wake/cancel backend and the
 MPSC daemon scheduler hooks remain future connected work.
+
+## Connected wait/wake, handoff and quantum transactions (xnu28)
+
+Nine more **existing sched_prim.c entry bodies** select `src/wait.rs` under the
+same disabled global gate:
+
+- `thread_mark_wait_locked` and `thread_interrupt_level`: interruption-mask
+  clamping, sticky vs safe abort semantics, user/kernel no-report bits,
+  safe-point publication, and pending/block hints.
+- `thread_unblock` and `thread_go`: wait-result and timer-cancel ordering,
+  TH_RUN/TH_WAIT/TH_WAKING transition, exactly-once native runnable count,
+  scheduler notification and work-interval propagation, RT deadline wrapping,
+  interrupt/callout wake statistics and native ledger/KPERF/tracing callbacks.
+- `thread_timer_expire`: original assertion and lock boundary, armed clearing
+  **before** `clear_wait_internal`, and active-count reread **after** its possible
+  lock drop/reacquire; no borrowed/snapshotted thread fields span that callback.
+- `thread_allowed_for_handoff`, `thread_run_queue_remove_for_handoff`, and
+  `thread_prepare_for_handoff`: RT direct-handoff allowance, native thread
+  reference then handoff publication and chosen_processor, bound-CPU/SMT/AMP
+  restrictions, and unchanged native queue-removal/setrun policy calls.
+- `thread_quantum_init`: all scheduler modes, policy-provided initial quantum,
+  RT/fixed caps, native CPU-limit callback, and zero-remaining ledger behavior.
+
+`rust_sched_wait_adapter.inc` is included in the **production sched_prim.c TU**,
+not compiled as a second scheduler or selected only by host tests. Its header
+and operation selectors are private ABI. C reads/writes the actual thread
+fields, preserves bitfield/narrowing semantics, assertions and native primitive
+configuration. Rust owns each complete decision/state transaction, but **does
+not claim those leaf primitives are ported**. Neither Rust `&mut Thread` nor a
+layout clone is introduced. Five native adapter exports are new unresolved
+kernel-link requirements. All abort behavior still reaches original C panic
+or assertion paths; failing-assert executions are not in this host corpus.
+
+The new exact-source oracle compiles pinned original, current gate-disabled,
+and current gate-enabled bodies for every combination of AUTO_JOIN, KPERF,
+SCHED_TRACE_THREAD_WAKEUPS, SMT and AMP (32 configs). Three seeds × 2,048
+scenarios × 32 configurations = 196,608 original transactions, each compared
+to both current variants (589,824 executions). It compares final full fake
+thread/processor state, return values, lock state, callback sequence and state
+snapshots at every observable native callback. Cases include wait→wake chains,
+TH_RUN racing wake, timer cancel success/failure, expiry lock drop/reacquire with
+rearm, 16/32-bit counter wrapping, 64-bit deadline overflow, callout self-alias,
+all four mode values, CPU limits, and no-report/interruption masks. Power-state
+values are transported without normalizing the value delivered to KPERF.
+
+This is not real waitq/SMP/timer-interrupt/weak-memory proof or a native scheduler
+latency/stack measurement. Actual policy algorithms, lock implementations,
+CPU/ASM switching, quantum expiry and waitq/inheritor callbacks remain native.
+The source ledger names every scheduler policy file and keeps those gates open.
 
 ## Ownership, locking and ABI
 
@@ -116,7 +166,7 @@ Sanitizers:
 RUSTC_BOOTSTRAP=1 RUSTFLAGS=-Zsanitizer=address ASAN_OPTIONS=detect_leaks=0 \
   CARGO_TARGET_DIR=$PWD/rust-xnu/target/sched-asan \
   cargo test --manifest-path rust-xnu/Cargo.toml -p xnu-scheduler \
-  --target x86_64-unknown-linux-gnu --tests --offline
+  --target x86_64-unknown-linux-gnu --features c-reference --tests --offline
 XNU_REFERENCE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 \
   CARGO_TARGET_DIR=$PWD/rust-xnu/target/sched-c-asan \
   cargo test --manifest-path rust-xnu/Cargo.toml -p xnu-scheduler \
@@ -149,7 +199,7 @@ The helper builds actual freestanding archives with core/compiler_builtins,
 panic=abort, no red zone, frame pointers, disabled auto-vectorization and, on
 ARM64, `-Zfixed-x18` applied to **core and dependencies too**. Its panic handler
 calls the original nonreturning C panic boundary. The product-object audit
-checks all 12 exports and rejects FP/SIMD/SVE/SME/x18 operands; it reports
+checks all 21 exports and rejects FP/SIMD/SVE/SME/x18 operands; it reports
 unresolved references. It does not certify all core/compiler_builtins functions
 or the final kernel's reachable call graph. C callbacks, memory primitives,
 final symbol/panic ownership and kernel-link runtime remain explicit dependencies.
@@ -176,6 +226,8 @@ outside the named slices remains original active, including:
 - Architecture/configuration-specific ABI, build graphs, target tests, native
   execution, boot, performance/latency/stack bounds and external drivers.
 
-Next: integrate this disabled candidate and keep its differential suite. Bind
-one next complete policy/state transaction at a time, preserve the original
-locking boundary, and pursue Apple link/boot evidence before enabling globally.
+Next: integrate this disabled candidate and keep its differential suite. The
+next dependency-linked entry is quantum expiry in priority.c, then native RT
+runqueue/Clutch hierarchy transactions. Preserve policy-specific dispatch,
+lockless atomic readers and original lock boundaries. Apple link/boot and
+latency/stack evidence remain required before enabling globally.
