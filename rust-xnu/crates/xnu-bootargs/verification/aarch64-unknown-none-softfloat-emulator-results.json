@@ -1,0 +1,20 @@
+{
+  "calls": 8401,
+  "parser_cases": 1600,
+  "range_cases": 600,
+  "default_callback_cases": 600,
+  "original_C_fallback_and_candidate_agree": true,
+  "callee_saved_sp_preserved": true,
+  "arm_reserved_x18_preserved_fp_disabled": true,
+  "kernel_boot_or_hardware_validation": false,
+  "target": "aarch64-unknown-none-softfloat",
+  "emulator": "Unicorn 2.1.4",
+  "executable_sha256": "42a2c80cf283837b76b56588b6d4eee1fbcfb5ece44cec74e0b0aa58d5e71892",
+  "linked_test_object_audit": {
+    "exports_verified": 4,
+    "reachable_global_definitions": 55,
+    "panic_handlers": 0,
+    "unresolved_kernel_services": [],
+    "disassembly_sha256": "66c9aa1613e57238bff33393af248c41e46135cca9234719c4cd91b6b6acb348"
+  }
+}

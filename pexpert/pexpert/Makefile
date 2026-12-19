@@ -38,6 +38,7 @@ INSTALL_KF_MD_LCL_LIST = device_tree.h
 INSTALL_MI_DIR = pexpert
 
 EXPORT_MI_LIST	= ${DATAFILES} \
+		    rust_bootargs.h \
 		    device_tree.h
 
 EXPORT_MI_DIR = pexpert

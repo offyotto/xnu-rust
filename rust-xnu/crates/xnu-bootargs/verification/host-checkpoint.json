@@ -1,0 +1,42 @@
+{
+  "upstream": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "status": "connected_candidate_not_native_kernel_replacement",
+  "behavior_tests": 4,
+  "differential_suites": 5,
+  "seeded_bootarg_cases": 180000,
+  "seeded_range_cases": 20000,
+  "default_service_cases": 5632,
+  "native_debug_pass": true,
+  "native_release_pass": true,
+  "no_default_features_pass": true,
+  "c_and_rust_address_sanitizer_pass": true,
+  "leak_sanitizer": "not_run_host_ptrace_incompatible",
+  "clippy_all_targets_all_features_deny_warnings": true,
+  "fmt_pass": true,
+  "rustdoc_pass": true,
+  "workspace_all_features": {
+    "tests_passed": 374,
+    "test_suite_results": 108,
+    "failed": 0,
+    "log_sha256": "baeec5babda8009d90dea0626d12ff6f16b0c38dafd6de0ca81f8a5d4fa6176c"
+  },
+  "domain_ledger_paths": 481,
+  "native_kernel_verified": false,
+  "test_source_hashes": {
+    "rust-xnu/crates/xnu-bootargs/src/ffi.rs": "ea673bc9453e6a5981906a3479374a7b9ea2ee0771e40a73810771f613f1b889",
+    "rust-xnu/crates/xnu-bootargs/src/lib.rs": "f5dfae0df319a6d7ce414d64fc62ce1a6676844eea597fc5aeeda83d73bb68ae",
+    "rust-xnu/crates/xnu-bootargs/src/parse.rs": "d84da3b5ce8c24ce3df897632deabb99d668650ae2d7864a69d8af914b4171c2",
+    "rust-xnu/crates/xnu-bootargs/tests/abi_caller.c": "985c03dfe72e39cbd6b64505ba197c208478f2eda2272024e08383ae45260770",
+    "rust-xnu/crates/xnu-bootargs/tests/behavior.rs": "9c6f7078db60f42c4185a4bc2111faa68392cc60a57cf373c9363ecfad214183",
+    "rust-xnu/crates/xnu-bootargs/tests/differential.rs": "dc35a20fd554d42a1cdf48cca35bad869606ea22c0d806a33d10975052af92e1",
+    "rust-xnu/crates/xnu-bootargs/tests/reference_prelude.h": "7b1c5d09e5a4f552dd81e090e98ec5b6c21f011b6e2204bd32b8b7b891030d41",
+    "rust-xnu/crates/xnu-bootargs/tests/reference_wrappers.c": "14846493de788838767459bdeb24986209660ecf0352c6dbdb410bcacd19a390",
+    "rust-xnu/crates/xnu-bootargs/tests/target_prelude.h": "45ed313ed4fd6e47c62f71246b7e53ef688355daa117b09db9ab99fb4f3e655c",
+    "rust-xnu/crates/xnu-bootargs/tools/check_codegen.py": "0037565b77b7c652944808788a115dc95fbe2c3728b09b0a832b61ee6adf3700",
+    "rust-xnu/crates/xnu-bootargs/tools/generate_reference.py": "ca4682647fd5a29a4af4cc880e18b626df844f992a16e782c3dee572ff07f183",
+    "rust-xnu/crates/xnu-bootargs/tools/run_target.py": "7985c6664deac588f14fa09089120e2fe901f8635783085355370b2f465a08c9",
+    "rust-xnu/crates/xnu-bootargs/build.rs": "d5714cb60eeac8f485192cd2d1a235269bbc199224a529df87c04abe33e52d15",
+    "rust-xnu/crates/xnu-bootargs/Cargo.toml": "d5384e1b847ed70c58b767e91088f7e7acefe63c211afef19dadc5226bafc687",
+    "rust-xnu/crates/xnu-bootargs/component.json": "f4299630338454bb122d9b650c2ca09ea92f385b5916879c6a58ac1496bcaee6"
+  }
+}
