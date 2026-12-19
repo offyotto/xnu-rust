@@ -1,0 +1,8 @@
+upstream_path	rust_path	status
+osfmk/vm/lz4.c	src/encode.rs;src/decode.rs;src/ffi.rs	C/x86 codec algorithm and worker/buffer contracts implemented; optional early abort via owned options/counter; no kernel callsite migration
+osfmk/vm/lz4.h	src/lib.rs;src/encode.rs;src/ffi.rs;include/xnu_lz4.h	constants/layout/public symbols implemented; vector memory primitives replaced by safe bounded byte operations
+osfmk/vm/lz4_constants.h	src/lib.rs	constants ported
+osfmk/vm/lz4_assembly_select.h	src/lib.rs	portable Rust implementation across targets; assembly build selection not migrated
+osfmk/x86_64/lz4_decode_x86_64.s	src/decode.rs;tests/differential.rs	format-equivalent decoder tested against original instruction oracle; SIMD acceleration not retained
+osfmk/arm64/lz4_decode_arm64.s	src/decode.rs;tests/arm64_oracle.py	format-equivalent decoder; original instructions cross-decode valid Rust streams under emulator; ARM64e not verified
+osfmk/arm64/lz4_encode_arm64.s	src/encode.rs;tests/arm64_oracle.py	wire interoperability verified both directions; ARM64-specific match selection and destination-budget behavior not emulated
