@@ -1,0 +1,10 @@
+source_path	scope	implementation	status
+osfmk/vm/vm_map_store_ll.c	first_free_is_valid_ll	Rust first_free traversal; native comparison/printf unchanged	candidate only; original default active; kernel verification open
+osfmk/vm/vm_map_store_ll.c	vm_map_store_init_ll	Rust init; native header packed-pointer callbacks	candidate only; original default active; kernel verification open
+osfmk/vm/vm_map_store_ll.c	vm_map_store_entry_link_ll	Rust ordered link/count sequence; native alignment assertions	candidate only; original default active; kernel verification open
+osfmk/vm/vm_map_store_ll.c	vm_map_store_entry_unlink_ll	Rust ordered unlink/count; detached links retained	candidate only; original default active; kernel verification open
+osfmk/vm/vm_map_store_ll.c	vm_map_store_copy_reset_ll	Rust reset; copy entry chain untouched	candidate only; original default active; kernel verification open
+osfmk/vm/vm_map_store_ll.c	update_first_free_ll	Rust traversal; native policy short circuit/assignment/assertion	candidate only; original default active; kernel verification open
+osfmk/vm/vm_map_store_rb.c	vm_map_store_lookup_entry_rb	Rust RB traversal; native RB layout/root/container access	candidate only; original default active; kernel verification open
+osfmk/vm/vm_map_store_rust.h	new opaque C ABI	no private VM layout; immutable dispatch tables; fail-closed unsupported configurations	candidate only; original default active; kernel verification open
+osfmk/vm/Makefile	XNU_ONLY_EXPORTS	private header export; no enabled object selection	candidate only; original default active; kernel verification open
