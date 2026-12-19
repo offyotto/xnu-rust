@@ -1,0 +1,10 @@
+error: failed to run `rustc` to learn about target-specific information
+
+Caused by:
+  process didn't exit successfully: `rustc - --crate-name ___ --print=file-names -C panic=abort -C no-redzone=yes -C force-unwind-tables=no -C force-frame-pointers=yes -C no-vectorize-loops -C no-vectorize-slp -Zfixed-x18 --target /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/kernel/targets/arm64e-apple-xnu.json -Zunstable-options --crate-type bin --crate-type rlib --crate-type dylib --crate-type cdylib --crate-type staticlib --crate-type proc-macro --print=sysroot --print=split-debuginfo --print=crate-name --print=cfg -Wwarnings` (exit status: 1)
+  --- stderr
+  error: error loading target specification: target feature `neon` is required by the ABI but gets disabled in target spec
+    |
+    = help: run `rustc --print target-list` for a list of built-in targets
+    = help: did you mean `arm64e-apple-ios`?
+

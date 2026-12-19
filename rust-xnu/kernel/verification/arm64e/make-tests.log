@@ -1,0 +1,36 @@
+python3 /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/tools/test_aggregate.py
+test_generated_config_rejects_unsupported_variants (__main__.AggregateContract.test_generated_config_rejects_unsupported_variants) ... ok
+test_inventory_is_complete (__main__.AggregateContract.test_inventory_is_complete) ... ok
+test_inventory_logical_line_and_numeric_gate_rules (__main__.AggregateContract.test_inventory_logical_line_and_numeric_gate_rules) ... ok
+test_native_make_is_closed (__main__.AggregateContract.test_native_make_is_closed) ... ok
+test_product_inputs_must_exist (__main__.AggregateContract.test_product_inputs_must_exist) ... ok
+test_real_archive_retains_native_service_ownership (__main__.AggregateContract.test_real_archive_retains_native_service_ownership) ... + llvm-ar dD /tmp/xnu-aggregate-test-kgg6102w/filtered.a compiler_builtins-test.o
++ llvm-ar dD /tmp/xnu-aggregate-test-kgg6102w/filtered.a compiler_builtins-test.o
++ llvm-ar dD /tmp/xnu-aggregate-test-kgg6102w/filtered.a compiler_builtins-test.o
+ok
+test_real_object_missing_and_unexpected_symbols (__main__.AggregateContract.test_real_object_missing_and_unexpected_symbols) ... ok
+test_real_object_rejects_data_and_weak_exports (__main__.AggregateContract.test_real_object_rejects_data_and_weak_exports) ... ok
+test_real_object_rejects_unwind_and_tls (__main__.AggregateContract.test_real_object_rejects_unwind_and_tls) ... ok
+test_real_object_rejects_vector_and_reserved_registers (__main__.AggregateContract.test_real_object_rejects_vector_and_reserved_registers) ... ok
+test_real_object_rejects_wrong_architecture_and_redzone (__main__.AggregateContract.test_real_object_rejects_wrong_architecture_and_redzone) ... ok
+test_selection_is_explicit (__main__.AggregateContract.test_selection_is_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.129s
+
+OK
+python3 /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/tools/test_ptrauth_guard.py
+test_comments_are_not_accesses (__main__.PtrauthBoundary.test_comments_are_not_accesses) ... ok
+test_empty_text_scan_never_opens_native_gate (__main__.PtrauthBoundary.test_empty_text_scan_never_opens_native_gate) ... ok
+test_every_current_callback_module_has_hard_rejection (__main__.PtrauthBoundary.test_every_current_callback_module_has_hard_rejection) ... ok
+test_multiline_fields_aliases_and_stored_copies (__main__.PtrauthBoundary.test_multiline_fields_aliases_and_stored_copies) ... ok
+test_named_c_shim_only_is_not_a_callback_load (__main__.PtrauthBoundary.test_named_c_shim_only_is_not_a_callback_load) ... ok
+test_new_unreviewed_callback_fails_guard (__main__.PtrauthBoundary.test_new_unreviewed_callback_fails_guard) ... ok
+test_real_rustc_guard_rejects_apple_aarch64_even_without_callback (__main__.PtrauthBoundary.test_real_rustc_guard_rejects_apple_aarch64_even_without_callback) ... ok
+test_saved_inventory_matches_live_sources (__main__.PtrauthBoundary.test_saved_inventory_matches_live_sources) ... ok
+test_target_constraints_are_not_silently_relaxed (__main__.PtrauthBoundary.test_target_constraints_are_not_silently_relaxed) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.537s
+
+OK

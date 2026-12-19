@@ -1,0 +1,2770 @@
+{
+  "schema": 1,
+  "scope": "all crate src files, including inactive feature modules; not an expanded/native AST",
+  "native_abi_verified": false,
+  "callbacks": [
+    {
+      "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+      "line": 11,
+      "owner": "Services",
+      "name": "lookup_defaults",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+      "line": 13,
+      "owner": "Services",
+      "name": "get_property",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+      "line": 14,
+      "owner": "Services",
+      "name": "io_default",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+      "line": 153,
+      "owner": "<type alias>",
+      "name": "Allocate",
+      "kind": "function-pointer-type",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+      "line": 155,
+      "owner": "<type alias>",
+      "name": "Deallocate",
+      "kind": "function-pointer-type",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+      "line": 160,
+      "owner": "Scratch",
+      "name": "free",
+      "kind": "stored-function-pointer-alias",
+      "type": "Deallocate",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 9,
+      "owner": "ForkOps",
+      "name": "ruid",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 10,
+      "owner": "ForkOps",
+      "name": "list_lock",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 11,
+      "owner": "ForkOps",
+      "name": "list_unlock",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 12,
+      "owner": "ForkOps",
+      "name": "counts",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 13,
+      "owner": "ForkOps",
+      "name": "global_limit",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 14,
+      "owner": "ForkOps",
+      "name": "tablefull",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 15,
+      "owner": "ForkOps",
+      "name": "chgproccnt",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 16,
+      "owner": "ForkOps",
+      "name": "nproc_limit",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 17,
+      "owner": "ForkOps",
+      "name": "user_limit",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 18,
+      "owner": "ForkOps",
+      "name": "mac_check",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 19,
+      "owner": "ForkOps",
+      "name": "clone",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 20,
+      "owner": "ForkOps",
+      "name": "fork1_proc",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 21,
+      "owner": "ForkOps",
+      "name": "thread_dup",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 22,
+      "owner": "ForkOps",
+      "name": "associate",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 23,
+      "owner": "ForkOps",
+      "name": "security_token",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 24,
+      "owner": "ForkOps",
+      "name": "audit_pid",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 25,
+      "owner": "ForkOps",
+      "name": "set_child",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 26,
+      "owner": "ForkOps",
+      "name": "set_forked",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 27,
+      "owner": "ForkOps",
+      "name": "trace_fork",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 28,
+      "owner": "ForkOps",
+      "name": "bank_init",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 29,
+      "owner": "ForkOps",
+      "name": "bad_kind",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 30,
+      "owner": "ForkOps",
+      "name": "create",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 31,
+      "owner": "ForkOps",
+      "name": "fork_proc",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 32,
+      "owner": "ForkOps",
+      "name": "pid",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 33,
+      "owner": "ForkOps",
+      "name": "thread_task",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 34,
+      "owner": "ForkOps",
+      "name": "assert_task",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 35,
+      "owner": "ForkOps",
+      "name": "copyout_port",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 36,
+      "owner": "ForkOps",
+      "name": "map_setup",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 37,
+      "owner": "ForkOps",
+      "name": "ipc_enable",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 38,
+      "owner": "ForkOps",
+      "name": "signal_end",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 39,
+      "owner": "ForkOps",
+      "name": "trans_end",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 40,
+      "owner": "ForkOps",
+      "name": "knote",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 41,
+      "owner": "ForkOps",
+      "name": "trace_create",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 42,
+      "owner": "ForkOps",
+      "name": "dtrace_wait",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 43,
+      "owner": "ForkOps",
+      "name": "parent_dead",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 44,
+      "owner": "ForkOps",
+      "name": "terminate",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 45,
+      "owner": "ForkOps",
+      "name": "mark_dead",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 46,
+      "owner": "ForkOps",
+      "name": "clear_wait",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 47,
+      "owner": "ForkOps",
+      "name": "task_dealloc",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+      "line": 48,
+      "owner": "ForkOps",
+      "name": "thread_dealloc",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 10,
+      "owner": "TransitionOps",
+      "name": "lock",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 11,
+      "owner": "TransitionOps",
+      "name": "unlock",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 12,
+      "owner": "TransitionOps",
+      "name": "flags",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 13,
+      "owner": "TransitionOps",
+      "name": "update_flags",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 14,
+      "owner": "TransitionOps",
+      "name": "set_holder",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 15,
+      "owner": "TransitionOps",
+      "name": "current_thread",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 16,
+      "owner": "TransitionOps",
+      "name": "is_current_proc",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 17,
+      "owner": "TransitionOps",
+      "name": "assert_holder",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 18,
+      "owner": "TransitionOps",
+      "name": "sleep",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+      "line": 19,
+      "owner": "TransitionOps",
+      "name": "wake",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 8,
+      "owner": "Wait4Ops",
+      "name": "audit",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 9,
+      "owner": "Wait4Ops",
+      "name": "pid",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 10,
+      "owner": "Wait4Ops",
+      "name": "set_pid",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 11,
+      "owner": "Wait4Ops",
+      "name": "pgrp",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 12,
+      "owner": "Wait4Ops",
+      "name": "list_lock",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 13,
+      "owner": "Wait4Ops",
+      "name": "list_unlock",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 14,
+      "owner": "Wait4Ops",
+      "name": "first",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 15,
+      "owner": "Wait4Ops",
+      "name": "next",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 16,
+      "owner": "Wait4Ops",
+      "name": "child_pid",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 17,
+      "owner": "Wait4Ops",
+      "name": "shadow",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 18,
+      "owner": "Wait4Ops",
+      "name": "waiting",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 19,
+      "owner": "Wait4Ops",
+      "name": "collision",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 20,
+      "owner": "Wait4Ops",
+      "name": "set_waiting",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 21,
+      "owner": "Wait4Ops",
+      "name": "state",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 22,
+      "owner": "Wait4Ops",
+      "name": "deadparent",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 23,
+      "owner": "Wait4Ops",
+      "name": "mac_wait",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 24,
+      "owner": "Wait4Ops",
+      "name": "status_addr",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 25,
+      "owner": "Wait4Ops",
+      "name": "rusage_addr",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 26,
+      "owner": "Wait4Ops",
+      "name": "exit_status",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 27,
+      "owner": "Wait4Ops",
+      "name": "copy_status",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 28,
+      "owner": "Wait4Ops",
+      "name": "copy_rusage",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 29,
+      "owner": "Wait4Ops",
+      "name": "clear_sigchld",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 30,
+      "owner": "Wait4Ops",
+      "name": "reap",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 31,
+      "owner": "Wait4Ops",
+      "name": "lflags",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 32,
+      "owner": "Wait4Ops",
+      "name": "options",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 33,
+      "owner": "Wait4Ops",
+      "name": "mark_waited",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 34,
+      "owner": "Wait4Ops",
+      "name": "stop_status",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 35,
+      "owner": "Wait4Ops",
+      "name": "continued",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 36,
+      "owner": "Wait4Ops",
+      "name": "clear_continued",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 37,
+      "owner": "Wait4Ops",
+      "name": "wake",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+      "line": 38,
+      "owner": "Wait4Ops",
+      "name": "sleep",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 23,
+      "owner": "MultiOps",
+      "name": "prepare",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 24,
+      "owner": "MultiOps",
+      "name": "complete",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 25,
+      "owner": "MultiOps",
+      "name": "length",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 26,
+      "owner": "MultiOps",
+      "name": "segment",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 27,
+      "owner": "MultiOps",
+      "name": "purgeable",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 28,
+      "owner": "MultiOps",
+      "name": "ownership",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 29,
+      "owner": "MultiOps",
+      "name": "page_counts",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 30,
+      "owner": "MultiOps",
+      "name": "preparation_id",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 203,
+      "owner": "<type alias>",
+      "name": "SegmentFn",
+      "kind": "function-pointer-type",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 232,
+      "owner": "DmaSetOps",
+      "name": "memory",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 233,
+      "owner": "DmaSetOps",
+      "name": "active",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 234,
+      "owner": "DmaSetOps",
+      "name": "complete",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 235,
+      "owner": "DmaSetOps",
+      "name": "clear",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 236,
+      "owner": "DmaSetOps",
+      "name": "install",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 237,
+      "owner": "DmaSetOps",
+      "name": "prepare",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 280,
+      "owner": "DmaClearOps",
+      "name": "active",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 281,
+      "owner": "DmaClearOps",
+      "name": "has_memory",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 282,
+      "owner": "DmaClearOps",
+      "name": "complete",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 283,
+      "owner": "DmaClearOps",
+      "name": "release_memory",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 307,
+      "owner": "DmaCompleteOps",
+      "name": "active",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 308,
+      "owner": "DmaCompleteOps",
+      "name": "decrement",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 309,
+      "owner": "DmaCompleteOps",
+      "name": "capture_copy",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 310,
+      "owner": "DmaCompleteOps",
+      "name": "noncoherent",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 311,
+      "owner": "DmaCompleteOps",
+      "name": "flush",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 312,
+      "owner": "DmaCompleteOps",
+      "name": "cursor",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 313,
+      "owner": "DmaCompleteOps",
+      "name": "walk",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 314,
+      "owner": "DmaCompleteOps",
+      "name": "mapped",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 315,
+      "owner": "DmaCompleteOps",
+      "name": "unmap",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+      "line": 316,
+      "owner": "DmaCompleteOps",
+      "name": "finish",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+      "line": 7,
+      "owner": "PropertyOps",
+      "name": "lookup",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+      "line": 8,
+      "owner": "PropertyOps",
+      "name": "copy_property",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+      "line": 9,
+      "owner": "PropertyOps",
+      "name": "equal",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+      "line": 10,
+      "owner": "PropertyOps",
+      "name": "release",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+      "line": 40,
+      "owner": "PropertiesOps",
+      "name": "create_iterator",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+      "line": 41,
+      "owner": "PropertiesOps",
+      "name": "next_string",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+      "line": 42,
+      "owner": "PropertiesOps",
+      "name": "compare",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+      "line": 43,
+      "owner": "PropertiesOps",
+      "name": "release",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+      "line": 34,
+      "owner": "CompareBlock",
+      "name": "invoke",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+      "line": 42,
+      "owner": "DestroyBlock",
+      "name": "invoke",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+      "line": 12,
+      "owner": "<type alias>",
+      "name": "CompareFn",
+      "kind": "function-pointer-type",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+      "line": 39,
+      "owner": "Raw",
+      "name": "compare",
+      "kind": "stored-function-pointer-alias",
+      "type": "CompareFn",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 7,
+      "owner": "Hooks",
+      "name": "read",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 8,
+      "owner": "Hooks",
+      "name": "owner",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 9,
+      "owner": "Hooks",
+      "name": "unmounting",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 10,
+      "owner": "Hooks",
+      "name": "istty",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 11,
+      "owner": "Hooks",
+      "name": "set_iocount",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 12,
+      "owner": "Hooks",
+      "name": "set_references",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 13,
+      "owner": "Hooks",
+      "name": "update_lflag",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 14,
+      "owner": "Hooks",
+      "name": "lock_convert",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 15,
+      "owner": "Hooks",
+      "name": "sleep",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 16,
+      "owner": "Hooks",
+      "name": "list_remove",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 17,
+      "owner": "Hooks",
+      "name": "trace",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 18,
+      "owner": "Hooks",
+      "name": "wakeup",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 19,
+      "owner": "Hooks",
+      "name": "inactive_unlock",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 20,
+      "owner": "Hooks",
+      "name": "inactive",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 21,
+      "owner": "Hooks",
+      "name": "lock_spin",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 22,
+      "owner": "Hooks",
+      "name": "reclaim",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 23,
+      "owner": "Hooks",
+      "name": "async_add",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+      "line": 24,
+      "owner": "Hooks",
+      "name": "list_add",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 7,
+      "owner": "StoreHooks",
+      "name": "next",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 8,
+      "owner": "StoreHooks",
+      "name": "prev",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 9,
+      "owner": "StoreHooks",
+      "name": "start",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 10,
+      "owner": "StoreHooks",
+      "name": "end",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 11,
+      "owner": "StoreHooks",
+      "name": "set_next",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 12,
+      "owner": "StoreHooks",
+      "name": "set_prev",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 13,
+      "owner": "StoreHooks",
+      "name": "set_header_next",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 14,
+      "owner": "StoreHooks",
+      "name": "set_header_prev",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 15,
+      "owner": "StoreHooks",
+      "name": "adjust_count",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 16,
+      "owner": "StoreHooks",
+      "name": "set_count",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 21,
+      "owner": "TreeHooks",
+      "name": "entry",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 22,
+      "owner": "TreeHooks",
+      "name": "start",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 23,
+      "owner": "TreeHooks",
+      "name": "end",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 24,
+      "owner": "TreeHooks",
+      "name": "left",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+      "line": 25,
+      "owner": "TreeHooks",
+      "name": "right",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 10,
+      "owner": "Hooks",
+      "name": "lookup",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 11,
+      "owner": "Hooks",
+      "name": "slot_count",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 12,
+      "owner": "Hooks",
+      "name": "occupied",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 13,
+      "owner": "Hooks",
+      "name": "compressed",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 14,
+      "owner": "Hooks",
+      "name": "read",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 15,
+      "owner": "Hooks",
+      "name": "write",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 16,
+      "owner": "Hooks",
+      "name": "free",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 17,
+      "owner": "Hooks",
+      "name": "triage",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    },
+    {
+      "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+      "line": 18,
+      "owner": "Hooks",
+      "name": "assert_dont_block",
+      "kind": "signed-function-pointer-field",
+      "state": "blocked-needs-C-call-shim",
+      "guarded": true
+    }
+  ],
+  "native_protected_tokens": [],
+  "native_qualifier_census": [
+    {
+      "path": "osfmk/arm/cpu_data_internal.h",
+      "line": 143,
+      "declaration": "void *                          XNU_PTRAUTH_SIGNED_PTR(\"cpu_data.istackptr\") istackptr;"
+    },
+    {
+      "path": "osfmk/arm/cpu_data_internal.h",
+      "line": 146,
+      "declaration": "void *                          XNU_PTRAUTH_SIGNED_PTR(\"cpu_data.excepstackptr\") excepstackptr;"
+    },
+    {
+      "path": "osfmk/arm/pmap/pmap.c",
+      "line": 1365,
+      "declaration": "#define __ptrauth_ppl_handler __ptrauth(ptrauth_key_function_pointer, true, 0)"
+    },
+    {
+      "path": "osfmk/arm/pmap/pmap.c",
+      "line": 1367,
+      "declaration": "#define __ptrauth_ppl_handler"
+    },
+    {
+      "path": "osfmk/arm/pmap/pmap.c",
+      "line": 1373,
+      "declaration": "const void * __ptrauth_ppl_handler const ppl_handler_table[PMAP_COUNT] = {"
+    },
+    {
+      "path": "osfmk/arm/task.h",
+      "line": 93,
+      "declaration": "void * XNU_PTRAUTH_SIGNED_PTR(\"task.task_debug\") task_debug; \\"
+    },
+    {
+      "path": "osfmk/arm/thread.h",
+      "line": 99,
+      "declaration": "#define UMATRIX_PTRAUTH XNU_PTRAUTH_SIGNED_PTR(\"machine_thread.umatrix_hdr\")"
+    },
+    {
+      "path": "osfmk/arm/thread.h",
+      "line": 118,
+      "declaration": "arm_saved_state_t *       XNU_PTRAUTH_SIGNED_PTR(\"machine_thread.upcb\") upcb;"
+    },
+    {
+      "path": "osfmk/arm/thread.h",
+      "line": 119,
+      "declaration": "arm_neon_saved_state_t *  XNU_PTRAUTH_SIGNED_PTR(\"machine_thread.uNeon\") uNeon;"
+    },
+    {
+      "path": "osfmk/arm/thread.h",
+      "line": 139,
+      "declaration": "void *                    XNU_PTRAUTH_SIGNED_PTR(\"machine_thread.kstackptr\") kstackptr;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_entry.h",
+      "line": 111,
+      "declaration": "struct ipc_object *XNU_PTRAUTH_SIGNED_PTR(\"ipc_entry.ie_object\") ie_object;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_entry.h",
+      "line": 112,
+      "declaration": "struct ipc_port   *XNU_PTRAUTH_SIGNED_PTR(\"ipc_entry.ie_object\") ie_port;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_entry.h",
+      "line": 113,
+      "declaration": "struct ipc_pset   *XNU_PTRAUTH_SIGNED_PTR(\"ipc_entry.ie_object\") ie_pset;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_entry.h",
+      "line": 114,
+      "declaration": "struct ipc_object *XNU_PTRAUTH_SIGNED_PTR(\"ipc_entry.ie_object\") volatile ie_volatile_object;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_entry.h",
+      "line": 115,
+      "declaration": "struct ipc_entry_table *XNU_PTRAUTH_SIGNED_PTR(\"ipc_entry.ie_self\") ie_self;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_kmsg.h",
+      "line": 147,
+      "declaration": "ipc_port_t                 XNU_PTRAUTH_SIGNED_PTR(\"kmsg.ikm_voucher_port\") ikm_voucher_port;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_kmsg.h",
+      "line": 184,
+      "declaration": "void *XNU_PTRAUTH_SIGNED_PTR(\"kmsg.ikm_kdata\") ikm_kdata;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_kmsg.h",
+      "line": 185,
+      "declaration": "void *XNU_PTRAUTH_SIGNED_PTR(\"kmsg.ikm_udata\") ikm_udata;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_mqueue.h",
+      "line": 107,
+      "declaration": "struct knote            *XNU_PTRAUTH_SIGNED_PTR(\"ipc_mqueue.knote\") imq_inheritor_knote;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_mqueue.h",
+      "line": 108,
+      "declaration": "struct turnstile        *XNU_PTRAUTH_SIGNED_PTR(\"ipc_mqueue.turnstile\") imq_inheritor_turnstile;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_mqueue.h",
+      "line": 109,
+      "declaration": "thread_t                XNU_PTRAUTH_SIGNED_PTR(\"ipc_mqueue.thread_ref\") imq_inheritor_thread_ref;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_mqueue.h",
+      "line": 110,
+      "declaration": "thread_t                XNU_PTRAUTH_SIGNED_PTR(\"ipc_mqueue.srp_owner_thread\") imq_srp_owner_thread;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_port.h",
+      "line": 105,
+      "declaration": "struct host_notify_entry *XNU_PTRAUTH_SIGNED_PTR(\"ipc_port_request.ipr_hnotify\") ipr_hnotify;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_port.h",
+      "line": 106,
+      "declaration": "struct ipc_port_request *XNU_PTRAUTH_SIGNED_PTR(\"ipc_port_request.ipr_hn_slot\") ipr_hn_slot;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_port.h",
+      "line": 158,
+      "declaration": "struct ipc_space       *XNU_PTRAUTH_SIGNED_PTR(\"ipc_port.ip_receiver\") ip_receiver;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_port.h",
+      "line": 159,
+      "declaration": "struct ipc_port        *XNU_PTRAUTH_SIGNED_PTR(\"ipc_port.ip_destination\") ip_destination;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_port.h",
+      "line": 165,
+      "declaration": "struct ipc_port        *XNU_PTRAUTH_SIGNED_PTR(\"ipc_port.ip_nsrequest\") ip_nsrequest;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_port.h",
+      "line": 182,
+      "declaration": "struct task_watchport_elem *XNU_PTRAUTH_SIGNED_PTR(\"ipc_port.ip_twe\") ip_twe;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_port.h",
+      "line": 183,
+      "declaration": "struct ipc_port *XNU_PTRAUTH_SIGNED_PTR(\"ipc_port.ip_pdrequest\") ip_pdrequest;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_port.h",
+      "line": 186,
+      "declaration": "ipc_port_request_table_t XNU_PTRAUTH_SIGNED_PTR(\"ipc_port.ip_request\") ip_requests;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_service_port.h",
+      "line": 39,
+      "declaration": "struct ipc_conn_port_label *XNU_PTRAUTH_SIGNED_PTR_AUTH_NULL(\"ipc_service_port_label.ispl_sblabel\") ispl_sblabel;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_space.h",
+      "line": 136,
+      "declaration": "SMR_POINTER(ipc_entry_table_t XNU_PTRAUTH_SIGNED_PTR(\"ipc_space.is_table\")) is_table;"
+    },
+    {
+      "path": "osfmk/ipc/ipc_space.h",
+      "line": 137,
+      "declaration": "task_t XNU_PTRAUTH_SIGNED_PTR(\"ipc_space.is_task\") is_task;"
+    },
+    {
+      "path": "osfmk/kern/exception.h",
+      "line": 46,
+      "declaration": "struct ipc_port         * XNU_PTRAUTH_SIGNED_PTR(\"exception_action.port\") port;"
+    },
+    {
+      "path": "osfmk/kern/exclaves_resource.h",
+      "line": 126,
+      "declaration": "task_t XNU_PTRAUTH_SIGNED_PTR(\"conclave.task\") c_task;"
+    },
+    {
+      "path": "osfmk/kern/exclaves_resource.h",
+      "line": 127,
+      "declaration": "thread_t XNU_PTRAUTH_SIGNED_PTR(\"conclave.thread\") c_downcall_thread;"
+    },
+    {
+      "path": "osfmk/kern/ext_paniclog.h",
+      "line": 94,
+      "declaration": "void * XNU_PTRAUTH_SIGNED_PTR(\"ext_paniclog_handle.buf_addr\") buf_addr;"
+    },
+    {
+      "path": "osfmk/kern/host.h",
+      "line": 81,
+      "declaration": "ipc_port_t XNU_PTRAUTH_SIGNED_PTR(\"host.special\") special[HOST_MAX_SPECIAL_PORT + 1];"
+    },
+    {
+      "path": "osfmk/kern/ipc_kobject.h",
+      "line": 163,
+      "declaration": "ipc_port_t XNU_PTRAUTH_SIGNED_PTR(\"ipc_kobject_label.ikol_alt_port\") ikol_alt_port;"
+    },
+    {
+      "path": "osfmk/kern/mk_timer.c",
+      "line": 56,
+      "declaration": "ipc_port_t XNU_PTRAUTH_SIGNED_PTR(\"mk_timer.port\") port;"
+    },
+    {
+      "path": "osfmk/kern/mk_timer.c",
+      "line": 57,
+      "declaration": "ipc_kmsg_t XNU_PTRAUTH_SIGNED_PTR(\"mk_timer.prealloc\") prealloc;"
+    },
+    {
+      "path": "osfmk/kern/smr_types.h",
+      "line": 75,
+      "declaration": "smr_cb_t XNU_PTRAUTH_SIGNED_FUNCTION_PTR(\"ssmr_cb_t\") smrn_cb;"
+    },
+    {
+      "path": "osfmk/kern/task.c",
+      "line": 512,
+      "declaration": "extern void * XNU_PTRAUTH_SIGNED_PTR(\"initproc\") initproc;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 243,
+      "declaration": "vm_map_t        XNU_PTRAUTH_SIGNED_PTR(\"task.map\") map;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 286,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_task_ports\") itk_task_ports[TASK_SELF_PORT_COUNT];"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 288,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_settable_self\") itk_settable_self;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 294,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_host\") itk_host;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 295,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_bootstrap\") itk_bootstrap;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 296,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_debug_control\") itk_debug_control;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 297,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_task_access\") itk_task_access;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 298,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_resume\") itk_resume;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 299,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_registered\") itk_registered[TASK_PORT_REGISTER_MAX];"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 301,
+      "declaration": "ipc_port_t * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_dyld_notify\") itk_dyld_notify;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 303,
+      "declaration": "struct ipc_port * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_resource_notify\") itk_resource_notify;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 305,
+      "declaration": "struct ipc_space * XNU_PTRAUTH_SIGNED_PTR(\"task.itk_space\") itk_space;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 588,
+      "declaration": "void * XNU_PTRAUTH_SIGNED_PTR(\"task.hv_task_target\") hv_task_target;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 622,
+      "declaration": "void * XNU_PTRAUTH_SIGNED_PTR(\"task.conclave\") conclave;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 623,
+      "declaration": "void * XNU_PTRAUTH_SIGNED_PTR(\"task.exclave_crash_info\") exclave_crash_info;"
+    },
+    {
+      "path": "osfmk/kern/task.h",
+      "line": 702,
+      "declaration": "ipc_port_t XNU_PTRAUTH_SIGNED_PTR(\"twe_pdrequest\") twe_pdrequest;"
+    },
+    {
+      "path": "osfmk/kern/thread.h",
+      "line": 732,
+      "declaration": "struct ipc_kmsg *XNU_PTRAUTH_SIGNED_PTR(\"thread.ith_kmsg\") kmsg;"
+    },
+    {
+      "path": "osfmk/kern/zalloc.c",
+      "line": 370,
+      "declaration": "zone_smr_free_cb_t XNU_PTRAUTH_SIGNED_FUNCTION_PTR(\"zc_free\") zc_free;"
+    },
+    {
+      "path": "osfmk/kern/zalloc_internal.h",
+      "line": 320,
+      "declaration": "struct zone_cache  *__zpercpu OS_PTRAUTH_SIGNED_PTR(\"zone.z_pcpu_cache\") z_pcpu_cache;"
+    },
+    {
+      "path": "osfmk/mach/message.h",
+      "line": 391,
+      "declaration": "#define __ipc_desc_sign(d) \\"
+    },
+    {
+      "path": "osfmk/mach/message.h",
+      "line": 392,
+      "declaration": "__ptrauth(ptrauth_key_process_independent_data, \\"
+    },
+    {
+      "path": "osfmk/mach/message.h",
+      "line": 395,
+      "declaration": "#define __ipc_desc_sign(d)"
+    },
+    {
+      "path": "osfmk/mach/message.h",
+      "line": 410,
+      "declaration": "mach_port_t __ipc_desc_sign(\"port\") name;"
+    },
+    {
+      "path": "osfmk/mach/message.h",
+      "line": 457,
+      "declaration": "void *__ipc_desc_sign(\"address\") address;"
+    },
+    {
+      "path": "osfmk/mach/message.h",
+      "line": 500,
+      "declaration": "void *__ipc_desc_sign(\"port_array\") address;"
+    },
+    {
+      "path": "osfmk/mach/message.h",
+      "line": 541,
+      "declaration": "mach_port_t __ipc_desc_sign(\"guarded_port\") name;"
+    },
+    {
+      "path": "osfmk/mach/port.h",
+      "line": 191,
+      "declaration": "#define __mach_port_array_auth \\"
+    },
+    {
+      "path": "osfmk/mach/port.h",
+      "line": 192,
+      "declaration": "__ptrauth(ptrauth_key_process_independent_data, 1, \\"
+    },
+    {
+      "path": "osfmk/mach/port.h",
+      "line": 195,
+      "declaration": "#define __mach_port_array_auth"
+    },
+    {
+      "path": "osfmk/mach/port.h",
+      "line": 198,
+      "declaration": "mach_port_t __mach_port_array_auth port;"
+    },
+    {
+      "path": "osfmk/vm/vm_map_xnu.h",
+      "line": 383,
+      "declaration": "pmap_t                  XNU_PTRAUTH_SIGNED_PTR(\"_vm_map.pmap\") pmap;"
+    },
+    {
+      "path": "osfmk/vm/vm_map_xnu.h",
+      "line": 577,
+      "declaration": "void *XNU_PTRAUTH_SIGNED_PTR(\"vm_map_copy.kdata\") kdata;"
+    },
+    {
+      "path": "bsd/kern/bsd_init.c",
+      "line": 226,
+      "declaration": "proc_t XNU_PTRAUTH_SIGNED_PTR(\"initproc\") initproc;"
+    },
+    {
+      "path": "bsd/net/nwk_wq.h",
+      "line": 36,
+      "declaration": "void(*XNU_PTRAUTH_SIGNED_FUNCTION_PTR(\"nkw_wq_entry.func\") func)(struct nwk_wq_entry *);"
+    },
+    {
+      "path": "bsd/sys/event_private.h",
+      "line": 456,
+      "declaration": "struct fileproc    *XNU_PTRAUTH_SIGNED_PTR(\"knote.fp\") kn_fp;"
+    },
+    {
+      "path": "bsd/sys/event_private.h",
+      "line": 457,
+      "declaration": "struct proc        *XNU_PTRAUTH_SIGNED_PTR(\"knote.proc\") kn_proc;"
+    },
+    {
+      "path": "bsd/sys/event_private.h",
+      "line": 458,
+      "declaration": "struct ipc_port    *XNU_PTRAUTH_SIGNED_PTR(\"knote.ipc_port\") kn_ipc_port;"
+    },
+    {
+      "path": "bsd/sys/event_private.h",
+      "line": 459,
+      "declaration": "struct ipc_pset    *XNU_PTRAUTH_SIGNED_PTR(\"knote.ipc_pset\") kn_ipc_pset;"
+    },
+    {
+      "path": "bsd/sys/event_private.h",
+      "line": 460,
+      "declaration": "struct thread_call *XNU_PTRAUTH_SIGNED_PTR(\"knote.thcall\") kn_thcall;"
+    },
+    {
+      "path": "bsd/sys/event_private.h",
+      "line": 461,
+      "declaration": "struct thread      *XNU_PTRAUTH_SIGNED_PTR(\"knote.thread\") kn_thread;"
+    },
+    {
+      "path": "bsd/sys/event_private.h",
+      "line": 463,
+      "declaration": "struct exclaves_resource *XNU_PTRAUTH_SIGNED_PTR(\"knote.exclaves_resource\") kn_exclaves_resource;"
+    },
+    {
+      "path": "bsd/sys/file_internal.h",
+      "line": 125,
+      "declaration": "struct fileglob *XNU_PTRAUTH_SIGNED_PTR(\"fileproc.fp_glob\") fp_glob;"
+    },
+    {
+      "path": "bsd/sys/file_internal.h",
+      "line": 128,
+      "declaration": "struct fileproc_guard *XNU_PTRAUTH_SIGNED_PTR(\"fileproc.fp_guard\") fp_guard;"
+    },
+    {
+      "path": "bsd/sys/file_internal.h",
+      "line": 184,
+      "declaration": "kauth_cred_t         XNU_PTRAUTH_SIGNED_PTR(\"fileglob.fg_cred\") fg_cred;"
+    },
+    {
+      "path": "bsd/sys/file_internal.h",
+      "line": 185,
+      "declaration": "const struct fileops *XNU_PTRAUTH_SIGNED_PTR(\"fileglob.fg_ops\") fg_ops;"
+    },
+    {
+      "path": "bsd/sys/file_internal.h",
+      "line": 188,
+      "declaration": "struct fd_vn_data   *XNU_PTRAUTH_SIGNED_PTR(\"fileglob.fg_vn_data\") fg_vn_data;"
+    },
+    {
+      "path": "bsd/sys/filedesc.h",
+      "line": 143,
+      "declaration": "struct fileproc   **XNU_PTRAUTH_SIGNED_PTR(\"filedesc.fd_ofiles\") fd_ofiles;"
+    },
+    {
+      "path": "bsd/sys/mount_internal.h",
+      "line": 112,
+      "declaration": "const struct vfsops     * XNU_PTRAUTH_SIGNED_PTR(\"mount.vfsops\") mnt_op;"
+    },
+    {
+      "path": "bsd/sys/mount_internal.h",
+      "line": 113,
+      "declaration": "struct vfstable         * XNU_PTRAUTH_SIGNED_PTR(\"mount.mnt_vtable\") mnt_vtable;"
+    },
+    {
+      "path": "bsd/sys/mount_internal.h",
+      "line": 114,
+      "declaration": "struct vnode            * XNU_PTRAUTH_SIGNED_PTR(\"mount.mnt_vnodecovered\") mnt_vnodecovered;"
+    },
+    {
+      "path": "bsd/sys/pipe.h",
+      "line": 108,
+      "declaration": "caddr_t OS_PTRAUTH_SIGNED_PTR(\"pipe.buffer\") buffer;"
+    },
+    {
+      "path": "bsd/sys/proc_internal.h",
+      "line": 276,
+      "declaration": "struct  proc *  XNU_PTRAUTH_SIGNED_PTR(\"proc.p_pptr\") p_pptr;"
+    },
+    {
+      "path": "bsd/sys/proc_internal.h",
+      "line": 317,
+      "declaration": "SMR_POINTER(struct pgrp *XNU_PTRAUTH_SIGNED_PTR(\"proc.p_pgrp\")) p_pgrp;"
+    },
+    {
+      "path": "bsd/sys/proc_internal.h",
+      "line": 380,
+      "declaration": "struct  vnode * XNU_PTRAUTH_SIGNED_PTR(\"proc.p_textvp\") p_textvp;"
+    },
+    {
+      "path": "bsd/sys/proc_internal.h",
+      "line": 823,
+      "declaration": "extern struct proc * XNU_PTRAUTH_SIGNED_PTR(\"initproc\") initproc;"
+    },
+    {
+      "path": "bsd/sys/sysctl.h",
+      "line": 266,
+      "declaration": "struct sysctl_oid_list * OS_PTRAUTH_SIGNED_PTR(\"sysctl_oid.oid_parent\") oid_parent;"
+    },
+    {
+      "path": "bsd/sys/ubc_internal.h",
+      "line": 145,
+      "declaration": "void *XNU_PTRAUTH_SIGNED_PTR(\"cs_blob.csb_entitlements\") csb_entitlements;"
+    },
+    {
+      "path": "bsd/sys/ubc_internal.h",
+      "line": 161,
+      "declaration": "void *XNU_PTRAUTH_SIGNED_PTR(\"cs_blob.csb_csm_obj\") csb_csm_obj;"
+    },
+    {
+      "path": "bsd/sys/ubc_internal.h",
+      "line": 174,
+      "declaration": "vnode_t                 XNU_PTRAUTH_SIGNED_PTR(\"ubc_info.ui_vnode\") ui_vnode;"
+    },
+    {
+      "path": "bsd/sys/ubc_internal.h",
+      "line": 185,
+      "declaration": "struct  cs_blob         * XNU_PTRAUTH_SIGNED_PTR(\"ubc_info.cs_blob\") cs_blobs;"
+    },
+    {
+      "path": "bsd/sys/ubc_internal.h",
+      "line": 190,
+      "declaration": "void                    * XNU_PTRAUTH_SIGNED_PTR(\"ubc_info.cs_valid_bitmap\") cs_valid_bitmap;"
+    },
+    {
+      "path": "bsd/sys/ucred.h",
+      "line": 173,
+      "declaration": "struct label    * OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(\"ucred.cr_label\") cr_label;"
+    },
+    {
+      "path": "bsd/sys/uio_internal.h",
+      "line": 170,
+      "declaration": "void * XNU_PTRAUTH_SIGNED_PTR(\"uio.uio_iovs\") uio_iovs;"
+    },
+    {
+      "path": "bsd/sys/uio_internal.h",
+      "line": 171,
+      "declaration": "void * XNU_PTRAUTH_SIGNED_PTR(\"uio.uio_iovbase\") uio_iovbase;"
+    },
+    {
+      "path": "bsd/sys/user.h",
+      "line": 207,
+      "declaration": "u_int32_t * XNU_PTRAUTH_SIGNED_PTR(\"uthread.uu_select.ibits\") ibits;"
+    },
+    {
+      "path": "bsd/sys/user.h",
+      "line": 208,
+      "declaration": "u_int32_t * XNU_PTRAUTH_SIGNED_PTR(\"uthread.uu_select.obits\") obits;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 174,
+      "declaration": "void *   XNU_PTRAUTH_SIGNED_PTR(\"vnode.v_owner\") v_owner;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 180,
+      "declaration": "struct mount    * XNU_PTRAUTH_SIGNED_PTR(\"vnode.v_data\") vu_mountedhere;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 181,
+      "declaration": "struct socket   * XNU_PTRAUTH_SIGNED_PTR(\"vnode.vu_socket\") vu_socket;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 182,
+      "declaration": "struct specinfo * XNU_PTRAUTH_SIGNED_PTR(\"vnode.vu_specinfo\") vu_specinfo;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 183,
+      "declaration": "struct fifoinfo * XNU_PTRAUTH_SIGNED_PTR(\"vnode.vu_fifoinfo\") vu_fifoinfo;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 184,
+      "declaration": "struct ubc_info * XNU_PTRAUTH_SIGNED_PTR(\"vnode.vu_ubcinfo\") vu_ubcinfo;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 194,
+      "declaration": "kauth_cred_t    XNU_PTRAUTH_SIGNED_PTR(\"vnode.v_cred\") v_cred;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 205,
+      "declaration": "vnode_t XNU_PTRAUTH_SIGNED_PTR(\"vnode.v_parent\") v_parent;"
+    },
+    {
+      "path": "bsd/sys/vnode_internal.h",
+      "line": 208,
+      "declaration": "mount_t XNU_PTRAUTH_SIGNED_PTR(\"vnode.v_mount\") v_mount;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 81,
+      "declaration": "class StorageSignedFunctionPointer {"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 105,
+      "declaration": "prepareWrite(const StorageSignedFunctionPointer& other) const"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 142,
+      "declaration": "StorageSignedFunctionPointer()"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 146,
+      "declaration": "StorageSignedFunctionPointer(Fn value)"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 151,
+      "declaration": "StorageSignedFunctionPointer(const StorageSignedFunctionPointer& value)"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 156,
+      "declaration": "StorageSignedFunctionPointer&"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 163,
+      "declaration": "StorageSignedFunctionPointer&"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 164,
+      "declaration": "operator =(const StorageSignedFunctionPointer& rhs)"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 187,
+      "declaration": "using BlockCopyFunction = StorageSignedFunctionPointer"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 191,
+      "declaration": "using BlockDisposeFunction = StorageSignedFunctionPointer"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 195,
+      "declaration": "using BlockInvokeFunction = StorageSignedFunctionPointer"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 199,
+      "declaration": "using BlockByrefKeepFunction = StorageSignedFunctionPointer"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 203,
+      "declaration": "using BlockByrefDestroyFunction = StorageSignedFunctionPointer"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 211,
+      "declaration": "typedef void (*BlockCopyFunction)(void *, const void *);"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 212,
+      "declaration": "typedef void (*BlockDisposeFunction)(const void *);"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 213,
+      "declaration": "typedef void (*BlockInvokeFunction)(void *, ...);"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 214,
+      "declaration": "typedef void (*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 215,
+      "declaration": "typedef void (*BlockByrefDestroyFunction)(struct Block_byref *);"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 220,
+      "declaration": "typedef uintptr_t BlockCopyFunction;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 221,
+      "declaration": "typedef uintptr_t BlockDisposeFunction;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 222,
+      "declaration": "typedef uintptr_t BlockInvokeFunction;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 223,
+      "declaration": "typedef uintptr_t BlockByrefKeepFunction;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 224,
+      "declaration": "typedef uintptr_t BlockByrefDestroyFunction;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 297,
+      "declaration": "BlockCopyFunction copy;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 298,
+      "declaration": "BlockDisposeFunction dispose;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 325,
+      "declaration": "BlockInvokeFunction invoke;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 359,
+      "declaration": "BlockByrefKeepFunction byref_keep;"
+    },
+    {
+      "path": "libkern/libkern/Block_private.h",
+      "line": 360,
+      "declaration": "BlockByrefDestroyFunction byref_destroy;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSArray.h",
+      "line": 109,
+      "declaration": "ArrayPtrType           * OS_PTRAUTH_SIGNED_PTR(\"OSArray.array\") array;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSArray.h",
+      "line": 114,
+      "declaration": "ArrayPtrType           * OS_PTRAUTH_SIGNED_PTR(\"OSArray.array\") array;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSData.h",
+      "line": 96,
+      "declaration": "void         * OS_PTRAUTH_SIGNED_PTR(\"OSData.data\") data;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSData.h",
+      "line": 101,
+      "declaration": "void         * OS_PTRAUTH_SIGNED_PTR(\"OSData.data\") data;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSDictionary.h",
+      "line": 138,
+      "declaration": "dictEntry    * OS_PTRAUTH_SIGNED_PTR(\"OSDictionary.dictionary\") dictionary;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSDictionary.h",
+      "line": 150,
+      "declaration": "dictEntry    * OS_PTRAUTH_SIGNED_PTR(\"OSDictionary.dictionary\") dictionary;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSString.h",
+      "line": 126,
+      "declaration": "char         * OS_PTRAUTH_SIGNED_PTR(\"OSString.string\") string;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSString.h",
+      "line": 131,
+      "declaration": "char         * OS_PTRAUTH_SIGNED_PTR(\"OSString.string\") string;"
+    },
+    {
+      "path": "libkern/libkern/c++/OSValueObject.h",
+      "line": 323,
+      "declaration": "T * OS_PTRAUTH_SIGNED_PTR(\"OSValueObject.data\") data = nullptr;"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 357,
+      "declaration": "#define OS_PTRAUTH_SIGNED_PTR(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type))"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 358,
+      "declaration": "#define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type), \"authenticates-null-values\")"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 360,
+      "declaration": "#define __ptrauth_only"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 362,
+      "declaration": "#define OS_PTRAUTH_SIGNED_PTR(type)"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 363,
+      "declaration": "#define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type)"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 365,
+      "declaration": "#define __ptrauth_only __unused"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 371,
+      "declaration": "#define XNU_PTRAUTH_SIGNED_FUNCTION_PTR(type) \\"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 372,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer, 1, ptrauth_string_discriminator(type))"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 374,
+      "declaration": "#define XNU_PTRAUTH_SIGNED_FUNCTION_PTR(type)"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 376,
+      "declaration": "#define XNU_PTRAUTH_SIGNED_PTR OS_PTRAUTH_SIGNED_PTR"
+    },
+    {
+      "path": "libkern/os/base.h",
+      "line": 377,
+      "declaration": "#define XNU_PTRAUTH_SIGNED_PTR_AUTH_NULL OS_PTRAUTH_SIGNED_PTR_AUTH_NULL"
+    },
+    {
+      "path": "libsyscall/wrappers/_libkernel_init.h",
+      "line": 54,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1, \\"
+    },
+    {
+      "path": "iokit/IOKit/IOCircularDataQueueImplementation.h",
+      "line": 308,
+      "declaration": "#define OS_PTRAUTH_SIGNED_PTR(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type))"
+    },
+    {
+      "path": "iokit/IOKit/IOCircularDataQueueImplementation.h",
+      "line": 309,
+      "declaration": "#define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type), \"authenticates-null-values\")"
+    },
+    {
+      "path": "iokit/IOKit/IOCircularDataQueueImplementation.h",
+      "line": 311,
+      "declaration": "#define __ptrauth_only"
+    },
+    {
+      "path": "iokit/IOKit/IOCircularDataQueueImplementation.h",
+      "line": 313,
+      "declaration": "#define OS_PTRAUTH_SIGNED_PTR(type)"
+    },
+    {
+      "path": "iokit/IOKit/IOCircularDataQueueImplementation.h",
+      "line": 314,
+      "declaration": "#define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type)"
+    },
+    {
+      "path": "iokit/IOKit/IOCircularDataQueueImplementation.h",
+      "line": 316,
+      "declaration": "#define __ptrauth_only __unused"
+    },
+    {
+      "path": "iokit/IOKit/IOCircularDataQueueImplementation.h",
+      "line": 387,
+      "declaration": "IOCircularDataQueueMemory * OS_PTRAUTH_SIGNED_PTR(\"IOCircularDataQueue.queueMemory\") queueMemory;"
+    },
+    {
+      "path": "iokit/IOKit/IOCircularDataQueueImplementation.h",
+      "line": 390,
+      "declaration": "IOBufferMemoryDescriptor * OS_PTRAUTH_SIGNED_PTR(\"IOCircularDataQueue.iomd\") iomd;"
+    },
+    {
+      "path": "iokit/Kernel/IOUserClient.cpp",
+      "line": 154,
+      "declaration": "OSObject*   XNU_PTRAUTH_SIGNED_PTR(\"IOMachPort.object\") object;"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/corecrypto/cc.h",
+      "line": 237,
+      "declaration": "__ptrauth(ptrauth_key_process_independent_code, 1, ptrauth_string_discriminator(\"cc_\" #_sn_ #_n_)) _n_"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 309,
+      "declaration": "#define __ptrauth_function_pointer            \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 310,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,0,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 311,
+      "declaration": "#define __ptrauth_return_address              \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 312,
+      "declaration": "__ptrauth(ptrauth_key_return_address,1,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 313,
+      "declaration": "#define __ptrauth_block_invocation_pointer    \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 314,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 315,
+      "declaration": "#define __ptrauth_block_copy_helper           \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 316,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 317,
+      "declaration": "#define __ptrauth_block_destroy_helper        \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 318,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 319,
+      "declaration": "#define __ptrauth_block_byref_copy_helper     \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 320,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 321,
+      "declaration": "#define __ptrauth_block_byref_destroy_helper  \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 322,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 323,
+      "declaration": "#define __ptrauth_objc_method_list_imp        \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 324,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 325,
+      "declaration": "#define __ptrauth_cxx_vtable_pointer          \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 326,
+      "declaration": "__ptrauth(ptrauth_key_cxx_vtable_pointer,0,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 327,
+      "declaration": "#define __ptrauth_cxx_vtt_vtable_pointer      \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 328,
+      "declaration": "__ptrauth(ptrauth_key_cxx_vtable_pointer,0,0)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 329,
+      "declaration": "#define __ptrauth_swift_heap_object_destructor \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 330,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,0xbbbf)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 334,
+      "declaration": "#define __ptrauth_cxx_virtual_function_pointer(__declkey) \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 335,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,__declkey)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 336,
+      "declaration": "#define __ptrauth_swift_function_pointer(__typekey) \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 337,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,0,__typekey)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 338,
+      "declaration": "#define __ptrauth_swift_class_method_pointer(__declkey) \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 339,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,__declkey)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 340,
+      "declaration": "#define __ptrauth_swift_protocol_witness_function_pointer(__declkey) \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 341,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,__declkey)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 342,
+      "declaration": "#define __ptrauth_swift_value_witness_function_pointer(__key) \\"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 343,
+      "declaration": "__ptrauth(ptrauth_key_function_pointer,1,__key)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 365,
+      "declaration": "#define __ptrauth_function_pointer"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 366,
+      "declaration": "#define __ptrauth_return_address"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 367,
+      "declaration": "#define __ptrauth_block_invocation_pointer"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 368,
+      "declaration": "#define __ptrauth_block_copy_helper"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 369,
+      "declaration": "#define __ptrauth_block_destroy_helper"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 370,
+      "declaration": "#define __ptrauth_block_byref_copy_helper"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 371,
+      "declaration": "#define __ptrauth_block_byref_destroy_helper"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 372,
+      "declaration": "#define __ptrauth_objc_method_list_imp"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 373,
+      "declaration": "#define __ptrauth_cxx_vtable_pointer"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 374,
+      "declaration": "#define __ptrauth_cxx_vtt_vtable_pointer"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 375,
+      "declaration": "#define __ptrauth_swift_heap_object_destructor"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 376,
+      "declaration": "#define __ptrauth_cxx_virtual_function_pointer(__declkey)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 377,
+      "declaration": "#define __ptrauth_swift_function_pointer(__typekey)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 378,
+      "declaration": "#define __ptrauth_swift_class_method_pointer(__declkey)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 379,
+      "declaration": "#define __ptrauth_swift_protocol_witness_function_pointer(__declkey)"
+    },
+    {
+      "path": "EXTERNAL_HEADERS/ptrauth.h",
+      "line": 380,
+      "declaration": "#define __ptrauth_swift_value_witness_function_pointer(__key)"
+    }
+  ],
+  "rust_source_sha256": {
+    "rust-xnu/crates/xnu-arm64-platform/src/aperture.rs": "9fc51bd7e53332cc07885d8f7a778998bc7861ebce8f40597ddc04f983ba8777",
+    "rust-xnu/crates/xnu-arm64-platform/src/fault.rs": "568e4e31c1563631d63db9f38948050437011d99c085f96f7dd8e085b4393a73",
+    "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs": "5d22b9c6e3f48001ec5bd7aa31dd0261ac66489503311a48ecdd49fd668a9333",
+    "rust-xnu/crates/xnu-arm64-platform/src/geometry.rs": "ec5969df09bdaca757fdf4484097f9143ec0edb6588a6fb575485a63aa0cfd53",
+    "rust-xnu/crates/xnu-arm64-platform/src/lib.rs": "afa7ef7ab82f0e1a0abe4aa0c7a9b44e68177b832fb90c08a3d190633f8f9096",
+    "rust-xnu/crates/xnu-bitmap/src/bitmap.rs": "f1c7740fea4588d3f9e27ccd9278532b0c450be65989c322f5099b32957ba41d",
+    "rust-xnu/crates/xnu-bitmap/src/bits.rs": "f30c66ee0ec2ffb6f706e179d44d4d68883f73fbc460e360599c6457d188d8db",
+    "rust-xnu/crates/xnu-bitmap/src/bitstring.rs": "b80a022d2d8041bb5bc7bec81ccd3eac7aaceacbe9094247443f9f7e476ddeb0",
+    "rust-xnu/crates/xnu-bitmap/src/lib.rs": "d0acf5a6dcbe0ed7318aa4046ae4bf68c5d82ef09c4cb95e599dad059f730ade",
+    "rust-xnu/crates/xnu-blist/src/lib.rs": "990edfa9d361e86b599a000153f945dd3df2a45a0f27655f4f74c13c88050730",
+    "rust-xnu/crates/xnu-blist/src/owned.rs": "3e544ea04e7a7f4d8eca1bc6392d18fbc2db2e24aaa3655053f82df5f19fb1f0",
+    "rust-xnu/crates/xnu-bootargs/src/ffi.rs": "b9c4e844a75c558615d55b4cad710eff224a2bf0a81342b45f19f5d1da52a54b",
+    "rust-xnu/crates/xnu-bootargs/src/lib.rs": "f5dfae0df319a6d7ce414d64fc62ce1a6676844eea597fc5aeeda83d73bb68ae",
+    "rust-xnu/crates/xnu-bootargs/src/parse.rs": "d84da3b5ce8c24ce3df897632deabb99d668650ae2d7864a69d8af914b4171c2",
+    "rust-xnu/crates/xnu-bsd-abi/src/inet.rs": "42095d4c11e74c2b4a8670154eccfb342550bc3b204030ae3dc0fc0181f8a036",
+    "rust-xnu/crates/xnu-bsd-abi/src/lib.rs": "4dae79c5d2bbf4fd268160e0ab82f0e8ebd850ea292ac225e8acb7091b5d4bca",
+    "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs": "e029cf1cc56e18cb541df2ffa31397c16be3ad096c17c23ac9c02085ea9e7c1e",
+    "rust-xnu/crates/xnu-bsd-lifecycle/src/lib.rs": "2733f7b227255560f583f5e6c38c587af3950e4e920c88921e9e7901116c627d",
+    "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs": "bce86fc3e3b80ba4dd39d3218214029eebafb63d5a5b1f3572f23b2caaad7e6c",
+    "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs": "4a4e2de5a83f13317fc11e68e5829cf33735fc0ab17e86325f77e7429e8d7674",
+    "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs": "23792c177d5498a14d0dd0af5734e2fd99fbab14af8416c171dc5e7f402e0b03",
+    "rust-xnu/crates/xnu-bsd-queue/src/legacy.rs": "b1b830e1dd9c419445163cc94763d673ae0f26596b4664df3183f23ba1d911c3",
+    "rust-xnu/crates/xnu-bsd-queue/src/lib.rs": "b8eba10615554e4d96ddc55165a44c18bdcc324c1beebe09606b46f0c6973e06",
+    "rust-xnu/crates/xnu-bsd-queue/src/list.rs": "396d8bc16661b2960715cde57e5af6201328e04534754f3fc923a621c2cef2fe",
+    "rust-xnu/crates/xnu-bsd-queue/src/slist.rs": "f58567557b10d3edf018f6c0f41c89500ec33195794b0ad75ed4035cc1c58423",
+    "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs": "59dbf69f7fe424f2e1533784b74cfd3a2d93d0aa63df887593e4f02e3bc5ede7",
+    "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs": "609c1d67f5e33e3070f1acb82e29865a01712622196c94566d4a532489d9b04c",
+    "rust-xnu/crates/xnu-hash/src/lib.rs": "a74f1fcabe36f71b86bcd482268701d928e9593069c4d361d2ba7357a15acf73",
+    "rust-xnu/crates/xnu-inet/src/lib.rs": "ce96e540a51fb2beb6e50a97b9bcb3b4a93f1776b21110b9bc41d3c08bca30ba",
+    "rust-xnu/crates/xnu-inet/src/tests.rs": "9d8ae7e0f7dd20fdf2bfafce3a906773de30fcb7b1ba5c2885b7d57ee3f26a42",
+    "rust-xnu/crates/xnu-iokit-memory/src/lib.rs": "f07356db30e7476b4fb1f005de4fc82f2379ca4d2fdb80fa164986b3419f982f",
+    "rust-xnu/crates/xnu-iokit-runtime/src/lib.rs": "a0c304f0c98e68d901ad97683ecf6d6c1a3c5c53df2d588df1743d703558dfcc",
+    "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs": "0eb9c14acfa97a049b5844c9279161d0a4fa35a616d12f4d7660b874d003e262",
+    "rust-xnu/crates/xnu-iokit-runtime/src/object.rs": "6a727ac82b2237daa0f89e0bc139fb4087cdf4b86500dffe0eb1334631af8dfc",
+    "rust-xnu/crates/xnu-ipc/src/circle.rs": "32394ba39362bfddc916d69ce47fe3b4ce191c849f41ce61c653d27e373351b5",
+    "rust-xnu/crates/xnu-ipc/src/ffi.rs": "a3ea924658ceafd90a911059cb82045ba8d9e476f786657bf37656162f255fde",
+    "rust-xnu/crates/xnu-ipc/src/kmsg.rs": "e947092f751ed4778c386611d138fe2fa3bb0949841d7f5f68f1da50572f2ed4",
+    "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs": "e3120f4b4108f56d2848c903235403d67504fa43bb83beeb611e4a92134e94e0",
+    "rust-xnu/crates/xnu-ipc/src/lib.rs": "8fd06c6ab0b3aecc53f128c52560808d544753ac0512f90d606fac66856e40fa",
+    "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs": "4e0b54464cb855a4302f1c4e8cb1580a20b94cfebe9d3bc8da83449e9f9753b5",
+    "rust-xnu/crates/xnu-ipc/src/right_ffi.rs": "0d2323b227852ad46790db74dc69d5540825091ba1e84c6da053bbbdec78c081",
+    "rust-xnu/crates/xnu-ipc-hash/src/lib.rs": "b4d02f8d670447c7589f1143d8714e790cf2b62110ff76626c00720895d9a8c6",
+    "rust-xnu/crates/xnu-libkern/src/bytes.rs": "0a080945963d1d9bb26ae21c53632a156c1fa82465241c9fb9ff454c2a8ceb86",
+    "rust-xnu/crates/xnu-libkern/src/kext_version_ffi.rs": "056afc2b5398317e3951db116109ced66918c95c9b69923e2bf5590bab605ca6",
+    "rust-xnu/crates/xnu-libkern/src/lib.rs": "055065b06a31f73a446155b61f3d93049e317b317849ff3174faf492112ad586",
+    "rust-xnu/crates/xnu-libkern/src/queue.rs": "b61fa1e3ab0a563ffdba27a99165d00743cf9fe38da7dd4f1e888c9432917774",
+    "rust-xnu/crates/xnu-libkern/src/version.rs": "4519bafec3c1b3f1bf76b6788e11add8296b479b3ae4dfcb5c67468b0a00b146",
+    "rust-xnu/crates/xnu-logmem/src/lib.rs": "16f16ce0050dddcdd1f5186c5b58b62bccd25133a041c2ccca8185cd5ef48d8e",
+    "rust-xnu/crates/xnu-logmem/src/tree.rs": "84c6b1fc8e5dbcc7c2a71c9426c816a321b6e4754a11614e15a2b214388bc65b",
+    "rust-xnu/crates/xnu-logmem-abi/src/lib.rs": "8e84df17d22d2643e531e7c166774d1abb1a8bccd9b15c02260327d941768699",
+    "rust-xnu/crates/xnu-lz4/src/decode.rs": "4a77a81aff2e772e00721182684b71d4549f7efe83ed9fe84288ab2c4398e241",
+    "rust-xnu/crates/xnu-lz4/src/encode.rs": "fa9b41bd1b75b5c3b315b4cfc163328b1e4bbbecfc22a33963a43d83dcd13340",
+    "rust-xnu/crates/xnu-lz4/src/ffi.rs": "ce3ccf97f9d401b07e974deb406eca96eb94474b19a92f64455eae4ee517f2e6",
+    "rust-xnu/crates/xnu-lz4/src/lib.rs": "7c876ae06429332c4da15b20e3af9c70daf27679c057f16ca491fbbc53b6aefd",
+    "rust-xnu/crates/xnu-mpsc/src/daemon.rs": "4072645a49e6e45fb2c0a3bae583580148f5db708992072793c9102a3e610967",
+    "rust-xnu/crates/xnu-mpsc/src/ffi.rs": "a83f02d89c35aea1e19bab45ee0101df44082753abfa9625df55cafd72ead57e",
+    "rust-xnu/crates/xnu-mpsc/src/lib.rs": "6050db17685f3399ea9b324a84ee64a9ee685e87730a0819b359c2d71673d76f",
+    "rust-xnu/crates/xnu-mpsc-ring/src/lib.rs": "7ca49cd22a4731ff104e456ab94fc2b1a62971072529ac70843d93b4aac7646b",
+    "rust-xnu/crates/xnu-mpsc-ring/src/owned.rs": "cbaaaea9b31c182a4227507435bd4f57183e6da85fb11dd58f3f41d47e415dca",
+    "rust-xnu/crates/xnu-mpsc-ring/src/tests.rs": "182fb33c5a95e711d2d693903966e2e5f4a0a092db9107e91de9b26ae125fd6d",
+    "rust-xnu/crates/xnu-net-buffer/src/lib.rs": "d8491583d459381c101bc97a99268add6bbdf87bf064db1dd3f8befd5ad68ec7",
+    "rust-xnu/crates/xnu-net-buffer/src/mbuf.rs": "b676d59a3ed5a2bed061b36fd174fe59881a87b30ace0d48d6db9c6c4090cf65",
+    "rust-xnu/crates/xnu-net-buffer/src/sockbuf.rs": "5d9dbfcdbb329091d319c1c10c81344f93152e39f6fe517673e5eb7a47dfa834",
+    "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs": "1717ebd71af9bea890d43e74157d3ca9533ae3c0aff401ab0f7050da5d7a619f",
+    "rust-xnu/crates/xnu-priority-queue/src/lib.rs": "ada563080e24b9c7521f26fbc644f23afe3a1e1f7a1520e4c55dadac45b75425",
+    "rust-xnu/crates/xnu-refcnt/src/group.rs": "039e4ca9f07ee0c1a74cc17270f48045017851caee61cb0ebef7a362b377bf6c",
+    "rust-xnu/crates/xnu-refcnt/src/lib.rs": "36b8ec3338957ad973d933b5d7eac8a3e00c506de4f73e566fcf09666f664bba",
+    "rust-xnu/crates/xnu-refcnt/src/percpu.rs": "e65492bdb8daa0f25f9f149dbc5dbcb0f03f2ee61b7560623660ebd65311ea47",
+    "rust-xnu/crates/xnu-scheduler/src/abi.rs": "6f8215dcb4480b7c194c035725109621cd39dff7415770a073b4ffd97f33d928",
+    "rust-xnu/crates/xnu-scheduler/src/accounting.rs": "cc251e823db088c69f1373185e3558cc869e972e28e9070ad9c982738bf37dd7",
+    "rust-xnu/crates/xnu-scheduler/src/clutch.rs": "a115563312a17a0b1ef16e81d6c9697763ebbfe38760b4e4c6b1d5f3bf0aafb2",
+    "rust-xnu/crates/xnu-scheduler/src/lib.rs": "043f8bdab09875eb7a97820409b77e1548beb0fea059b6a5ed52122c8535cf54",
+    "rust-xnu/crates/xnu-scheduler/src/run_queue.rs": "4d5d3daa3860fb7032f2ff96c49c370eba4c12d848165cfaf0a06fa1aeed6ebd",
+    "rust-xnu/crates/xnu-scheduler/src/wait.rs": "19f6e643ca81514a417e24830412772d0937009b950621f3b3f3d3ccd707c2ec",
+    "rust-xnu/crates/xnu-scheduler/src/wait_constants.rs": "4ac275045d3350d1bfae5a46a756dc799422070f8be12e3694747fad3f7ec51f",
+    "rust-xnu/crates/xnu-sort/src/ffi.rs": "3100ffd1b8fb971d89aa49de042111b50b9fcce4a7bf8eab6e4227fa6fd83fb9",
+    "rust-xnu/crates/xnu-sort/src/lib.rs": "c3a52e2278c6c8623b09ec2f5bbfc87d13bbe17e52cb93d7069bcadb308489ac",
+    "rust-xnu/crates/xnu-tree/src/lib.rs": "4e76100f52ffc23b77f813cb5b8cbc0d8f2c11152ce4fc71438215c5fe3f3dd6",
+    "rust-xnu/crates/xnu-tree/src/rb.rs": "315f30391d0990ce5761da6b7c1f17f9d6dd81fa7776cde37a518cd7dd7d3e8f",
+    "rust-xnu/crates/xnu-tree/src/splay.rs": "e4c016843f02bdf9f7f6d9eadaa6d85b05f6fc3268946fc9722228342b23306d",
+    "rust-xnu/crates/xnu-utfconv/src/lib.rs": "1a8148802385df221eb071f4a504a779527305da159e1abdf3605c1289e26561",
+    "rust-xnu/crates/xnu-utfconv/src/tables.rs": "9eac30bad38d157ae1d93b444d33afbca4f3e42752c19d1b2845752e3783251e",
+    "rust-xnu/crates/xnu-utfconv/src/tests.rs": "a09363e1f2c336f8ab1e3fe48182e80a3f01b1d2d91b5b76460cb8dd5f6fed74",
+    "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs": "52de6178b773b4266ef9ac54dff1a444147d987cd8cac6ce70ba50aea88aea12",
+    "rust-xnu/crates/xnu-vfs-vnode/src/lib.rs": "29caffaa9df652c4bea16544a01e9136440638528af9fc7b697e8ae58e515b57",
+    "rust-xnu/crates/xnu-vm-compressor/src/dispatch.rs": "ee9f60c4625bb4d8ee9d89e7663be8c1b8a56356ee4633c4a75b87a5ca302be5",
+    "rust-xnu/crates/xnu-vm-compressor/src/lib.rs": "f74f27df7083bacc1a1618944d66fa53eaf9bc422c68e5c1f2ad688373c37b3e",
+    "rust-xnu/crates/xnu-vm-compressor/src/policy.rs": "9f65a6124e9691a220aa8bd6f6eefa2baecd213ba475e921fba32257f8f59c77",
+    "rust-xnu/crates/xnu-vm-compressor/src/stats.rs": "a8ff2c3cf8330787686c5198777786124e67f25ffb4f7c4112d697601a0fba26",
+    "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs": "ed389acd3deae4a6fc3a8aebb9e86384a1c615a30aff2109613fed12916aef09",
+    "rust-xnu/crates/xnu-vm-map-store/src/lib.rs": "96369882f3070008c961facea560a2d1b4f8af42af15a7f89d07425418718606",
+    "rust-xnu/crates/xnu-vm-pager/src/ffi.rs": "a349cc9906ffaa2151e5e27fbdaf9de05484c465909fe9db263858b890f24526",
+    "rust-xnu/crates/xnu-vm-pager/src/lib.rs": "9bf734ed04daa144c895f1bd8c4a43ba76fce81c9c221ab28e7cfa60caa74f37",
+    "rust-xnu/crates/xnu-wkdm/src/ffi.rs": "75a879060741a852df7241fa649a8679a6b6b8763f22e0d04dfe7c6eb9221fa1",
+    "rust-xnu/crates/xnu-wkdm/src/hash.rs": "42301914e88c72ac56cc98b0c574ca10c14f4131950c42af5d694d706db66fa0",
+    "rust-xnu/crates/xnu-wkdm/src/lib.rs": "60e5eab8ba4e42d68d59d1484487126b7064daad668f05251dd889ddc019247e"
+  },
+  "limitations": [
+    "No generated/preprocessed C/C++ AST or transitive call-graph proof",
+    "Text tripwire does not resolve aliases, casts, macros or byte offsets",
+    "Apple AArch64 compile-time rejection is the fail-closed enforcement, not this scanner"
+  ]
+}

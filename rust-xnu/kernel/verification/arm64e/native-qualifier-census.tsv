@@ -1,0 +1,226 @@
+path	line	declaration
+osfmk/arm/cpu_data_internal.h	143	void *                          XNU_PTRAUTH_SIGNED_PTR("cpu_data.istackptr") istackptr;
+osfmk/arm/cpu_data_internal.h	146	void *                          XNU_PTRAUTH_SIGNED_PTR("cpu_data.excepstackptr") excepstackptr;
+osfmk/arm/pmap/pmap.c	1365	#define __ptrauth_ppl_handler __ptrauth(ptrauth_key_function_pointer, true, 0)
+osfmk/arm/pmap/pmap.c	1367	#define __ptrauth_ppl_handler
+osfmk/arm/pmap/pmap.c	1373	const void * __ptrauth_ppl_handler const ppl_handler_table[PMAP_COUNT] = {
+osfmk/arm/task.h	93	void * XNU_PTRAUTH_SIGNED_PTR("task.task_debug") task_debug; \
+osfmk/arm/thread.h	99	#define UMATRIX_PTRAUTH XNU_PTRAUTH_SIGNED_PTR("machine_thread.umatrix_hdr")
+osfmk/arm/thread.h	118	arm_saved_state_t *       XNU_PTRAUTH_SIGNED_PTR("machine_thread.upcb") upcb;
+osfmk/arm/thread.h	119	arm_neon_saved_state_t *  XNU_PTRAUTH_SIGNED_PTR("machine_thread.uNeon") uNeon;
+osfmk/arm/thread.h	139	void *                    XNU_PTRAUTH_SIGNED_PTR("machine_thread.kstackptr") kstackptr;
+osfmk/ipc/ipc_entry.h	111	struct ipc_object *XNU_PTRAUTH_SIGNED_PTR("ipc_entry.ie_object") ie_object;
+osfmk/ipc/ipc_entry.h	112	struct ipc_port   *XNU_PTRAUTH_SIGNED_PTR("ipc_entry.ie_object") ie_port;
+osfmk/ipc/ipc_entry.h	113	struct ipc_pset   *XNU_PTRAUTH_SIGNED_PTR("ipc_entry.ie_object") ie_pset;
+osfmk/ipc/ipc_entry.h	114	struct ipc_object *XNU_PTRAUTH_SIGNED_PTR("ipc_entry.ie_object") volatile ie_volatile_object;
+osfmk/ipc/ipc_entry.h	115	struct ipc_entry_table *XNU_PTRAUTH_SIGNED_PTR("ipc_entry.ie_self") ie_self;
+osfmk/ipc/ipc_kmsg.h	147	ipc_port_t                 XNU_PTRAUTH_SIGNED_PTR("kmsg.ikm_voucher_port") ikm_voucher_port;
+osfmk/ipc/ipc_kmsg.h	184	void *XNU_PTRAUTH_SIGNED_PTR("kmsg.ikm_kdata") ikm_kdata;
+osfmk/ipc/ipc_kmsg.h	185	void *XNU_PTRAUTH_SIGNED_PTR("kmsg.ikm_udata") ikm_udata;
+osfmk/ipc/ipc_mqueue.h	107	struct knote            *XNU_PTRAUTH_SIGNED_PTR("ipc_mqueue.knote") imq_inheritor_knote;
+osfmk/ipc/ipc_mqueue.h	108	struct turnstile        *XNU_PTRAUTH_SIGNED_PTR("ipc_mqueue.turnstile") imq_inheritor_turnstile;
+osfmk/ipc/ipc_mqueue.h	109	thread_t                XNU_PTRAUTH_SIGNED_PTR("ipc_mqueue.thread_ref") imq_inheritor_thread_ref;
+osfmk/ipc/ipc_mqueue.h	110	thread_t                XNU_PTRAUTH_SIGNED_PTR("ipc_mqueue.srp_owner_thread") imq_srp_owner_thread;
+osfmk/ipc/ipc_port.h	105	struct host_notify_entry *XNU_PTRAUTH_SIGNED_PTR("ipc_port_request.ipr_hnotify") ipr_hnotify;
+osfmk/ipc/ipc_port.h	106	struct ipc_port_request *XNU_PTRAUTH_SIGNED_PTR("ipc_port_request.ipr_hn_slot") ipr_hn_slot;
+osfmk/ipc/ipc_port.h	158	struct ipc_space       *XNU_PTRAUTH_SIGNED_PTR("ipc_port.ip_receiver") ip_receiver;
+osfmk/ipc/ipc_port.h	159	struct ipc_port        *XNU_PTRAUTH_SIGNED_PTR("ipc_port.ip_destination") ip_destination;
+osfmk/ipc/ipc_port.h	165	struct ipc_port        *XNU_PTRAUTH_SIGNED_PTR("ipc_port.ip_nsrequest") ip_nsrequest;
+osfmk/ipc/ipc_port.h	182	struct task_watchport_elem *XNU_PTRAUTH_SIGNED_PTR("ipc_port.ip_twe") ip_twe;
+osfmk/ipc/ipc_port.h	183	struct ipc_port *XNU_PTRAUTH_SIGNED_PTR("ipc_port.ip_pdrequest") ip_pdrequest;
+osfmk/ipc/ipc_port.h	186	ipc_port_request_table_t XNU_PTRAUTH_SIGNED_PTR("ipc_port.ip_request") ip_requests;
+osfmk/ipc/ipc_service_port.h	39	struct ipc_conn_port_label *XNU_PTRAUTH_SIGNED_PTR_AUTH_NULL("ipc_service_port_label.ispl_sblabel") ispl_sblabel;
+osfmk/ipc/ipc_space.h	136	SMR_POINTER(ipc_entry_table_t XNU_PTRAUTH_SIGNED_PTR("ipc_space.is_table")) is_table;
+osfmk/ipc/ipc_space.h	137	task_t XNU_PTRAUTH_SIGNED_PTR("ipc_space.is_task") is_task;
+osfmk/kern/exception.h	46	struct ipc_port         * XNU_PTRAUTH_SIGNED_PTR("exception_action.port") port;
+osfmk/kern/exclaves_resource.h	126	task_t XNU_PTRAUTH_SIGNED_PTR("conclave.task") c_task;
+osfmk/kern/exclaves_resource.h	127	thread_t XNU_PTRAUTH_SIGNED_PTR("conclave.thread") c_downcall_thread;
+osfmk/kern/ext_paniclog.h	94	void * XNU_PTRAUTH_SIGNED_PTR("ext_paniclog_handle.buf_addr") buf_addr;
+osfmk/kern/host.h	81	ipc_port_t XNU_PTRAUTH_SIGNED_PTR("host.special") special[HOST_MAX_SPECIAL_PORT + 1];
+osfmk/kern/ipc_kobject.h	163	ipc_port_t XNU_PTRAUTH_SIGNED_PTR("ipc_kobject_label.ikol_alt_port") ikol_alt_port;
+osfmk/kern/mk_timer.c	56	ipc_port_t XNU_PTRAUTH_SIGNED_PTR("mk_timer.port") port;
+osfmk/kern/mk_timer.c	57	ipc_kmsg_t XNU_PTRAUTH_SIGNED_PTR("mk_timer.prealloc") prealloc;
+osfmk/kern/smr_types.h	75	smr_cb_t XNU_PTRAUTH_SIGNED_FUNCTION_PTR("ssmr_cb_t") smrn_cb;
+osfmk/kern/task.c	512	extern void * XNU_PTRAUTH_SIGNED_PTR("initproc") initproc;
+osfmk/kern/task.h	243	vm_map_t        XNU_PTRAUTH_SIGNED_PTR("task.map") map;
+osfmk/kern/task.h	286	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_task_ports") itk_task_ports[TASK_SELF_PORT_COUNT];
+osfmk/kern/task.h	288	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_settable_self") itk_settable_self;
+osfmk/kern/task.h	294	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_host") itk_host;
+osfmk/kern/task.h	295	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_bootstrap") itk_bootstrap;
+osfmk/kern/task.h	296	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_debug_control") itk_debug_control;
+osfmk/kern/task.h	297	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_task_access") itk_task_access;
+osfmk/kern/task.h	298	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_resume") itk_resume;
+osfmk/kern/task.h	299	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_registered") itk_registered[TASK_PORT_REGISTER_MAX];
+osfmk/kern/task.h	301	ipc_port_t * XNU_PTRAUTH_SIGNED_PTR("task.itk_dyld_notify") itk_dyld_notify;
+osfmk/kern/task.h	303	struct ipc_port * XNU_PTRAUTH_SIGNED_PTR("task.itk_resource_notify") itk_resource_notify;
+osfmk/kern/task.h	305	struct ipc_space * XNU_PTRAUTH_SIGNED_PTR("task.itk_space") itk_space;
+osfmk/kern/task.h	588	void * XNU_PTRAUTH_SIGNED_PTR("task.hv_task_target") hv_task_target;
+osfmk/kern/task.h	622	void * XNU_PTRAUTH_SIGNED_PTR("task.conclave") conclave;
+osfmk/kern/task.h	623	void * XNU_PTRAUTH_SIGNED_PTR("task.exclave_crash_info") exclave_crash_info;
+osfmk/kern/task.h	702	ipc_port_t XNU_PTRAUTH_SIGNED_PTR("twe_pdrequest") twe_pdrequest;
+osfmk/kern/thread.h	732	struct ipc_kmsg *XNU_PTRAUTH_SIGNED_PTR("thread.ith_kmsg") kmsg;
+osfmk/kern/zalloc.c	370	zone_smr_free_cb_t XNU_PTRAUTH_SIGNED_FUNCTION_PTR("zc_free") zc_free;
+osfmk/kern/zalloc_internal.h	320	struct zone_cache  *__zpercpu OS_PTRAUTH_SIGNED_PTR("zone.z_pcpu_cache") z_pcpu_cache;
+osfmk/mach/message.h	391	#define __ipc_desc_sign(d) \
+osfmk/mach/message.h	392	__ptrauth(ptrauth_key_process_independent_data, \
+osfmk/mach/message.h	395	#define __ipc_desc_sign(d)
+osfmk/mach/message.h	410	mach_port_t __ipc_desc_sign("port") name;
+osfmk/mach/message.h	457	void *__ipc_desc_sign("address") address;
+osfmk/mach/message.h	500	void *__ipc_desc_sign("port_array") address;
+osfmk/mach/message.h	541	mach_port_t __ipc_desc_sign("guarded_port") name;
+osfmk/mach/port.h	191	#define __mach_port_array_auth \
+osfmk/mach/port.h	192	__ptrauth(ptrauth_key_process_independent_data, 1, \
+osfmk/mach/port.h	195	#define __mach_port_array_auth
+osfmk/mach/port.h	198	mach_port_t __mach_port_array_auth port;
+osfmk/vm/vm_map_xnu.h	383	pmap_t                  XNU_PTRAUTH_SIGNED_PTR("_vm_map.pmap") pmap;
+osfmk/vm/vm_map_xnu.h	577	void *XNU_PTRAUTH_SIGNED_PTR("vm_map_copy.kdata") kdata;
+bsd/kern/bsd_init.c	226	proc_t XNU_PTRAUTH_SIGNED_PTR("initproc") initproc;
+bsd/net/nwk_wq.h	36	void(*XNU_PTRAUTH_SIGNED_FUNCTION_PTR("nkw_wq_entry.func") func)(struct nwk_wq_entry *);
+bsd/sys/event_private.h	456	struct fileproc    *XNU_PTRAUTH_SIGNED_PTR("knote.fp") kn_fp;
+bsd/sys/event_private.h	457	struct proc        *XNU_PTRAUTH_SIGNED_PTR("knote.proc") kn_proc;
+bsd/sys/event_private.h	458	struct ipc_port    *XNU_PTRAUTH_SIGNED_PTR("knote.ipc_port") kn_ipc_port;
+bsd/sys/event_private.h	459	struct ipc_pset    *XNU_PTRAUTH_SIGNED_PTR("knote.ipc_pset") kn_ipc_pset;
+bsd/sys/event_private.h	460	struct thread_call *XNU_PTRAUTH_SIGNED_PTR("knote.thcall") kn_thcall;
+bsd/sys/event_private.h	461	struct thread      *XNU_PTRAUTH_SIGNED_PTR("knote.thread") kn_thread;
+bsd/sys/event_private.h	463	struct exclaves_resource *XNU_PTRAUTH_SIGNED_PTR("knote.exclaves_resource") kn_exclaves_resource;
+bsd/sys/file_internal.h	125	struct fileglob *XNU_PTRAUTH_SIGNED_PTR("fileproc.fp_glob") fp_glob;
+bsd/sys/file_internal.h	128	struct fileproc_guard *XNU_PTRAUTH_SIGNED_PTR("fileproc.fp_guard") fp_guard;
+bsd/sys/file_internal.h	184	kauth_cred_t         XNU_PTRAUTH_SIGNED_PTR("fileglob.fg_cred") fg_cred;
+bsd/sys/file_internal.h	185	const struct fileops *XNU_PTRAUTH_SIGNED_PTR("fileglob.fg_ops") fg_ops;
+bsd/sys/file_internal.h	188	struct fd_vn_data   *XNU_PTRAUTH_SIGNED_PTR("fileglob.fg_vn_data") fg_vn_data;
+bsd/sys/filedesc.h	143	struct fileproc   **XNU_PTRAUTH_SIGNED_PTR("filedesc.fd_ofiles") fd_ofiles;
+bsd/sys/mount_internal.h	112	const struct vfsops     * XNU_PTRAUTH_SIGNED_PTR("mount.vfsops") mnt_op;
+bsd/sys/mount_internal.h	113	struct vfstable         * XNU_PTRAUTH_SIGNED_PTR("mount.mnt_vtable") mnt_vtable;
+bsd/sys/mount_internal.h	114	struct vnode            * XNU_PTRAUTH_SIGNED_PTR("mount.mnt_vnodecovered") mnt_vnodecovered;
+bsd/sys/pipe.h	108	caddr_t OS_PTRAUTH_SIGNED_PTR("pipe.buffer") buffer;
+bsd/sys/proc_internal.h	276	struct  proc *  XNU_PTRAUTH_SIGNED_PTR("proc.p_pptr") p_pptr;
+bsd/sys/proc_internal.h	317	SMR_POINTER(struct pgrp *XNU_PTRAUTH_SIGNED_PTR("proc.p_pgrp")) p_pgrp;
+bsd/sys/proc_internal.h	380	struct  vnode * XNU_PTRAUTH_SIGNED_PTR("proc.p_textvp") p_textvp;
+bsd/sys/proc_internal.h	823	extern struct proc * XNU_PTRAUTH_SIGNED_PTR("initproc") initproc;
+bsd/sys/sysctl.h	266	struct sysctl_oid_list * OS_PTRAUTH_SIGNED_PTR("sysctl_oid.oid_parent") oid_parent;
+bsd/sys/ubc_internal.h	145	void *XNU_PTRAUTH_SIGNED_PTR("cs_blob.csb_entitlements") csb_entitlements;
+bsd/sys/ubc_internal.h	161	void *XNU_PTRAUTH_SIGNED_PTR("cs_blob.csb_csm_obj") csb_csm_obj;
+bsd/sys/ubc_internal.h	174	vnode_t                 XNU_PTRAUTH_SIGNED_PTR("ubc_info.ui_vnode") ui_vnode;
+bsd/sys/ubc_internal.h	185	struct  cs_blob         * XNU_PTRAUTH_SIGNED_PTR("ubc_info.cs_blob") cs_blobs;
+bsd/sys/ubc_internal.h	190	void                    * XNU_PTRAUTH_SIGNED_PTR("ubc_info.cs_valid_bitmap") cs_valid_bitmap;
+bsd/sys/ucred.h	173	struct label    * OS_PTRAUTH_SIGNED_PTR_AUTH_NULL("ucred.cr_label") cr_label;
+bsd/sys/uio_internal.h	170	void * XNU_PTRAUTH_SIGNED_PTR("uio.uio_iovs") uio_iovs;
+bsd/sys/uio_internal.h	171	void * XNU_PTRAUTH_SIGNED_PTR("uio.uio_iovbase") uio_iovbase;
+bsd/sys/user.h	207	u_int32_t * XNU_PTRAUTH_SIGNED_PTR("uthread.uu_select.ibits") ibits;
+bsd/sys/user.h	208	u_int32_t * XNU_PTRAUTH_SIGNED_PTR("uthread.uu_select.obits") obits;
+bsd/sys/vnode_internal.h	174	void *   XNU_PTRAUTH_SIGNED_PTR("vnode.v_owner") v_owner;
+bsd/sys/vnode_internal.h	180	struct mount    * XNU_PTRAUTH_SIGNED_PTR("vnode.v_data") vu_mountedhere;
+bsd/sys/vnode_internal.h	181	struct socket   * XNU_PTRAUTH_SIGNED_PTR("vnode.vu_socket") vu_socket;
+bsd/sys/vnode_internal.h	182	struct specinfo * XNU_PTRAUTH_SIGNED_PTR("vnode.vu_specinfo") vu_specinfo;
+bsd/sys/vnode_internal.h	183	struct fifoinfo * XNU_PTRAUTH_SIGNED_PTR("vnode.vu_fifoinfo") vu_fifoinfo;
+bsd/sys/vnode_internal.h	184	struct ubc_info * XNU_PTRAUTH_SIGNED_PTR("vnode.vu_ubcinfo") vu_ubcinfo;
+bsd/sys/vnode_internal.h	194	kauth_cred_t    XNU_PTRAUTH_SIGNED_PTR("vnode.v_cred") v_cred;
+bsd/sys/vnode_internal.h	205	vnode_t XNU_PTRAUTH_SIGNED_PTR("vnode.v_parent") v_parent;
+bsd/sys/vnode_internal.h	208	mount_t XNU_PTRAUTH_SIGNED_PTR("vnode.v_mount") v_mount;
+libkern/libkern/Block_private.h	81	class StorageSignedFunctionPointer {
+libkern/libkern/Block_private.h	105	prepareWrite(const StorageSignedFunctionPointer& other) const
+libkern/libkern/Block_private.h	142	StorageSignedFunctionPointer()
+libkern/libkern/Block_private.h	146	StorageSignedFunctionPointer(Fn value)
+libkern/libkern/Block_private.h	151	StorageSignedFunctionPointer(const StorageSignedFunctionPointer& value)
+libkern/libkern/Block_private.h	156	StorageSignedFunctionPointer&
+libkern/libkern/Block_private.h	163	StorageSignedFunctionPointer&
+libkern/libkern/Block_private.h	164	operator =(const StorageSignedFunctionPointer& rhs)
+libkern/libkern/Block_private.h	187	using BlockCopyFunction = StorageSignedFunctionPointer
+libkern/libkern/Block_private.h	191	using BlockDisposeFunction = StorageSignedFunctionPointer
+libkern/libkern/Block_private.h	195	using BlockInvokeFunction = StorageSignedFunctionPointer
+libkern/libkern/Block_private.h	199	using BlockByrefKeepFunction = StorageSignedFunctionPointer
+libkern/libkern/Block_private.h	203	using BlockByrefDestroyFunction = StorageSignedFunctionPointer
+libkern/libkern/Block_private.h	211	typedef void (*BlockCopyFunction)(void *, const void *);
+libkern/libkern/Block_private.h	212	typedef void (*BlockDisposeFunction)(const void *);
+libkern/libkern/Block_private.h	213	typedef void (*BlockInvokeFunction)(void *, ...);
+libkern/libkern/Block_private.h	214	typedef void (*BlockByrefKeepFunction)(struct Block_byref*, struct Block_byref*);
+libkern/libkern/Block_private.h	215	typedef void (*BlockByrefDestroyFunction)(struct Block_byref *);
+libkern/libkern/Block_private.h	220	typedef uintptr_t BlockCopyFunction;
+libkern/libkern/Block_private.h	221	typedef uintptr_t BlockDisposeFunction;
+libkern/libkern/Block_private.h	222	typedef uintptr_t BlockInvokeFunction;
+libkern/libkern/Block_private.h	223	typedef uintptr_t BlockByrefKeepFunction;
+libkern/libkern/Block_private.h	224	typedef uintptr_t BlockByrefDestroyFunction;
+libkern/libkern/Block_private.h	297	BlockCopyFunction copy;
+libkern/libkern/Block_private.h	298	BlockDisposeFunction dispose;
+libkern/libkern/Block_private.h	325	BlockInvokeFunction invoke;
+libkern/libkern/Block_private.h	359	BlockByrefKeepFunction byref_keep;
+libkern/libkern/Block_private.h	360	BlockByrefDestroyFunction byref_destroy;
+libkern/libkern/c++/OSArray.h	109	ArrayPtrType           * OS_PTRAUTH_SIGNED_PTR("OSArray.array") array;
+libkern/libkern/c++/OSArray.h	114	ArrayPtrType           * OS_PTRAUTH_SIGNED_PTR("OSArray.array") array;
+libkern/libkern/c++/OSData.h	96	void         * OS_PTRAUTH_SIGNED_PTR("OSData.data") data;
+libkern/libkern/c++/OSData.h	101	void         * OS_PTRAUTH_SIGNED_PTR("OSData.data") data;
+libkern/libkern/c++/OSDictionary.h	138	dictEntry    * OS_PTRAUTH_SIGNED_PTR("OSDictionary.dictionary") dictionary;
+libkern/libkern/c++/OSDictionary.h	150	dictEntry    * OS_PTRAUTH_SIGNED_PTR("OSDictionary.dictionary") dictionary;
+libkern/libkern/c++/OSString.h	126	char         * OS_PTRAUTH_SIGNED_PTR("OSString.string") string;
+libkern/libkern/c++/OSString.h	131	char         * OS_PTRAUTH_SIGNED_PTR("OSString.string") string;
+libkern/libkern/c++/OSValueObject.h	323	T * OS_PTRAUTH_SIGNED_PTR("OSValueObject.data") data = nullptr;
+libkern/os/base.h	357	#define OS_PTRAUTH_SIGNED_PTR(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type))
+libkern/os/base.h	358	#define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type), "authenticates-null-values")
+libkern/os/base.h	360	#define __ptrauth_only
+libkern/os/base.h	362	#define OS_PTRAUTH_SIGNED_PTR(type)
+libkern/os/base.h	363	#define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type)
+libkern/os/base.h	365	#define __ptrauth_only __unused
+libkern/os/base.h	371	#define XNU_PTRAUTH_SIGNED_FUNCTION_PTR(type) \
+libkern/os/base.h	372	__ptrauth(ptrauth_key_function_pointer, 1, ptrauth_string_discriminator(type))
+libkern/os/base.h	374	#define XNU_PTRAUTH_SIGNED_FUNCTION_PTR(type)
+libkern/os/base.h	376	#define XNU_PTRAUTH_SIGNED_PTR OS_PTRAUTH_SIGNED_PTR
+libkern/os/base.h	377	#define XNU_PTRAUTH_SIGNED_PTR_AUTH_NULL OS_PTRAUTH_SIGNED_PTR_AUTH_NULL
+libsyscall/wrappers/_libkernel_init.h	54	__ptrauth(ptrauth_key_function_pointer,1, \
+iokit/IOKit/IOCircularDataQueueImplementation.h	308	#define OS_PTRAUTH_SIGNED_PTR(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type))
+iokit/IOKit/IOCircularDataQueueImplementation.h	309	#define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type) __ptrauth(ptrauth_key_process_independent_data, 1, ptrauth_string_discriminator(type), "authenticates-null-values")
+iokit/IOKit/IOCircularDataQueueImplementation.h	311	#define __ptrauth_only
+iokit/IOKit/IOCircularDataQueueImplementation.h	313	#define OS_PTRAUTH_SIGNED_PTR(type)
+iokit/IOKit/IOCircularDataQueueImplementation.h	314	#define OS_PTRAUTH_SIGNED_PTR_AUTH_NULL(type)
+iokit/IOKit/IOCircularDataQueueImplementation.h	316	#define __ptrauth_only __unused
+iokit/IOKit/IOCircularDataQueueImplementation.h	387	IOCircularDataQueueMemory * OS_PTRAUTH_SIGNED_PTR("IOCircularDataQueue.queueMemory") queueMemory;
+iokit/IOKit/IOCircularDataQueueImplementation.h	390	IOBufferMemoryDescriptor * OS_PTRAUTH_SIGNED_PTR("IOCircularDataQueue.iomd") iomd;
+iokit/Kernel/IOUserClient.cpp	154	OSObject*   XNU_PTRAUTH_SIGNED_PTR("IOMachPort.object") object;
+EXTERNAL_HEADERS/corecrypto/cc.h	237	__ptrauth(ptrauth_key_process_independent_code, 1, ptrauth_string_discriminator("cc_" #_sn_ #_n_)) _n_
+EXTERNAL_HEADERS/ptrauth.h	309	#define __ptrauth_function_pointer            \
+EXTERNAL_HEADERS/ptrauth.h	310	__ptrauth(ptrauth_key_function_pointer,0,0)
+EXTERNAL_HEADERS/ptrauth.h	311	#define __ptrauth_return_address              \
+EXTERNAL_HEADERS/ptrauth.h	312	__ptrauth(ptrauth_key_return_address,1,0)
+EXTERNAL_HEADERS/ptrauth.h	313	#define __ptrauth_block_invocation_pointer    \
+EXTERNAL_HEADERS/ptrauth.h	314	__ptrauth(ptrauth_key_function_pointer,1,0)
+EXTERNAL_HEADERS/ptrauth.h	315	#define __ptrauth_block_copy_helper           \
+EXTERNAL_HEADERS/ptrauth.h	316	__ptrauth(ptrauth_key_function_pointer,1,0)
+EXTERNAL_HEADERS/ptrauth.h	317	#define __ptrauth_block_destroy_helper        \
+EXTERNAL_HEADERS/ptrauth.h	318	__ptrauth(ptrauth_key_function_pointer,1,0)
+EXTERNAL_HEADERS/ptrauth.h	319	#define __ptrauth_block_byref_copy_helper     \
+EXTERNAL_HEADERS/ptrauth.h	320	__ptrauth(ptrauth_key_function_pointer,1,0)
+EXTERNAL_HEADERS/ptrauth.h	321	#define __ptrauth_block_byref_destroy_helper  \
+EXTERNAL_HEADERS/ptrauth.h	322	__ptrauth(ptrauth_key_function_pointer,1,0)
+EXTERNAL_HEADERS/ptrauth.h	323	#define __ptrauth_objc_method_list_imp        \
+EXTERNAL_HEADERS/ptrauth.h	324	__ptrauth(ptrauth_key_function_pointer,1,0)
+EXTERNAL_HEADERS/ptrauth.h	325	#define __ptrauth_cxx_vtable_pointer          \
+EXTERNAL_HEADERS/ptrauth.h	326	__ptrauth(ptrauth_key_cxx_vtable_pointer,0,0)
+EXTERNAL_HEADERS/ptrauth.h	327	#define __ptrauth_cxx_vtt_vtable_pointer      \
+EXTERNAL_HEADERS/ptrauth.h	328	__ptrauth(ptrauth_key_cxx_vtable_pointer,0,0)
+EXTERNAL_HEADERS/ptrauth.h	329	#define __ptrauth_swift_heap_object_destructor \
+EXTERNAL_HEADERS/ptrauth.h	330	__ptrauth(ptrauth_key_function_pointer,1,0xbbbf)
+EXTERNAL_HEADERS/ptrauth.h	334	#define __ptrauth_cxx_virtual_function_pointer(__declkey) \
+EXTERNAL_HEADERS/ptrauth.h	335	__ptrauth(ptrauth_key_function_pointer,1,__declkey)
+EXTERNAL_HEADERS/ptrauth.h	336	#define __ptrauth_swift_function_pointer(__typekey) \
+EXTERNAL_HEADERS/ptrauth.h	337	__ptrauth(ptrauth_key_function_pointer,0,__typekey)
+EXTERNAL_HEADERS/ptrauth.h	338	#define __ptrauth_swift_class_method_pointer(__declkey) \
+EXTERNAL_HEADERS/ptrauth.h	339	__ptrauth(ptrauth_key_function_pointer,1,__declkey)
+EXTERNAL_HEADERS/ptrauth.h	340	#define __ptrauth_swift_protocol_witness_function_pointer(__declkey) \
+EXTERNAL_HEADERS/ptrauth.h	341	__ptrauth(ptrauth_key_function_pointer,1,__declkey)
+EXTERNAL_HEADERS/ptrauth.h	342	#define __ptrauth_swift_value_witness_function_pointer(__key) \
+EXTERNAL_HEADERS/ptrauth.h	343	__ptrauth(ptrauth_key_function_pointer,1,__key)
+EXTERNAL_HEADERS/ptrauth.h	365	#define __ptrauth_function_pointer
+EXTERNAL_HEADERS/ptrauth.h	366	#define __ptrauth_return_address
+EXTERNAL_HEADERS/ptrauth.h	367	#define __ptrauth_block_invocation_pointer
+EXTERNAL_HEADERS/ptrauth.h	368	#define __ptrauth_block_copy_helper
+EXTERNAL_HEADERS/ptrauth.h	369	#define __ptrauth_block_destroy_helper
+EXTERNAL_HEADERS/ptrauth.h	370	#define __ptrauth_block_byref_copy_helper
+EXTERNAL_HEADERS/ptrauth.h	371	#define __ptrauth_block_byref_destroy_helper
+EXTERNAL_HEADERS/ptrauth.h	372	#define __ptrauth_objc_method_list_imp
+EXTERNAL_HEADERS/ptrauth.h	373	#define __ptrauth_cxx_vtable_pointer
+EXTERNAL_HEADERS/ptrauth.h	374	#define __ptrauth_cxx_vtt_vtable_pointer
+EXTERNAL_HEADERS/ptrauth.h	375	#define __ptrauth_swift_heap_object_destructor
+EXTERNAL_HEADERS/ptrauth.h	376	#define __ptrauth_cxx_virtual_function_pointer(__declkey)
+EXTERNAL_HEADERS/ptrauth.h	377	#define __ptrauth_swift_function_pointer(__typekey)
+EXTERNAL_HEADERS/ptrauth.h	378	#define __ptrauth_swift_class_method_pointer(__declkey)
+EXTERNAL_HEADERS/ptrauth.h	379	#define __ptrauth_swift_protocol_witness_function_pointer(__declkey)
+EXTERNAL_HEADERS/ptrauth.h	380	#define __ptrauth_swift_value_witness_function_pointer(__key)

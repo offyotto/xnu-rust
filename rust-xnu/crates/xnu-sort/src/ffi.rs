@@ -173,3 +173,6 @@ pub unsafe extern "C" fn bsearch(
     // SAFETY: This ABI wrapper passes through the caller's documented contract.
     unsafe { bsearch_raw(key, array, num_elements, element_size, compare) }.unwrap_or(ptr::null())
 }
+
+#[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");

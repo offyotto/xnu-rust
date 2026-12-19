@@ -178,3 +178,6 @@ pub unsafe extern "C" fn xnu_rust_vnode_put_locked(
         from_pager != 0,
     )
 }
+
+#[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");

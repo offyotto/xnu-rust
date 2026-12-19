@@ -38,7 +38,7 @@ export PATCH_GLOB ?= $(PATCH_PREFIX)*.diff
 
 
 # Rust aggregate checks are explicit and isolated from the Apple build bootstrap.
-RUST_CANDIDATE_GOALS := rust-inventory rust-candidate rust-candidate-test rust-kernel
+RUST_CANDIDATE_GOALS := rust-inventory rust-candidate rust-candidate-test rust-kernel rust-ptrauth-check rust-arm64e-check
 ifneq ($(filter $(RUST_CANDIDATE_GOALS),$(MAKECMDGOALS)),)
 ifneq ($(filter-out $(RUST_CANDIDATE_GOALS),$(MAKECMDGOALS)),)
 $(error Do not mix candidate Rust checks and native XNU build goals)

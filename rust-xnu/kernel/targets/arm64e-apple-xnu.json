@@ -1,0 +1,42 @@
+{
+  "abi-return-struct-as-int": true,
+  "arch": "aarch64",
+  "archive-format": "darwin",
+  "binary-format": "mach-o",
+  "cpu": "apple-m1",
+  "crt-objects-fallback": "false",
+  "data-layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+  "debuginfo-kind": "dwarf-dsym",
+  "dynamic-linking": false,
+  "eh-frame-header": false,
+  "emit-debug-gdb-scripts": false,
+  "frame-pointer": "always",
+  "function-sections": false,
+  "has-thread-local": false,
+  "is-like-darwin": true,
+  "link-env": [
+    "ZERO_AR_DATE=1"
+  ],
+  "linker-flavor": "darwin-cc",
+  "linker-is-gnu": false,
+  "lld-flavor": "darwin",
+  "llvm-target": "arm64e-apple-macosx",
+  "max-atomic-width": 128,
+  "metadata": {
+    "description": "Unverified arm64e XNU kernel target experiment; not approved for activation",
+    "host_tools": false,
+    "std": false,
+    "tier": 3
+  },
+  "os": "macos",
+  "target-pointer-width": 64,
+  "vendor": "apple",
+  "disable-redzone": true,
+  "features": "+v8.3a,+pauth,+strict-align,-neon,-fp-armv8",
+  "code-model": "kernel",
+  "panic-strategy": "abort",
+  "default-uwtable": false,
+  "requires-uwtable": false,
+  "executables": false,
+  "relocation-model": "static"
+}

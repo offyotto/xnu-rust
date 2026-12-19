@@ -138,3 +138,39 @@ and callback ABI on Apple, scheduler/interrupt/exception context, concurrency,
 performance, hardware memory ordering and boot/security regressions. Public
 upstream source remains the reference, and unavailable proprietary input is not
 replaced by a fabricated stub or declared complete.
+
+## arm64e kernel target attempt (blocked)
+
+`targets/arm64e-apple-xnu.json` requests Mach-O/Darwin arm64e, no red zone,
+no FP/NEON, the kernel code model, abort panic, no unwind tables, static
+relocation and no TLS. It is an **unaccepted target experiment**, not an
+approved build target. It deliberately keeps the Apple ABI rather than
+substituting the bare AArch64 softfloat ABI to get past a compiler error.
+
+```sh
+make rust-ptrauth-check   # expected failure: direct signed callback boundaries
+make rust-arm64e-check   # genuine aggregate staticlib attempt; expected failure
+```
+
+The supplied rustc 1.97 rejects the target before code generation with
+`target feature neon is required by the ABI but gets disabled in target spec`.
+The corrected Cargo invocation includes `-Zjson-target-spec`; Cargo exits 101
+and no staticlib is created. Kernel code-model support and generated no-FP,
+no-unwind, PAC/return, x18 and red-zone behavior are therefore **not verified**.
+The driver records the exact command, compiler version, target/log hashes and
+all selected components in `target/arm64e-probe/result.json`. It never creates
+an activation config, C shim stubs, kernel image or success waiver.
+
+[PTRAUTH.md](PTRAUTH.md) lists every identified Rust callback field/type and the
+inspected native signed-data C boundaries. There are 170 callback declarations
+or stored aliases in 12 source modules (166 in aggregate-relevant modules).
+The named C call-thunk migration and complete native signed-data AST/alias
+inventory remain open blockers. Both the aggregate and callback modules now
+reject Apple AArch64 at compile time. The broader cfg is intentional: arm64e
+does not have a distinct stable `target_arch`/`target_abi` value. The textual
+tripwire is not a proof that hidden pointer-offset accesses cannot exist.
+
+`make rust-candidate-test` includes real-compiler negative tests for the new
+guard and tests preventing the probe from silently relaxing ABI/protection
+requirements. Existing ELF checks remain isolated regressions, never substitutes
+for the blocked arm64e kernel build.
