@@ -27,6 +27,8 @@
  */
 
 #include <IOKit/IOSubMemoryDescriptor.h>
+#include "../../rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h"
+
 #include <IOKit/IOLib.h>
 
 #include "IOKitKernelInternal.h"
@@ -119,6 +121,14 @@ IOSubMemoryDescriptor::free( void )
 addr64_t
 IOSubMemoryDescriptor::getPhysicalSegment(IOByteCount offset, IOByteCount * length, IOOptionBits options)
 {
+#if XNU_RUST_IOKIT_MEMORY
+	assert(offset <= _length);
+	return xnu_iokit_sub_segment(_parent, _start, _length, offset, length,
+		options, [](void *parent, uint64_t pos, uint64_t *len, uint32_t opts) -> uint64_t {
+			return static_cast<IOMemoryDescriptor *>(parent)->getPhysicalSegment(pos, len, opts);
+		});
+#else
+
 	addr64_t    address;
 	IOByteCount actualLength;
 
@@ -139,6 +149,7 @@ IOSubMemoryDescriptor::getPhysicalSegment(IOByteCount offset, IOByteCount * leng
 	}
 
 	return address;
+#endif
 }
 
 IOReturn

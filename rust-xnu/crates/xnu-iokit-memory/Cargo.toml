@@ -1,0 +1,10 @@
+[package]
+name = "xnu-iokit-memory"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0"
+description = "Gated native IOKit memory descriptor and DMA lifecycle control"
+
+[features]
+default = []
+c-reference = []
