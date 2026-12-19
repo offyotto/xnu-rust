@@ -1,0 +1,5 @@
+upstream_path	rust_path	state	remaining
+libkern/os/log_mem.c	src/lib.rs;../xnu-logmem/src/tree.rs	alloc/free-default-off-production-candidate	Native descriptor initialization/scalars retained; real Apple ABI/lock/preemption/link/boot
+libkern/os/log_mem.h	../../../libkern/os/log_mem_rust.h	public-layout-unchanged-private-view	Apple SDK native descriptor and protected-platform verification
+libkern/os/log_queue.c	../../../libkern/os/log_mem.c	unchanged-caller-reaches-gated-original-entry	Queue lifecycle/context tests and Apple execution
+libkern/os/log.c	../../../libkern/os/log_mem.c	unchanged-caller-reaches-gated-original-entry	Logging lifecycle/context tests and Apple execution

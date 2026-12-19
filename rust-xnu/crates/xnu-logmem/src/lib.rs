@@ -32,7 +32,10 @@
 #![forbid(unsafe_code)]
 
 use core::marker::PhantomData;
-use xnu_bitmap::bitstring::{bitstr_clear, bitstr_set, bitstr_size, bitstr_test};
+use xnu_bitmap::bitstring::bitstr_size;
+
+mod tree;
+pub use tree::BuddyTree;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Error {
@@ -267,67 +270,6 @@ impl<'storage> LogMemory<'storage> {
         self.bitmap
     }
 
-    fn marked(&self, block: usize) -> bool {
-        // `^ 7` converts the upstream MSB-first position within each byte to the
-        // LSB-first bitstring API without changing the byte index.
-        bitstr_test(self.bitmap, block ^ 7).expect("validated buddy-tree node")
-    }
-
-    fn mark(&mut self, block: usize, allocated: bool) {
-        let result = if allocated {
-            bitstr_set(self.bitmap, block ^ 7)
-        } else {
-            bitstr_clear(self.bitmap, block ^ 7)
-        };
-        result.expect("validated buddy-tree node");
-    }
-
-    fn parent(block: usize) -> Option<usize> {
-        block.checked_sub(1).map(|n| n / 2)
-    }
-    fn level_base(level: u32) -> usize {
-        (1_usize << level) - 1
-    }
-
-    fn update_subtree(&mut self, level: u32, mut block: usize, allocated: bool, layout: Layout) {
-        let levels = layout.capacity_order - layout.minimum_order - level + 1;
-        let mut count = 1;
-        for depth in 0..levels {
-            for node in block..block + count {
-                self.mark(node, allocated);
-            }
-            if depth + 1 < levels {
-                block = block * 2 + 1;
-                count *= 2;
-            }
-        }
-    }
-
-    fn reserve_root(&mut self, block: usize, layout: Layout) {
-        let top = Self::level_base(layout.capacity_order - layout.maximum_order);
-        let mut next = Self::parent(block);
-        while let Some(node) = next.filter(|&node| node >= top) {
-            if self.marked(node) {
-                break;
-            }
-            self.mark(node, true);
-            next = Self::parent(node);
-        }
-    }
-
-    fn release_root(&mut self, mut block: usize, layout: Layout) {
-        let top = Self::level_base(layout.capacity_order - layout.maximum_order);
-        while block > top {
-            let buddy = if block & 1 == 1 { block + 1 } else { block - 1 };
-            let buddy_allocated = self.marked(buddy);
-            block = Self::parent(block).expect("nonroot buddy node");
-            if buddy_allocated {
-                break;
-            }
-            self.mark(block, false);
-        }
-    }
-
     /// Allocate at least `amount`, choosing the lowest free block at its level.
     /// Failures do not alter the tree. Attempt and failure counters wrap as u32.
     pub fn allocate(&mut self, amount: usize) -> Result<Allocation<'storage>> {
@@ -340,23 +282,18 @@ impl<'storage> LogMemory<'storage> {
             self.statistics.failed_size = self.statistics.failed_size.wrapping_add(1);
             return Err(Error::InvalidSize);
         }
-        let size_order = amount
-            .next_power_of_two()
-            .trailing_zeros()
-            .max(layout.minimum_order);
-        let size = 1_usize << size_order;
-        let level = layout.capacity_order - size_order;
-        let base = Self::level_base(level);
-        let end = base + (1_usize << level);
-        let Some(block) = (base..end).find(|&block| !self.marked(block)) else {
-            self.statistics.failed_full = self.statistics.failed_full.wrapping_add(1);
-            return Err(Error::Full);
+        let reservation = BuddyTree::new(self.bitmap, layout)?.reserve(amount);
+        let (offset, size) = match reservation {
+            Ok(reservation) => reservation,
+            Err(Error::Full) => {
+                self.statistics.failed_full = self.statistics.failed_full.wrapping_add(1);
+                return Err(Error::Full);
+            }
+            Err(error) => return Err(error),
         };
-        self.reserve_root(block, layout);
-        self.update_subtree(level, block, true, layout);
         self.statistics.free_bytes = self.statistics.free_bytes.wrapping_sub(size as u32);
         Ok(Allocation {
-            offset: (block - base) * size,
+            offset,
             size,
             owner: self.data.as_ptr() as usize,
             _storage: PhantomData,
@@ -394,10 +331,10 @@ impl<'storage> LogMemory<'storage> {
             return Err((error, allocation));
         }
         let layout = self.layout.expect("validated initialized arena");
-        let level = layout.capacity_order - allocation.size.trailing_zeros();
-        let block = Self::level_base(level) + allocation.offset / allocation.size;
-        self.release_root(block, layout);
-        self.update_subtree(level, block, false, layout);
+        BuddyTree::new(self.bitmap, layout)
+            .expect("validated buddy-tree storage")
+            .release(allocation.offset, allocation.size)
+            .expect("validated allocation handle");
         self.statistics.free_bytes = self
             .statistics
             .free_bytes
