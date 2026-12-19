@@ -1,0 +1,74 @@
+{
+  "integrated_input": "ff7e7f4ed178f8a764efa300376a02f476a8ad0b",
+  "status": "candidate_only",
+  "native_kernel_verified": false,
+  "registered_components": 21,
+  "gate_conditionals": 166,
+  "paths_with_conditions": 46,
+  "tracked_upstream_paths": 5698,
+  "native_verified_replacements": 0,
+  "contract_tests_passed": 12,
+  "libkern_host_tests_passed": 25,
+  "manifest_sha256": "7e595715947c5002828e933b224b844b8bf0e2bb931240cca4bc4309d8d196c4",
+  "targets": [
+    {
+      "target": "x86_64-unknown-none",
+      "exports_verified": 121,
+      "native_hooks_verified": 178,
+      "panic_handlers": 1,
+      "object_sha256": "20edc4b209eb2d297ace01b63145610a04d77fd40f2a886def5e23767c67ee2c",
+      "link_input_archive_sha256": "27a779171d90aa429f72b80355441902ba671573abb2f534e69224489648235d",
+      "disassembly_sha256": "20cc7118c3ca19d1bf4c593786dc8b7f28aa962409fb16c2f422d527f113e103",
+      "excluded_compiler_builtins_members": [
+        "compiler_builtins-5ed3e2d2095ec6ac.compiler_builtins.29872e6d14c8a30e-cgu.0.rcgu.o"
+      ],
+      "selected_components": 20,
+      "unresolved_common_services": [
+        "memcmp",
+        "memcpy",
+        "memmove",
+        "memset",
+        "panic",
+        "strlen"
+      ],
+      "actual_legacy_bsd_caller_roots": 12,
+      "kext_exports": [
+        "xnu_kext_format_version",
+        "xnu_kext_parse_version"
+      ],
+      "input_hashes_digest": "0a6a737e322c0afe5770511cbbbc7b27f89e1a712b11aafe6c7e6bfb8c99e13b"
+    },
+    {
+      "target": "aarch64-unknown-none-softfloat",
+      "exports_verified": 128,
+      "native_hooks_verified": 178,
+      "panic_handlers": 1,
+      "object_sha256": "6ce4e4414761f8fff1b59523932933d4eadfc783e12c91539399b10304f98279",
+      "link_input_archive_sha256": "22b05f081d176c0b34839d5c57d96ad09d8af7825005d709f4ce821cf59da29e",
+      "disassembly_sha256": "e6223151bc2294959d3fa00a91646adee56dbcd9e7e0a856daaa486b6c62938e",
+      "excluded_compiler_builtins_members": [
+        "compiler_builtins-f28051d7dcdc2eba.compiler_builtins.c6fbe21cede6a39d-cgu.0.rcgu.o"
+      ],
+      "selected_components": 21,
+      "unresolved_common_services": [
+        "memcmp",
+        "memcpy",
+        "memmove",
+        "memset",
+        "panic",
+        "strlen"
+      ],
+      "actual_legacy_bsd_caller_roots": 12,
+      "kext_exports": [
+        "xnu_kext_format_version",
+        "xnu_kext_parse_version"
+      ],
+      "input_hashes_digest": "a45be700a4832e7871b40e7bee73189cc2509fa1f2359443784773f6518299c9"
+    }
+  ],
+  "toolchain": {
+    "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+    "clang": "ClangBuiltLinux clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+    "linker": "ClangBuiltLinux LLD 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+  }
+}
