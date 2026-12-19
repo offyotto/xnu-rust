@@ -91,8 +91,7 @@ impl<'a> StrSep<'a> {
         let delimiter = &delimiters[..delim_end];
         let end = bytes
             .iter()
-            .position(|byte| *byte == 0 || delimiter.contains(byte))
-            .expect("StrSep retains the original NUL terminator");
+            .position(|byte| *byte == 0 || delimiter.contains(byte))?;
         let (token, rest) = bytes.split_at_mut(end);
         if rest[0] != 0 {
             rest[0] = 0;

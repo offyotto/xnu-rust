@@ -609,6 +609,10 @@
       "interfaces": [
         "osfmk/ipc/ipc_right_rust.h",
         "osfmk/ipc/ipc_right_rust.inc"
+      ],
+      "mach_assert_hooks": [
+        "xnu_ipc_right_port_valid",
+        "xnu_ipc_right_pset_active"
       ]
     },
     {

@@ -93,6 +93,10 @@ pub unsafe trait Adapter: Compare {
 /// # Safety
 /// The node's initialized entry is readable with no concurrent mutation.
 pub unsafe fn parent<A: Adapter>(node: *mut A::Node) -> *mut A::Node {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     unsafe {
         (*A::entry(node))
             .parent_color
@@ -105,6 +109,10 @@ pub unsafe fn parent<A: Adapter>(node: *mut A::Node) -> *mut A::Node {
 /// # Safety
 /// The non-null node's initialized entry is readable without concurrent writes.
 pub unsafe fn color<A: Adapter>(node: *mut A::Node) -> Color {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     if unsafe { (*A::entry(node)).parent_color.addr() } & 1 == 0 {
         Color::Black
     } else {
@@ -118,6 +126,10 @@ pub unsafe fn color<A: Adapter>(node: *mut A::Node) -> Color {
 /// `node`'s entry is live and exclusively writable; `new_parent` is null or an
 /// aligned live node. Caller restores/maintains all tree invariants afterward.
 pub unsafe fn set_parent<A: Adapter>(node: *mut A::Node, new_parent: *mut A::Node) -> *mut A::Node {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     unsafe {
         let entry = A::entry(node);
         let bit = (*entry).parent_color.addr() & 1;
@@ -132,6 +144,10 @@ pub unsafe fn set_parent<A: Adapter>(node: *mut A::Node, new_parent: *mut A::Nod
 /// The node entry is live and exclusively writable. Caller maintains/restores
 /// tree coloring invariants afterward.
 pub unsafe fn set_color<A: Adapter>(node: *mut A::Node, value: Color) {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     unsafe {
         let entry = A::entry(node);
         (*entry).parent_color = (*entry)
@@ -141,22 +157,42 @@ pub unsafe fn set_color<A: Adapter>(node: *mut A::Node, value: Color) {
 }
 
 unsafe fn left<A: Adapter>(node: *mut A::Node) -> *mut A::Node {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     unsafe { (*A::entry(node)).left }
 }
 unsafe fn right<A: Adapter>(node: *mut A::Node) -> *mut A::Node {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     unsafe { (*A::entry(node)).right }
 }
 unsafe fn put_left<A: Adapter>(node: *mut A::Node, child: *mut A::Node) {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     unsafe {
         (*A::entry(node)).left = child;
     }
 }
 unsafe fn put_right<A: Adapter>(node: *mut A::Node, child: *mut A::Node) {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     unsafe {
         (*A::entry(node)).right = child;
     }
 }
 unsafe fn black<A: Adapter>(node: *mut A::Node) -> bool {
+    // SAFETY: the caller supplies a live aligned initialized node with
+    // read/exclusive-write access as appropriate; the unsafe Adapter returns
+    // its actual entry. Parent pointers preserve provenance and are untagged
+    // before dereference; black short-circuits for a null node.
     node.is_null() || unsafe { color::<A>(node) } == Color::Black
 }
 
@@ -194,6 +230,11 @@ impl<A: Adapter> Tree<A> {
     /// Node entry is detached, live and exclusively writable. Parent is null or
     /// a live aligned node. Caller links it and restores balancing afterward.
     pub unsafe fn set(node: *mut A::Node, new_parent: *mut A::Node) {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             set_parent::<A>(node, new_parent);
             put_left::<A>(node, ptr::null_mut());
@@ -208,6 +249,11 @@ impl<A: Adapter> Tree<A> {
     /// Exclusive intrusive ownership of the complete tree; `node` is a member
     /// with a non-null right child. Caller is responsible for coloring.
     pub unsafe fn rotate_left(&mut self, node: *mut A::Node) {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             let new = right::<A>(node);
             put_right::<A>(node, left::<A>(new));
@@ -240,6 +286,11 @@ impl<A: Adapter> Tree<A> {
     /// # Safety
     /// As for `rotate_left`, with a non-null left child instead.
     pub unsafe fn rotate_right(&mut self, node: *mut A::Node) {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             let new = left::<A>(node);
             put_left::<A>(node, right::<A>(new));
@@ -273,6 +324,11 @@ impl<A: Adapter> Tree<A> {
     /// Exclusive intrusive ownership. Tree satisfied RB invariants before this
     /// live red leaf was inserted; all parent/child links are consistent.
     pub unsafe fn insert_color(&mut self, mut node: *mut A::Node) {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             loop {
                 let mut par = parent::<A>(node);
@@ -325,6 +381,11 @@ impl<A: Adapter> Tree<A> {
     /// the replacement child (possibly null), `par` its parent (possibly null
     /// only at root); structural parent/child links have already been repaired.
     pub unsafe fn remove_color(&mut self, mut par: *mut A::Node, mut node: *mut A::Node) {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             while black::<A>(node) && node != self.root {
                 if left::<A>(par) == node {
@@ -405,6 +466,11 @@ impl<A: Adapter> Tree<A> {
     /// `node` is live and writable; its entry is detached, or it is the actual
     /// already-linked matching node. Initialized entry storage is required.
     pub unsafe fn insert(&mut self, node: *mut A::Node) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             let mut current = self.root;
             let mut par = ptr::null_mut();
@@ -442,6 +508,11 @@ impl<A: Adapter> Tree<A> {
     /// `node` is the actual currently linked member, never an equal-key query or
     /// a detached node. Caller retains responsibility for freeing detached data.
     pub unsafe fn remove(&mut self, mut node: *mut A::Node) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             let old = node;
             let child;
@@ -529,6 +600,11 @@ impl<A: Adapter> Tree<A> {
     /// The ordered live tree and query key are readable without concurrent writes.
     pub unsafe fn find(&self, key: *const A::Node) -> *mut A::Node {
         let mut node = self.root;
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             while !node.is_null() {
                 node = match A::compare(key, node) {
@@ -548,6 +624,11 @@ impl<A: Adapter> Tree<A> {
     pub unsafe fn nfind(&self, key: *const A::Node) -> *mut A::Node {
         let mut node = self.root;
         let mut result = ptr::null_mut();
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             while !node.is_null() {
                 match A::compare(key, node) {
@@ -570,6 +651,11 @@ impl<A: Adapter> Tree<A> {
     pub unsafe fn minmax(&self, maximum: bool) -> *mut A::Node {
         let mut node = self.root;
         let mut last = ptr::null_mut();
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             while !node.is_null() {
                 last = node;
@@ -586,11 +672,21 @@ impl<A: Adapter> Tree<A> {
     /// # Safety
     /// The ordered live tree is readable without concurrent writes.
     pub unsafe fn minimum(&self) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe { self.minmax(false) }
     }
     /// # Safety
     /// The ordered live tree is readable without concurrent writes.
     pub unsafe fn maximum(&self) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe { self.minmax(true) }
     }
 
@@ -600,6 +696,11 @@ impl<A: Adapter> Tree<A> {
     /// `node` is a non-null live member of a structurally valid tree, whose
     /// links are readable without concurrent writes.
     pub unsafe fn next(node: *mut A::Node) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe { Self::neighbor(node, false) }
     }
 
@@ -608,10 +709,20 @@ impl<A: Adapter> Tree<A> {
     /// # Safety
     /// Same as `next`.
     pub unsafe fn prev(node: *mut A::Node) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe { Self::neighbor(node, true) }
     }
 
     unsafe fn neighbor(mut node: *mut A::Node, reverse: bool) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees a live serialized tree,
+        // stationary aligned nodes and the operation's membership/key contract;
+        // Adapter/Compare guarantee real entry projections, stable total ordering
+        // and non-reentrant non-freeing augmentation. Rotations preserve links,
+        // and tagged parents are masked before traversal.
         unsafe {
             let child = if reverse {
                 left::<A>(node)
@@ -684,6 +795,9 @@ impl<A: Adapter> Cursor<A> {
             return None;
         }
         let node = self.next;
+        // SAFETY: the cursor caller keeps the cached node and all links needed
+        // for neighbor traversal live and serialized until this call returns;
+        // the Adapter supplies real aligned entry fields, with parent tags masked.
         self.next = unsafe { Tree::<A>::neighbor(node, self.reverse) };
         Some(node)
     }

@@ -55,7 +55,9 @@ impl Pager for Kernel<'_> {
         unsafe { (self.hooks.occupied)(slot) != 0 }
     }
     fn compressed(&mut self, slot: Self::Slot) -> bool {
-        // SAFETY: same opaque-slot lifetime and serialization as occupied.
+        // SAFETY: the unsafe export caller supplies live immutable hooks and
+        // pager/slot/context handles with the original serialization and ownership;
+        // native callbacks preserve this contract and cannot unwind into Rust.
         unsafe { (self.hooks.compressed)(slot) != 0 }
     }
     fn read(&mut self, page: u32, slot: Self::Slot, flags: u32) -> i32 {
@@ -63,12 +65,15 @@ impl Pager for Kernel<'_> {
         unsafe { (self.hooks.read)(page, slot, flags) }
     }
     fn write(&mut self, page: u32, slot: Self::Slot, flags: u32) -> i32 {
-        // SAFETY: original compression context and scratch are forwarded, never
-        // dereferenced by Rust, and are live/nonaliasing per the put ABI contract.
+        // SAFETY: the unsafe export caller supplies live immutable hooks and
+        // pager/slot/context handles with the original serialization and ownership;
+        // native callbacks preserve this contract and cannot unwind into Rust.
         unsafe { (self.hooks.write)(page, slot, self.current_head, self.scratch, flags) }
     }
     fn free(&mut self, slot: Self::Slot, flags: u32) -> i32 {
-        // SAFETY: C retains the original free path and its slot/flag contract.
+        // SAFETY: the unsafe export caller supplies live immutable hooks and
+        // pager/slot/context handles with the original serialization and ownership;
+        // native callbacks preserve this contract and cannot unwind into Rust.
         unsafe { (self.hooks.free)(slot, flags) }
     }
     fn triage(&mut self, event: Triage, result: i32) {
@@ -99,6 +104,10 @@ pub unsafe extern "C" fn xnu_rust_vm_pager_query(
 ) -> i32 {
     // SAFETY: the caller supplies the stable immutable dispatch table.
     let mut kernel = Kernel {
+        // SAFETY: the unsafe export caller guarantees hooks points to a live
+        // immutable aligned callback table with the declared C ABI for the call;
+        // only that table is borrowed, not native object storage, and callbacks
+        // cannot invalidate it or unwind into Rust.
         hooks: unsafe { &*hooks },
         pager,
         current_head: core::ptr::null_mut(),
@@ -127,6 +136,10 @@ pub unsafe extern "C" fn xnu_rust_vm_pager_get(
 ) -> i32 {
     // SAFETY: immutable table and distinct output objects per caller contract.
     let mut kernel = Kernel {
+        // SAFETY: the unsafe export caller guarantees hooks points to a live
+        // immutable aligned callback table with the declared C ABI for the call;
+        // only that table is borrowed, not native object storage, and callbacks
+        // cannot invalidate it or unwind into Rust.
         hooks: unsafe { &*hooks },
         pager,
         current_head: core::ptr::null_mut(),
@@ -170,6 +183,10 @@ pub unsafe extern "C" fn xnu_rust_vm_pager_put(
 ) -> i32 {
     // SAFETY: C supplies immutable table and original valid compression context.
     let mut kernel = Kernel {
+        // SAFETY: the unsafe export caller guarantees hooks points to a live
+        // immutable aligned callback table with the declared C ABI for the call;
+        // only that table is borrowed, not native object storage, and callbacks
+        // cannot invalidate it or unwind into Rust.
         hooks: unsafe { &*hooks },
         pager,
         current_head,

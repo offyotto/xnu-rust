@@ -111,7 +111,10 @@ fn dictionary_index(word: u32) -> usize {
 
 #[inline]
 fn read_word(bytes: &[u8], offset: usize) -> u32 {
-    u32::from_le_bytes(bytes[offset..offset + 4].try_into().unwrap())
+    // Decoder/encoder callers establish a complete four-byte word first.
+    let mut word = [0; 4];
+    word.copy_from_slice(&bytes[offset..offset + 4]);
+    u32::from_le_bytes(word)
 }
 
 #[inline]

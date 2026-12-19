@@ -27,6 +27,10 @@ pub unsafe fn insert(
     effective_pri: u8,
     options: u32,
 ) -> Result<(), QueueError> {
+    // SAFETY: the unsafe caller holds the native clutch/pset lock and
+    // keeps all heap and timeshare entries live, pinned and exclusively linked;
+    // insert/remove contracts supply detached/member nodes respectively, and
+    // typed queue adapters preserve the embedded link representation.
     unsafe {
         (*run_entry).stamp = timestamp;
         (*run_entry).set_priority(
@@ -57,6 +61,10 @@ pub unsafe fn remove(
     pri_entry: *mut SchedulerEntry,
     time_entry: *mut QueueEntry,
 ) -> Result<(), QueueError> {
+    // SAFETY: the unsafe caller holds the native clutch/pset lock and
+    // keeps all heap and timeshare entries live, pinned and exclusively linked;
+    // insert/remove contracts supply detached/member nodes respectively, and
+    // typed queue adapters preserve the embedded link representation.
     unsafe {
         (*runq).remove(run_entry);
         linkage::remove(time_entry)?;

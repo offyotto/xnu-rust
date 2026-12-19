@@ -57,7 +57,9 @@ impl crate::Store for NativeStore<'_> {
         unsafe { (self.0.next)(entry) }
     }
     fn prev(&mut self, entry: Self::Entry) -> Self::Entry {
-        // SAFETY: same native-handle contract; C unpacks the predecessor.
+        // SAFETY: the unsafe export caller supplies a live immutable hook table
+        // and live map/header/entry handles under the native map ownership/lock;
+        // C callbacks preserve those lifetimes and do not unwind or retain outputs.
         unsafe { (self.0.prev)(entry) }
     }
     fn start(&mut self, entry: Self::Entry) -> u64 {
@@ -73,7 +75,9 @@ impl crate::Store for NativeStore<'_> {
         unsafe { (self.0.set_next)(entry, next) }
     }
     fn set_prev(&mut self, entry: Self::Entry, prev: Self::Entry) {
-        // SAFETY: native callback retains packed-pointer store semantics.
+        // SAFETY: the unsafe export caller supplies a live immutable hook table
+        // and live map/header/entry handles under the native map ownership/lock;
+        // C callbacks preserve those lifetimes and do not unwind or retain outputs.
         unsafe { (self.0.set_prev)(entry, prev) }
     }
     fn set_header_next(&mut self, header: Self::Header, next: Self::Entry) {
@@ -81,7 +85,9 @@ impl crate::Store for NativeStore<'_> {
         unsafe { (self.0.set_header_next)(header, next) }
     }
     fn set_header_prev(&mut self, header: Self::Header, prev: Self::Entry) {
-        // SAFETY: native header accessor performs the original packed write.
+        // SAFETY: the unsafe export caller supplies a live immutable hook table
+        // and live map/header/entry handles under the native map ownership/lock;
+        // C callbacks preserve those lifetimes and do not unwind or retain outputs.
         unsafe { (self.0.set_header_prev)(header, prev) }
     }
     fn adjust_count(&mut self, header: Self::Header, delta: i32) {
@@ -107,7 +113,9 @@ impl crate::Tree for NativeTree<'_> {
         unsafe { (self.0.start)(entry) }
     }
     fn end(&mut self, entry: Self::Entry) -> u64 {
-        // SAFETY: same stable entry lifetime as start.
+        // SAFETY: the unsafe export caller supplies a live immutable hook table
+        // and live map/header/entry handles under the native map ownership/lock;
+        // C callbacks preserve those lifetimes and do not unwind or retain outputs.
         unsafe { (self.0.end)(entry) }
     }
     fn left(&mut self, node: Self::Node) -> Option<Self::Node> {
@@ -116,7 +124,9 @@ impl crate::Tree for NativeTree<'_> {
         (!next.is_null()).then_some(next)
     }
     fn right(&mut self, node: Self::Node) -> Option<Self::Node> {
-        // SAFETY: same native tree lifetime; NULL denotes no child.
+        // SAFETY: the unsafe export caller supplies a live immutable hook table
+        // and live map/header/entry handles under the native map ownership/lock;
+        // C callbacks preserve those lifetimes and do not unwind or retain outputs.
         let next = unsafe { (self.0.right)(node) };
         (!next.is_null()).then_some(next)
     }
@@ -202,6 +212,10 @@ pub unsafe extern "C" fn xnu_rust_vm_map_first_free(
 ) -> *mut c_void {
     // SAFETY: immutable table and live finite ring are caller obligations.
     crate::first_free(
+        // SAFETY: the unsafe export caller guarantees hooks points to a live
+        // immutable aligned callback table with the declared C ABI for the call;
+        // only that table is borrowed, not native object storage, and callbacks
+        // cannot invalidate it or unwind into Rust.
         &mut NativeStore(unsafe { &*hooks }),
         sentinel,
         entry,
@@ -227,6 +241,10 @@ pub unsafe extern "C" fn xnu_rust_vm_map_lookup(
 ) -> u32 {
     // SAFETY: caller guarantees table and tree lifetime for the lookup.
     let (found, entry) = crate::lookup(
+        // SAFETY: the unsafe export caller guarantees hooks points to a live
+        // immutable aligned callback table with the declared C ABI for the call;
+        // only that table is borrowed, not native object storage, and callbacks
+        // cannot invalidate it or unwind into Rust.
         &mut NativeTree(unsafe { &*hooks }),
         (!root.is_null()).then_some(root),
         sentinel,

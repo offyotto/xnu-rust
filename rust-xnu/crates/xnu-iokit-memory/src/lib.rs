@@ -36,7 +36,9 @@ pub unsafe extern "C" fn xnu_iokit_multi_prepare(
     d: u32,
     ops: *const MultiOps,
 ) -> i32 {
-    // SAFETY: native caller supplies the complete live callback/context contract.
+    // SAFETY: the caller supplies a live immutable ops table and serialized
+    // native context with stable child topology; callbacks keep that storage
+    // live, use the declared ABI, and cannot unwind.
     unsafe {
         let o = &*ops;
         let mut status = INTERNAL;
@@ -63,6 +65,10 @@ pub unsafe extern "C" fn xnu_iokit_multi_complete(
     d: u32,
     ops: *const MultiOps,
 ) -> i32 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         let mut last = SUCCESS;
         for i in 0..n {
@@ -83,6 +89,10 @@ pub unsafe extern "C" fn xnu_iokit_multi_segment(
     options: u32,
     ops: *const MultiOps,
 ) -> u64 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         for i in 0..n {
             if offset < ((*ops).length)(c, i) {
@@ -105,6 +115,10 @@ pub unsafe extern "C" fn xnu_iokit_multi_purgeable(
     old_state: *mut u32,
     ops: *const MultiOps,
 ) -> i32 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         let mut total = 2;
         let mut status = SUCCESS;
@@ -139,6 +153,10 @@ pub unsafe extern "C" fn xnu_iokit_multi_ownership(
     options: u32,
     ops: *const MultiOps,
 ) -> i32 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         for i in 0..n {
             let status = ((*ops).ownership)(c, i, owner, tag, options);
@@ -158,6 +176,10 @@ pub unsafe extern "C" fn xnu_iokit_multi_page_counts(
     swapped: *mut u64,
     ops: *const MultiOps,
 ) -> i32 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         let (mut tr, mut td, mut ts) = (0u64, 0u64, 0u64);
         let mut status = SUCCESS;
@@ -190,6 +212,10 @@ pub unsafe extern "C" fn xnu_iokit_multi_preparation(
     n: u32,
     ops: *const MultiOps,
 ) -> u64 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         for i in 0..n {
             let id = ((*ops).preparation_id)(c, i);
@@ -211,6 +237,10 @@ pub unsafe extern "C" fn xnu_iokit_sub_segment(
     options: u32,
     segment: SegmentFn,
 ) -> u64 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         if !length.is_null() {
             length.write(0);
@@ -243,6 +273,10 @@ pub unsafe extern "C" fn xnu_iokit_dma_set(
     auto_prepare: u32,
     ops: *const DmaSetOps,
 ) -> i32 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         let o = &*ops;
         if memory == (o.memory)(c) {
@@ -288,6 +322,10 @@ pub unsafe extern "C" fn xnu_iokit_dma_clear(
     auto_complete: u32,
     ops: *const DmaClearOps,
 ) -> i32 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         let o = &*ops;
         if (o.active)(c) != 0 && auto_complete == 0 {
@@ -322,6 +360,10 @@ pub unsafe extern "C" fn xnu_iokit_dma_complete(
     synchronize: u32,
     ops: *const DmaCompleteOps,
 ) -> i32 {
+    // SAFETY: the module FFI contract requires a live immutable ops table,
+    // serialized live context and ABI-compatible non-unwinding callbacks;
+    // the native caller supplies valid child topology and aligned writable
+    // optional outputs, which are null-checked and written through raw pointers.
     unsafe {
         let o = &*ops;
         if (o.active)(c) < 1 {

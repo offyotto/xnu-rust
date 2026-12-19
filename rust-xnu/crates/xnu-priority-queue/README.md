@@ -158,3 +158,13 @@ Next integration: select this implementation instead of the C++ object in one
 real kernel build, audit scheduler/timer/turnstile caller locking and lifetime
 contracts, validate Apple-target symbols and authenticated invocation where
 applicable, then run the existing scheduler/turnstile/timer tests on target.
+
+## Native assertion configuration
+
+`MACH_ASSERT=0/1` controls `cfg(xnu_mach_assert)` through the build script;
+unset means `0`, independently of Cargo debug/release. The source assertions
+for a destruction callback and a linked node's previous pointer follow this
+setting. New Rust API guards (destroyed queue, invalid entry, packed-pointer
+representability, nonempty reinitialization) remain unconditional, as recorded
+in `rust-xnu/audit/E-panic-ledger.md`. This is not a claim of a native kernel
+link, runtime assertion-toggle equivalence, or boot verification.

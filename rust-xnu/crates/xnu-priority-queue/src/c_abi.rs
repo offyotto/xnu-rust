@@ -47,6 +47,9 @@ struct BlockComparator(*const CompareBlock);
 impl Comparator<GenericEntry> for BlockComparator {
     unsafe fn compare(&self, a: *mut GenericEntry, b: *mut GenericEntry) -> i32 {
         assert!(!self.0.is_null(), "null priority queue comparator block");
+        // SAFETY: the C boundary requires a live immutable Block_layout prefix
+        // with ABI-compatible invoke and live compared entries; the native caller
+        // keeps the block/captures alive and forbids unwinding or heap reentry.
         unsafe { ((*self.0).invoke)(self.0, a, b) }
     }
 }
@@ -59,27 +62,53 @@ macro_rules! export_heap {
 
             #[unsafe(export_name = concat!("_Z21priority_queue_insert", $qname, $ename))]
             pub unsafe extern "C" fn insert(q: *mut c_void, e: *mut $entry) -> bool {
+                // SAFETY: the C boundary caller guarantees q has the selected Heap ABI
+                // and is exclusively accessible, with live pinned member entries; destroy
+                // callbacks/blocks obey the declared ABI, lifetime and non-reentry contract.
+                // The temporary Heap borrow ends with this call.
                 unsafe { (&mut *q.cast::<Heap>()).insert(e) }
             }
             #[unsafe(export_name = concat!("_Z21priority_queue_remove", $qname, $ename))]
             pub unsafe extern "C" fn remove(q: *mut c_void, e: *mut $entry) -> bool {
+                // SAFETY: the C boundary caller guarantees q has the selected Heap ABI
+                // and is exclusively accessible, with live pinned member entries; destroy
+                // callbacks/blocks obey the declared ABI, lifetime and non-reentry contract.
+                // The temporary Heap borrow ends with this call.
                 unsafe { (&mut *q.cast::<Heap>()).remove(e) }
             }
             #[unsafe(export_name = concat!("_Z27_priority_queue_remove_root", $qname))]
             pub unsafe extern "C" fn pop(q: *mut c_void) -> *mut $entry {
+                // SAFETY: the C boundary caller guarantees q has the selected Heap ABI
+                // and is exclusively accessible, with live pinned member entries; destroy
+                // callbacks/blocks obey the declared ABI, lifetime and non-reentry contract.
+                // The temporary Heap borrow ends with this call.
                 unsafe { (&mut *q.cast::<Heap>()).pop().map_or(ptr::null_mut(), |p| p.as_ptr()) }
             }
             #[unsafe(export_name = concat!("_Z30priority_queue_entry_increased", $qname, $ename))]
             pub unsafe extern "C" fn increased(q: *mut c_void, e: *mut $entry) -> bool {
+                // SAFETY: the C boundary caller guarantees q has the selected Heap ABI
+                // and is exclusively accessible, with live pinned member entries; destroy
+                // callbacks/blocks obey the declared ABI, lifetime and non-reentry contract.
+                // The temporary Heap borrow ends with this call.
                 unsafe { (&mut *q.cast::<Heap>()).entry_increased(e) }
             }
             #[unsafe(export_name = concat!("_Z30priority_queue_entry_decreased", $qname, $ename))]
             pub unsafe extern "C" fn decreased(q: *mut c_void, e: *mut $entry) -> bool {
+                // SAFETY: the C boundary caller guarantees q has the selected Heap ABI
+                // and is exclusively accessible, with live pinned member entries; destroy
+                // callbacks/blocks obey the declared ABI, lifetime and non-reentry contract.
+                // The temporary Heap borrow ends with this call.
                 unsafe { (&mut *q.cast::<Heap>()).entry_decreased(e) }
             }
             #[unsafe(export_name = concat!("_Z23_priority_queue_destroy", $qname, "mU13block_pointerFvPvE"))]
             pub unsafe extern "C" fn destroy(q: *mut c_void, offset: usize, callback: *const DestroyBlock) {
+                // C assert: follows MACH_ASSERT, not the Rust optimization profile.
+                #[cfg(xnu_mach_assert)]
                 assert!(!callback.is_null(), "null priority queue destruction block");
+                // SAFETY: the C boundary caller guarantees q has the selected Heap ABI
+                // and is exclusively accessible, with live pinned member entries; destroy
+                // callbacks/blocks obey the declared ABI, lifetime and non-reentry contract.
+                // The temporary Heap borrow ends with this call.
                 unsafe {
                     (&mut *q.cast::<Heap>()).destroy(|entry| {
                         ((*callback).invoke)(callback, entry.cast::<u8>().sub(offset).cast());

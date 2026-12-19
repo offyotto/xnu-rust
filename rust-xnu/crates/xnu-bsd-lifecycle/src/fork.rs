@@ -67,6 +67,10 @@ pub unsafe extern "C" fn xnu_rust_fork1(
     coalitions: Handle,
     ops: *const ForkOps,
 ) -> c_int {
+    // SAFETY: the native caller guarantees live parent/context, immutable
+    // ABI-compatible non-unwinding service callbacks and writable result
+    // storage; the state machine delegates object ownership and locks to those
+    // callbacks and retains no Rust borrow of a process across them.
     unsafe {
         let o = &*ops;
         let uid = (o.ruid)();
@@ -137,6 +141,10 @@ pub unsafe extern "C" fn xnu_rust_fork(
     retval: *mut i32,
     ops: *const ForkOps,
 ) -> c_int {
+    // SAFETY: the native caller guarantees live parent/context, immutable
+    // ABI-compatible non-unwinding service callbacks and writable result
+    // storage; the state machine delegates object ownership and locks to those
+    // callbacks and retains no Rust borrow of a process across them.
     unsafe {
         let o = &*ops;
         retval.add(1).write(0);

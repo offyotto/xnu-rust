@@ -75,6 +75,11 @@ impl<A: Adapter> Tree<A> {
     /// The complete tree must meet the crate's exclusive intrusive contract;
     /// its root and right child must be non-null live nodes.
     pub unsafe fn rotate_left(&mut self) {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             let old = self.root;
             let new = (*A::entry(old)).right;
@@ -89,6 +94,11 @@ impl<A: Adapter> Tree<A> {
     /// # Safety
     /// As for `rotate_left`, except the left child must be non-null.
     pub unsafe fn rotate_right(&mut self) {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             let old = self.root;
             let new = (*A::entry(old)).left;
@@ -104,6 +114,11 @@ impl<A: Adapter> Tree<A> {
         if self.is_empty() {
             return;
         }
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             let mut left_root = ptr::null_mut();
             let mut right_root = ptr::null_mut();
@@ -157,6 +172,11 @@ impl<A: Adapter> Tree<A> {
     /// The tree meets the exclusive intrusive contract and `key` is a live node
     /// whose key is readable. It need not itself be linked into the tree.
     pub unsafe fn splay(&mut self, key: *const A::Node) {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             self.splay_by(|node| A::compare(key, node));
         }
@@ -167,6 +187,11 @@ impl<A: Adapter> Tree<A> {
     /// # Safety
     /// The tree meets the exclusive intrusive contract.
     pub unsafe fn minmax(&mut self, maximum: bool) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             self.splay_by(|_| {
                 if maximum {
@@ -184,6 +209,11 @@ impl<A: Adapter> Tree<A> {
     /// # Safety
     /// The tree meets the exclusive intrusive contract.
     pub unsafe fn minimum(&mut self) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe { self.minmax(false) }
     }
 
@@ -192,6 +222,11 @@ impl<A: Adapter> Tree<A> {
     /// # Safety
     /// The tree meets the exclusive intrusive contract.
     pub unsafe fn maximum(&mut self) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe { self.minmax(true) }
     }
 
@@ -203,6 +238,11 @@ impl<A: Adapter> Tree<A> {
     /// Exclusive intrusive contract; `node` is live, writable and its entry is
     /// detached from all trees. It may also be the existing matching tree node.
     pub unsafe fn insert(&mut self, node: *mut A::Node) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             if self.is_empty() {
                 (*A::entry(node)).left = ptr::null_mut();
@@ -238,6 +278,11 @@ impl<A: Adapter> Tree<A> {
         if self.is_empty() {
             return ptr::null_mut();
         }
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             self.splay(key);
             if A::compare(key, self.root) != Ordering::Equal {
@@ -264,6 +309,11 @@ impl<A: Adapter> Tree<A> {
     /// Same as `remove_found`. The return pointer does not prove the input was
     /// linked, and the removed entry remains stale, not zeroed.
     pub unsafe fn remove(&mut self, key: *mut A::Node) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         if unsafe { self.remove_found(key) }.is_null() {
             ptr::null_mut()
         } else {
@@ -279,6 +329,11 @@ impl<A: Adapter> Tree<A> {
         if self.is_empty() {
             return ptr::null_mut();
         }
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             self.splay(key);
             if A::compare(key, self.root) == Ordering::Equal {
@@ -295,6 +350,11 @@ impl<A: Adapter> Tree<A> {
     /// The live ordered tree and key are readable without concurrent mutation.
     pub unsafe fn search(&self, key: *const A::Node) -> *mut A::Node {
         let mut node = self.root;
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             while !node.is_null() {
                 match A::compare(key, node) {
@@ -314,6 +374,11 @@ impl<A: Adapter> Tree<A> {
     /// Exclusive intrusive contract; `node` must be the actual live current
     /// member, not a query object or previously removed/freed node.
     pub unsafe fn next(&mut self, node: *mut A::Node) -> *mut A::Node {
+        // SAFETY: the unsafe tree caller guarantees live stationary nodes,
+        // exclusive tree mutation and the stated membership/key contract. The
+        // unsafe Adapter supplies aligned embedded entries and Compare preserves
+        // keys/lifetimes; null branches precede traversal and rotations keep links
+        // within the caller-owned tree.
         unsafe {
             self.splay(node);
             let mut next = (*A::entry(node)).right;

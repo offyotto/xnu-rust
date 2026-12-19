@@ -35,6 +35,9 @@ impl<T> Default for Head<T> {
 /// # Safety
 /// The module contract applies. No prior membership may be used after reset.
 pub unsafe fn init<T>(head: *mut Head<T>) {
+    // SAFETY: the caller guarantees head is live, aligned, stationary and
+    // exclusively writable per the module contract; initialization writes only
+    // its own fields and installs pointers back into this same live head.
     unsafe {
         (*head).first = ptr::null_mut();
     }
@@ -42,11 +45,19 @@ pub unsafe fn init<T>(head: *mut Head<T>) {
 /// # Safety
 /// The module contract applies; node must not be null.
 pub unsafe fn next<A: SingleAdapter>(node: *mut A::Node) -> *mut A::Node {
+    // SAFETY: the unsafe caller guarantees all inspected head/node/slot
+    // addresses are live, initialized and serialized per the module contract;
+    // the unsafe Adapter maps each node to its actual aligned embedded link.
+    // These structural checks do not establish validity of arbitrary pointers.
     unsafe { (*A::entry(node)).next }
 }
 /// # Safety
 /// The module contract applies.
 pub unsafe fn insert_head<A: SingleAdapter>(head: *mut Head<A::Node>, node: *mut A::Node) {
+    // SAFETY: the unsafe caller supplies live stationary serialized heads
+    // and nodes, detached insertion nodes and valid member anchors/removals;
+    // the unsafe Adapter guarantees the embedded link offset/alignment.
+    // The algorithm checks null/head cases before following optional links.
     unsafe {
         (*A::entry(node)).next = (*head).first;
         (*head).first = node;
@@ -55,6 +66,10 @@ pub unsafe fn insert_head<A: SingleAdapter>(head: *mut Head<A::Node>, node: *mut
 /// # Safety
 /// The module contract applies; anchor must belong to the list.
 pub unsafe fn insert_after<A: SingleAdapter>(anchor: *mut A::Node, node: *mut A::Node) {
+    // SAFETY: the unsafe caller supplies live stationary serialized heads
+    // and nodes, detached insertion nodes and valid member anchors/removals;
+    // the unsafe Adapter guarantees the embedded link offset/alignment.
+    // The algorithm checks null/head cases before following optional links.
     unsafe {
         (*A::entry(node)).next = next::<A>(anchor);
         (*A::entry(anchor)).next = node;
@@ -64,6 +79,10 @@ pub unsafe fn insert_after<A: SingleAdapter>(anchor: *mut A::Node, node: *mut A:
 /// # Safety
 /// The module contract applies.
 pub unsafe fn remove_head<A: SingleAdapter>(head: *mut Head<A::Node>) -> *mut A::Node {
+    // SAFETY: the unsafe caller supplies live stationary serialized heads
+    // and nodes, detached insertion nodes and valid member anchors/removals;
+    // the unsafe Adapter guarantees the embedded link offset/alignment.
+    // The algorithm checks null/head cases before following optional links.
     unsafe {
         let node = (*head).first;
         if !node.is_null() {
@@ -76,6 +95,10 @@ pub unsafe fn remove_head<A: SingleAdapter>(head: *mut Head<A::Node>) -> *mut A:
 /// # Safety
 /// The module contract applies; anchor must belong to the list.
 pub unsafe fn remove_after<A: SingleAdapter>(anchor: *mut A::Node) -> *mut A::Node {
+    // SAFETY: the unsafe caller supplies live stationary serialized heads
+    // and nodes, detached insertion nodes and valid member anchors/removals;
+    // the unsafe Adapter guarantees the embedded link offset/alignment.
+    // The algorithm checks null/head cases before following optional links.
     unsafe {
         let node = next::<A>(anchor);
         if !node.is_null() {
@@ -91,6 +114,10 @@ pub unsafe fn remove<A: SingleAdapter>(
     head: *mut Head<A::Node>,
     node: *mut A::Node,
 ) -> Result<(), LinkError> {
+    // SAFETY: the unsafe caller supplies live stationary serialized heads
+    // and nodes, detached insertion nodes and valid member anchors/removals;
+    // the unsafe Adapter guarantees the embedded link offset/alignment.
+    // The algorithm checks null/head cases before following optional links.
     unsafe {
         let mut slot = ptr::addr_of_mut!((*head).first);
         while !(*slot).is_null() && *slot != node {
@@ -118,6 +145,10 @@ impl<A: SingleAdapter> Cursor<A> {
     /// # Safety
     /// The module contract applies.
     pub unsafe fn new(head: *const Head<A::Node>) -> Self {
+        // SAFETY: the cursor caller guarantees the head, current/cached node and
+        // stored slot remain live, stationary and serialized for this operation;
+        // the Adapter identifies the actual embedded link, and null/head sentinels
+        // are tested before traversing a node.
         unsafe { Self::from_first((*head).first) }
     }
     pub(crate) fn from_first(current: *mut A::Node) -> Self {
@@ -131,6 +162,10 @@ impl<A: SingleAdapter> Cursor<A> {
     /// # Safety
     /// The module contract applies on every call, including for cached links.
     pub unsafe fn advance(&mut self) -> Option<*mut A::Node> {
+        // SAFETY: the cursor caller guarantees the head, current/cached node and
+        // stored slot remain live, stationary and serialized for this operation;
+        // the Adapter identifies the actual embedded link, and null/head sentinels
+        // are tested before traversing a node.
         unsafe {
             let node = self.current;
             if node.is_null() {
@@ -153,6 +188,10 @@ impl<A: SingleAdapter> PrevCursor<A> {
     /// # Safety
     /// The head and each subsequently visited entry must remain stationary/live.
     pub unsafe fn new(head: *mut Head<A::Node>) -> Self {
+        // SAFETY: the cursor caller guarantees the head, current/cached node and
+        // stored slot remain live, stationary and serialized for this operation;
+        // the Adapter identifies the actual embedded link, and null/head sentinels
+        // are tested before traversing a node.
         unsafe {
             Self {
                 slot: ptr::addr_of_mut!((*head).first),
@@ -163,6 +202,10 @@ impl<A: SingleAdapter> PrevCursor<A> {
     /// # Safety
     /// The stored slot must remain live and serialized.
     pub unsafe fn current(&self) -> Option<(*mut A::Node, *mut *mut A::Node)> {
+        // SAFETY: the cursor caller guarantees the head, current/cached node and
+        // stored slot remain live, stationary and serialized for this operation;
+        // the Adapter identifies the actual embedded link, and null/head sentinels
+        // are tested before traversing a node.
         unsafe {
             if (*self.slot).is_null() {
                 None
@@ -174,6 +217,10 @@ impl<A: SingleAdapter> PrevCursor<A> {
     /// # Safety
     /// The current node and slot must remain live and serialized.
     pub unsafe fn advance(&mut self) {
+        // SAFETY: the cursor caller guarantees the head, current/cached node and
+        // stored slot remain live, stationary and serialized for this operation;
+        // the Adapter identifies the actual embedded link, and null/head sentinels
+        // are tested before traversing a node.
         unsafe {
             if !(*self.slot).is_null() {
                 self.slot = ptr::addr_of_mut!((*A::entry(*self.slot)).next);

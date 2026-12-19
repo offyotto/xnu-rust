@@ -19,7 +19,9 @@ pub unsafe extern "C" fn xnu_iokit_compare_property(
     context: *mut c_void,
     ops: *const PropertyOps,
 ) -> u32 {
-    // SAFETY: all dereferences/callbacks follow the caller's stated contract.
+    // SAFETY: the unsafe export caller keeps the immutable operations table
+    // and native handles live and valid for the callback sequence, guarantees
+    // their native access/lock contracts, and excludes callback unwinding.
     unsafe {
         let ops = &*ops;
         let value = (ops.lookup)(context);
@@ -57,7 +59,9 @@ pub unsafe extern "C" fn xnu_iokit_compare_properties(
     if matching_present == 0 || keys.is_null() {
         return 0;
     }
-    // SAFETY: all dereferences/callbacks follow the caller's stated contract.
+    // SAFETY: the unsafe export caller keeps the immutable operations table
+    // and native handles live and valid for the callback sequence, guarantees
+    // their native access/lock contracts, and excludes callback unwinding.
     unsafe {
         let ops = &*ops;
         let iterator = (ops.create_iterator)(context);

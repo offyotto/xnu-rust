@@ -25,9 +25,15 @@ const _: () = {
 // for the call, and no overlapping output writes. Length cannot exceed isize.
 unsafe fn string<'a>(p: *const u8) -> &'a [u8] {
     let mut len = 0;
+    // SAFETY: the helper caller guarantees p starts a live immutable NUL-
+    // terminated allocation of at most isize::MAX bytes; the scan stops at
+    // that terminator, so every read and the resulting slice remain in bounds.
     while unsafe { *p.add(len) } != 0 {
         len += 1;
     }
+    // SAFETY: the helper caller guarantees p starts a live immutable NUL-
+    // terminated allocation of at most isize::MAX bytes; the scan stops at
+    // that terminator, so every read and the resulting slice remain in bounds.
     unsafe { slice::from_raw_parts(p, len) }
 }
 struct RawOutput(*mut u8);
@@ -43,6 +49,9 @@ impl Output for RawOutput {
             unsafe { self.0.add(n).write(c) };
             n += 1;
         }
+        // SAFETY: RawOutput is created only by the unsafe parse boundary, whose
+        // caller guarantees writable disjoint storage for the native width/string
+        // limit, including its extra terminator; n/count never exceed that extent.
         unsafe { self.0.add(n).write(0) };
     }
     fn number(&mut self, value: u64, width: u32) {
@@ -54,6 +63,9 @@ impl Output for RawOutput {
         // Supported XNU LP64 targets are little endian. Writing the three data
         // bytes preserves the fourth byte exactly as native i24's bitfield.
         for i in 0..count {
+            // SAFETY: RawOutput is created only by the unsafe parse boundary, whose
+            // caller guarantees writable disjoint storage for the native width/string
+            // limit, including its extra terminator; n/count never exceed that extent.
             unsafe { self.0.add(i as usize).write((value >> (8 * i)) as u8) };
         }
     }
@@ -79,10 +91,16 @@ pub unsafe extern "C" fn xnu_bootargs_parse(
     force_string: u32,
     x86_legacy: u32,
 ) -> u32 {
+    // SAFETY: the FFI caller guarantees this input is a live immutable NUL-
+    // terminated byte string disjoint from out; string borrows it only for
+    // this call and requires exactly those invariants.
     let args = unsafe { string(args) };
     if args.iter().all(|c| matches!(*c, 0 | b' ' | b'\t')) || (x86_legacy == 0 && max_len == -1) {
         return 0;
     }
+    // SAFETY: the FFI caller guarantees this input is a live immutable NUL-
+    // terminated byte string disjoint from out; string borrows it only for
+    // this call and requires exactly those invariants.
     let name = unsafe { string(name) };
     parse::parse(
         args,
@@ -110,12 +128,20 @@ pub unsafe extern "C" fn xnu_bootargs_range(
     if input.is_null() || lower.is_null() || upper.is_null() {
         return 0;
     }
+    // SAFETY: input is nonnull after the guard; the FFI caller guarantees a
+    // live immutable NUL-terminated allocation disjoint from both outputs.
     let s = unsafe { string(input) };
     let (lo, hi) = parse::range_values(s);
     if let Some(value) = lo {
+        // SAFETY: the null guard and FFI contract guarantee live aligned writable
+        // i64 output storage; ordered raw writes permit lower and upper to alias
+        // without creating simultaneous references.
         unsafe { lower.write(value) };
     }
     if let Some(value) = hi {
+        // SAFETY: the null guard and FFI contract guarantee live aligned writable
+        // i64 output storage; ordered raw writes permit lower and upper to alias
+        // without creating simultaneous references.
         unsafe { upper.write(value) };
         1
     } else {
@@ -138,22 +164,42 @@ pub unsafe extern "C" fn xnu_bootargs_get_default(
     max: u32,
     services: *const Services,
 ) -> u32 {
+    // SAFETY: the FFI caller guarantees a live immutable Services table and
+    // ABI-compatible non-unwinding callbacks; name/output satisfy native
+    // extents, and a successful property supplies size disjoint readable bytes
+    // with size <= max checked before any copy.
     let services = unsafe { &*services };
     let mut entry = ptr::null();
+    // SAFETY: the FFI caller guarantees a live immutable Services table and
+    // ABI-compatible non-unwinding callbacks; name/output satisfy native
+    // extents, and a successful property supplies size disjoint readable bytes
+    // with size <= max checked before any copy.
     if unsafe { (services.lookup_defaults)(&mut entry) } != 0 {
         let mut data = ptr::null();
         let mut size = 0;
+        // SAFETY: the FFI caller guarantees a live immutable Services table and
+        // ABI-compatible non-unwinding callbacks; name/output satisfy native
+        // extents, and a successful property supplies size disjoint readable bytes
+        // with size <= max checked before any copy.
         if unsafe { (services.get_property)(entry, name, &mut data, &mut size) } == 0 || size > max
         {
             return 0;
         }
         if size != 0 {
+            // SAFETY: the FFI caller guarantees a live immutable Services table and
+            // ABI-compatible non-unwinding callbacks; name/output satisfy native
+            // extents, and a successful property supplies size disjoint readable bytes
+            // with size <= max checked before any copy.
             unsafe {
                 ptr::copy_nonoverlapping(data.cast::<u8>(), output.cast::<u8>(), size as usize)
             };
         }
         return 1;
     }
+    // SAFETY: the FFI caller guarantees a live immutable Services table and
+    // ABI-compatible non-unwinding callbacks; name/output satisfy native
+    // extents, and a successful property supplies size disjoint readable bytes
+    // with size <= max checked before any copy.
     (unsafe { (services.io_default)(name, output, max) } == 0) as u32
 }
 

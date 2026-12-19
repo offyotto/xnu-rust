@@ -3,6 +3,9 @@
 //! These adapters do not provide an allocator, synchronization, kernel entry
 //! policy, panic handler, or platform build integration. Every caller must uphold
 //! the documented raw allocation, lifetime, aliasing, and table contracts.
+//! These slice-based adapters additionally require initialized output bytes,
+//! even though native C may accept uninitialized writable storage. Native
+//! activation must establish that invariant or use a raw/MaybeUninit adapter.
 use crate::{HashEntry, HashTable, decode_with_history, encode};
 
 unsafe fn source<'a>(ptr: *const u8, len: usize) -> Option<&'a [u8]> {
@@ -23,14 +26,15 @@ unsafe fn destination<'a>(ptr: *mut u8, len: usize) -> Option<&'a mut [u8]> {
     if len == 0 {
         Some(&mut [])
     } else {
-        // SAFETY: each public caller's contract grants exclusive destination access.
+        // SAFETY: the caller grants live initialized exclusive destination bytes;
+        // the guards establish nonnull and len <= isize::MAX before the slice.
         Some(unsafe { core::slice::from_raw_parts_mut(ptr, len) })
     }
 }
 
 /// # Safety
 /// Source/destination must be live for their declared lengths, disjoint, and
-/// respectively readable/exclusively writable for the call. `table` must point
+/// respectively readable/exclusively writable and initialized for the call. `table` must point
 /// to 1024 aligned writable `HashEntry` objects, disjoint from both buffers.
 /// Empty buffers may be null. Scratch is not read until initialized.
 #[unsafe(no_mangle)]
@@ -61,7 +65,7 @@ pub unsafe extern "C" fn lz4raw_encode_buffer(
 
 /// # Safety
 /// Source/destination must be live for their declared lengths, disjoint, and
-/// respectively readable/exclusively writable. Empty buffers may be null.
+/// respectively readable/exclusively writable and initialized. Empty buffers may be null.
 /// The unused `work` pointer is never read. Prefix decoding is successful, as
 /// with the original C API; return zero also represents error or empty output.
 #[unsafe(no_mangle)]
@@ -72,7 +76,9 @@ pub unsafe extern "C" fn lz4raw_decode_buffer(
     src_size: usize,
     _work: *mut core::ffi::c_void,
 ) -> usize {
-    // SAFETY: buffers satisfy the public contract.
+    // SAFETY: the unsafe export caller keeps input initialized/readable and
+    // output exclusively writable for their declared extents, with disjoint
+    // scratch/buffers and pointer cells; range checks bound derived accesses.
     let (Some(input), Some(output)) = (unsafe { source(src, src_size) }, unsafe {
         destination(dst, dst_size)
     }) else {
@@ -87,7 +93,7 @@ pub unsafe extern "C" fn lz4raw_decode_buffer(
 /// `dst_ptr` and `src_ptr` are valid, exclusively accessible pointer cells,
 /// disjoint from source, destination and scratch. `*src_ptr` must lie at or after
 /// `src_begin` in the same live allocation; source through `*src_ptr+src_size`
-/// is readable. `*dst_ptr` points to `dst_size` exclusive writable bytes.
+/// is readable. `*dst_ptr` points to `dst_size` initialized exclusive writable bytes.
 /// Buffers/scratch are disjoint. `table` refers to 1024 aligned live initialized
 /// entries belonging to the current immutable source, or initialized to the
 /// empty table pattern. Total source extent must fit i32::MAX.

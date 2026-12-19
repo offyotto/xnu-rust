@@ -107,6 +107,8 @@ fn priority_index(pri: i32) -> Result<usize, Error> {
 /// rq is valid writable storage. No live membership may be abandoned and all
 /// concurrent readers/writers are excluded. Padding need not be initialized.
 pub unsafe fn initialize(rq: *mut RunQueue) {
+    // SAFETY: the caller grants live aligned stationary exclusive RunQueue
+    // storage; initialization installs only pointers to its own embedded heads.
     unsafe {
         (*rq).highq = NOPRI;
         (*rq).bitmap = [0; 2];
@@ -123,6 +125,10 @@ unsafe fn circle_insert(
     entry: *mut QueueEntry,
     tail: bool,
 ) -> Result<bool, Error> {
+    // SAFETY: the unsafe caller grants live aligned stationary runqueue/
+    // thread/link storage under the native queue lock. Hooks identify genuine
+    // embedded links and preserve ownership; the algorithm validates priority
+    // indices and checks optional/sentinel links before following them.
     unsafe {
         let first = (*head).head;
         if first.is_null() {
@@ -144,6 +150,10 @@ unsafe fn circle_insert(
     }
 }
 unsafe fn circle_remove(head: *mut CircleHead, entry: *mut QueueEntry) -> Result<(), Error> {
+    // SAFETY: the unsafe caller grants live aligned stationary runqueue/
+    // thread/link storage under the native queue lock. Hooks identify genuine
+    // embedded links and preserve ownership; the algorithm validates priority
+    // indices and checks optional/sentinel links before following them.
     unsafe {
         let next = (*entry).next;
         if next == entry && (*head).head != entry {
@@ -163,11 +173,19 @@ unsafe fn circle_remove(head: *mut CircleHead, entry: *mut QueueEntry) -> Result
     }
 }
 unsafe fn stats<H: Hooks>(rq: *mut RunQueue) {
+    // SAFETY: the unsafe caller grants live aligned stationary runqueue/
+    // thread/link storage under the native queue lock. Hooks identify genuine
+    // embedded links and preserve ownership; the algorithm validates priority
+    // indices and checks optional/sentinel links before following them.
     unsafe {
         H::stats_change(&raw mut (*rq).stats, (*rq).count);
     }
 }
 unsafe fn became_empty(rq: *mut RunQueue, priority: usize) {
+    // SAFETY: the unsafe caller grants live aligned stationary runqueue/
+    // thread/link storage under the native queue lock. Hooks identify genuine
+    // embedded links and preserve ownership; the algorithm validates priority
+    // indices and checks optional/sentinel links before following them.
     unsafe {
         if (*rq).queues[priority].head.is_null() {
             // Valid priority means these checked bitmap calls cannot fail.
@@ -189,6 +207,10 @@ pub unsafe fn enqueue<H: Hooks>(
     thread: *mut Thread,
     options: u32,
 ) -> Result<bool, Error> {
+    // SAFETY: the unsafe caller grants live aligned stationary runqueue/
+    // thread/link storage under the native queue lock. Hooks identify genuine
+    // embedded links and preserve ownership; the algorithm validates priority
+    // indices and checks optional/sentinel links before following them.
     unsafe {
         let pri = H::priority(thread);
         let index = priority_index(pri)?;
@@ -221,6 +243,10 @@ pub unsafe fn enqueue<H: Hooks>(
 /// rq is a nonempty valid queue locked at splsched. Thread lock is NOT required
 /// and therefore no thread scheduling fields are read after clear_runq.
 pub unsafe fn dequeue<H: Hooks>(rq: *mut RunQueue, options: u32) -> Result<*mut Thread, Error> {
+    // SAFETY: the unsafe caller grants live aligned stationary runqueue/
+    // thread/link storage under the native queue lock. Hooks identify genuine
+    // embedded links and preserve ownership; the algorithm validates priority
+    // indices and checks optional/sentinel links before following them.
     unsafe {
         if (*rq).count <= 0 {
             return Err(Error::Empty);
@@ -266,6 +292,10 @@ pub unsafe fn dequeue<H: Hooks>(rq: *mut RunQueue, options: u32) -> Result<*mut 
 /// Thread belongs to this queue at its current priority. Caller holds both
 /// its thread lock and the appropriate runqueue lock per existing XNU protocol.
 pub unsafe fn remove<H: Hooks>(rq: *mut RunQueue, thread: *mut Thread) -> Result<(), Error> {
+    // SAFETY: the unsafe caller grants live aligned stationary runqueue/
+    // thread/link storage under the native queue lock. Hooks identify genuine
+    // embedded links and preserve ownership; the algorithm validates priority
+    // indices and checks optional/sentinel links before following them.
     unsafe {
         let pri = H::priority(thread);
         let index = priority_index(pri)?;
@@ -295,6 +325,10 @@ pub unsafe fn remove<H: Hooks>(rq: *mut RunQueue, thread: *mut Thread) -> Result
 /// Queue and all threads remain live and locked. Returned pointer grants no
 /// lifetime beyond the caller's existing ownership and lock protocol.
 pub unsafe fn peek<H: Hooks>(rq: *const RunQueue) -> Result<*mut Thread, Error> {
+    // SAFETY: the unsafe caller grants live aligned stationary runqueue/
+    // thread/link storage under the native queue lock. Hooks identify genuine
+    // embedded links and preserve ownership; the algorithm validates priority
+    // indices and checks optional/sentinel links before following them.
     unsafe {
         if (*rq).count <= 0 {
             return Ok(ptr::null_mut());

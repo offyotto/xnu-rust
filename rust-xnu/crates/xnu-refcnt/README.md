@@ -35,7 +35,10 @@ per-CPU exchanges, acquire-release kill consolidation, and dead-release acquire
 fences. Locked APIs require `&mut` and cannot be safely mixed with concurrently
 borrowed atomic calls. Count observations are not synchronization guarantees.
 
-Violations panic, as the original panics. **Use an aborting kernel panic handler
+Explicit C `panic()` paths remain unconditional. The C `assert(init_bits <
+(1U << b))` translation instead follows `MACH_ASSERT=0/1` via
+`cfg(xnu_mach_assert)`, independent of Cargo debug/release (unset is `0`).
+**Use an aborting kernel panic handler
 for production.** Fetch-add/sub invariant checks intentionally occur after the
 RMW, matching XNU; do not catch a panic and reuse the damaged counter. The test
 suite catches independent, discarded counters only.

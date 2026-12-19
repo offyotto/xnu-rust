@@ -249,14 +249,14 @@ impl Compressor {
                     return Err(DecompressError::WrongDecodedSize(p.produced));
                 }
                 for (word, bytes) in output.iter_mut().zip(temporary.chunks_exact(4)) {
-                    *word = u32::from_le_bytes(bytes.try_into().unwrap());
+                    *word = u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]);
                 }
             }
             Codec::Wkdm => {
                 if self.collects_statistics() && source.len() >= 12 {
-                    let a = u32::from_le_bytes(source[..4].try_into().unwrap());
-                    let b = u32::from_le_bytes(source[4..8].try_into().unwrap());
-                    let c = u32::from_le_bytes(source[8..12].try_into().unwrap());
+                    let a = u32::from_le_bytes([source[0], source[1], source[2], source[3]]);
+                    let b = u32::from_le_bytes([source[4], source[5], source[6], source[7]]);
+                    let c = u32::from_le_bytes([source[8], source[9], source[10], source[11]]);
                     if a != xnu_wkdm::SPARSE_MAGIC && (a | b | c) & 0xffff_0000 != 0 {
                         return Err(DecompressError::InvalidWkdmHeader);
                     }

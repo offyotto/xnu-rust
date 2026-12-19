@@ -3,7 +3,8 @@
 //! The caller must keep the counter and all associated resources alive through
 //! every operation, including unsuccessful `retain_try` calls.
 //!
-//! Invariant violations panic, as in the kernel source. Production integration
+//! Explicit C panic paths remain fatal; the masked initializer C assert follows
+//! MACH_ASSERT through cfg(xnu_mach_assert), not Cargo debug_assertions. Production integration
 //! requires panic=abort / a kernel panic handler. Some violations are checked
 //! after an atomic modification, exactly as in C; do not catch a panic and reuse
 //! that counter. Locked operations require `&mut self`, excluding atomic users.
@@ -173,6 +174,8 @@ impl<const B: u32> MaskedRefCount<B> {
 
     pub const fn new(count: u32, bits: u32) -> Self {
         let n = Self::INCREMENT;
+        // C assert: follows MACH_ASSERT, not the Rust optimization profile.
+        #[cfg(xnu_mach_assert)]
         assert!(bits < n, "bits out of range");
         // Preserve unsigned 32-bit shift/truncation of the source initializer.
         let shifted = count << B;

@@ -50,6 +50,10 @@ pub struct Wait4Ops {
 }
 
 unsafe fn out(p: Handle, error: c_int, o: &Wait4Ops) -> c_int {
+    // SAFETY: the native wait4 caller guarantees a live process, immutable
+    // ABI-compatible ops and valid result/context pointers; native callbacks
+    // own child locks/lifetimes and copyout, so no Rust child borrow crosses
+    // sleep, callback reentry, or child reaping.
     unsafe {
         (o.list_lock)();
         (o.set_waiting)(p, 0);
@@ -75,6 +79,10 @@ pub unsafe extern "C" fn xnu_rust_wait4(
     retval: *mut i32,
     ops: *const Wait4Ops,
 ) -> c_int {
+    // SAFETY: the native wait4 caller guarantees a live process, immutable
+    // ABI-compatible ops and valid result/context pointers; native callbacks
+    // own child locks/lifetimes and copyout, so no Rust child borrow crosses
+    // sleep, callback reentry, or child reaping.
     unsafe {
         let o = &*ops;
         (o.audit)(args);

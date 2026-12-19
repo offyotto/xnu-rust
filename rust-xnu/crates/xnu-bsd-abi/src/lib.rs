@@ -85,6 +85,9 @@ pub unsafe extern "C" fn xnu_rust_utf8_encodelen(
     slash: u16,
     flags: i32,
 ) -> usize {
+    // SAFETY: the FFI caller guarantees aligned initialized source storage
+    // for the specified byte/element count within isize::MAX, immutable and
+    // disjoint from output; input handles a zero-length/null source separately.
     utf::utf8_encodelen(unsafe { input(source, bytes / 2) }, slash, flags as u32)
 }
 
@@ -105,9 +108,18 @@ pub unsafe extern "C" fn xnu_rust_utf8_encodestr(
     slash: u16,
     flags: i32,
 ) -> i32 {
+    // SAFETY: the FFI caller guarantees aligned initialized source storage
+    // for the specified byte/element count within isize::MAX, immutable and
+    // disjoint from output; input handles a zero-length/null source separately.
     let source = unsafe { input(source, bytes / 2) };
+    // SAFETY: the FFI caller grants aligned exclusive output storage for
+    // capacity bytes (u16 capacity is divided by two); KernelOutput tracks
+    // initialization so untouched native output is never read.
     let mut output = unsafe { KernelOutput::new(destination, capacity) };
     let result = utf::utf8_encodestr_into(source, &mut output, slash, flags as u32);
+    // SAFETY: the FFI caller guarantees written is a live aligned writable
+    // usize output disjoint from source/output buffers; this raw store needs
+    // no initialized prior value.
     unsafe { written.write(result.written) };
     result.errno()
 }
@@ -129,9 +141,18 @@ pub unsafe extern "C" fn xnu_rust_utf8_decodestr(
     slash: u16,
     flags: i32,
 ) -> i32 {
+    // SAFETY: the FFI caller guarantees aligned initialized source storage
+    // for the specified byte/element count within isize::MAX, immutable and
+    // disjoint from output; input handles a zero-length/null source separately.
     let source = unsafe { input(source, bytes) };
+    // SAFETY: the FFI caller grants aligned exclusive output storage for
+    // capacity bytes (u16 capacity is divided by two); KernelOutput tracks
+    // initialization so untouched native output is never read.
     let mut output = unsafe { KernelOutput::new(destination, capacity / 2) };
     let result = utf::utf8_decodestr_into(source, &mut output, slash, flags as u32);
+    // SAFETY: the FFI caller guarantees written is a live aligned writable
+    // usize output disjoint from source/output buffers; this raw store needs
+    // no initialized prior value.
     unsafe { written.write(result.written) };
     result.errno()
 }
@@ -143,6 +164,9 @@ pub unsafe extern "C" fn xnu_rust_utf8_decodestr(
 /// with no concurrent mutation. Extent fits isize; null is allowed if bytes=0.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rust_utf8_validatestr(source: *const u8, bytes: usize) -> i32 {
+    // SAFETY: the FFI caller guarantees aligned initialized source storage
+    // for the specified byte/element count within isize::MAX, immutable and
+    // disjoint from output; input handles a zero-length/null source separately.
     match utf::utf8_validatestr(unsafe { input(source, bytes) }) {
         Ok(()) => 0,
         Err(error) => error as i32,
@@ -197,6 +221,9 @@ pub unsafe extern "C" fn xnu_rust_utf8_normalizestr(
     {
         return utf::Error::Invalid as i32;
     }
+    // SAFETY: the FFI caller guarantees aligned initialized source storage
+    // for the specified byte/element count within isize::MAX, immutable and
+    // disjoint from output; input handles a zero-length/null source separately.
     let source = unsafe { input(source, bytes) };
     // Match the original ASCII/output-capacity fast path before allocating.
     // An oversized non-ASCII input is rejected by the engine without allocation.
@@ -218,6 +245,9 @@ pub unsafe extern "C" fn xnu_rust_utf8_normalizestr(
     let mut stack = [0u16; 32];
     let mut heap = None;
     if scratch_bytes > mem::size_of_val(&stack) {
+        // SAFETY: the FFI caller supplies the native allocator callback with
+        // the declared ABI and non-unwinding behavior; scratch_bytes was bounded
+        // before this call and the returned pointer is checked before use.
         let pointer = unsafe { allocate(scratch_bytes) };
         if pointer.is_null() {
             return 12;
@@ -241,8 +271,14 @@ pub unsafe extern "C" fn xnu_rust_utf8_normalizestr(
     } else {
         &mut stack[..]
     };
+    // SAFETY: the FFI caller grants aligned exclusive output storage for
+    // capacity bytes (u16 capacity is divided by two); KernelOutput tracks
+    // initialization so untouched native output is never read.
     let mut output = unsafe { KernelOutput::new(destination, capacity) };
     let result = utf::utf8_normalizestr_into(source, &mut output, scratch, flags);
+    // SAFETY: the FFI caller guarantees written is a live aligned writable
+    // usize output disjoint from source/output buffers; this raw store needs
+    // no initialized prior value.
     unsafe { written.write(result.written) };
     result.errno()
 }

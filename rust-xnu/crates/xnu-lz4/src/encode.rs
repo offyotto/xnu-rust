@@ -195,7 +195,10 @@ pub fn encode_with_options(
 }
 
 fn word(input: &[u8], position: usize) -> u32 {
-    u32::from_le_bytes(input[position..position + 4].try_into().unwrap())
+    // Callers establish a complete four-byte match window before reading.
+    let mut bytes = [0; 4];
+    bytes.copy_from_slice(&input[position..position + 4]);
+    u32::from_le_bytes(bytes)
 }
 fn hash(value: u32) -> usize {
     (value.wrapping_mul(HASH_MULTIPLY) >> HASH_SHIFT) as usize

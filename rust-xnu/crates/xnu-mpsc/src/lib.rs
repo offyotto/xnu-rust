@@ -206,7 +206,9 @@ impl Queue {
     /// # Safety
     /// All requirements of [`Queue::begin_append`] apply to `node`.
     pub unsafe fn append(self: Pin<&Self>, node: NonNull<Chain>) -> bool {
-        // SAFETY: forwarded caller contract; publication completes immediately.
+        // SAFETY: the unsafe entry caller keeps the initialized queue pinned
+        // and every pending node live; producers own detached nodes and consumers
+        // are serialized, with atomic link publication governing reclamation.
         unsafe { self.begin_append(node, node) }.complete()
     }
 
@@ -219,7 +221,9 @@ impl Queue {
         first: NonNull<Chain>,
         last: NonNull<Chain>,
     ) -> bool {
-        // SAFETY: forwarded caller contract.
+        // SAFETY: the unsafe entry caller keeps the initialized queue pinned
+        // and every pending node live; producers own detached nodes and consumers
+        // are serialized, with atomic link publication governing reclamation.
         unsafe { self.begin_append(first, last) }.complete()
     }
 
@@ -230,7 +234,9 @@ impl Queue {
     /// operations (`dequeue_batch`, `restore`) are serialized. Producers and
     /// node owners uphold `begin_append`'s lifetime/ownership contract.
     pub unsafe fn dequeue_batch(self: Pin<&Self>) -> Option<Batch> {
-        // SAFETY: forwarded consumer contract.
+        // SAFETY: the unsafe entry caller keeps the initialized queue pinned
+        // and every pending node live; producers own detached nodes and consumers
+        // are serialized, with atomic link publication governing reclamation.
         unsafe { self.dequeue_batch_with_wait(core::hint::spin_loop) }
     }
 
@@ -270,7 +276,9 @@ impl Queue {
     /// The initialized queue stays pinned and alive. No returned/popped nodes
     /// are restored. The batch may originate from another queue.
     pub unsafe fn restore(self: Pin<&Self>, batch: Batch) {
-        // SAFETY: forwarded consumer and node ownership contract.
+        // SAFETY: the unsafe entry caller keeps the initialized queue pinned
+        // and every pending node live; producers own detached nodes and consumers
+        // are serialized, with atomic link publication governing reclamation.
         unsafe { self.restore_with_wait(batch, core::hint::spin_loop) }
     }
 

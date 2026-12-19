@@ -380,7 +380,7 @@ pub fn inet_ntop(family: i32, input: &[u8], output: &mut [u8]) -> Result<usize, 
                 .get(..4)
                 .ok_or(Error::InputTooShort)?
                 .try_into()
-                .unwrap();
+                .map_err(|_| Error::InputTooShort)?;
             format4(source, &mut text)
         }
         AF_INET6 => {
@@ -388,7 +388,7 @@ pub fn inet_ntop(family: i32, input: &[u8], output: &mut [u8]) -> Result<usize, 
                 .get(..16)
                 .ok_or(Error::InputTooShort)?
                 .try_into()
-                .unwrap();
+                .map_err(|_| Error::InputTooShort)?;
             format6(source, &mut text)
         }
         _ => return Err(Error::UnsupportedFamily),

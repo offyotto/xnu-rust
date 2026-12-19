@@ -50,7 +50,9 @@ macro_rules! unary_void {
 macro_rules! predicate {
     ($($name:ident),* $(,)?) => {$(
         fn $name(&mut self) -> bool {
-            // SAFETY: same immutable table/live-handle contract as unary_void.
+            // SAFETY: the unsafe export caller keeps the immutable Hooks table and
+            // vnode/context live under the documented vnode-lock/iocount protocol;
+            // C callbacks retain layout/locking authority and cannot unwind.
             unsafe { (self.hooks.$name)(self.vnode) != 0 }
         }
     )*};
@@ -77,7 +79,9 @@ impl Vnode for Kernel<'_> {
         list_add
     );
     fn set_iocount(&mut self, count: i32) {
-        // SAFETY: original native field mutation under caller-owned vnode lock.
+        // SAFETY: the unsafe export caller keeps the immutable Hooks table and
+        // vnode/context live under the documented vnode-lock/iocount protocol;
+        // C callbacks retain layout/locking authority and cannot unwind.
         unsafe { (self.hooks.set_iocount)(self.vnode, count) }
     }
     fn set_references(&mut self, references: u32) {
@@ -114,6 +118,10 @@ impl Vnode for Kernel<'_> {
 pub unsafe extern "C" fn xnu_rust_vnode_get_locked(hooks: *const Hooks, vnode: *mut c_void) -> i32 {
     // SAFETY: the immutable table is guaranteed by the caller.
     crate::get_locked(&mut Kernel {
+        // SAFETY: the unsafe export caller guarantees hooks points to a live
+        // immutable aligned callback table with the declared C ABI for the call;
+        // only that table is borrowed, not native object storage, and callbacks
+        // cannot invalidate it or unwind into Rust.
         hooks: unsafe { &*hooks },
         vnode,
         context: core::ptr::null_mut(),
@@ -133,6 +141,10 @@ pub unsafe extern "C" fn xnu_rust_vnode_getiocount(
     // SAFETY: the immutable table is guaranteed by the caller.
     crate::get_iocount(
         &mut Kernel {
+            // SAFETY: the unsafe export caller guarantees hooks points to a live
+            // immutable aligned callback table with the declared C ABI for the call;
+            // only that table is borrowed, not native object storage, and callbacks
+            // cannot invalidate it or unwind into Rust.
             hooks: unsafe { &*hooks },
             vnode,
             context: core::ptr::null_mut(),
@@ -151,6 +163,10 @@ pub unsafe extern "C" fn xnu_rust_vnode_dropiocount(
 ) -> i32 {
     // SAFETY: the immutable table is guaranteed by the caller.
     crate::drop_iocount(&mut Kernel {
+        // SAFETY: the unsafe export caller guarantees hooks points to a live
+        // immutable aligned callback table with the declared C ABI for the call;
+        // only that table is borrowed, not native object storage, and callbacks
+        // cannot invalidate it or unwind into Rust.
         hooks: unsafe { &*hooks },
         vnode,
         context: core::ptr::null_mut(),
@@ -171,6 +187,10 @@ pub unsafe extern "C" fn xnu_rust_vnode_put_locked(
     // SAFETY: the immutable table is guaranteed by the caller.
     crate::put_locked(
         &mut Kernel {
+            // SAFETY: the unsafe export caller guarantees hooks points to a live
+            // immutable aligned callback table with the declared C ABI for the call;
+            // only that table is borrowed, not native object storage, and callbacks
+            // cannot invalidate it or unwind into Rust.
             hooks: unsafe { &*hooks },
             vnode,
             context,

@@ -36,6 +36,11 @@ pub unsafe fn enqueue_tail(
     if head.is_null() || entry.is_null() {
         return Err(QueueError::NullLink);
     }
+    // SAFETY: the unsafe caller guarantees live aligned stationary ring
+    // heads/nodes with serialized access and exclusive link membership;
+    // the two-pointer QueueEntry ABI is compile-time checked, and null/empty
+    // cases are handled before traversal; consistency tests cannot validate
+    // dangling addresses.
     unsafe {
         let first = *head;
         if first.is_null() {
@@ -71,6 +76,11 @@ pub unsafe fn dequeue(
     if head.is_null() || entry.is_null() {
         return Err(QueueError::NullLink);
     }
+    // SAFETY: the unsafe caller guarantees live aligned stationary ring
+    // heads/nodes with serialized access and exclusive link membership;
+    // the two-pointer QueueEntry ABI is compile-time checked, and null/empty
+    // cases are handled before traversal; consistency tests cannot validate
+    // dangling addresses.
     unsafe {
         linkage::validate(entry)?;
         let next = (*entry).next;
@@ -110,6 +120,11 @@ pub unsafe fn concat_tail(
     if destination.is_null() || source.is_null() {
         return Err(QueueError::NullLink);
     }
+    // SAFETY: the unsafe caller guarantees live aligned stationary ring
+    // heads/nodes with serialized access and exclusive link membership;
+    // the two-pointer QueueEntry ABI is compile-time checked, and null/empty
+    // cases are handled before traversal; consistency tests cannot validate
+    // dangling addresses.
     unsafe {
         let first = *source;
         if first.is_null() {

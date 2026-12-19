@@ -33,6 +33,10 @@ unsafe extern "C" {
     fn xnu_ipc_notify_mach_send_once(port: Port);
 }
 unsafe fn should_send(port: Port) -> bool {
+    // SAFETY: the unsafe native caller supplies live port handles and the
+    // stated lock/reference ownership; callbacks use the declared C ABI and
+    // consume exactly those rights. Output slots are caller-valid, and no Rust
+    // port borrow survives a callback that can unlock or release a reference.
     unsafe { xnu_ipc_notify_active(port) }
 }
 
@@ -41,6 +45,10 @@ unsafe fn should_send(port: Port) -> bool {
 /// kind is the native wrapper's fixed selector 0..3. Exactly one right consumed.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rs_ipc_notify_message(port: Port, value: u32, kind: u32) {
+    // SAFETY: the unsafe native caller supplies live port handles and the
+    // stated lock/reference ownership; callbacks use the declared C ABI and
+    // consume exactly those rights. Output slots are caller-valid, and no Rust
+    // port borrow survives a callback that can unlock or release a reference.
     unsafe {
         if should_send(port) {
             match kind {
@@ -61,6 +69,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_notify_message(port: Port, value: u32, kind:
 /// right/ref and right's receive-right ref are both transferred to native MIG.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rs_ipc_notify_port_destroyed(port: Port, right: Port) {
+    // SAFETY: the unsafe native caller supplies live port handles and the
+    // stated lock/reference ownership; callbacks use the declared C ABI and
+    // consume exactly those rights. Output slots are caller-valid, and no Rust
+    // port borrow survives a callback that can unlock or release a reference.
     unsafe { xnu_ipc_notify_mach_port_destroyed(port, right) }
 }
 
@@ -74,6 +86,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_notify_prepare(
     count: *mut u32,
     is_kobject: *mut i32,
 ) {
+    // SAFETY: the unsafe native caller supplies live port handles and the
+    // stated lock/reference ownership; callbacks use the declared C ABI and
+    // consume exactly those rights. Output slots are caller-valid, and no Rust
+    // port borrow survives a callback that can unlock or release a reference.
     unsafe {
         let mut out_port = ptr::null_mut();
         let mut out_count = 0;
@@ -107,6 +123,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_notify_prepare(
 /// no lock held. The callback may consume state but caller's ref is released.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rs_ipc_notify_kobject(port: Port, count: u32) {
+    // SAFETY: the unsafe native caller supplies live port handles and the
+    // stated lock/reference ownership; callbacks use the declared C ABI and
+    // consume exactly those rights. Output slots are caller-valid, and no Rust
+    // port borrow survives a callback that can unlock or release a reference.
     unsafe {
         if should_send(port) {
             xnu_ipc_notify_kobject_no_senders(port, count);
@@ -120,6 +140,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_notify_kobject(port: Port, count: u32) {
 /// required locks are dropped. Consumes either token reference or send-once.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rs_ipc_notify_emit(port: Port, count: u32, is_kobject: i32) {
+    // SAFETY: the unsafe native caller supplies live port handles and the
+    // stated lock/reference ownership; callbacks use the declared C ABI and
+    // consume exactly those rights. Output slots are caller-valid, and no Rust
+    // port borrow survives a callback that can unlock or release a reference.
     unsafe {
         if !port.is_null() {
             if is_kobject != 0 {
@@ -136,6 +160,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_notify_emit(port: Port, count: u32, is_kobje
 /// unlocks exactly once through the corresponding native service.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn xnu_rs_ipc_notify_send_once_unlock(port: Port) {
+    // SAFETY: the unsafe native caller supplies live port handles and the
+    // stated lock/reference ownership; callbacks use the declared C ABI and
+    // consume exactly those rights. Output slots are caller-valid, and no Rust
+    // port borrow survives a callback that can unlock or release a reference.
     unsafe {
         xnu_ipc_notify_clear_reply(port);
         if !xnu_ipc_notify_active(port) {

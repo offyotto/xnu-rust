@@ -54,7 +54,9 @@ impl Identifiers {
         list.free(0, blocks)?;
         if base != 0 {
             let reserved = list.allocate(base)?;
-            debug_assert_eq!(reserved, Some(0));
+            if reserved != Some(0) {
+                return Err(Error::Exhausted);
+            }
         }
         Ok(Self { list, base })
     }

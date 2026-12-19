@@ -47,12 +47,24 @@ impl Space for NativeSpace {
         ptr::null_mut()
     }
     fn lock(&mut self) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_space_lock(self.0) }
     }
     fn unlock(&mut self) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_space_unlock(self.0) }
     }
     fn active(&self) -> bool {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_space_active(self.0) }
     }
     fn state(&self) -> State {
@@ -63,10 +75,16 @@ impl Space for NativeSpace {
             low_mod: 0,
             high_mod: 0,
         };
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_space_state(self.0, &mut state) };
         state
     }
     fn maximum_count(&self) -> u32 {
+        // SAFETY: this native query takes no pointers, uses its declared C ABI
+        // and returns only a scalar; the kernel hook has no caller memory contract.
         unsafe { xnu_ipc_entry_maximum_count() }
     }
     fn entry(&self, index: u32) -> Option<Entry<Self::Object>> {
@@ -75,6 +93,10 @@ impl Space for NativeSpace {
             bits: 0,
             request: 0,
         };
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         if unsafe { xnu_ipc_entry_read(self.0, index, &mut snapshot) } {
             Some(Entry {
                 object: snapshot.object,
@@ -86,39 +108,85 @@ impl Space for NativeSpace {
         }
     }
     fn set_bits(&mut self, index: u32, bits: u32) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_entry_set_bits(self.0, index, bits) }
     }
     fn set_request(&mut self, index: u32, request: u32) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_entry_set_request(self.0, index, request) }
     }
     fn set_object(&mut self, index: u32, object: Self::Object) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_entry_set_object(self.0, index, object) }
     }
     fn set_free(&mut self, free: u32) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_space_set_free(self.0, free) }
     }
     fn set_modified_bounds(&mut self, low: u32, high: u32) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_space_set_modified(self.0, low, high) }
     }
     fn random_roll_bits(&mut self) -> u32 {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_entry_random_roll(self.0) }
     }
     fn check_object_claim_lock(&mut self, object: Self::Object) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_entry_check_claim(object) }
     }
     fn check_object_dealloc_lock(&mut self, object: Self::Object) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_entry_check_dealloc(object) }
     }
     fn check_limit_exceeded(&mut self) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_space_check_limit(self.0) }
     }
     fn trace_modified(&mut self, name: u32, bits: u32) {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_entry_trace(self.0, name, bits) }
     }
     fn grow(&mut self, target: u32) -> i32 {
+        // SAFETY: NativeSpace is private and constructed only by unsafe exports
+        // whose callers guarantee live space/objects and valid nonaliasing outputs;
+        // the Space algorithm preserves the required native lock protocol and
+        // validated indices, and callbacks retain ownership of native storage.
         unsafe { xnu_ipc_entry_grow(self.0, target) }
     }
     fn invariant_failure(&self, reason: Invariant) -> ! {
+        // SAFETY: reason is a defined Failure discriminator; the native callback
+        // has the declared nonreturning C ABI and does not unwind into Rust.
         unsafe { xnu_ipc_entry_invariant_failure(reason as u32) }
     }
 }
@@ -153,6 +221,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_entry_claim(
     index: *mut u32,
 ) -> i32 {
     let claimed = claim(&mut NativeSpace(space), object);
+    // SAFETY: NativeSpace is private and constructed only by unsafe exports
+    // whose callers guarantee live space/objects and valid nonaliasing outputs;
+    // the Space algorithm preserves the required native lock protocol and
+    // validated indices, and callbacks retain ownership of native storage.
     unsafe {
         name.write(claimed.name);
         index.write(claimed.index);
@@ -172,6 +244,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_entry_alloc(
 ) -> i32 {
     match allocate(&mut NativeSpace(space), object) {
         Ok(claimed) => {
+            // SAFETY: NativeSpace is private and constructed only by unsafe exports
+            // whose callers guarantee live space/objects and valid nonaliasing outputs;
+            // the Space algorithm preserves the required native lock protocol and
+            // validated indices, and callbacks retain ownership of native storage.
             unsafe {
                 name.write(claimed.name);
                 index.write(claimed.index);
@@ -192,6 +268,10 @@ pub unsafe extern "C" fn xnu_rs_ipc_entry_alloc_name(
 ) -> i32 {
     match allocate_name(&mut NativeSpace(space), name) {
         Ok(found) => {
+            // SAFETY: NativeSpace is private and constructed only by unsafe exports
+            // whose callers guarantee live space/objects and valid nonaliasing outputs;
+            // the Space algorithm preserves the required native lock protocol and
+            // validated indices, and callbacks retain ownership of native storage.
             unsafe { index.write(found) };
             KERN_SUCCESS
         }
