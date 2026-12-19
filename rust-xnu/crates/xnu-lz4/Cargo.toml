@@ -1,0 +1,14 @@
+[package]
+name = "xnu-lz4"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0"
+description = "Allocation-free Rust implementation of XNU raw LZ4 buffer and block codecs"
+
+[features]
+default = []
+reference-tests = []
+ffi = []
+
+[lib]
+path = "src/lib.rs"
