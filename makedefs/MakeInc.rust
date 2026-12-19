@@ -1,0 +1,9 @@
+# No native Rust kernel target has passed the Apple SDK/KDK/link/boot gates.
+# Explicit candidate targets bypass this guard, never the native build.
+# Do not remove PAC/PPL/SPTM/tagging or sanitizer options to make a build pass.
+ifneq ($(filter-out 0,$(strip $(XNU_RUST_ENABLE))),)
+$(error Native Rust kernel activation is unverified; retain original implementations. Use make rust-candidate for isolated object checks only)
+endif
+ifneq ($(strip $(XNU_RUST_COMPONENTS)),)
+$(error XNU_RUST_COMPONENTS cannot activate a native kernel; all native ABI/link/security gates remain open)
+endif

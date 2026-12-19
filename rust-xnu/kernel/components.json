@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "upstream": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "native_kernel_targets": [],
+  "components": [
+    {
+      "name": "utfconv",
+      "crate": "xnu-bsd-abi",
+      "features": [],
+      "gates": [
+        "XNU_RUST_UTFCONV"
+      ],
+      "sources": [
+        "bsd/vfs/vfs_utfconv.c"
+      ],
+      "exports": [
+        "xnu_rust_unicode_combinable",
+        "xnu_rust_unicode_decomposeable",
+        "xnu_rust_utf8_encodelen",
+        "xnu_rust_utf8_encodestr",
+        "xnu_rust_utf8_decodestr",
+        "xnu_rust_utf8_validatestr",
+        "xnu_rust_utf8_normalizestr"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "inet",
+      "crate": "xnu-bsd-abi",
+      "features": [],
+      "gates": [
+        "XNU_RUST_INET"
+      ],
+      "sources": [
+        "libkern/net/inet_aton.c",
+        "libkern/net/inet_ntoa.c",
+        "libkern/net/inet_ntop.c",
+        "libkern/net/inet_pton.c"
+      ],
+      "exports": [
+        "xnu_rust_inet_aton",
+        "xnu_rust_inet_pton",
+        "xnu_rust_inet_ntop",
+        "xnu_rust_inet_ntoa_r"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "iokit-runtime",
+      "crate": "xnu-iokit-runtime",
+      "features": [],
+      "gates": [
+        "XNU_RUST_IOKIT_RUNTIME"
+      ],
+      "sources": [
+        "libkern/c++/OSObject.cpp",
+        "iokit/Kernel/IOService.cpp"
+      ],
+      "exports": [
+        "xnu_iokit_object_count",
+        "xnu_iokit_object_try_retain",
+        "xnu_iokit_object_release",
+        "xnu_iokit_compare_property",
+        "xnu_iokit_compare_properties"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "vm-pager",
+      "crate": "xnu-vm-pager",
+      "features": [
+        "ffi"
+      ],
+      "gates": [
+        "XNU_USE_RUST_VM_PAGER"
+      ],
+      "sources": [
+        "osfmk/vm/vm_compressor_pager.c"
+      ],
+      "exports": [
+        "xnu_rust_vm_pager_query",
+        "xnu_rust_vm_pager_get",
+        "xnu_rust_vm_pager_put"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "arm64-platform",
+      "crate": "xnu-arm64-platform",
+      "features": [],
+      "gates": [
+        "CONFIG_XNU_RUST_ARM64_PLATFORM"
+      ],
+      "sources": [
+        "osfmk/arm64/sleh.c",
+        "osfmk/arm/pmap/pmap_pt_geometry.h",
+        "osfmk/arm64/arm_vm_init.c",
+        "osfmk/arm64/rust_platform.h"
+      ],
+      "exports": [
+        "xnu_arm64_fault_flags",
+        "xnu_arm64_inspect_abort",
+        "xnu_arm64_ttn_index",
+        "xnu_arm64_descriptor_flags",
+        "xnu_arm64_phystokv",
+        "xnu_arm64_phystokv_range",
+        "xnu_arm64_static_vtop"
+      ],
+      "hooks": [],
+      "architecture": "aarch64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "ipc-entry",
+      "crate": "xnu-ipc",
+      "features": [
+        "kernel-ffi"
+      ],
+      "gates": [
+        "CONFIG_XNU_RUST_IPC_ENTRY"
+      ],
+      "sources": [
+        "osfmk/ipc/ipc_entry.c"
+      ],
+      "exports": [
+        "xnu_rs_ipc_entry_name_mask",
+        "xnu_rs_ipc_entry_lookup",
+        "xnu_rs_ipc_entries_hold",
+        "xnu_rs_ipc_entry_claim",
+        "xnu_rs_ipc_entry_alloc",
+        "xnu_rs_ipc_entry_alloc_name",
+        "xnu_rs_ipc_entry_dealloc",
+        "xnu_rs_ipc_entry_modified"
+      ],
+      "hooks": [
+        "xnu_ipc_space_lock",
+        "xnu_ipc_space_unlock",
+        "xnu_ipc_space_active",
+        "xnu_ipc_space_state",
+        "xnu_ipc_entry_maximum_count",
+        "xnu_ipc_entry_read",
+        "xnu_ipc_entry_set_bits",
+        "xnu_ipc_entry_set_request",
+        "xnu_ipc_entry_set_object",
+        "xnu_ipc_space_set_free",
+        "xnu_ipc_space_set_modified",
+        "xnu_ipc_entry_random_roll",
+        "xnu_ipc_entry_check_claim",
+        "xnu_ipc_entry_check_dealloc",
+        "xnu_ipc_space_check_limit",
+        "xnu_ipc_entry_trace",
+        "xnu_ipc_entry_grow",
+        "xnu_ipc_entry_invariant_failure"
+      ],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "ipc-kmsg",
+      "crate": "xnu-ipc",
+      "features": [
+        "kmsg-ffi"
+      ],
+      "gates": [
+        "CONFIG_XNU_RUST_IPC_KMSG_QUEUE"
+      ],
+      "sources": [
+        "osfmk/ipc/ipc_kmsg.c",
+        "osfmk/ipc/ipc_kmsg.h"
+      ],
+      "exports": [
+        "xnu_rs_ipc_circle_enqueue",
+        "xnu_rs_ipc_circle_dequeue",
+        "xnu_rs_ipc_circle_concat",
+        "xnu_rs_ipc_kmsg_enqueue_qos",
+        "xnu_rs_ipc_kmsg_override_qos"
+      ],
+      "hooks": [
+        "xnu_ipc_kmsg_enqueue_native",
+        "xnu_ipc_kmsg_first_native",
+        "xnu_ipc_kmsg_previous_native",
+        "xnu_ipc_kmsg_qos_native",
+        "xnu_ipc_kmsg_set_qos_native"
+      ],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "scheduler",
+      "crate": "xnu-scheduler",
+      "features": [
+        "kernel-abi"
+      ],
+      "gates": [
+        "CONFIG_RUST_SCHEDULER"
+      ],
+      "sources": [
+        "osfmk/kern/sched_prim.c",
+        "osfmk/kern/sched_clutch.c",
+        "osfmk/kern/thread.c",
+        "osfmk/kern/timer.c",
+        "osfmk/kern/timer.h",
+        "osfmk/kern/rust_sched.h"
+      ],
+      "exports": [
+        "xnu_sched_runq_init",
+        "xnu_sched_runq_enqueue",
+        "xnu_sched_runq_dequeue",
+        "xnu_sched_runq_remove",
+        "xnu_sched_runq_peek",
+        "xnu_sched_timer_init",
+        "xnu_sched_timer_start",
+        "xnu_sched_timer_stop",
+        "xnu_sched_timer_update",
+        "xnu_sched_stats_update",
+        "xnu_sched_clutch_insert_{tagging}",
+        "xnu_sched_clutch_remove_{tagging}"
+      ],
+      "hooks": [
+        "xnu_sched_thread_priority",
+        "xnu_sched_thread_links",
+        "xnu_sched_thread_from_links",
+        "xnu_sched_thread_validate",
+        "thread_assert_runq_nonnull",
+        "thread_clear_runq",
+        "xnu_sched_priority_urgent",
+        "xnu_sched_stats_change",
+        "xnu_sched_fail"
+      ],
+      "architecture": "lp64",
+      "requires": {
+        "CONFIG_SCHED_TIMESHARE_CORE": 1
+      },
+      "status": "candidate_only"
+    }
+  ],
+  "external_kernel_services": [
+    "panic",
+    "memcpy",
+    "memmove",
+    "memset",
+    "memcmp",
+    "bcmp",
+    "bzero"
+  ],
+  "rejected_configurations": [
+    "arm64e / ptrauth_calls",
+    "XNU_MONITOR / PPL",
+    "CONFIG_SPTM",
+    "CONFIG_KERNEL_TAGGING (except isolated tagged candidate audit)",
+    "KASAN / KCSAN / UBSAN / KCOV",
+    "LTO / protected-text placement / unreviewed code model",
+    "32-bit ARM/i386/arm64_32",
+    "x86_64h specialization"
+  ],
+  "notes": [
+    "All source implementations remain original-active by default.",
+    "Stock Apple Rust targets are user-space targets, not approved kernel targets.",
+    "Candidate ELF checks do not prove Apple ABI, whole translation units, native link, boot, concurrency, stack bounds or security variant correctness."
+  ]
+}
