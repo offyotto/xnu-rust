@@ -2007,7 +2007,11 @@ ipc_right_info(
 	mach_port_type_t        *typep,
 	mach_port_urefs_t       *urefsp)
 {
-    return xnu_rs_ipc_right_info(space, name, entry, typep, urefsp);
+    uint32_t type, urefs;
+    kern_return_t kr = xnu_rs_ipc_right_info(space, name, entry, &type, &urefs);
+    *typep = (mach_port_type_t)type;
+    *urefsp = (mach_port_urefs_t)urefs;
+    return kr;
 }
 #else
 kern_return_t

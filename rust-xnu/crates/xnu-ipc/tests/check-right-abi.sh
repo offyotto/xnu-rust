@@ -7,6 +7,7 @@ trap 'rm -rf "$work"' EXIT HUP INT TERM
 cat > "$work/abi.c" <<'C'
 #include <stddef.h>
 #include <ipc/ipc_right_rust.h>
+#include <ipc/ipc_notify_rust.h>
 _Static_assert(offsetof(struct xnu_ipc_right_nsenders,port)==0,"pointer offset");
 _Static_assert(offsetof(struct xnu_ipc_right_nsenders,mscount)==sizeof(void *),"count offset");
 _Static_assert(offsetof(struct xnu_ipc_right_nsenders,is_kobject)==sizeof(void *)+4,"kind offset");

@@ -232,6 +232,14 @@ extern ipc_notify_nsenders_t ipc_notify_no_senders_prepare(
  * Emits a no-senders notification that was prepared by
  * @c ipc_notify_no_senders_prepare().
  */
+#if defined(CONFIG_XNU_RUST_IPC_NOTIFY) && CONFIG_XNU_RUST_IPC_NOTIFY
+#include <ipc/ipc_notify_rust.h>
+static inline void
+ipc_notify_no_senders_emit(ipc_notify_nsenders_t nsrequest)
+{
+	xnu_rs_ipc_notify_emit(nsrequest.ns_notify, nsrequest.ns_mscount, nsrequest.ns_is_kobject);
+}
+#else
 static inline void
 ipc_notify_no_senders_emit(ipc_notify_nsenders_t nsrequest)
 {
@@ -245,6 +253,7 @@ ipc_notify_no_senders_emit(ipc_notify_nsenders_t nsrequest)
 		    nsrequest.ns_mscount);
 	}
 }
+#endif /* CONFIG_XNU_RUST_IPC_NOTIFY */
 
 /* Send a send-once notification */
 /*!
