@@ -9,3 +9,7 @@ description = "Allocation-free Rust replacements for XNU kernel support routines
 default = []
 # Host-only behavioral oracle, never part of the kernel implementation.
 c-reference = []
+# Private native kernel boundary; not exported by the default safe crate.
+kext-version-ffi = []
+# Host-only actual native entry-point parity, never a product dependency.
+kext-version-native-tests = ["kext-version-ffi"]

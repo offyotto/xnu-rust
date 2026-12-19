@@ -37,6 +37,16 @@
 
 #include <libkern/OSKextLibPrivate.h>
 
+#ifndef XNU_RUST_KEXT_VERSION
+#define XNU_RUST_KEXT_VERSION 0
+#endif
+#if XNU_RUST_KEXT_VERSION
+#ifndef KERNEL
+#error "Rust kext version candidate is kernel-only; retain native CoreFoundation mode"
+#endif
+#include "OSKextVersion_rust.h"
+#endif
+
 #define VERS_MAJOR_DIGITS        (4)
 #define VERS_MINOR_DIGITS        (4)
 #define VERS_REVISION_DIGITS     (4)
@@ -52,6 +62,7 @@
 #define VERS_STAGE_MULT           (1000)
 
 
+#if !XNU_RUST_KEXT_VERSION
 typedef enum {
 	kOSKextVersionStageInvalid     = 0,
 	kOSKextVersionStageDevelopment = 1,
@@ -185,9 +196,13 @@ __OSKextVersionStringForStage(OSKextVersion stage)
 
 /*********************************************************************
 *********************************************************************/
+#endif /* !XNU_RUST_KEXT_VERSION */
 OSKextVersion
 OSKextParseVersionString(const char * versionString)
 {
+#if XNU_RUST_KEXT_VERSION
+	return xnu_kext_parse_version(versionString);
+#else
 	OSKextVersion   result             = -1;
 	int             vers_digit         = -1;
 	int             num_digits_scanned = 0;
@@ -392,6 +407,7 @@ finish:
 	    vers_stage_level;
 
 	return result;
+#endif
 }
 
 /*********************************************************************
@@ -403,6 +419,9 @@ OSKextVersionGetString(
 	char          * buffer,
 	uint32_t        bufferLength)
 {
+#if XNU_RUST_KEXT_VERSION
+	return xnu_kext_format_version(aVersion, buffer, bufferLength) != 0;
+#else
 	int             cpos = 0;
 	OSKextVersion   vers_major = 0;
 	OSKextVersion   vers_minor = 0;
@@ -487,6 +506,7 @@ OSKextVersionGetString(
 	}
 
 	return TRUE;
+#endif
 }
 
 /*********************************************************************

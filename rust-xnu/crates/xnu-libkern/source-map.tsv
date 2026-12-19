@@ -1,0 +1,8 @@
+upstream_path	rust_path	status	remaining
+bsd/libkern/bcd.c	src/bytes.rs	Rust-counterpart-original-active	Native production switch and Apple kernel verification
+bsd/libkern/memchr.c	src/bytes.rs	Rust-counterpart-original-active	Native production switch and Apple kernel verification
+bsd/libkern/scanc.c	src/bytes.rs	Rust-counterpart-original-active	Native production switch and Apple kernel verification
+bsd/libkern/strsep.c	src/bytes.rs	Rust-counterpart-original-active	Native production switch and Apple kernel verification
+bsd/libkern/url_encode.c	src/bytes.rs	Rust-counterpart-original-active	Native production switch and Apple kernel verification
+libkern/OSKextVersion.c	src/version.rs;src/kext_version_ffi.rs	default-off-kernel-parse-format-candidate	Original CF adapter retained; full Apple SDK/KDK ABI/link/boot; protected targets
+osfmk/kern/queue.h	src/queue.rs	Rust-counterpart-original-active	Actual caller migration/trap/lock and Apple kernel verification

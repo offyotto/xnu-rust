@@ -30,10 +30,6 @@ fn stage_letter(byte: u8) -> bool {
     matches!(byte, b'd' | b'a' | b'b' | b'f')
 }
 
-fn byte_at(bytes: &[u8], position: usize) -> u8 {
-    bytes.get(position).copied().unwrap_or(0)
-}
-
 fn encode(parts: [i64; 3], stage: Stage, level: i64) -> KextVersion {
     parts[0] * MAJOR_MULT
         + parts[1] * MINOR_MULT
@@ -45,7 +41,14 @@ fn encode(parts: [i64; 3], stage: Stage, level: i64) -> KextVersion {
 /// Parse a byte slice as an ASCII kext version. End of slice acts like C NUL;
 /// embedded NUL terminates input. Returns -1 on invalid input, matching C.
 pub fn parse(input: &[u8]) -> KextVersion {
-    if !byte_at(input, 0).is_ascii_digit() {
+    parse_with_reader(|position| input.get(position).copied().unwrap_or(0))
+}
+
+// The private native boundary supplies a pointer reader with the original C
+// readable-prefix contract. It does not strlen() ignored tails or borrow an
+// entire C buffer. The safe public slice API uses exactly this same grammar.
+pub(crate) fn parse_with_reader(mut read: impl FnMut(usize) -> u8) -> KextVersion {
+    if !read(0).is_ascii_digit() {
         return INVALID;
     }
     let mut parts = [0; 3];
@@ -53,7 +56,7 @@ pub fn parse(input: &[u8]) -> KextVersion {
     'components: for (component, part) in parts.iter_mut().enumerate() {
         let mut digits = 0;
         while digits < 4 {
-            let byte = byte_at(input, position);
+            let byte = read(position);
             if terminal(byte) {
                 return encode(parts, Stage::Release, 0);
             }
@@ -72,14 +75,14 @@ pub fn parse(input: &[u8]) -> KextVersion {
         }
         // The original also consumes a period after a four-digit revision.
         // Do not "fix" this quirk and thereby change accepted kext versions.
-        let byte = byte_at(input, position);
+        let byte = read(position);
         if byte == b'.' {
             position += 1;
         } else if byte.is_ascii_digit() {
             return INVALID;
         }
     }
-    let byte = byte_at(input, position);
+    let byte = read(position);
     if terminal(byte) {
         return encode(parts, Stage::Release, 0);
     }
@@ -91,16 +94,16 @@ pub fn parse(input: &[u8]) -> KextVersion {
         _ => return INVALID,
     };
     position += 1;
-    if stage == Stage::Candidate && byte_at(input, position) == b'c' {
+    if stage == Stage::Candidate && read(position) == b'c' {
         position += 1;
     }
-    if !byte_at(input, position).is_ascii_digit() {
+    if !read(position).is_ascii_digit() {
         return INVALID;
     }
     let mut level = 0;
     let mut digits = 0;
     while digits < 3 {
-        let byte = byte_at(input, position);
+        let byte = read(position);
         if terminal(byte) {
             break;
         }
@@ -111,7 +114,7 @@ pub fn parse(input: &[u8]) -> KextVersion {
         position += 1;
         digits += 1;
     }
-    if !terminal(byte_at(input, position)) || level > 255 {
+    if !terminal(read(position)) || level > 255 {
         return INVALID;
     }
     if stage == Stage::Candidate && level == 0 {
