@@ -1,0 +1,14 @@
+[package]
+name = "xnu-priority-queue"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.84"
+license = "APSL-2.0"
+description = "Allocation-free intrusive XNU pairing heaps"
+
+[features]
+default = []
+kernel-tagging = []
+
+# Emits pinned Clang-overloadable C entry points; do not also link the C++ implementation.
+c-abi = []
