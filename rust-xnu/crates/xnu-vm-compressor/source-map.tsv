@@ -1,0 +1,5 @@
+upstream_path	rust_path	status
+osfmk/vm/vm_compressor_algorithms.c	src/lib.rs;src/policy.rs;src/dispatch.rs	selector, dispatch, software codec composition, statistics, header checks, scratch-size queries and parsed boot policy implemented; kernel globals/sysctl/parser/timer/allocator glue pending
+osfmk/vm/vm_compressor_algorithms_internal.h	src/policy.rs;src/dispatch.rs	codec/mode discriminants and typed equivalents of dispatcher/init/query interfaces; no C global-symbol replacement
+osfmk/vm/vm_compressor_algorithms_xnu.h	src/policy.rs;src/stats.rs	all tuneable/statistic fields and original field order; owned data replaces mutable external globals
+osfmk/vm/vm_compressor_xnu.h	src/lib.rs	LP64 profile C_SLOT_NO_POPCOUNT formula only; no claim over slot storage or other header definitions
