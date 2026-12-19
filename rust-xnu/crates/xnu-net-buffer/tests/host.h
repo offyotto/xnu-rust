@@ -17,7 +17,7 @@ struct mbuf {
     uint64_t guard0;
     char m_dat[MLEN];
     int32_t m_len;
-    struct { int32_t len; uint32_t checksum_guard; } m_pkthdr;
+    struct { int32_t len; uint32_t checksum_guard, tag, classifier, scratch; } m_pkthdr;
     struct mbuf *m_nextpkt;
     uint16_t m_type, m_flags;
     struct { uint32_t ext_size; char *ext_buf; } m_ext;
@@ -49,15 +49,31 @@ struct sockbuf {
     uint32_t pending_calls;
     uint64_t guard1;
 };
+#define __stateful_pure
+#define __header_bidi_indexable
+#define __private_extern__
 #include "pinned-headers.h"
 #define MIN(a,b) ((a) < (b) ? (a) : (b))
 #define imin(a,b) MIN(a,b)
 #define min(a,b) MIN(a,b)
+#define MAX(a,b) ((a) > (b) ? (a) : (b))
+#define max(a,b) MAX(a,b)
+#define OS_LOG_DEFAULT ((void *)0)
 #define __sized_by(x)
 #define __improbable(x) (x)
-#define mtod(m,t) ((t)((m)->m_data))
+
 #define VERIFY(x) do { if (!(x)) panic("VERIFY failed: %s", #x); } while (0)
 extern void bcopy(const void *, void *, size_t);
+extern void *memcpy(void *, const void *, size_t);
+extern void os_log_info(void *, const char *, ...);
+extern struct mbuf *m_get_common(int, short, int);
+extern void m_freem(struct mbuf *);
+extern void m_copy_pkthdr(struct mbuf *, struct mbuf *);
+extern void m_tag_delete_chain(struct mbuf *);
+extern void m_classifier_init(struct mbuf *, uint32_t);
+extern void m_tag_init(struct mbuf *, int);
+extern void m_scratch_init(struct mbuf *);
+extern int max_protohdr;
 extern void panic(const char *, ...) __attribute__((noreturn));
 extern struct mbuf *m_free(struct mbuf *);
 extern struct mbuf *m_get(int, int);
@@ -73,6 +89,8 @@ extern void m_copydata(struct mbuf *, int, int, void *);
 extern void m_cat(struct mbuf *, struct mbuf *);
 extern void m_adj(struct mbuf *, int);
 extern int m_append(struct mbuf *, int, caddr_t);
+extern struct mbuf *m_pullup(struct mbuf *, int);
+extern struct mbuf *m_copyup(struct mbuf *, int, int);
 extern unsigned int m_length(struct mbuf *);
 extern int m_chain_capacity(const struct mbuf *);
 extern struct mbuf *m_last(struct mbuf *);

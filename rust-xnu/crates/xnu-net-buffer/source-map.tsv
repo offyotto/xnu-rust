@@ -16,3 +16,5 @@ bsd/kern/uipc_socket2.c	sbdroprecord	src/sockbuf.rs:xnu_rs_sbdroprecord	CONFIG_X
 bsd/kern/uipc_mbuf.c	all unlisted functions	original C	none	unimplemented in Rust by this checkpoint
 bsd/kern/uipc_socket2.c	all unlisted functions	original C	none	unimplemented in Rust by this checkpoint
 bsd/kern/uipc_mbuf.c	m_append	src/mbuf.rs:xnu_rs_m_append	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; native writable-space and allocation retained
+bsd/kern/uipc_mbuf.c	m_pullup	src/mbuf.rs:xnu_rs_m_pullup	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; native bounds/allocator/header move and free retained
+bsd/kern/uipc_mbuf.c	m_copyup	src/mbuf.rs:xnu_rs_m_copyup	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; native VERIFY/allocator/header move and free retained

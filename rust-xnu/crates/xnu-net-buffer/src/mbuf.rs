@@ -277,3 +277,109 @@ pub unsafe extern "C" fn xnu_rs_m_append(m0: Mbuf, len: i32, src: *const c_void)
     }
     i32::from(remainder == 0)
 }
+
+extern "C" {
+    fn xnu_mbuf_pullup_valid(m: Mbuf, len: i32) -> bool;
+    fn xnu_mbuf_has_ext(m: Mbuf) -> bool;
+    fn xnu_mbuf_upper_span(m: Mbuf) -> i32;
+    fn xnu_mbuf_end_space(m: Mbuf) -> i32;
+    fn xnu_mbuf_mhlen() -> i32;
+    fn xnu_mbuf_max_protohdr() -> i32;
+    fn xnu_mbuf_alloc_nowait(m: Mbuf, optimized: bool) -> Mbuf;
+    fn xnu_mbuf_move_header(m: Mbuf, n: Mbuf);
+    fn xnu_mbuf_copy_between(m: Mbuf, n: Mbuf, count: i32, nonoverlapping: bool);
+    fn xnu_mbuf_free_chain(m: Mbuf);
+}
+
+// Shared do/while transfer from m_pullup/m_copyup; the copy mode retains the
+// original bcopy versus memcpy contract. All allocation/header policy is in
+// the respective entry and native callbacks.
+unsafe fn pull_into(m: Mbuf, mut n: Mbuf, mut len: i32, nonoverlapping: bool) -> Mbuf {
+    let mut space = xnu_mbuf_end_space(m);
+    loop {
+        let count = len
+            .max(xnu_mbuf_max_protohdr())
+            .min(space)
+            .min(xnu_mbuf_len(n));
+        xnu_mbuf_copy_between(m, n, count, nonoverlapping);
+        len = len.wrapping_sub(count);
+        xnu_mbuf_set_len(m, xnu_mbuf_len(m).wrapping_add(count));
+        xnu_mbuf_set_len(n, xnu_mbuf_len(n).wrapping_sub(count));
+        space = space.wrapping_sub(count);
+        if xnu_mbuf_len(n) != 0 {
+            xnu_mbuf_advance(n, count);
+        } else {
+            n = xnu_mbuf_free(n);
+        }
+        if len <= 0 || n.is_null() {
+            break;
+        }
+    }
+    if len > 0 {
+        xnu_mbuf_free(m);
+        xnu_mbuf_free_chain(n);
+        return core::ptr::null_mut();
+    }
+    xnu_mbuf_set_next(m, n);
+    m
+}
+
+/// # Safety
+/// n is a nonempty, finite exclusively owned native mbuf chain with valid
+/// storage bounds. Native argument checks retain their failure behavior. The
+/// call consumes the chain, frees it on failure, and returns the new owned head
+/// on success. Native header/tag/refcount/allocation services must be present.
+#[no_mangle]
+pub unsafe extern "C" fn xnu_rs_m_pullup(mut n: Mbuf, mut len: i32) -> Mbuf {
+    if !xnu_mbuf_pullup_valid(n, len) {
+        xnu_mbuf_free_chain(n);
+        return core::ptr::null_mut();
+    }
+    let m;
+    if !xnu_mbuf_has_ext(n) && len < xnu_mbuf_upper_span(n) && !xnu_mbuf_next(n).is_null() {
+        if xnu_mbuf_len(n) >= len {
+            return n;
+        }
+        m = n;
+        n = xnu_mbuf_next(n);
+        len = len.wrapping_sub(xnu_mbuf_len(m));
+    } else {
+        if len > xnu_mbuf_mhlen() {
+            xnu_mbuf_free_chain(n);
+            return core::ptr::null_mut();
+        }
+        m = xnu_mbuf_alloc_nowait(n, true);
+        if m.is_null() {
+            xnu_mbuf_free_chain(n);
+            return core::ptr::null_mut();
+        }
+        xnu_mbuf_set_len(m, 0);
+        if xnu_mbuf_has_header(n) {
+            xnu_mbuf_move_header(m, n);
+        }
+    }
+    pull_into(m, n, len, false)
+}
+
+/// # Safety
+/// n is a nonempty, finite exclusively owned native chain. The C entry has
+/// verified nonnegative len/dstoff. This consumes the chain on both success
+/// and failure; failure frees it. Native header ownership is moved, not cloned.
+#[no_mangle]
+pub unsafe extern "C" fn xnu_rs_m_copyup(n: Mbuf, len: i32, dstoff: i32) -> Mbuf {
+    if len > xnu_mbuf_mhlen().wrapping_sub(dstoff) {
+        xnu_mbuf_free_chain(n);
+        return core::ptr::null_mut();
+    }
+    let m = xnu_mbuf_alloc_nowait(n, false);
+    if m.is_null() {
+        xnu_mbuf_free_chain(n);
+        return core::ptr::null_mut();
+    }
+    xnu_mbuf_set_len(m, 0);
+    if xnu_mbuf_has_header(n) {
+        xnu_mbuf_move_header(m, n);
+    }
+    xnu_mbuf_advance(m, dstoff);
+    pull_into(m, n, len, true)
+}

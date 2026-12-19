@@ -2,13 +2,14 @@
 
 Pinned Apple XNU: `f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`.
 This is **not a completed network stack migration or a bootable kernel**.
-Fifteen existing production entry points have opt-in Rust implementations;
+Seventeen existing production entry points have opt-in Rust implementations;
 original C remains the default and unlisted functions remain unported.
 
 ## Production entry and source selection
 
 - `CONFIG_XNU_RUST_MBUF_CHAIN=1`: `m_copydata`, `m_cat`, `m_adj`, `m_length`,
-  `m_chain_capacity`, `m_last`, `m_fixhdr`, `m_length2`, `m_getptr`, `m_append` in
+  `m_chain_capacity`, `m_last`, `m_fixhdr`, `m_length2`, `m_getptr`, `m_append`,
+  `m_pullup`, `m_copyup` in
   `bsd/kern/uipc_mbuf.c` dispatch to the Rust `mbuf-ffi` feature.
 - `CONFIG_XNU_RUST_SOCKBUF=1`: `sbreserve`, `sbspace`, `sballoc`, `sbfree`, `sbdroprecord` in
   `bsd/kern/uipc_socket2.c` dispatch to the Rust `sockbuf-ffi` feature.
@@ -35,7 +36,8 @@ Rust uses opaque raw pointers and scalar C callbacks. It does **not** overlay
 `mbuf`, `sockbuf`, `socket`, packet headers, protocol, allocator, VM or lock
 structures. Native C handles field offsets, signed/authenticated pointers,
 `mtod`, data-bound calculations, `m_capacity`, `m_has_mtype`, `bcopy`, `m_free`,
-`m_get(M_WAITOK, type)`, `M_TRAILINGSPACE` and readonly-cluster policy,
+`m_get(M_WAITOK, type)`, M_DONTWAIT MGET/_MGET, `M_TRAILINGSPACE`,
+readonly-cluster policy, m_copy_pkthdr/tag ownership and m_freem,
 content filters and protocol/send-byte accounting. C asserts scalar widths.
 No buffer references over possibly uninitialized storage are formed in Rust.
 The copies retain native overlap semantics; Rust does not substitute memcpy.
@@ -64,6 +66,12 @@ interface is introduced. Interrupt/concurrency proofs remain open.
   prefix and increments packet length by actual bytes. Zero-length input does
   not allocate; readonly external storage is not written. It may sleep exactly
   where native m_get may sleep, so caller context requirements are unchanged.
+- `m_pullup`/`m_copyup` preserve native validation/logs/VERIFY, strict in-place
+  room checks, MHLEN refusal, allocator modes, max_protohdr extra copying and
+  native packet-header/tag/classifier movement. Source nodes are freed in the
+  same order; failure destroys the entire consumed chain, not a partial return.
+  Copies preserve bcopy for pullup and memcpy for copyup. The native bridge is
+  included after the original _MGET definitions, not a cloned allocator.
 - `sbdroprecord` advances the record head before releasing nodes, calls Rust
   sbfree before each native MFREE and retains native SB_EMPTY_FIXUP. It consumes
   only the first record; later records and native allocator metadata stay valid.
@@ -107,10 +115,16 @@ replacement test of real zones/protocol atomics. No external packets are sent.
   allocation wait/type logs, zero/no-space cases, successful growth and each
   allocation-failure point. Partial payload/header changes and all pool nodes
   are compared; native memory allocation is an injected model, not zone stress.
+- 60,000 pullup/copyup cases: in-place versus new head, M_DONTWAIT modes,
+  allocation failure, insufficient chains, zero/negative/too-large lengths,
+  exact bounds, offset and max_protohdr combinations, returned head and copied
+  payload, header movement, tag/classifier/scratch clearing and all free order.
+  The pinned original m_copy_pkthdr body is a shared native service in these
+  tests; its platform tag operations are logged/model endpoints, not live tags.
 - Independent flattened-byte and counter expectations supplement three-way
   C differential comparisons. Every node's payload, metadata/guards, links,
   data position and free marker is compared, along with counters and callbacks.
-- Five documented fatal-input/VERIFY cases run in child processes. No longjmp
+- Eight documented fatal-input/VERIFY cases run in child processes. No longjmp
   or unwind crosses Rust. These are functional argument-validation checks.
 - Both `CONTENT_FILTER=0` and `=1` are executable host configurations.
 
@@ -136,10 +150,14 @@ because container ptrace restrictions prevent LeakSanitizer startup; no leak
 claim is made. Target checks build Rust staticlibs and exact C excerpts/adapters
 for ARM64 softfloat ELF, x86_64 ELF, ARM64 Darwin and x86_64 Darwin, with CF/gates
 both values. ARM64 reserves x18 (including rebuilt core); x86 uses no redzone.
-ELF relocatable C-to-Rust links report their remaining native-service externals.
+ELF relocatable C-to-Rust links report their remaining dependency externals.
+In these excerpts, sb_efficiency and m_get_common stand in for original-TU
+statics; they are not new kernel exports. Real TUs retain those definitions.
+The field callbacks are currently out-of-line; native performance is unproved.
 
 Open gates: full native TUs and SDK/KDK build; actual C bounds annotations;
-real struct/layout and ARM64e/PAC checks; Mach-O kernel linking; whole-kernel
+real struct/layout, 32-bit configurations and ARM64e/PAC checks; Mach-O kernel
+linking; whole-kernel
 panic/runtime/sections; target boot, network traffic, concurrency/interrupts,
 allocator/refcount stress and performance. All remaining socket lifecycle,
 protocol/route/Skywalk/driver source stays original. Neither target codegen nor

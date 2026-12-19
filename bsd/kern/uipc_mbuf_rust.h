@@ -36,4 +36,16 @@ extern int32_t xnu_mbuf_trailing_space(void *);
 extern int32_t xnu_mbuf_mlen(void);
 extern void *xnu_mbuf_alloc_like(void *);
 extern void xnu_mbuf_copyin(void *, int32_t, const void * __sized_by(count), int32_t count);
+extern struct mbuf *xnu_rs_m_pullup(struct mbuf *, int32_t);
+extern struct mbuf *xnu_rs_m_copyup(struct mbuf *, int32_t, int32_t);
+extern bool xnu_mbuf_pullup_valid(void *, int32_t);
+extern bool xnu_mbuf_has_ext(void *);
+extern int32_t xnu_mbuf_upper_span(void *);
+extern int32_t xnu_mbuf_end_space(void *);
+extern int32_t xnu_mbuf_mhlen(void);
+extern int32_t xnu_mbuf_max_protohdr(void);
+extern void *xnu_mbuf_alloc_nowait(void *, bool);
+extern void xnu_mbuf_move_header(void *, void *);
+extern void xnu_mbuf_copy_between(void *, void *, int32_t, bool);
+extern void xnu_mbuf_free_chain(void *);
 #endif
