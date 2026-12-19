@@ -9,7 +9,7 @@ in the coordination notes. Headers continue to define the real kernel ABI.
 | ipc_entry.c / ipc_entry.h | This checkpoint ports ten bodies with an opt-in native caller bridge. Count/size allocator, grower sleep/wakeup, unlocked snapshots, rescan, SMR publication/retirement remain C. |
 | ipc_hash.c / ipc_hash.h | Earlier xnu-ipc-hash reverse table reused by model and constants. Real C hash calls in rights/growth remain native; no whole-table PAC overlay. |
 | ipc_space.c / ipc_space.h | Original active. Create/special spaces, refs, terminate/cleanup, lock/sleep, PRNG free-list shuffle, table retirement and resource limits still need migration. |
-| ipc_right.c / ipc_right.h | Original active. Every send/receive/send-once/dead-name transition, uref rule, request, reverse-map and destruction interaction remains native. |
+| ipc_right.c / ipc_right.h | Original active by default. Independent CONFIG_XNU_RUST_IPC_RIGHT gate covers read/write/two-name lookup, reverse, request_cancel, inuse, check, terminate, destroy, info. Allocation/deallocation/delta/destruct, copyin/out, guard/reply and copyin cleanup remain C. Native guards/pinned exception/SMR/refs retained. |
 | ipc_object.c / ipc_object.h | Original active, unchanged entry callers now eligible for opt-in bridge. Object refs/state/labels, allocation, copyin/copyout and right-policy checks need Rust port. |
 | ipc_port.c / ipc_port.h / port.h | Original active. Port state, waitq/turnstile, ownership, references, destruction, requests and special rights remain native. |
 | ipc_pset.c / ipc_pset.h | Original active. Port-set membership, waitq links and prepost concurrency depend on scheduler. |

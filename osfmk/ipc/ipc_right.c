@@ -93,6 +93,12 @@
 #include <ipc/ipc_importance.h>
 #include <ipc/ipc_service_port.h>
 
+/* XNU_RUST_IPC_RIGHT ADAPTER BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+#include <ipc/ipc_right_rust.inc>
+#endif
+/* XNU_RUST_IPC_RIGHT ADAPTER END */
+
 /*
  *	Routine:	ipc_right_lookup_read
  *	Purpose:
@@ -105,6 +111,25 @@
  *		KERN_INVALID_TASK	The space is dead.
  *		KERN_INVALID_NAME	Name doesn't exist in space.
  */
+/* XNU_RUST_IPC_RIGHT lookup_read BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+kern_return_t
+ipc_right_lookup_read(
+	ipc_space_t             space,
+	mach_port_name_t        name,
+	ipc_entry_bits_t       *bitsp,
+	ipc_object_t           *objectp)
+{
+    uint32_t bits;
+    void *object;
+    kern_return_t kr = xnu_rs_ipc_right_lookup_read(space, name, &bits, &object);
+    if (kr == KERN_SUCCESS || MACH_PORT_INDEX(name) == 0) {
+        *bitsp = bits;
+        *objectp = (ipc_object_t)object;
+    }
+    return kr;
+}
+#else
 kern_return_t
 ipc_right_lookup_read(
 	ipc_space_t             space,
@@ -259,6 +284,8 @@ out_put:
 	smr_ipc_leave();
 	return kr;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT lookup_read END */
 
 /*
  *	Routine:	ipc_right_lookup_write
@@ -272,6 +299,20 @@ out_put:
  *		KERN_INVALID_NAME	Name doesn't exist in space.
  */
 
+/* XNU_RUST_IPC_RIGHT lookup_write BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+kern_return_t
+ipc_right_lookup_write(
+	ipc_space_t             space,
+	mach_port_name_t        name,
+	ipc_entry_t             *entryp)
+{
+    void *entry;
+    kern_return_t kr = xnu_rs_ipc_right_lookup_write(space, name, &entry);
+    if (kr == KERN_SUCCESS) { *entryp = (ipc_entry_t)entry; }
+    return kr;
+}
+#else
 kern_return_t
 ipc_right_lookup_write(
 	ipc_space_t             space,
@@ -297,6 +338,8 @@ ipc_right_lookup_write(
 	*entryp = entry;
 	return KERN_SUCCESS;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT lookup_write END */
 
 /*
  *	Routine:	ipc_right_lookup_two_write
@@ -311,6 +354,25 @@ ipc_right_lookup_write(
  *		KERN_INVALID_NAME	Name doesn't exist in space.
  */
 
+/* XNU_RUST_IPC_RIGHT lookup_two_write BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+kern_return_t
+ipc_right_lookup_two_write(
+	ipc_space_t             space,
+	mach_port_name_t        name1,
+	ipc_entry_t             *entryp1,
+	mach_port_name_t        name2,
+	ipc_entry_t             *entryp2)
+{
+    void *entry1, *entry2;
+    kern_return_t kr = xnu_rs_ipc_right_lookup_two_write(space, name1, &entry1, name2, &entry2);
+    if (kr == KERN_SUCCESS) {
+        *entryp1 = (ipc_entry_t)entry1;
+        *entryp2 = (ipc_entry_t)entry2;
+    }
+    return kr;
+}
+#else
 kern_return_t
 ipc_right_lookup_two_write(
 	ipc_space_t             space,
@@ -345,6 +407,8 @@ ipc_right_lookup_two_write(
 	*entryp2 = entry2;
 	return KERN_SUCCESS;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT lookup_two_write END */
 
 /*
  *	Routine:	ipc_right_reverse
@@ -358,6 +422,21 @@ ipc_right_lookup_two_write(
  *		The port is locked and active
  */
 
+/* XNU_RUST_IPC_RIGHT reverse BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+bool
+ipc_right_reverse(
+	ipc_space_t             space,
+	ipc_port_t              port,
+	mach_port_name_t       *namep,
+	ipc_entry_t            *entryp)
+{
+    void *entry;
+    bool found = xnu_rs_ipc_right_reverse(space, port, namep, &entry);
+    if (found) { *entryp = (ipc_entry_t)entry; }
+    return found;
+}
+#else
 bool
 ipc_right_reverse(
 	ipc_space_t             space,
@@ -400,6 +479,8 @@ ipc_right_reverse(
 
 	return false;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT reverse END */
 
 /*
  *	Routine:	ipc_right_request_cancel
@@ -411,6 +492,17 @@ ipc_right_reverse(
  *		The port must be active.
  */
 
+/* XNU_RUST_IPC_RIGHT request_cancel BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+static inline ipc_port_t
+ipc_right_request_cancel(
+	ipc_port_t              port,
+	mach_port_name_t        name,
+	ipc_entry_t             entry)
+{
+    return (ipc_port_t)xnu_rs_ipc_right_request_cancel(port, name, entry);
+}
+#else
 static inline ipc_port_t
 ipc_right_request_cancel(
 	ipc_port_t              port,
@@ -425,6 +517,8 @@ ipc_right_request_cancel(
 	}
 	return IP_NULL;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT request_cancel END */
 
 /*
  *	Routine:	ipc_right_dnrequest
@@ -633,12 +727,23 @@ ipc_right_request_alloc(
  *		The space is write-locked and active.
  */
 
+/* XNU_RUST_IPC_RIGHT inuse BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+bool
+ipc_right_inuse(
+	ipc_entry_t entry)
+{
+    return xnu_rs_ipc_right_inuse(entry);
+}
+#else
 bool
 ipc_right_inuse(
 	ipc_entry_t entry)
 {
 	return IE_BITS_TYPE(entry->ie_bits) != MACH_PORT_TYPE_NONE;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT inuse END */
 
 /*
  *	Routine:	ipc_right_check
@@ -656,6 +761,19 @@ ipc_right_inuse(
  *		had died (returns TRUE).
  */
 
+/* XNU_RUST_IPC_RIGHT check BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+bool
+ipc_right_check(
+	ipc_space_t              space,
+	ipc_port_t               port,
+	mach_port_name_t         name,
+	ipc_entry_t              entry,
+	ipc_copyin_op_t          copyin_reason)
+{
+    return xnu_rs_ipc_right_check(space, port, name, entry, copyin_reason);
+}
+#else
 bool
 ipc_right_check(
 	ipc_space_t              space,
@@ -739,6 +857,8 @@ ipc_right_check(
 
 	return true;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT check END */
 
 /*
  *	Routine:	ipc_right_terminate
@@ -750,6 +870,17 @@ ipc_right_check(
  *		The space is dead and unlocked.
  */
 
+/* XNU_RUST_IPC_RIGHT terminate BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+void
+ipc_right_terminate(
+	ipc_space_t             space,
+	mach_port_name_t        name,
+	ipc_entry_t             entry)
+{
+    xnu_rs_ipc_right_terminate(space, name, entry);
+}
+#else
 void
 ipc_right_terminate(
 	ipc_space_t             space,
@@ -834,6 +965,8 @@ ipc_right_terminate(
 	entry->ie_object = IPC_OBJECT_NULL;
 	entry->ie_bits  &= (IE_BITS_GEN_MASK | IE_BITS_ROLL_MASK);
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT terminate END */
 
 /*
  *	Routine:	ipc_right_destroy
@@ -848,6 +981,17 @@ ipc_right_terminate(
  *		KERN_INVALID_RIGHT        Port guard violation.
  */
 
+/* XNU_RUST_IPC_RIGHT destroy BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+kern_return_t
+ipc_right_destroy(
+	ipc_space_t             space,
+	mach_port_name_t        name,
+	ipc_entry_t             entry)
+{
+    return xnu_rs_ipc_right_destroy(space, name, entry);
+}
+#else
 kern_return_t
 ipc_right_destroy(
 	ipc_space_t             space,
@@ -970,6 +1114,8 @@ ipc_right_destroy(
 
 	return KERN_SUCCESS;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT destroy END */
 
 /*
  *	Routine:	ipc_right_dealloc
@@ -1851,6 +1997,19 @@ invalid_value:
  *		KERN_SUCCESS		Retrieved info
  */
 
+/* XNU_RUST_IPC_RIGHT info BEGIN */
+#if defined(CONFIG_XNU_RUST_IPC_RIGHT) && CONFIG_XNU_RUST_IPC_RIGHT
+kern_return_t
+ipc_right_info(
+	ipc_space_t             space,
+	mach_port_name_t        name,
+	ipc_entry_t             entry,
+	mach_port_type_t        *typep,
+	mach_port_urefs_t       *urefsp)
+{
+    return xnu_rs_ipc_right_info(space, name, entry, typep, urefsp);
+}
+#else
 kern_return_t
 ipc_right_info(
 	ipc_space_t             space,
@@ -1906,6 +2065,8 @@ ipc_right_info(
 	*urefsp = IE_BITS_UREFS(bits);
 	return KERN_SUCCESS;
 }
+#endif /* CONFIG_XNU_RUST_IPC_RIGHT */
+/* XNU_RUST_IPC_RIGHT info END */
 
 /*
  *	Routine:	ipc_right_copyin_check_reply

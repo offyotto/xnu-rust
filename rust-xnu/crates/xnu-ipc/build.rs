@@ -1,4 +1,5 @@
 mod build_kmsg;
+mod build_right;
 
 use std::{
     env, fs,
@@ -193,4 +194,5 @@ fn main() {
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=xnu_ipc_entry_reference");
     build_kmsg::build(root, &manifest, &out);
+    build_right::build(root, &manifest, &out);
 }

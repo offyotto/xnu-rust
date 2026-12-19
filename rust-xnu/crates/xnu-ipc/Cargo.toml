@@ -13,4 +13,5 @@ xnu-libkern = { path = "../xnu-libkern" }
 default = []
 kernel-ffi = []
 kmsg-ffi = []
-c-oracle = ["kernel-ffi", "kmsg-ffi"]
+right-ffi = []
+c-oracle = ["kernel-ffi", "kmsg-ffi", "right-ffi"]

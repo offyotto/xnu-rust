@@ -24,8 +24,8 @@ osfmk/ipc/ipc_port.c	3462	yes	none	none	no	unported;entire path remains in full 
 osfmk/ipc/ipc_port.h	1022	yes	none	none	no	unported;entire path remains in full rewrite scope
 osfmk/ipc/ipc_pset.c	1260	yes	none	none	no	unported;entire path remains in full rewrite scope
 osfmk/ipc/ipc_pset.h	153	yes	none	none	no	unported;entire path remains in full rewrite scope
-osfmk/ipc/ipc_right.c	2792	yes	none	none	no	unported;entire path remains in full rewrite scope
-osfmk/ipc/ipc_right.h	235	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_right.c	2792	yes	xnu-ipc right_ffi	CONFIG_XNU_RUST_IPC_RIGHT	no	10 lookup/check/terminate/destroy/info bodies;request_alloc/dealloc/delta/destruct/copyin/copyout/cleanup remain C
+osfmk/ipc/ipc_right.h	235	yes	10 public signatures retained by C wrappers	native ABI unchanged	no	all native public declarations remain C
 osfmk/ipc/ipc_service_port.c	246	yes	none	none	no	unported;entire path remains in full rewrite scope
 osfmk/ipc/ipc_service_port.h	82	yes	none	none	no	unported;entire path remains in full rewrite scope
 osfmk/ipc/ipc_space.c	631	yes	none	none	no	unported;entire path remains in full rewrite scope

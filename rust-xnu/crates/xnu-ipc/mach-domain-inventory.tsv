@@ -1,0 +1,251 @@
+upstream_path	original_active_default	rust_counterpart	candidate_gate	native_kernel_verified	remaining_or_dependency
+osfmk/ipc/Makefile	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_entry.c	yes	xnu-ipc entry lifecycle	CONFIG_XNU_RUST_IPC_ENTRY	no	10 bodies;table maximum/growth/wakeup/SMR remain C
+osfmk/ipc/ipc_entry.h	yes	xnu-ipc / xnu-ipc-hash contracts	native C layout adapter	no	partial field/type/generation contracts;full header and PAC/SMR ABI remain C
+osfmk/ipc/ipc_eventlink.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_eventlink.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_hash.c	yes	xnu-ipc-hash	none;safe helper only	no	6 earlier reverse-table bodies;production callers still C
+osfmk/ipc/ipc_hash.h	yes	xnu-ipc-hash	none;safe helper only	no	earlier Rust contracts;native exports unchanged
+osfmk/ipc/ipc_importance.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_importance.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_init.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_kmsg.c	yes	xnu-ipc kmsg/circle	CONFIG_XNU_RUST_IPC_KMSG_QUEUE	no	2 QoS bodies plus enqueue/concat wrapper routing;all other message logic C
+osfmk/ipc/ipc_kmsg.h	yes	xnu-ipc kmsg macro bridge	CONFIG_XNU_RUST_IPC_KMSG_QUEUE	no	2 enqueue/remove macros only;real kmsg layout remains C
+osfmk/ipc/ipc_machdep.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_mqueue.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_mqueue.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_notify.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_notify.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_object.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_object.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_policy.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_policy.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_port.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_port.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_pset.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_pset.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_right.c	yes	xnu-ipc right_ffi	CONFIG_XNU_RUST_IPC_RIGHT	no	10 lookup/check/terminate/destroy/info bodies;request_alloc/dealloc/delta/destruct/copyin/copyout/cleanup remain C
+osfmk/ipc/ipc_right.h	yes	10 public signatures retained by C wrappers	native ABI unchanged	no	all native public declarations remain C
+osfmk/ipc/ipc_service_port.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_service_port.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_space.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_space.h	yes	xnu-ipc Space boundary	native C callbacks	no	metadata/lock callback contracts only;space implementation remains C
+osfmk/ipc/ipc_types.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_voucher.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_voucher.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mach_debug.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mach_kernelrpc.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mach_msg.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mach_port.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mig_log.c	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/port.h	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/kern/host.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/host.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/host_notify.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/host_notify.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/host_statistics.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/ipc_host.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/ipc_host.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/ipc_kobject.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/ipc_kobject.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/ipc_tt.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/ipc_tt.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/task.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/task.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/task_ident.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/task_ident.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/task_policy.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/task_ref.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/task_ref.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread.c	yes	none (except separately recorded dependencies)	none	no	native lifecycle unported;accepted scheduler has separate timer-read bridge only
+osfmk/kern/thread.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_act.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_call.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_call.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_group.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_group.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_kernel_state.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_policy.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_test_context.c	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/kern/thread_test_context.h	yes	none (except separately recorded dependencies)	none	no	unported;full implementation/interface remains open
+osfmk/mach/Makefile	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arcade_register.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arcade_upcall.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/Makefile	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/_structs.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/boolean.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/exception.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/kern_return.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/ndr_def.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/processor_info.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/rpc.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/sdt_isa.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/syscall_sw.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/thread_state.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/thread_status.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/traps.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/vm_param.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm/vm_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/arm64/Makefile	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/audit_triggers.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/audit_triggers_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/boolean.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/bootstrap.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/clock.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/clock_priv.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/clock_reply.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/clock_types.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/clock_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/coalition.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/coalition_notification.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/doubleagent_mig.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/doubleagent_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/dyld_kernel.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/dyld_kernel_fixups.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/dyld_pager.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/error.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/events_info.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/exc.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/exception.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/exception_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/exclaves.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/exclaves_l4.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/fairplayd_notification.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/host_info.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/host_notify.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/host_notify_reply.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/host_priv.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/host_reboot.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/host_security.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/host_special_ports.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/Makefile	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/_structs.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/boolean.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/exception.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/fp_reg.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/kern_return.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/ndr_def.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/processor_info.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/rpc.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/sdt_isa.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/syscall_sw.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/thread_state.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/thread_status.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/vm_param.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/i386/vm_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/iocompressionstats_notification.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/kern_return.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/kmod.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/ktrace_background.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/ledger.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_eventlink.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_eventlink_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_exc.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_host.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_interface.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_notify.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_param.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_port.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_syscalls.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_test_upcall.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_time.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_time_private.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_traps.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_types.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_vm.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_voucher.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_voucher_attr_control.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mach_voucher_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/Makefile	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/_structs.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/asm.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/boolean.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/exception.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/kern_return.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/machine_types.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/ndr_def.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/processor_info.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/rpc.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/sdt.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/sdt_isa.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/syscall_sw.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/thread_state.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/thread_status.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/vm_param.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/machine/vm_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/memory_entry.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/memory_error_notification.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/memory_object.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/memory_object_control.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/memory_object_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/message.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mig.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mig_errors.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mig_log.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mig_strncpy_zerofill_support.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mig_voucher_support.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mk_timer.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/mk_traps.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/msg_type.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/ndr.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/notify.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/notify.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/policy.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/port.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/processor.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/processor_info.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/processor_set.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/prof.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/prof_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/resource_monitors.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/resource_notify.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/restartable.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/rpc.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/sdt.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/semaphore.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/semaphore.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/sfi_class.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/shared_memory_server.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/shared_region.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/std_types.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/std_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/sync_policy.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/syscall_sw.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/sysdiagnose_notification.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/task.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/task_access.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/task_info.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/task_inspect.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/task_ledger.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/task_policy.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/task_policy_private.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/task_special_ports.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/telemetry_notification.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/thread_act.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/thread_info.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/thread_policy.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/thread_policy_private.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/thread_special_ports.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/thread_status.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/thread_switch.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/time_value.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/upl.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vfs_nspace.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm32_map.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_attributes.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_behavior.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_inherit.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_map.defs	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_param.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_prot.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_purgable.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_reclaim.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_reclaim_private.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_region.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_statistics.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_sync.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_types.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
+osfmk/mach/vm_types_unsafe.h	yes	none (except separately recorded dependencies)	none	no	native public/private/MIG/architecture contract;generated outputs and external clients remain open
