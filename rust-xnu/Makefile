@@ -7,6 +7,12 @@ RUST_OUTPUT ?= $(SRCROOT)/rust-xnu/target/aggregate-$(RUST_TARGET)
 RUST_TAGGED ?= 0
 RUST_AGGREGATE_TOOL := $(SRCROOT)/rust-xnu/tools/aggregate.py
 
+ifneq ($(RUST_TAGGED),0)
+ifneq ($(RUST_TAGGED),1)
+$(error RUST_TAGGED must be 0 or 1)
+endif
+endif
+
 .PHONY: rust-inventory rust-candidate rust-candidate-test rust-kernel
 rust-inventory:
 	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) inventory

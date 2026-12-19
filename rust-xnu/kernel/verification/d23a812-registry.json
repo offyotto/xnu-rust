@@ -1,0 +1,241 @@
+{
+  "checkpoint": "d23a812 full candidate registry and runtime ownership",
+  "integrated_input": "d23a812",
+  "native_kernel_verified": false,
+  "contract_tests_passed": 12,
+  "gate_conditionals": 162,
+  "gates": 20,
+  "focused_host_tests_by_content_filter": {
+    "0": 52,
+    "1": 52
+  },
+  "targets": [
+    {
+      "source_commit": "2c631142db5af73378f8793e300fc82c618ddabd",
+      "target": "x86_64-unknown-none",
+      "status": "candidate_object_audited_not_kernel_linked",
+      "components": [
+        "utfconv",
+        "inet",
+        "iokit-runtime",
+        "vm-pager",
+        "ipc-entry",
+        "ipc-kmsg",
+        "scheduler",
+        "proc-transition",
+        "fork",
+        "wait4",
+        "vnode",
+        "mbuf-chain",
+        "sockbuf",
+        "vm-map-store",
+        "ipc-right",
+        "ipc-notify",
+        "bootargs",
+        "iokit-memory",
+        "logmem"
+      ],
+      "tagged": false,
+      "exports_verified": 119,
+      "native_hooks_verified": 178,
+      "panic_handlers": 1,
+      "object_sha256": "6786d3254c230458fe20d9972c85927aae8d5923a8ddf3a78003abf6eb58e74d",
+      "archive_sha256": "912ee24b09d9e64d84cc196e5a99539813b2d28e454f03dcf557f36bb95b600d",
+      "link_input_archive_sha256": "00396f08c8162b33a332d5663e05f92701051f5dc7664f9d939a23c4201283ba",
+      "excluded_compiler_builtins_members": [
+        "compiler_builtins-5ed3e2d2095ec6ac.compiler_builtins.29872e6d14c8a30e-cgu.0.rcgu.o"
+      ],
+      "flags": [
+        "-C",
+        "panic=abort",
+        "-C",
+        "no-redzone=yes",
+        "-C",
+        "force-frame-pointers=yes",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "force-unwind-tables=no",
+        "-C",
+        "no-vectorize-loops",
+        "-C",
+        "no-vectorize-slp",
+        "-C",
+        "relocation-model=static"
+      ],
+      "unresolved_common_services": [
+        "memcmp",
+        "memcpy",
+        "memmove",
+        "memset",
+        "panic",
+        "strlen"
+      ],
+      "native_caller_check_status": "actual_BSD_C_to_shared_aggregate_relocatable_link_not_SDK_kernel",
+      "native_caller_roots": 12,
+      "input_hashes_digest": "68d017aae97bd5800df90dfa830f370e0e327e41ea7800975a54ba69ff7c1c03"
+    },
+    {
+      "source_commit": "2c631142db5af73378f8793e300fc82c618ddabd",
+      "target": "aarch64-unknown-none-softfloat",
+      "status": "candidate_object_audited_not_kernel_linked",
+      "components": [
+        "utfconv",
+        "inet",
+        "iokit-runtime",
+        "vm-pager",
+        "arm64-platform",
+        "ipc-entry",
+        "ipc-kmsg",
+        "scheduler",
+        "proc-transition",
+        "fork",
+        "wait4",
+        "vnode",
+        "mbuf-chain",
+        "sockbuf",
+        "vm-map-store",
+        "ipc-right",
+        "ipc-notify",
+        "bootargs",
+        "iokit-memory",
+        "logmem"
+      ],
+      "tagged": false,
+      "exports_verified": 126,
+      "native_hooks_verified": 178,
+      "panic_handlers": 1,
+      "object_sha256": "2a13f62f4c9f92307dbc54bf05a4bc4490d2a3918b96073fe6ebe8bddf13b35f",
+      "archive_sha256": "079f00d4d2c7f56286a4ca571680af56fc481822eb1946ad3cd8bcc680f814ff",
+      "link_input_archive_sha256": "2a92a50e87755b508371d69b5e3e605ba19e2b821af14d5cb92268a5d1fdbb24",
+      "excluded_compiler_builtins_members": [
+        "compiler_builtins-f28051d7dcdc2eba.compiler_builtins.c6fbe21cede6a39d-cgu.0.rcgu.o"
+      ],
+      "flags": [
+        "-C",
+        "panic=abort",
+        "-C",
+        "no-redzone=yes",
+        "-C",
+        "force-frame-pointers=yes",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "force-unwind-tables=no",
+        "-C",
+        "no-vectorize-loops",
+        "-C",
+        "no-vectorize-slp",
+        "-C",
+        "relocation-model=static",
+        "-Zfixed-x18"
+      ],
+      "unresolved_common_services": [
+        "memcmp",
+        "memcpy",
+        "memmove",
+        "memset",
+        "panic",
+        "strlen"
+      ],
+      "native_caller_check_status": "actual_BSD_C_to_shared_aggregate_relocatable_link_not_SDK_kernel",
+      "native_caller_roots": 12,
+      "input_hashes_digest": "5498ffb55669c110d8b47d72ad0fe15810efbc615d4d5aa0f6a912aef1a330d9"
+    },
+    {
+      "source_commit": "2c631142db5af73378f8793e300fc82c618ddabd",
+      "target": "aarch64-unknown-none-softfloat",
+      "status": "candidate_object_audited_not_kernel_linked",
+      "components": [
+        "scheduler"
+      ],
+      "tagged": true,
+      "exports_verified": 21,
+      "native_hooks_verified": 14,
+      "panic_handlers": 1,
+      "object_sha256": "a72390cabaacef07bffdffe87bb3d62c6444f0d4396a0f45e5da20692267129a",
+      "archive_sha256": "df1c49e397823fe0f55d0dc859a6b1051012bcbdfbe4defd7ffa3a57edfdc9f4",
+      "link_input_archive_sha256": "59310f98d295418cb8f15316cdb728b2007e922456c5dc396b983d6015de5eaf",
+      "excluded_compiler_builtins_members": [
+        "compiler_builtins-f28051d7dcdc2eba.compiler_builtins.c6fbe21cede6a39d-cgu.0.rcgu.o"
+      ],
+      "flags": [
+        "-C",
+        "panic=abort",
+        "-C",
+        "no-redzone=yes",
+        "-C",
+        "force-frame-pointers=yes",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "force-unwind-tables=no",
+        "-C",
+        "no-vectorize-loops",
+        "-C",
+        "no-vectorize-slp",
+        "-C",
+        "relocation-model=static",
+        "-Zfixed-x18"
+      ],
+      "unresolved_common_services": [
+        "memset",
+        "panic"
+      ],
+      "native_caller_check_status": "no_selected_BSD_caller_check",
+      "native_caller_roots": 0,
+      "input_hashes_digest": "2e420d6eab39c126507d2211328f5f1179adb8ce0389839154931cfd17936885"
+    },
+    {
+      "source_commit": "2c631142db5af73378f8793e300fc82c618ddabd",
+      "target": "x86_64-unknown-none",
+      "status": "candidate_object_audited_not_kernel_linked",
+      "components": [
+        "inet"
+      ],
+      "tagged": false,
+      "exports_verified": 4,
+      "native_hooks_verified": 0,
+      "panic_handlers": 1,
+      "object_sha256": "f902705b41a33360c715b0fdbfc5862b86b2ed68414963343fb03c60c0d3ad19",
+      "archive_sha256": "a7768d934a9e9bd4c5ba00fbb305d50259f4c4c4cbb364d438abe5caf4f5bb14",
+      "link_input_archive_sha256": "c238e94ea13c99335f6d4711513288ace145fa9cc83e954bbcbe8787ee9018cf",
+      "excluded_compiler_builtins_members": [
+        "compiler_builtins-5ed3e2d2095ec6ac.compiler_builtins.29872e6d14c8a30e-cgu.0.rcgu.o"
+      ],
+      "flags": [
+        "-C",
+        "panic=abort",
+        "-C",
+        "no-redzone=yes",
+        "-C",
+        "force-frame-pointers=yes",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "force-unwind-tables=no",
+        "-C",
+        "no-vectorize-loops",
+        "-C",
+        "no-vectorize-slp",
+        "-C",
+        "relocation-model=static"
+      ],
+      "unresolved_common_services": [
+        "memcpy",
+        "memmove",
+        "memset",
+        "panic",
+        "strlen"
+      ],
+      "native_caller_check_status": "actual_BSD_C_to_shared_aggregate_relocatable_link_not_SDK_kernel",
+      "native_caller_roots": 5,
+      "input_hashes_digest": "8b798ec61b3271d392e2244869f1bf7d762d22f33938d6182d47da000c768d78"
+    }
+  ],
+  "tools": {
+    "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)\nbinary: rustc\ncommit-hash: 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3\ncommit-date: 2026-07-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.0\nLLVM version: 22.1.6\n",
+    "clang": "ClangBuiltLinux clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+    "linker": "ClangBuiltLinux LLD 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+  }
+}

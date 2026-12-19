@@ -17,6 +17,7 @@ make rust-candidate RUST_TARGET=x86_64-unknown-none
 make rust-candidate RUST_TARGET=aarch64-unknown-none-softfloat
 # Isolated packed-pointer codegen audit, NOT an enabled tagging configuration:
 make rust-candidate RUST_TARGET=aarch64-unknown-none-softfloat RUST_TAGGED=1 \
+  RUST_COMPONENTS=scheduler \
   RUST_OUTPUT="$PWD/rust-xnu/target/aggregate-arm64-tagged"
 # Explicit subset; an incompatible/missing component is an error, never a skip:
 make rust-candidate RUST_TARGET=x86_64-unknown-none RUST_COMPONENTS=inet
@@ -28,9 +29,10 @@ build-std dependencies. The tool does not install/download packages. It uses
 bundled Rust source with `-Zbuild-std=core,compiler_builtins` and the supplied
 compiler's `RUSTC_BOOTSTRAP=1` support. This experimental toolchain requirement
 is itself an open native-release boundary. The supplied softfloat core emits
-a known future-compatibility warning; it is not a clean future compiler guarantee. Ambient `RUSTFLAGS`, encoded flags,
+a known future-compatibility warning. Ambient `RUSTFLAGS`, encoded flags,
 compiler wrappers and target overrides are rejected rather than silently mixed
-with the audited recipe.
+with the audited recipe. Tagged candidates are restricted to the isolated
+AArch64 scheduler ABI; do not combine tagging with bootargs or other gates.
 
 `make rust-kernel` and native `make XNU_RUST_ENABLE=1` fail before any Apple SDK
 bootstrap. There is **no approval flag or local verification bypass**. A later
@@ -53,16 +55,18 @@ to native builds: individual leaf adapters are not a complete target approval.
 3. Build integer-only freestanding ELF candidates with no red zone, frame pointers,
    no auto-vectorization, no unwind tables, static relocation and AArch64 x18
    reserved, including rebuilt core/compiler_builtins. Never fake a float ABI by
-   disabling required Apple target features.
+   disabling required Apple target features. The stock target archive is an
+   intermediate only: make a separate link input that excludes compiler_builtins
+   objects, so its weak libc-named providers cannot silently replace native
+   services. Scan that input before garbage collection for unregistered XNU
+   exports and any definitions of native hooks or common kernel services.
 4. Relocatably link **every selected C export as a root** and discard unreachable
-   sections. Audit the resulting object, including reachable core/compiler_builtins
-   code. Check all expected exports are strong ELF functions; match the exact
-   named native hook set and allow only approved common external services.
-   Check for
-   no FP/SIMD/SVE/SME/reserved-x18 operands, no unrecognized instructions, no
-   unwind/TLS sections and no allocation/unwind/TLS runtime. One panic handler
-   is required if its native panic boundary remains reachable. The complete
-   staticlib is an intermediate, not approved for wholesale kernel force-loading.
+   sections. Audit the resulting object, including reachable core code. Check all
+   expected exports are strong ELF functions; match the exact named native hook
+   set and allow only listed common external services. Reject unreviewed compiler
+   helper references, FP/SIMD/SVE/SME/reserved-x18 use, undecoded instructions,
+   unwind/TLS/dynamic-initializer sections and allocation/unwind/TLS runtime. One
+   panic handler is required if its native panic boundary remains reachable.
 5. For selected UTF/inet components, compile the actual changed C translation
    units using the existing worker's SDK-declaration shims, confirm their Rust
    references, and link them to this **same whole aggregate**. C allocator shim
@@ -76,7 +80,11 @@ to native builds: individual leaf adapters are not a complete target approval.
    `config/MASTER` header. No executable or boot image is generated.
 
 The generated `xnu-rust-candidate.o` is a checked **Rust-side dependency object**;
-its unresolved kernel services are not stubbed. `xnu-rust-with-callers.o` adds
+its unresolved kernel services are not stubbed. In particular, Rust's emitted
+memory and `strlen` calls must be reviewed against the real Apple kernel
+provider and execution context before activation. An allowed unresolved name
+is not proof that the right implementation is present on every architecture.
+`xnu-rust-with-callers.o` adds
 the selected actual BSD C callers with documented declaration adaptations.
 Neither is a native XNU link, and neither should be shipped or loaded.
 
@@ -114,7 +122,7 @@ fail-closed audit for an unexplained reference.
 | Variant | Current evidence / activation |
 |---|---|
 | Bare x86_64 ELF | Connected LP64 aggregate relocation/object checks only; ARM-only gates reported disabled |
-| Bare AArch64 softfloat ELF | All baseline gates; ordinary and isolated tagged codegen checks; no native kernel execution |
+| Bare AArch64 softfloat ELF | All applicable gates in the ordinary build; scheduler-only tagged codegen check; no native kernel execution |
 | Apple x86_64 and ordinary ARM64 | Prior workers have Mach-O leaf codegen/ABI excerpts; stock Rust Darwin targets are user-space targets, **not approved kernel targets** |
 | ARM64e / authenticated callbacks | Rejected; real PAC/ABI/compiler integration not verified |
 | PPL / SPTM / protected text | Rejected; no protection or linker policy may be disabled to enable Rust |

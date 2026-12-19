@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -20,11 +21,15 @@ ELF_TARGETS = {
     "aarch64-unknown-none-softfloat": "aarch64-none-elf",
     "x86_64-unknown-none": "x86_64-none-elf",
 }
-PRODUCTION_DIRS = ("bsd", "osfmk", "libkern", "libsa", "libkdd", "libsyscall", "iokit", "pexpert", "san", "security", "EXTERNAL_HEADERS", "config")
+PRODUCTION_PATHS = ("bsd", "osfmk", "libkern", "libsa", "libkdd", "libsyscall", "iokit", "pexpert", "san", "security", "EXTERNAL_HEADERS", "config",
+                    ":(glob)rust-xnu/crates/*/include/**")
 GATE = re.compile(r"\b(?:CONFIG_XNU_RUST_\w+|CONFIG_RUST_\w+|XNU_USE_RUST_\w+|XNU_RUST_\w+)\b")
 PP_CONDITION = re.compile(r"\s*#\s*(if|elif|ifdef|ifndef|elifdef|elifndef)\b(.*)")
 PP_DEFINED = re.compile(r"\bdefined\s*(?:\(\s*\w+\s*\)|\w+)")
 PP_LITERAL_OR_COMMENT = re.compile(r'''"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|/\*.*?\*/|//[^\n]*''', re.S)
+# This name is a rejection condition on the log allocator ABI, never a gate
+# for enabling any Rust source. The shared header rejects it as well.
+REJECTION_FLAGS = frozenset({"XNU_RUST_PROTECTED_ABI"})
 
 
 def run(args, **kwargs):
@@ -98,6 +103,7 @@ def gate_conditionals(source, text):
     # block/line comments for preprocessor directives or macro usages.
     text = PP_LITERAL_OR_COMMENT.sub(lambda m: " " + "\n" * m[0].count("\n"), text)
     lines = text.splitlines()
+    first = next((i for i, line in enumerate(lines) if line.strip()), None)
     at = 0
     while at < len(lines):
         start = at
@@ -111,6 +117,14 @@ def gate_conditionals(source, text):
             continue
         kind, expr = condition.groups()
         for gate in sorted(set(GATE.findall(expr))):
+            if gate in REJECTION_FLAGS:
+                if kind != "if" or at >= len(lines) or not re.match(r"\s*#\s*error\b", lines[at]):
+                    fail(f"{source}:{start + 1}: {gate} must reject rather than select a candidate")
+                continue
+            if (kind == "ifndef" and start == first and Path(source).suffix in (".h", ".hpp")
+                    and at < len(lines) and re.fullmatch(r"\s*#\s*define\s+" + gate + r"\s*", lines[at])):
+                # An ordinary, valueless include guard is not a source gate.
+                continue
             if kind == "ifndef" and at < len(lines) and re.fullmatch(r"\s*#\s*define\s+" + gate + r"\s+0\s*", lines[at]):
                 # A conventional default-off definition isn't a callsite.
                 continue
@@ -122,7 +136,7 @@ def gate_conditionals(source, text):
 def inventory(manifest):
     """No source gate can silently disappear from the build contract."""
     owners = {gate: c for c in manifest["components"] for gate in c["gates"]}
-    files = output(["git", "-C", ROOT, "ls-files", "-z", *PRODUCTION_DIRS]).split("\0")
+    files = output(["git", "-C", ROOT, "ls-files", "-z", "--", *PRODUCTION_PATHS]).split("\0")
     rows = []
     for file in files:
         if not file or Path(file).suffix not in (".c", ".h", ".cpp", ".hpp", ".cc", ".cxx", ".S", ".s", ".inc"):
@@ -161,8 +175,8 @@ def select(manifest, requested, target, tagging):
         if component["architecture"] != "lp64" and not target.startswith(component["architecture"]):
             fail(name + ": incompatible architecture, not silently omitted")
         selected.append(component)
-    if tagging and (not target.startswith("aarch64") or "scheduler" not in names):
-        fail("Tagged pointer ABI is only an isolated AArch64 scheduler candidate check")
+    if tagging and (not target.startswith("aarch64") or names != ["scheduler"]):
+        fail("Tagged pointer ABI requires an isolated AArch64 --components scheduler check; other tagged gates are unverified")
     return selected
 
 
@@ -193,7 +207,9 @@ def config_header(manifest, selected, target, tagging):
              "#if defined(__APPLE__) || defined(KERNEL) || defined(KERNEL_PRIVATE)",
              '#error "Native kernel/Apple activation has no verified ABI and link approval"', "#endif",
              "#if !defined(__LP64__) || !__LP64__", '#error "Only LP64 candidate ABI is covered"', "#endif",
-             "#if defined(__arm64e__) || __has_feature(ptrauth_calls) || XNU_MONITOR || CONFIG_SPTM",
+             "#if defined(__x86_64h__) || __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__",
+             '#error "Specialized x86_64h and non-little-endian ABI remain unverified"', "#endif",
+             "#if defined(__arm64e__) || __has_feature(ptrauth_calls) || XNU_MONITOR || CONFIG_SPTM || XNU_RUST_PROTECTED_ABI",
              '#error "PAC/PPL/SPTM remain unverified; never disable protections to select Rust"', "#endif",
              "#if KASAN || KCSAN || UBSAN || KCOV || CONFIG_KCOV || __has_feature(address_sanitizer) || __has_feature(thread_sanitizer)",
              '#error "Instrumented configurations remain unverified"', "#endif"]
@@ -246,6 +262,32 @@ def symbol_table(path):
     return defined, undefined
 
 
+def prepare_link_input(archive, link_archive, known_exports, kernel_services):
+    # Rust's -none target supplies weak libc-named intrinsics even without an
+    # explicit Cargo feature. Their inclusion silently binds kernel services
+    # to a Rust fallback. Keep the stock archive as provenance only, and fail
+    # on any required compiler helper instead of shipping an implicit provider.
+    members = output(["llvm-ar", "t", archive]).splitlines()
+    builtins = [m for m in members if m.startswith("compiler_builtins-")]
+    if not builtins:
+        fail("Cannot identify the expected stock compiler_builtins archive members")
+    shutil.copyfile(archive, link_archive)
+    run(["llvm-ar", "dD", link_archive, *builtins])
+    remaining = output(["llvm-ar", "t", link_archive]).splitlines()
+    if remaining != [m for m in members if m not in builtins]:
+        fail("Archive member filtering changed more than the known compiler_builtins inputs")
+    defined, _ = symbol_table(link_archive)
+    # Check before GC so expanding an existing gate cannot silently leave a
+    # newly exported XNU ABI out of the registry and the linked candidate.
+    unexpected = {name for name in defined if name.startswith("xnu_")} - known_exports
+    if unexpected:
+        fail("Unregistered pre-link XNU exports: " + ", ".join(sorted(unexpected)))
+    conflicts = defined & kernel_services
+    if conflicts:
+        fail("Rust archive defines native kernel service(s): " + ", ".join(sorted(conflicts)))
+    return builtins
+
+
 def audit_object(obj, expected, allowed, target, required_hooks=()):
     headers = output(["llvm-readobj", "--file-headers", obj])
     architecture = "aarch64" if target.startswith("aarch64") else "x86_64"
@@ -270,8 +312,8 @@ def audit_object(obj, expected, allowed, target, required_hooks=()):
     nonfunctions = set(expected) - global_functions
     if nonfunctions:
         fail("C entry is not a strong ELF function definition: " + ", ".join(sorted(nonfunctions)))
-    # This audits every reachable section, including selected core/compiler_builtins
-    # bodies, not only filenames belonging to product crates.
+    # This audits every reachable section, including core bodies, not only
+    # filenames belonging to product crates. Compiler_builtins is excluded.
     listing = output(["llvm-objdump", "--disassemble", "--no-show-raw-insn", obj])
     for line in listing.splitlines():
         if not re.match(r"\s*[0-9a-f]+:\s", line):
@@ -334,15 +376,17 @@ def build(args, manifest):
          "-Zbuild-std=core,compiler_builtins", "--offline"], env=env)
     archive = out / "cargo" / args.target / "release/libxnu_kernel_aggregate.a"
     expected = expected_symbols(selected, args.tagged)
+    known_exports = set(expected_symbols(manifest["components"], False)) | set(expected_symbols(manifest["components"], True))
+    hooks = {s for c in selected for s in c["hooks"]}
+    allowed = set(manifest["external_kernel_services"]) | hooks
+    link_archive = out / "xnu-rust-link-input.a"
+    omitted = prepare_link_input(archive, link_archive, known_exports, allowed)
     # Anchor every selected production ABI entry, discard only unreachable sections.
     # No C hook stub is supplied: real native services remain unresolved and visible.
     obj = out / "xnu-rust-candidate.o"
-    run(["ld.lld", "-r", "--gc-sections", *[f"--undefined={s}" for s in expected], archive, "-o", obj])
-    hooks = {s for c in selected for s in c["hooks"]}
-    allowed = set(manifest["external_kernel_services"]) | hooks
+    run(["ld.lld", "-r", "--gc-sections", *[f"--undefined={s}" for s in expected], link_archive, "-o", obj])
     report = audit_object(obj, expected, allowed, args.target, hooks)
     defined, _ = symbol_table(obj)
-    known_exports = set(expected_symbols(manifest["components"], False)) | set(expected_symbols(manifest["components"], True))
     if defined & known_exports != set(expected):
         fail("Unselected or wrong-variant public exports survived the aggregate link")
     report["native_caller_check"] = aggregate_callers.check(sys.modules[__name__], selected, args.target, out, args.tagged, expected, allowed)
@@ -355,7 +399,9 @@ def build(args, manifest):
                   flags=flags, source_commit=output(["git", "-C", ROOT, "rev-parse", "HEAD"]).strip(),
                   source_hashes=file_hashes(selected), expected_exports=expected,
                   object_sha256=hashlib.sha256(obj.read_bytes()).hexdigest(),
-                  archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest())
+                  archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),
+                  link_input_archive_sha256=hashlib.sha256(link_archive.read_bytes()).hexdigest(),
+                  excluded_compiler_builtins_members=omitted)
     (out / "audit.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k not in ("source_hashes", "rustc", "flags", "expected_exports", "expected_native_hooks")}, indent=2))
     print("PASS: selected aggregate and all reachable Rust runtime code audited; not an Apple kernel link/boot")

@@ -235,7 +235,9 @@
         "osfmk/kern/thread.c",
         "osfmk/kern/timer.c",
         "osfmk/kern/timer.h",
-        "osfmk/kern/rust_sched.h"
+        "osfmk/kern/rust_sched.h",
+        "osfmk/kern/rust_sched_wait.h",
+        "osfmk/kern/rust_sched_wait_adapter.inc"
       ],
       "exports": [
         "xnu_sched_runq_init",
@@ -249,7 +251,16 @@
         "xnu_sched_timer_update",
         "xnu_sched_stats_update",
         "xnu_sched_clutch_insert_{tagging}",
-        "xnu_sched_clutch_remove_{tagging}"
+        "xnu_sched_clutch_remove_{tagging}",
+        "xnu_sched_wait_timer_expire",
+        "xnu_sched_wait_unblock",
+        "xnu_sched_wait_allowed_handoff",
+        "xnu_sched_wait_go",
+        "xnu_sched_wait_mark",
+        "xnu_sched_wait_interrupt_level",
+        "xnu_sched_wait_remove_handoff",
+        "xnu_sched_wait_prepare_handoff",
+        "xnu_sched_wait_quantum_init"
       ],
       "hooks": [
         "xnu_sched_thread_priority",
@@ -260,7 +271,12 @@
         "thread_clear_runq",
         "xnu_sched_priority_urgent",
         "xnu_sched_stats_change",
-        "xnu_sched_fail"
+        "xnu_sched_fail",
+        "xnu_sched_wait_current_thread",
+        "xnu_sched_wait_current_processor",
+        "xnu_sched_wait_read",
+        "xnu_sched_wait_write",
+        "xnu_sched_wait_op"
       ],
       "architecture": "lp64",
       "requires": {
@@ -377,7 +393,9 @@
         "xnu_rs_m_fixhdr",
         "xnu_rs_m_length2",
         "xnu_rs_m_getptr",
-        "xnu_rs_m_append"
+        "xnu_rs_m_append",
+        "xnu_rs_m_pullup",
+        "xnu_rs_m_copyup"
       ],
       "hooks": [
         "xnu_mbuf_next",
@@ -397,7 +415,17 @@
         "xnu_mbuf_trailing_space",
         "xnu_mbuf_mlen",
         "xnu_mbuf_alloc_like",
-        "xnu_mbuf_copyin"
+        "xnu_mbuf_copyin",
+        "xnu_mbuf_pullup_valid",
+        "xnu_mbuf_has_ext",
+        "xnu_mbuf_upper_span",
+        "xnu_mbuf_end_space",
+        "xnu_mbuf_mhlen",
+        "xnu_mbuf_max_protohdr",
+        "xnu_mbuf_alloc_nowait",
+        "xnu_mbuf_move_header",
+        "xnu_mbuf_copy_between",
+        "xnu_mbuf_free_chain"
       ],
       "architecture": "lp64",
       "requires": {},
@@ -638,6 +666,83 @@
         "osfmk/ipc/ipc_notify_rust.h",
         "osfmk/ipc/ipc_notify_rust.inc"
       ]
+    },
+    {
+      "name": "bootargs",
+      "crate": "xnu-bootargs",
+      "features": [],
+      "gates": [
+        "CONFIG_XNU_RUST_BOOTARGS"
+      ],
+      "sources": [
+        "pexpert/gen/bootargs.c",
+        "pexpert/pexpert/rust_bootargs.h"
+      ],
+      "exports": [
+        "xnu_bootargs_parse",
+        "xnu_bootargs_range",
+        "xnu_bootargs_get_default"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "iokit-memory",
+      "crate": "xnu-iokit-memory",
+      "features": [],
+      "gates": [
+        "XNU_RUST_IOKIT_MEMORY"
+      ],
+      "sources": [
+        "iokit/Kernel/IODMACommand.cpp",
+        "iokit/Kernel/IOMultiMemoryDescriptor.cpp",
+        "iokit/Kernel/IOSubMemoryDescriptor.cpp",
+        "rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h"
+      ],
+      "exports": [
+        "xnu_iokit_multi_prepare",
+        "xnu_iokit_multi_complete",
+        "xnu_iokit_multi_segment",
+        "xnu_iokit_multi_purgeable",
+        "xnu_iokit_multi_ownership",
+        "xnu_iokit_multi_page_counts",
+        "xnu_iokit_multi_preparation",
+        "xnu_iokit_sub_segment",
+        "xnu_iokit_dma_set",
+        "xnu_iokit_dma_clear",
+        "xnu_iokit_dma_complete"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "logmem",
+      "crate": "xnu-logmem-abi",
+      "features": [],
+      "gates": [
+        "XNU_RUST_LOGMEM"
+      ],
+      "sources": [
+        "libkern/os/log_mem.c"
+      ],
+      "exports": [
+        "xnu_logmem_allocate",
+        "xnu_logmem_release"
+      ],
+      "hooks": [
+        "xnu_logmem_native_lock",
+        "xnu_logmem_native_unlock"
+      ],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only",
+      "interfaces": [
+        "libkern/os/log_mem_rust.h"
+      ]
     }
   ],
   "external_kernel_services": [
@@ -647,7 +752,8 @@
     "memset",
     "memcmp",
     "bcmp",
-    "bzero"
+    "bzero",
+    "strlen"
   ],
   "rejected_configurations": [
     "arm64e / ptrauth_calls",

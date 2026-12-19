@@ -44,6 +44,10 @@ class AggregateContract(unittest.TestCase):
                   "#ifndef XNU_RUST_DEFAULT\n#define XNU_RUST_DEFAULT 0\n#endif\n"
                   "#if defined(XNU_RUST_REAL) && \\\n XNU_RUST_REAL\n#endif\n")
         self.assertEqual(list(a.gate_conditionals("fixture.h", source)), [(7, "XNU_RUST_REAL")])
+        self.assertEqual(list(a.gate_conditionals("fixture.h", "#ifndef XNU_RUST_FIXTURE_H\n#define XNU_RUST_FIXTURE_H\n#endif")), [])
+        self.assertEqual(list(a.gate_conditionals("fixture.h", '#if XNU_RUST_PROTECTED_ABI\n#error "unsupported"\n#endif')), [])
+        with self.assertRaisesRegex(ValueError, "must reject"):
+            list(a.gate_conditionals("fixture.h", "#if XNU_RUST_PROTECTED_ABI\nint entry;\n#endif"))
         for bad in ("#ifdef XNU_RUST_REAL", "#if defined(XNU_RUST_REAL)", "#elifndef XNU_RUST_REAL"):
             with self.assertRaisesRegex(ValueError, "numeric value"):
                 list(a.gate_conditionals("fixture.h", bad))
@@ -68,6 +72,9 @@ class AggregateContract(unittest.TestCase):
                 a.select(self.manifest, "all", target, False)
         with self.assertRaisesRegex(ValueError, "Tagged"):
             a.select(self.manifest, "all", "x86_64-unknown-none", True)
+        with self.assertRaisesRegex(ValueError, "isolated AArch64"):
+            a.select(self.manifest, "scheduler,bootargs", "aarch64-unknown-none-softfloat", True)
+        self.assertEqual([c["name"] for c in a.select(self.manifest, "scheduler", "aarch64-unknown-none-softfloat", True)], ["scheduler"])
 
     def test_generated_config_rejects_unsupported_variants(self):
         for target, clang_target in a.ELF_TARGETS.items():
@@ -78,10 +85,14 @@ class AggregateContract(unittest.TestCase):
             def compile(extra=()):
                 return subprocess.run([*command, *extra], input="int xnu_abi_check;\n", text=True, capture_output=True)
             self.assertEqual(compile().returncode, 0)
-            for extra in (("-UKERNEL", "-DKERNEL=1"), ("-DKERNEL_PRIVATE=1",), ("-D__APPLE__=1",), ("-D__arm64e__=1",), ("-DXNU_MONITOR=1",), ("-DCONFIG_SPTM=1",), ("-DCONFIG_KERNEL_TAGGING=1",), ("-DKASAN=1",), ("-DKCSAN=1",), ("-DUBSAN=1",), ("-DKCOV=1",), ("-U__LP64__",), ("-UXNU_RUST_CANDIDATE_ONLY",), ("-UCONFIG_SCHED_TIMESHARE_CORE",), ("-DXNU_RUST_INET=0",)):
+            for extra in (("-UKERNEL", "-DKERNEL=1"), ("-DKERNEL_PRIVATE=1",), ("-D__APPLE__=1",), ("-D__arm64e__=1",), ("-D__x86_64h__=1",), ("-DXNU_MONITOR=1",), ("-DCONFIG_SPTM=1",), ("-DXNU_RUST_PROTECTED_ABI=1",), ("-DCONFIG_KERNEL_TAGGING=1",), ("-DKASAN=1",), ("-DKCSAN=1",), ("-DUBSAN=1",), ("-DKCOV=1",), ("-U__LP64__",), ("-UXNU_RUST_CANDIDATE_ONLY",), ("-UCONFIG_SCHED_TIMESHARE_CORE",), ("-DXNU_RUST_INET=0",)):
                 result = compile(extra)
                 self.assertNotEqual(result.returncode, 0, (target, extra, result.stderr))
                 self.assertIn("error:", result.stderr)
+            for triple in ("arm64e-apple-macos11", "x86_64-apple-macos11"):
+                result = compile(("--target=" + triple,))
+                self.assertNotEqual(result.returncode, 0, triple)
+                self.assertIn("Native kernel/Apple activation", result.stderr)
 
     def object(self, text, target="x86_64-none-elf", extra=()):
         source = self.out / "probe.c"
@@ -128,12 +139,34 @@ class AggregateContract(unittest.TestCase):
         obj = self.object("void entry(void) {}", extra=("-funwind-tables",))
         with self.assertRaisesRegex(ValueError, "unwind or thread-local"):
             a.audit_object(obj, ["entry"], set(), "x86_64-unknown-none")
+
+    def test_real_archive_retains_native_service_ownership(self):
+        # Tiny real objects, solely for checking linker-input policy.
+        provider = self.object("__attribute__((weak)) void service(void) {}")
+        builtins = provider.rename(self.out / "compiler_builtins-test.o")
+        user = self.object("extern void service(void); void xnu_entry(void) { service(); }")
+        archive = self.out / "raw.a"
+        filtered = self.out / "filtered.a"
+        subprocess.run(["llvm-ar", "rcs", archive, builtins, user], check=True)
+        original = archive.read_bytes()
+        with self.assertRaisesRegex(ValueError, "Unregistered pre-link XNU exports"):
+            a.prepare_link_input(archive, filtered, set(), {"service"})
+        removed = a.prepare_link_input(archive, filtered, {"xnu_entry"}, {"service"})
+        self.assertEqual(removed, [builtins.name])
+        self.assertEqual(archive.read_bytes(), original)
+        elf = self.out / "link.o"
+        subprocess.run(["ld.lld", "-r", "--gc-sections", "--undefined=xnu_entry", filtered, "-o", elf], check=True)
+        self.assertEqual(a.symbol_table(elf), ({"xnu_entry"}, {"service"}))
+        copied_provider = self.object("void service(void) {}").rename(self.out / "unapproved.o")
+        subprocess.run(["llvm-ar", "r", archive, copied_provider], check=True)
+        with self.assertRaisesRegex(ValueError, "defines native kernel service"):
+            a.prepare_link_input(archive, filtered, {"xnu_entry"}, {"service"})
         obj = self.object("_Thread_local int state; int entry(void) { return state; }")
         with self.assertRaisesRegex(ValueError, "unwind or thread-local"):
             a.audit_object(obj, ["entry"], set(), "x86_64-unknown-none")
 
     def test_native_make_is_closed(self):
-        for args in (("rust-kernel",), ("XNU_RUST_ENABLE=1",), ("XNU_RUST_COMPONENTS=all",), ("rust-inventory", "all")):
+        for args in (("rust-kernel",), ("XNU_RUST_ENABLE=1",), ("XNU_RUST_COMPONENTS=all",), ("rust-inventory", "all"), ("rust-candidate", "RUST_TAGGED=invalid")):
             result = subprocess.run(["make", "-C", str(a.ROOT), *args], capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0, args)
             self.assertNotIn("xcrun", result.stderr)
