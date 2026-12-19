@@ -6,7 +6,8 @@
 //!
 //! The native adapter preserves the real C entry/PAC/SMR layout, object-lock
 //! checks, entropy source, resource notifications and growth/lock handoffs.
-//! No message-right check or policy is implemented or bypassed by this crate.
+//! The independent right-ffi module ports selected rights lifecycle paths while
+//! preserving native guards, pinned-right policy and ownership handoffs.
 //! Claim/allocation only reserve an entry: the caller still initializes its
 //! right and marks it modified before unlocking, exactly as in XNU.
 
@@ -25,6 +26,8 @@ pub mod circle;
 pub mod kmsg;
 #[cfg(feature = "kmsg-ffi")]
 pub mod kmsg_ffi;
+#[cfg(feature = "right-ffi")]
+pub mod right_ffi;
 
 pub const KERN_SUCCESS: i32 = 0;
 pub const KERN_NO_SPACE: i32 = 3;

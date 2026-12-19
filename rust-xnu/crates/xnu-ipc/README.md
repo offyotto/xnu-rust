@@ -193,3 +193,61 @@ record-layout checks are only for the new private bridge records, never a claim
 about complete XNU structures. The full-domain source dependency ledger is in
 `dependencies.md` and `domain-inventory.tsv`; every pinned path under
 `osfmk/ipc` stays tracked and original-active by default.
+
+## Rights lifecycle candidate (worker 26)
+
+`right-ffi` independently exports ten selected `ipc_right.c` implementations.
+`CONFIG_XNU_RUST_IPC_RIGHT=1` redirects the actual native `ipc_right_*` entry
+points for lookup_read/write/two_write, reverse, request_cancel, inuse, check,
+terminate, destroy and info. It is disabled by default. Original remaining
+rights/message/space callers thus reach the candidate without changing their
+signatures. This is not a full file/subsystem or verified kernel replacement.
+
+The boundary preserves space/port/object locks and unlock order, native SMR
+entered loads and pre-lock barrier, PAC-qualified volatile/object/port loads,
+uref saturation, pinned/guard refusal before consumption, reverse-hash deletion,
+notification preparation and reference ownership. Native typed port/pset-to-
+object helpers are used, not guessed structure offsets. The KMSG-destination
+send-once exception is preserved exactly. `check` leaves the dead port reference
+for its caller; `info` releases it; terminate/destroy consume exactly the
+original references. No new borrow survives any callback, release or unlock.
+The Rust assertions on invalid internal invariants are unconditional; this
+strengthens trapping in configurations where ordinary C assertions are off.
+
+`c-oracle` additionally enables this bridge. The build reads immutable pinned
+source and checks the **whole default ipc_right.c file** is unchanged after
+removing candidate gates. It compiles all original bodies, actual gate-on
+wrappers/adapters and gate-off bodies into the same differential test binary.
+Six suites cover over 180,000 valid service transactions, all generation/roll
+byte values, pegged urefs, active/dead ports, all copyin reasons, receiving and
+send rights, port sets, guarded/pinned errors, notification/ref consumption,
+aliased valid outputs and scheduled SMR table growth/termination/name changes.
+The latter is a serialized model, not a concurrency test. State and ordered
+native-service traces, output preservation and private record ABI are compared.
+No malformed kernel-state C execution or security-exploit reproduction is used.
+
+Fast entry point:
+
+```sh
+../../with-rust cargo test --manifest-path rust-xnu/Cargo.toml -p xnu-ipc \
+  --all-features --test right_differential
+```
+
+The host's different-layout fixtures model entries/ports, locked hash/entry
+services, refcounts and notifications; they do not implement actual XNU SMR,
+PAC, waitq, notification delivery, zone lifetime or Apple translation units.
+The accepted entry and circular-kmsg gates retain their independent features.
+Kernel archive selection must enable `right-ffi` iff selecting the new C gate;
+there is no automatic shipping-build enablement. Native translation/link,
+concurrent hazard ordering/lifetime, ARM64e and real Mach IPC/boot/performance
+remain required gates. `mach-domain-inventory.tsv` retains the broader Mach
+source/interfaces scope, including wholly unported task/thread/host paths.
+
+Private declaration-only cross ABI check (Clang; not an SDK translation unit):
+
+```sh
+../../with-rust sh rust-xnu/crates/xnu-ipc/tests/check-right-abi.sh
+```
+
+The documented cross `cargo build` command can select all three independent
+features as `--features kernel-ffi,kmsg-ffi,right-ffi`.
