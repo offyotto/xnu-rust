@@ -1,0 +1,14 @@
+[package]
+name = "xnu-vm-compressor"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0"
+description = "Owned XNU WKdm/LZ4 VM compressor dispatch, selection, and statistics"
+
+[dependencies]
+xnu-wkdm = { path = "../xnu-wkdm" }
+xnu-lz4 = { path = "../xnu-lz4" }
+
+[features]
+default = []
+reference-tests = ["xnu-wkdm/upstream-oracle", "xnu-lz4/reference-tests"]
