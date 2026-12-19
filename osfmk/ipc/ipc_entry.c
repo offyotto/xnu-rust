@@ -94,6 +94,10 @@ ipc_entry_table_count_max(void)
 	return ipc_entry_table_size_to_count(CONFIG_IPC_TABLE_ENTRIES_SIZE_MAX);
 }
 
+/* Experimental opt-in only; native kernel link/boot validation is pending. */
+#if defined(CONFIG_XNU_RUST_IPC_ENTRY) && CONFIG_XNU_RUST_IPC_ENTRY
+#include <ipc/ipc_entry_rust.inc>
+#else
 /*
  *	Routine:	ipc_entry_name_mask
  *	Purpose:
@@ -575,6 +579,8 @@ ipc_entry_modified(
 		0,
 		0);
 }
+
+#endif /* CONFIG_XNU_RUST_IPC_ENTRY */
 
 #define IPC_ENTRY_GROW_STATS 1
 #if IPC_ENTRY_GROW_STATS

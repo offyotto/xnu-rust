@@ -1,0 +1,14 @@
+[package]
+name = "xnu-ipc"
+version = "0.1.0"
+edition = "2024"
+license-file = "LICENSES"
+description = "XNU IPC entry lifecycle with an opt-in native kernel adapter"
+
+[dependencies]
+xnu-ipc-hash = { path = "../xnu-ipc-hash" }
+
+[features]
+default = []
+kernel-ffi = []
+c-oracle = ["kernel-ffi"]
