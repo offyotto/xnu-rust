@@ -11,7 +11,7 @@ bsd/libkern/strsep.c	original-active	xnu-libkern	unchanged-by-this-checkpoint	no
 bsd/libkern/url_encode.c	original-active	xnu-libkern	unchanged-by-this-checkpoint	no
 libkern/Makefile	original-active	see-global-ledger	unchanged-by-this-checkpoint	no
 libkern/OSKextLib.cpp	original-active	see-global-ledger	unchanged-by-this-checkpoint	no
-libkern/OSKextVersion.c	original-active	xnu-libkern	unchanged-by-this-checkpoint	no
+libkern/OSKextVersion.c	original-active	xnu-libkern	kernel-parse-format-candidate	no
 libkern/amfi/amfi.c	original-active	see-global-ledger	unchanged-by-this-checkpoint	no
 libkern/apple_encrypted_archive/apple_encrypted_archive.c	original-active	see-global-ledger	unchanged-by-this-checkpoint	no
 libkern/c++/OSArray.cpp	original-active	see-global-ledger	unchanged-by-this-checkpoint	no

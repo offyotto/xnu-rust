@@ -132,3 +132,14 @@ The same command passed for `x86_64-unknown-none`, `aarch64-apple-darwin` and
 `x86_64-apple-darwin`. This uses an unstable Cargo build-std path to bootstrap
 missing target libraries. It is **compile checking only**, not linking a Darwin
 kernel, verification against an Apple SDK/KDK, or execution on either CPU.
+
+## OSKextVersion production follow-on (worker30)
+
+The two original kernel version entry points now have an opt-in production
+bridge using this crate's `kext-version-ffi` feature. The default remains C and
+the ordinary crate exports no foreign entry symbols. The parser and bridge
+share a demand-driven reader algorithm; the formatter accepts uninitialized
+native output without borrowing it as an initialized Rust slice. Exact pinned
+native/fallback/candidate tests and cross-target/public Boolean ABI evidence
+are described in [KEXT-VERSION-INTEGRATION.md](KEXT-VERSION-INTEGRATION.md).
+All other source/queue integration limitations above remain open.

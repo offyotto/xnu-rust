@@ -8,3 +8,6 @@
 pub mod bytes;
 pub mod queue;
 pub mod version;
+
+#[cfg(feature = "kext-version-ffi")]
+pub mod kext_version_ffi;

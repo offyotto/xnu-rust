@@ -1,0 +1,12 @@
+{
+  "name": "kext-version",
+  "crate": "xnu-libkern",
+  "features": ["kext-version-ffi"],
+  "gates": ["XNU_RUST_KEXT_VERSION"],
+  "sources": ["libkern/OSKextVersion.c"],
+  "exports": ["xnu_kext_parse_version", "xnu_kext_format_version"],
+  "hooks": [],
+  "architecture": "lp64",
+  "requires": {},
+  "status": "candidate_only"
+}
