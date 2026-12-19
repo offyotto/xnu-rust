@@ -227,6 +227,112 @@ zfree_slot_array(compressor_slot_t *slots, size_t size);
 static compressor_slot_t *
 zalloc_slot_array(size_t size, zalloc_flags_t);
 
+/* XNU_RUST_VM_PAGER_ADAPTER_BEGIN
+ * Explicit opt-in only. No existing build enables this gate by default.
+ * See rust-xnu/crates/xnu-vm-pager/README.md for verification/link gates.
+ */
+#ifndef XNU_USE_RUST_VM_PAGER
+#define XNU_USE_RUST_VM_PAGER 0
+#endif
+#if XNU_USE_RUST_VM_PAGER
+#include "vm_compressor_pager_rust.h"
+
+_Static_assert(sizeof(kern_return_t) == sizeof(int32_t), "Rust kern return ABI");
+_Static_assert(sizeof(ppnum_t) == sizeof(uint32_t), "Rust physical page ABI");
+_Static_assert(sizeof(memory_object_offset_t) == sizeof(uint64_t), "Rust offset ABI");
+_Static_assert(sizeof(compressor_slot_t) == sizeof(int32_t), "Rust slot ABI");
+_Static_assert(sizeof(vm_compressor_options_t) == sizeof(uint32_t), "Rust flags ABI");
+_Static_assert(KERN_SUCCESS == 0 && KERN_FAILURE == 5 &&
+    KERN_MEMORY_FAILURE == 9 && KERN_MEMORY_ERROR == 10, "Rust return values");
+_Static_assert(DECOMPRESS_SUCCESS_SWAPPEDIN == 1 && DECOMPRESS_NEED_BLOCK == -2 &&
+    DECOMPRESS_FIRST_FAIL_CODE == -3, "Rust decompressor values");
+_Static_assert(C_DONT_BLOCK == 1 && C_KEEP == 2 && C_PAGE_UNMODIFIED == 8,
+    "Rust compressor option values");
+_Static_assert(DBG_COMPRESSOR_FAULT == 9 && DBG_COMPRESSOR_SWAPIN_FAULT == 10,
+    "Rust fault values");
+
+static void *
+rust_pager_lookup(void *context, int32_t allocate, uint64_t offset)
+{
+	compressor_slot_t *slot;
+	compressor_pager_slot_lookup(context, allocate, offset, &slot);
+	return slot;
+}
+
+static uint32_t
+rust_pager_slot_count(void *context)
+{
+	return ((compressor_pager_t)context)->cpgr_num_slots;
+}
+
+static uint32_t
+rust_pager_occupied(void *slot)
+{
+	return *(compressor_slot_t *)slot != 0;
+}
+
+static uint32_t
+rust_pager_compressed(void *slot)
+{
+	return vm_compressor_is_slot_compressed(slot);
+}
+
+static int32_t
+rust_pager_read(uint32_t page, void *slot, uint32_t flags)
+{
+	return vm_compressor_get(page, slot, flags);
+}
+
+static int32_t
+rust_pager_write(uint32_t page, void *slot, void **head, char *scratch, uint32_t flags)
+{
+	return vm_compressor_put(page, slot, head, scratch, flags);
+}
+
+static int32_t
+rust_pager_free(void *slot, uint32_t flags)
+{
+	return vm_compressor_free(slot, flags);
+}
+
+static void
+rust_pager_triage(uint32_t event, int32_t result)
+{
+	switch (event) {
+	case 0:
+		ktriage_record(thread_tid(current_thread()), KDBG_TRIAGE_EVENTID(KDBG_TRIAGE_SUBSYS_VM, KDBG_TRIAGE_RESERVED, KDBG_TRIAGE_VM_COMPRESSOR_GET_OUT_OF_RANGE), 0);
+		break;
+	case 1:
+		ktriage_record(thread_tid(current_thread()), KDBG_TRIAGE_EVENTID(KDBG_TRIAGE_SUBSYS_VM, KDBG_TRIAGE_RESERVED, KDBG_TRIAGE_VM_COMPRESSOR_GET_NO_PAGE), 0);
+		break;
+	case 2:
+		ktriage_record(thread_tid(current_thread()), KDBG_TRIAGE_EVENTID(KDBG_TRIAGE_SUBSYS_VM, KDBG_TRIAGE_RESERVED, KDBG_TRIAGE_VM_COMPRESSOR_DECOMPRESS_FAILED), (uintptr_t)result);
+		break;
+	default:
+		panic("invalid Rust compressor pager triage event");
+	}
+}
+
+static void
+rust_pager_assert_dont_block(__unused uint32_t flags)
+{
+	assert(flags & C_DONT_BLOCK);
+}
+
+static const struct xnu_rust_vm_pager_hooks rust_pager_hooks = {
+	.lookup = rust_pager_lookup,
+	.slot_count = rust_pager_slot_count,
+	.occupied = rust_pager_occupied,
+	.compressed = rust_pager_compressed,
+	.read = rust_pager_read,
+	.write = rust_pager_write,
+	.free = rust_pager_free,
+	.triage = rust_pager_triage,
+	.assert_dont_block = rust_pager_assert_dont_block,
+};
+#endif /* XNU_USE_RUST_VM_PAGER */
+/* XNU_RUST_VM_PAGER_ADAPTER_END */
+
 static inline unsigned int
 compressor_pager_num_chunks(
 	compressor_pager_t      pager)
@@ -428,6 +534,25 @@ compressor_memory_object_data_request(
 	__unused vm_prot_t      protection_required,
 	__unused memory_object_fault_info_t     fault_info)
 {
+
+#if XNU_USE_RUST_VM_PAGER
+
+	compressor_pager_t pager;
+	compressor_pager_stats.data_requests++;
+	if ((offset & PAGE_MASK) != 0 || (length & PAGE_MASK) != 0) {
+		panic("compressor_memory_object_data_request(): bad alignment");
+	}
+	if ((uint32_t)(offset / PAGE_SIZE) != (offset / PAGE_SIZE)) {
+		panic("%s: offset 0x%llx overflow", __FUNCTION__, (uint64_t)offset);
+		return KERN_FAILURE;
+	}
+	compressor_pager_lookup(mem_obj, pager);
+	if (length != 0) {
+		panic("compressor: data_request");
+	}
+	return xnu_rust_vm_pager_query(&rust_pager_hooks, pager, offset,
+	           (uint32_t)(offset / PAGE_SIZE));
+#else
 	compressor_pager_t      pager;
 	kern_return_t           kr;
 	compressor_slot_t       *slot_p;
@@ -469,6 +594,7 @@ compressor_memory_object_data_request(
 		kr = KERN_SUCCESS;
 	}
 	return kr;
+#endif /* XNU_USE_RUST_VM_PAGER */
 }
 
 /*
@@ -756,6 +882,27 @@ vm_compressor_pager_put(
 	int                             *compressed_count_delta_p, /* OUT */
 	vm_compressor_options_t         flags)
 {
+
+#if XNU_USE_RUST_VM_PAGER
+
+	compressor_pager_t pager;
+	compressor_pager_stats.put++;
+	*compressed_count_delta_p = 0;
+	compressor_pager_lookup(mem_obj, pager);
+	uint32_t dummy_conv;
+	if (os_convert_overflow(offset / PAGE_SIZE, &dummy_conv)) {
+		panic("%s: offset 0x%llx overflow", __FUNCTION__, (uint64_t)offset);
+		return KERN_RESOURCE_SHORTAGE;
+	}
+	int32_t missing_slot;
+	kern_return_t kr = xnu_rust_vm_pager_put(&rust_pager_hooks, pager, offset,
+	    dummy_conv, ppnum, flags, current_chead, scratch_buf,
+	    compressed_count_delta_p, &missing_slot);
+	if (missing_slot) {
+		panic("vm_compressor_pager_put: out of range");
+	}
+	return kr;
+#else
 	compressor_pager_t pager;
 	compressor_slot_t *slot_p;
 	kern_return_t kr;
@@ -812,6 +959,7 @@ vm_compressor_pager_put(
 		*compressed_count_delta_p += 1;
 	}
 	return kr;
+#endif /* XNU_USE_RUST_VM_PAGER */
 }
 
 
@@ -824,6 +972,21 @@ vm_compressor_pager_get(
 	vm_compressor_options_t flags,
 	int                     *compressed_count_delta_p)
 {
+
+#if XNU_USE_RUST_VM_PAGER
+
+	compressor_pager_t pager;
+	compressor_pager_stats.get++;
+	*compressed_count_delta_p = 0;
+	if ((uint32_t)(offset / PAGE_SIZE) != (offset / PAGE_SIZE)) {
+		panic("%s: offset 0x%llx overflow", __FUNCTION__, (uint64_t)offset);
+		return KERN_MEMORY_ERROR;
+	}
+	compressor_pager_lookup(mem_obj, pager);
+	return xnu_rust_vm_pager_get(&rust_pager_hooks, pager, offset,
+	           (uint32_t)(offset / PAGE_SIZE), ppnum, flags, my_fault_type,
+	           compressed_count_delta_p);
+#else
 	compressor_pager_t      pager;
 	kern_return_t           kr;
 	compressor_slot_t       *slot_p;
@@ -890,6 +1053,7 @@ vm_compressor_pager_get(
 	}
 
 	return kr;
+#endif /* XNU_USE_RUST_VM_PAGER */
 }
 
 unsigned int

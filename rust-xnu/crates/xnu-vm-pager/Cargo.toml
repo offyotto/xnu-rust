@@ -1,0 +1,16 @@
+[package]
+name = "xnu-vm-pager"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0"
+description = "XNU compressor pager fault and pageout control flow with opaque kernel hooks"
+
+[features]
+default = []
+ffi = []
+reference-tests = ["ffi"]
+
+[dev-dependencies]
+xnu-vm-compressor = { path = "../xnu-vm-compressor" }
+xnu-lz4 = { path = "../xnu-lz4" }
+xnu-wkdm = { path = "../xnu-wkdm" }
