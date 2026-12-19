@@ -18,4 +18,5 @@ export ASAN_OPTIONS="${ASAN_OPTIONS:-detect_leaks=0}"
 export RUSTC_BOOTSTRAP=1
 export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-Zsanitizer=address -Cforce-frame-pointers=yes"
 cargo test --manifest-path "$root/rust-xnu/Cargo.toml" -p xnu-ipc --all-features \
-    --target x86_64-unknown-linux-gnu --test right_differential --test notify_differential
+    --target x86_64-unknown-linux-gnu --test right_differential --test notify_differential \
+    --test right_interleaving

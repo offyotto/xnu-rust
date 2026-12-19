@@ -1,0 +1,40 @@
+   Compiling xnu-libkern v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-libkern)
+   Compiling xnu-bitmap v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-bitmap)
+   Compiling xnu-scheduler v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-scheduler)
+   Compiling xnu-priority-queue v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-priority-queue)
+    Finished `release` profile [optimized] target(s) in 6.44s
+     Running unittests src/lib.rs (rust-xnu/target/verify-d/release/deps/xnu_scheduler-c0284ec1a27d2122)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/differential.rs (rust-xnu/target/verify-d/release/deps/differential-281d0b38df818583)
+
+running 3 tests
+test native_atomic_timer_grab_can_race_rust_writer ... ok
+test actual_c_callers_match_pinned_source ... ok
+test native_wait_wake_handoff_matches_all_configuration_branches ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.70s
+
+     Running tests/state.rs (rust-xnu/target/verify-d/release/deps/state-6f34747245439ec0)
+
+running 9 tests
+test arbitrary_remove_accounts_before_releasing_priority ... ok
+test clear_runq_releases_priority_ownership_before_accounting ... ok
+test empty_and_invalid_priority_do_not_mutate ... ok
+test all_priorities_options_and_reinsertion ... ok
+test head_and_tail_have_different_default_semantics ... ok
+test initialize_preserves_statistics_and_clears_every_priority ... ok
+test live_link_corruption_is_detected_not_silently_unlinked ... ok
+test timer_preserves_stop_and_wrap_contract ... ok
+test externally_locked_cross_thread_enqueue_remove ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests xnu_scheduler
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

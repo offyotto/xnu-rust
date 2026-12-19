@@ -1,0 +1,77 @@
+{
+  "pin": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "integration_base": "681ecdb1a52b5e9dd364fac897e257c7237c84f2",
+  "functions": 22,
+  "pinned_sources_sha256": {
+    "osfmk/ipc/ipc_right.c": "a33bc88f32307299f89093aaeeedf58725b84a56f4e96cb9324678efae35de76",
+    "osfmk/kern/sched_prim.c": "b2a2654b21d7731fce2f51f839c378a85e901d58f0c4a8d7d9effd5d39f83dbf",
+    "osfmk/vm/vm_compressor_pager.c": "c39b9a7aefd9dba25b8bb89f829a5585d3b25f5d9b81e00cba8ea9a6ae6d6ba9"
+  },
+  "covered_source_lines_including_comments": 1238,
+  "production": {
+    "osfmk/ipc/ipc_right.c": {
+      "sha256": "e59680590a325a373c6443cd4a899c0993eba985ab6dea4aa788d500437a2375",
+      "state": "unchanged-disabled-candidate"
+    },
+    "osfmk/kern/sched_prim.c": {
+      "sha256": "2dfe9b61d13f0ee9b69e5e312907be779bccf6eb7a1d8dc5c22ea6b8310a154e",
+      "state": "unchanged-disabled-candidate"
+    },
+    "osfmk/vm/vm_compressor_pager.c": {
+      "sha256": "f9b41cb450e4810ade3dec7d83b7252f59efc3dfcdd4dc75a01cd74c70677639",
+      "state": "unchanged-disabled-candidate"
+    },
+    "rust-xnu/crates/xnu-ipc/src/right_ffi.rs": {
+      "sha256": "0d2323b227852ad46790db74dc69d5540825091ba1e84c6da053bbbdec78c081",
+      "state": "unchanged-disabled-candidate",
+      "unsafe_keywords": 31,
+      "panic_macros": 0,
+      "assert_macros": 35
+    },
+    "rust-xnu/crates/xnu-scheduler/src/wait.rs": {
+      "sha256": "19f6e643ca81514a417e24830412772d0937009b950621f3b3f3d3ccd707c2ec",
+      "state": "unchanged-disabled-candidate",
+      "unsafe_keywords": 32,
+      "panic_macros": 0,
+      "assert_macros": 0
+    },
+    "rust-xnu/crates/xnu-vm-pager/src/lib.rs": {
+      "sha256": "9bf734ed04daa144c895f1bd8c4a43ba76fce81c9c221ab28e7cfa60caa74f37",
+      "state": "unchanged-disabled-candidate",
+      "unsafe_keywords": 0,
+      "panic_macros": 0,
+      "assert_macros": 0
+    },
+    "rust-xnu/crates/xnu-vm-pager/src/ffi.rs": {
+      "sha256": "85c3e01dc22d522c3f8198cf7790ca4ad514ce1cc436bfca5c341001b6f349cc",
+      "state": "unchanged-disabled-candidate",
+      "unsafe_keywords": 29,
+      "panic_macros": 0,
+      "assert_macros": 10
+    },
+    "osfmk/kern/rust_sched_wait_adapter.inc": {
+      "sha256": "2834a11ae0c0de550a7185974507056b9acabc9e6d16f4bd5d744d9e58bac81f",
+      "state": "unchanged-disabled-candidate"
+    },
+    "osfmk/ipc/ipc_right_rust.inc": {
+      "sha256": "50bbbf5bc2e46f658dc3455a4a51fb78cd1cc421c077b615ee4816fb9d46cd7f",
+      "state": "unchanged-disabled-candidate"
+    },
+    "osfmk/ipc/ipc_right_rust.h": {
+      "sha256": "a735ab2bce3e1aaebd859bfef2a58b34735b72ffc13f596c60bb09394b8fc756",
+      "state": "unchanged-disabled-candidate"
+    },
+    "osfmk/kern/rust_sched_wait.h": {
+      "sha256": "c7e02adf5ab9f4b039cef55e0c03b6fef8a29d80e4e75851ce4184eb417debe1",
+      "state": "unchanged-disabled-candidate"
+    },
+    "osfmk/vm/vm_compressor_pager_rust.h": {
+      "sha256": "487aa42c27d391f58621b312e4f694e4d077ef26e18e30132b30660929959083",
+      "state": "unchanged-disabled-candidate"
+    },
+    "rust-xnu/crates/xnu-scheduler/src/wait_constants.rs": {
+      "sha256": "4ac275045d3350d1bfae5a46a756dc799422070f8be12e3694747fad3f7ec51f",
+      "state": "unchanged-disabled-candidate"
+    }
+  }
+}

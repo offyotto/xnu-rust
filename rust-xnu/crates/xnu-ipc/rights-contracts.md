@@ -1,5 +1,10 @@
 # Selected native Mach rights and notification contracts
 
+The follow-up [Worker D review](../../verification/vphase-d/contracts.md) adds
+per-function contracts, a complete pinned-source line ledger, and a deterministic
+mock-only lookup interleaving test. It does not change gates or certify native
+SMR/concurrency/boot. The original assertion-configuration difference remains.
+
 Pin: f6217f891ac0bb64f3d375211650a4c1ff8ca1ea. Public C signatures, Mach errors,
 policy enums and native layouts are retained. The private Rust ABI uses opaque
 handles/scalars only. Default original C is retained, not a claimed replacement.

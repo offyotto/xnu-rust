@@ -1,0 +1,33 @@
+   Compiling xnu-hash v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-hash)
+   Compiling xnu-ipc-hash v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-ipc-hash)
+   Compiling xnu-libkern v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-libkern)
+   Compiling xnu-ipc v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-ipc)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.64s
+     Running tests/notify_differential.rs (rust-xnu/target/verify-d-asan/x86_64-unknown-linux-gnu/debug/deps/notify_differential-bda01d8b2347fb14)
+
+running 4 tests
+test empty_token_is_noop ... ok
+test send_once_clear_before_release_kernel_callback_or_message ... ok
+test prepare_emit_preserves_token_kind_and_death_between_phases ... ok
+test notification_eligibility_and_consumption_even_when_mig_returns_error ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/right_differential.rs (rust-xnu/target/verify-d-asan/x86_64-unknown-linux-gnu/debug/deps/right_differential-378e599bbca8d0e9)
+
+running 6 tests
+test rights_bridge_record_abi ... ok
+test reverse_cancel_and_inuse_cover_native_paths ... ok
+test right_info_combines_request_types_and_releases_only_dead_references ... ok
+test lookup_outputs_lock_handoffs_and_scheduled_smr_transitions ... ok
+test destruction_termination_guard_pinned_and_notification_order ... ok
+test dead_name_conversion_preserves_urefs_and_exact_reference_obligations ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running tests/right_interleaving.rs (rust-xnu/target/verify-d-asan/x86_64-unknown-linux-gnu/debug/deps/right_interleaving-bf86c8154052e0e6)
+
+running 1 test
+test identical_mock_schedules_preserve_lookup_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
