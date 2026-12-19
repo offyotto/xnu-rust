@@ -40,6 +40,9 @@
 
 #include <machine/atomic.h>
 #include <arm64/proc_reg.h>
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+#include <arm64/rust_platform.h>
+#endif
 #include <arm64/lowglobals.h>
 #include <arm/cpu_data_internal.h>
 #include <arm/misc_protos.h>
@@ -360,11 +363,16 @@ extern void ExceptionVectorsBase;
 extern void ExceptionVectorsEnd;
 #endif /* __ARM_KERNEL_PROTECT__ */
 
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+typedef struct xnu_arm64_ptov_entry ptov_table_entry;
+_Static_assert(sizeof(pmap_paddr_t) == 8 && sizeof(vm_map_address_t) == 8 && sizeof(vm_size_t) == 8, "ARM64 aperture scalar ABI");
+#else
 typedef struct {
 	pmap_paddr_t pa;
 	vm_map_address_t va;
 	vm_size_t len;
 } ptov_table_entry;
+#endif
 
 #define PTOV_TABLE_SIZE 8
 
@@ -378,6 +386,17 @@ SECURITY_READ_ONLY_LATE(static boolean_t)               kva_active = FALSE;
 vm_map_address_t
 phystokv(pmap_paddr_t pa)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	const struct xnu_arm64_linear_map linear = { gPhysBase, gVirtBase, real_phys_size };
+	uint64_t translated;
+	const uint32_t valid = xnu_arm64_phystokv(ptov_table, PTOV_TABLE_SIZE, &linear, pa, &translated);
+	if (__improbable(!valid)) {
+		panic("%s: illegal PA: 0x%llx; phys base 0x%llx, size 0x%llx", __func__,
+		    (unsigned long long)pa, (unsigned long long)gPhysBase, (unsigned long long)real_phys_size);
+	}
+	return translated;
+#else
+
 
 	for (size_t i = 0; (i < PTOV_TABLE_SIZE) && (ptov_table[i].len != 0); i++) {
 		if ((pa >= ptov_table[i].pa) && (pa < (ptov_table[i].pa + ptov_table[i].len))) {
@@ -389,11 +408,25 @@ phystokv(pmap_paddr_t pa)
 		    (unsigned long long)pa, (unsigned long long)gPhysBase, (unsigned long long)real_phys_size);
 	}
 	return pa - gPhysBase + gVirtBase;
+#endif
 }
 
 vm_map_address_t
 phystokv_range(pmap_paddr_t pa, vm_size_t *max_len)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	const struct xnu_arm64_linear_map linear = { gPhysBase, gVirtBase, real_phys_size };
+	uint64_t translated;
+	uint64_t length = *max_len;
+	const uint32_t valid = xnu_arm64_phystokv_range(ptov_table, PTOV_TABLE_SIZE, &linear, pa, PAGE_SIZE, &length, &translated);
+	*max_len = (vm_size_t)length;
+	if (__improbable(!valid)) {
+		panic("%s: illegal PA: 0x%llx; phys base 0x%llx, size 0x%llx", __func__,
+		    (unsigned long long)pa, (unsigned long long)gPhysBase, (unsigned long long)real_phys_size);
+	}
+	return translated;
+#else
+
 
 	vm_size_t len;
 	for (size_t i = 0; (i < PTOV_TABLE_SIZE) && (ptov_table[i].len != 0); i++) {
@@ -414,11 +447,23 @@ phystokv_range(pmap_paddr_t pa, vm_size_t *max_len)
 		    (unsigned long long)pa, (unsigned long long)gPhysBase, (unsigned long long)real_phys_size);
 	}
 	return pa - gPhysBase + gVirtBase;
+#endif
 }
 
 vm_offset_t
 ml_static_vtop(vm_offset_t va)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	const struct xnu_arm64_linear_map linear = { gPhysBase, gVirtBase, gPhysSize };
+	uint64_t translated;
+	const uint32_t valid = xnu_arm64_static_vtop(ptov_table, PTOV_TABLE_SIZE, &linear, va, &translated);
+	if (__improbable(!valid)) {
+		panic("%s: illegal VA: %p; virt base 0x%llx, size 0x%llx", __func__,
+		    (void*)va, (unsigned long long)gVirtBase, (unsigned long long)gPhysSize);
+	}
+	return translated;
+#else
+
 	for (size_t i = 0; (i < PTOV_TABLE_SIZE) && (ptov_table[i].len != 0); i++) {
 		if ((va >= ptov_table[i].va) && (va < (ptov_table[i].va + ptov_table[i].len))) {
 			return va - ptov_table[i].va + ptov_table[i].pa;
@@ -429,6 +474,7 @@ ml_static_vtop(vm_offset_t va)
 		    (void*)va, (unsigned long long)gVirtBase, (unsigned long long)gPhysSize);
 	}
 	return (vm_address_t)(va) - gVirtBase + gPhysBase;
+#endif
 }
 
 /*
