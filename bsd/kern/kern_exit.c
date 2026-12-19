@@ -2897,9 +2897,14 @@ wait4(proc_t q, struct wait4_args *uap, int32_t *retval)
 	return wait4_nocancel(q, (struct wait4_nocancel_args *)uap, retval);
 }
 
+#include "wait4_lifecycle_rust.h"
+
 int
 wait4_nocancel(proc_t q, struct wait4_nocancel_args *uap, int32_t *retval)
 {
+#if XNU_RUST_WAIT4
+	return xnu_rust_wait4(q, uap, retval, &xr_w4_ops);
+#else
 	int nfound;
 	int sibling_count;
 	proc_t p;
@@ -3106,6 +3111,7 @@ out:
 	wakeup(&p->p_stat);
 	proc_list_unlock();
 	return error;
+#endif /* XNU_RUST_WAIT4 */
 }
 
 #if DEBUG

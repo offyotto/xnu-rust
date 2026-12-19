@@ -2,5 +2,7 @@ source	functions	rust	gate	state
 bsd/kern/kern_proc.c	proc_transstart/proc_transcommit/proc_transend/proc_transwait	src/transition.rs	XNU_RUST_PROC_TRANS	original-active-default;candidate-connected;native-unverified
 bsd/kern/kern_fork.c	fork1/fork	src/fork.rs	XNU_RUST_FORK	original-active-default;candidate-connected;native-unverified
 bsd/kern/kern_exec.c	existing fork1/proc_transstart/proc_transend consumers	no implementation claimed	producer gates only	original-active;not independently migrated
-bsd/kern/kern_exit.c	existing proc_transstart/proc_transend consumers;wait4/waitid/reap unchanged	no implementation claimed	producer gates only	original-active;not independently migrated
+bsd/kern/kern_exit.c	wait4_nocancel	src/wait4.rs	XNU_RUST_WAIT4	original-active-default;candidate-connected;native-unverified
+bsd/kern/kern_exit.c	wait4 cancellation wrapper/wait1continue/rusage converters	retained native callers/services tested with Rust callee	XNU_RUST_WAIT4 callee gate	original-active;not translated
+bsd/kern/kern_exit.c	waitid/reap/exit/rest	no implementation claimed	producer gates only	original-active;not independently migrated
 bsd/kern/kern_fork.c	forkproc/cloneproc/fork_create_child/uthread helpers/rest	no implementation claimed	none	original-active

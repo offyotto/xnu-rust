@@ -10,7 +10,7 @@ def pinned(path):
     return subprocess.check_output(['git','-C',str(ROOT),'show',f'{PIN}:{path}'],text=True)
 
 def function(source, name):
-    match=re.search(r'\n(?:int|void)\n'+name+r'\(',source)
+    match=re.search(r'\n(?:__private_extern__\s+)?(?:int|void)\n'+name+r'\(',source)
     assert match, name
     start=match.start()+1
     brace=source.index('{',match.end())
@@ -54,12 +54,12 @@ def generate(out):
     configs=[(1,1,0,0,1),(0,0,0,0,0),(1,1,1,1,1),(1,1,1,0,1)]
     units=[]
     for config,(mac,dtrace,development,osx,assertions) in enumerate(configs):
-      for variant,gate,source in [('reference',0,reference),('integrated',1,current),('disabled',0,current)]:
+      for variant,trans_gate,fork_gate,source in [('reference',0,0,reference),('integrated',1,1,current),('disabled',0,0,current),('fork_only',0,1,current),('transition_only',1,0,current)]:
         prefix=f'{variant}{config}_'
-        prologue=f'#define PREFIX {prefix}\n#define CONFIG_MACF {mac}\n#define CONFIG_DTRACE {dtrace}\n#define DEVELOPMENT {development}\n#define DEBUG 0\n#define TEST_ASSERT {assertions}\n#define XNU_RUST_PROC_TRANS {gate}\n#define XNU_RUST_FORK {gate}\n'
+        prologue=f'#define PREFIX {prefix}\n#define CONFIG_MACF {mac}\n#define CONFIG_DTRACE {dtrace}\n#define DEVELOPMENT {development}\n#define DEBUG 0\n#define TEST_ASSERT {assertions}\n#define XNU_RUST_PROC_TRANS {trans_gate}\n#define XNU_RUST_FORK {fork_gate}\n'
         if osx: prologue+='#define XNU_TARGET_OS_OSX 1\n'
         body=prologue+consts+(HERE/'tests/oracle_prelude.h').read_text()
-        if gate:
+        if trans_gate or fork_gate:
             body+='\n#include "proc_transition_rust.h"\n#include "fork_lifecycle_rust.h"\n'
         for path,names in [('bsd/kern/kern_proc.c',['proc_transstart','proc_transcommit','proc_transend','proc_transwait']),('bsd/kern/kern_fork.c',['fork1','fork'])]:
             body+='\n'+'\n\n'.join(function(source[path],n) for n in names)+'\n'
@@ -68,11 +68,12 @@ def generate(out):
     return units
 
 def main():
-    out=Path(sys.argv[1]); files=generate(out)
+    from build_wait_oracle import generate_wait
+    out=Path(sys.argv[1]); files=generate(out)+generate_wait(out)
     objs=[]
     for file in files:
         obj=file.with_suffix('.o')
-        command=shlex.split(os.environ.get('CC','cc'))+['-std=c11','-O2','-Wall','-Wextra','-Werror','-c',str(file),'-I',str(ROOT/'bsd/kern'),'-o',str(obj)]
+        command=shlex.split(os.environ.get('CC','cc'))+['-std=c11','-O2','-Wall','-Wextra','-Werror','-c',str(file),'-I',str(ROOT/'bsd/kern'),'-I',str(out),'-fno-strict-aliasing','-o',str(obj)]
         subprocess.run(command,check=True);objs.append(obj)
     subprocess.run(shlex.split(os.environ.get('AR','ar'))+['crs',str(out/'libbsd_lifecycle_oracle.a'),*map(str,objs)],check=True)
 if __name__=='__main__':main()

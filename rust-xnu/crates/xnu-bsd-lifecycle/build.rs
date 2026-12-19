@@ -22,6 +22,11 @@ fn main() {
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=bsd_lifecycle_oracle");
     for path in [
+        "tests/wait_common.h",
+        "tests/wait_runtime.h",
+        "tools/build_wait_oracle.py",
+        "../../../bsd/kern/kern_exit.c",
+        "../../../bsd/kern/wait4_lifecycle_rust.h",
         "tests/oracle_prelude.h",
         "tests/oracle_runner.c",
         "tools/build_oracle.py",
@@ -30,6 +35,15 @@ fn main() {
         "../../../bsd/kern/proc_transition_rust.h",
         "../../../bsd/kern/fork_lifecycle_rust.h",
         "../../../bsd/sys/proc_internal.h",
+        "../../../bsd/sys/proc.h",
+        "../../../bsd/sys/errno.h",
+        "../../../bsd/sys/resource.h",
+        "../../../bsd/sys/acct.h",
+        "../../../bsd/sys/event.h",
+        "../../../bsd/sys/wait.h",
+        "../../../bsd/sys/signal.h",
+        "../../../bsd/sys/param.h",
+        "../../../osfmk/kern/task.h",
     ] {
         println!("cargo:rerun-if-changed={}", here.join(path).display());
     }
