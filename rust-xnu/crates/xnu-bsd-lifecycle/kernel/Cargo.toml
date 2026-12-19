@@ -1,0 +1,13 @@
+[package]
+name = "xnu-bsd-lifecycle-kernel-fixture"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0 AND BSD-4-Clause"
+[workspace]
+[lib]
+crate-type = ["staticlib"]
+[dependencies]
+xnu-bsd-lifecycle = { path = ".." }
+[profile.release]
+panic = "abort"
+codegen-units = 1

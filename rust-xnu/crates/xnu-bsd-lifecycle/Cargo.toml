@@ -1,0 +1,10 @@
+[package]
+name = "xnu-bsd-lifecycle"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0 AND BSD-4-Clause"
+description = "Connected BSD process transitions and fork lifecycle orchestration"
+
+[features]
+default = []
+c-integration = []

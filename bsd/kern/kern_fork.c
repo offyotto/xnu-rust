@@ -225,9 +225,19 @@ KALLOC_TYPE_DEFINE(proc_stats_zone, struct pstats, KT_DEFAULT);
  *		is the only method which guarantees us the ability to get
  *		back to the other information.
  */
+#include "fork_lifecycle_rust.h"
+
 int
 fork1(proc_t parent_proc, thread_t *child_threadp, int kind, coalition_t *coalitions)
 {
+#if XNU_RUST_FORK
+	void *result;
+	int error = xnu_rust_fork1(parent_proc, &result, kind, coalitions, &xr_fk_ops);
+	if (error == 0) {
+		*child_threadp = (thread_t)result;
+	}
+	return error;
+#else
 	proc_t child_proc = NULL;       /* set in switch, but compiler... */
 	thread_t child_thread = NULL;
 	uid_t uid;
@@ -398,6 +408,7 @@ bad:
 	}
 
 	return err;
+#endif /* XNU_RUST_FORK */
 }
 
 
@@ -571,6 +582,9 @@ bad:
 int
 fork(proc_t parent_proc, __unused struct fork_args *uap, int32_t *retval)
 {
+#if XNU_RUST_FORK
+	return xnu_rust_fork(parent_proc, retval, &xr_fk_ops);
+#else
 	thread_t child_thread;
 	int err;
 
@@ -629,6 +643,7 @@ fork(proc_t parent_proc, __unused struct fork_args *uap, int32_t *retval)
 	}
 
 	return err;
+#endif /* XNU_RUST_FORK */
 }
 
 
