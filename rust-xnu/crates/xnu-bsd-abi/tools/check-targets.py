@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Codegen the actual gated UTF TU and Rust archive. NOT an SDK link/boot test."""
+"""Codegen actual gated VFS/network C translation units and the Rust archive. NOT an SDK link/boot test."""
 import argparse
 import os
 from pathlib import Path
@@ -26,6 +26,22 @@ source = no_includes((root / 'bsd/vfs/vfs_utfconv.c').read_text())
 unit = '#define PREFIX \n#define VARIANT 1\n#define XNU_RUST_UTFCONV 1\n' + prelude + '\n' + abi + '\n' + source
 c = out / 'vfs_utfconv_candidate.c'
 c.write_text(unit)
+net_prelude = """#include <stdint.h>
+#include <stddef.h>
+#include <limits.h>
+extern size_t strlen(const char *);
+extern void *memcpy(void *, const void *, size_t);
+extern void *memset(void *, int, size_t);
+extern char *strchr(const char *, int);
+extern int snprintf(char *, size_t, const char *, ...);
+""" + no_includes((root / 'rust-xnu/crates/xnu-inet/tests/reference_prelude.h').read_text())
+net_prelude = net_prelude.replace('reference_inet_', 'inet_').replace('static inline size_t reference_strlcpy', 'static inline __attribute__((unused)) size_t reference_strlcpy')
+net_units = []
+for name in ['aton', 'ntoa', 'pton', 'ntop']:
+    body = no_includes((root / ('libkern/net/inet_' + name + '.c')).read_text())
+    path = out / ('inet_' + name + '_candidate.c')
+    path.write_text('#define XNU_RUST_INET 1\n' + net_prelude + '\n' + body)
+    net_units.append((name, path))
 for target in args.target or ['aarch64-unknown-none-softfloat', 'x86_64-unknown-none', 'aarch64-apple-darwin', 'x86_64-apple-darwin']:
     env = os.environ.copy()
     env['RUSTC_BOOTSTRAP'] = '1'
@@ -38,7 +54,7 @@ for target in args.target or ['aarch64-unknown-none-softfloat', 'x86_64-unknown-
     run(['cargo', 'build', '--manifest-path', here/'kernel/Cargo.toml', '--release', '--target', target, '-Z', 'build-std=core', '--offline'], env=env)
     archive = out/'cargo'/target/'release/libxnu_bsd_kernel.a'
     symbols = subprocess.check_output(['llvm-nm', '--defined-only', str(archive)], text=True)
-    for name in ['unicode_combinable', 'unicode_decomposeable', 'utf8_encodelen', 'utf8_encodestr', 'utf8_decodestr', 'utf8_validatestr', 'utf8_normalizestr']:
+    for name in ['unicode_combinable', 'unicode_decomposeable', 'utf8_encodelen', 'utf8_encodestr', 'utf8_decodestr', 'utf8_validatestr', 'utf8_normalizestr', 'inet_aton', 'inet_pton', 'inet_ntop', 'inet_ntoa_r']:
         assert 'xnu_rust_' + name in symbols, (target, name)
     triple = {'aarch64-unknown-none-softfloat':'aarch64-none-elf', 'x86_64-unknown-none':'x86_64-none-elf'}.get(target, target)
     cflags = ['-mgeneral-regs-only', '-ffixed-x18'] if target.startswith('aarch64') else ['-mno-red-zone']
@@ -48,9 +64,17 @@ for target in args.target or ['aarch64-unknown-none-softfloat', 'x86_64-unknown-
     undefined = subprocess.check_output(['llvm-nm', '--undefined-only', str(obj)], text=True)
     for name in ['utf8_encodestr', 'utf8_decodestr', 'utf8_validatestr', 'utf8_normalizestr']:
         assert 'xnu_rust_' + name in undefined, (target, name)
+    net_objects = []
+    for name, path in net_units:
+        net_obj = out / (target + '-inet_' + name + '.o')
+        run(['clang', '--target='+triple, '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-Wno-sign-compare', *cflags, '-c', path, '-I', root/'libkern/net', '-o', net_obj])
+        refs = subprocess.check_output(['llvm-nm', '--undefined-only', str(net_obj)], text=True)
+        expected = 'xnu_rust_inet_' + ('ntoa_r' if name == 'ntoa' else name)
+        assert expected in refs, (target, expected)
+        net_objects.append(net_obj)
     if 'apple' not in target:
         linked = out / (target + '-candidate-relocatable.o')
-        run(['ld.lld', '-r', obj, archive, '-o', linked])
+        run(['ld.lld', '-r', obj, *net_objects, archive, '-o', linked])
         unresolved = subprocess.check_output(['llvm-nm', '--undefined-only', str(linked)], text=True)
         allowed = {'bsd_harness_allocate', 'bsd_harness_deallocate', 'panic', 'memcpy', 'memset', 'memcmp', 'memmove', 'bcmp'}
         names = {line.split()[-1] for line in unresolved.splitlines() if line.strip()}

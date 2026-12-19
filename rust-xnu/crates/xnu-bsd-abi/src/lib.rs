@@ -1,11 +1,15 @@
-//! Audited raw-pointer boundary for the existing BSD UTF conversion C ABI.
+//! Raw-pointer boundary for existing BSD UTF and network conversion C ABIs.
 //!
 //! Public exports are prefixed; the existing C entry points select them only
-//! under `XNU_RUST_UTFCONV=1`. C retains the fallback and allocator policy.
+//! under `XNU_RUST_UTFCONV=1` or `XNU_RUST_INET=1`. C retains the default
+//! paths, allocator policy and nonreentrant IPv4 text storage.
 //! Output memory can be uninitialized. No integer reference is formed until a
 //! tracked prefix has actually been initialized; untouched tails stay untouched.
 #![no_std]
 #![deny(unsafe_op_in_unsafe_fn)]
+
+mod inet;
+pub use inet::*;
 
 use core::{ffi::c_void, mem, ptr, slice};
 use xnu_utfconv::{self as utf, Output};

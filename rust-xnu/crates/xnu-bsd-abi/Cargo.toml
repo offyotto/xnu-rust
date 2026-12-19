@@ -3,10 +3,11 @@ name = "xnu-bsd-abi"
 version = "0.1.0"
 edition = "2024"
 license-file = "../../../../APPLE_LICENSE"
-description = "Opt-in production BSD VFS C ABI bridge to Rust conversion engines"
+description = "Opt-in production BSD VFS/network C ABI bridge to Rust conversion engines"
 
 [dependencies]
 xnu-utfconv = { path = "../xnu-utfconv" }
+xnu-inet = { path = "../xnu-inet" }
 
 [features]
 default = []
