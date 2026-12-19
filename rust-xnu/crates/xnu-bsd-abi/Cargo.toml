@@ -1,0 +1,14 @@
+[package]
+name = "xnu-bsd-abi"
+version = "0.1.0"
+edition = "2024"
+license-file = "../../../../APPLE_LICENSE"
+description = "Opt-in production BSD VFS C ABI bridge to Rust conversion engines"
+
+[dependencies]
+xnu-utfconv = { path = "../xnu-utfconv" }
+
+[features]
+default = []
+# Compiles both pinned Apple C and the actual changed production translation unit.
+c-integration = []
