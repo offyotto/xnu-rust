@@ -352,3 +352,6 @@ const _: () = {
     assert!(core::mem::size_of::<DmaClearOps>() == 4 * core::mem::size_of::<usize>());
     assert!(core::mem::size_of::<DmaCompleteOps>() == 10 * core::mem::size_of::<usize>());
 };
+
+#[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");

@@ -1,0 +1,21 @@
+
+/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/target/arm64e-probe/run-mq_lj3jz/integer-witness.o:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000000000000 <ltmp0>:
+       0:      	pacibsp
+       4:      	stp	x29, x30, [sp, #-0x10]!
+       8:      	mov	x29, sp
+       c:      	add	x0, x0, #0x1
+      10:      	ldp	x29, x30, [sp], #0x10
+      14:      	retab
+
+0000000000000018 <_xnu_arm64e_witness_nonleaf>:
+      18:      	pacibsp
+      1c:      	stp	x29, x30, [sp, #-0x10]!
+      20:      	mov	x29, sp
+      24:      	bl	0x24 <_xnu_arm64e_witness_nonleaf+0xc>
+      28:      	add	x0, x0, #0x1
+      2c:      	ldp	x29, x30, [sp], #0x10
+      30:      	retab

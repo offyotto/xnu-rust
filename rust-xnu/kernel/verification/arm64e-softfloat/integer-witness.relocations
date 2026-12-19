@@ -1,0 +1,10 @@
+
+File: /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/target/arm64e-probe/run-mq_lj3jz/integer-witness.o
+Format: Mach-O arm64
+Arch: aarch64
+AddressSize: 64bit
+Relocations [
+  Section __text {
+    0x24 1 2 1 ARM64_RELOC_BRANCH26 0 _xnu_arm64e_witness_native
+  }
+]

@@ -1,0 +1,60 @@
+0000000000019a44 <_roundevenf>:
+   19a44:      	and	w8, w0, #0x7f000000
+   19a48:      	mov	w9, #0x4a800000         ; =1249902592
+   19a4c:      	cmp	w8, w9
+   19a50:      	b.hi	0x19acc <_roundevenf+0x88>
+   19a54:      	pacibsp
+   19a58:      	stp	x20, x19, [sp, #-0x20]!
+   19a5c:      	stp	x29, x30, [sp, #0x10]
+   19a60:      	add	x29, sp, #0x10
+   19a64:      	tbnz	w0, #0x1f, 0x19a94 <_roundevenf+0x50>
+   19a68:      	mov	w1, #0x4b000000         ; =1258291200
+   19a6c:      	bl	0x19a6c <_roundevenf+0x28>
+   19a70:      	mov	w1, #-0x35000000        ; =-889192448
+   19a74:      	bl	0x19a74 <_roundevenf+0x30>
+   19a78:      	mov	x19, x0
+   19a7c:      	mov	w1, #0x0                ; =0
+   19a80:      	bl	0x19a80 <_roundevenf+0x3c>
+   19a84:      	mov	x8, x0
+   19a88:      	mov	w0, #0x0                ; =0
+   19a8c:      	cbz	w8, 0x19ac0 <_roundevenf+0x7c>
+   19a90:      	b	0x19abc <_roundevenf+0x78>
+   19a94:      	mov	w1, #-0x35000000        ; =-889192448
+   19a98:      	bl	0x19a98 <_roundevenf+0x54>
+   19a9c:      	mov	w1, #0x4b000000         ; =1258291200
+   19aa0:      	bl	0x19aa0 <_roundevenf+0x5c>
+   19aa4:      	mov	x19, x0
+   19aa8:      	mov	w1, #0x0                ; =0
+   19aac:      	bl	0x19aac <_roundevenf+0x68>
+   19ab0:      	cbnz	w0, 0x19abc <_roundevenf+0x78>
+   19ab4:      	mov	w0, #-0x80000000        ; =-2147483648
+   19ab8:      	b	0x19ac0 <_roundevenf+0x7c>
+   19abc:      	mov	x0, x19
+   19ac0:      	ldp	x29, x30, [sp, #0x10]
+   19ac4:      	ldp	x20, x19, [sp], #0x20
+   19ac8:      	autibsp
+   19acc:      	ret
+
+0000000000000000 <ltmp0>:
+       0:      	pacibsp
+       4:      	sub	sp, sp, #0x20
+       8:      	stp	x29, x30, [sp, #0x10]
+       c:      	add	x29, sp, #0x10
+      10:      	mov	x7, x5
+      14:      	mov	x6, x4
+      18:      	mov	x5, x3
+      1c:      	stp	x1, x2, [sp]
+      20:      	adrp	x2, 0x0 <ltmp0>
+      24:      	add	x2, x2, #0x0
+      28:      	mov	x1, sp
+      2c:      	add	x3, sp, #0x8
+      30:      	mov	x4, x2
+      34:      	bl	0x34 <ltmp0+0x34>
+
+0000000000002ec4 <__RNvMNtCs7JOGy6zdqPG_4core3stre13from_utf8_mut>:
+    2ec4:      	pacibsp
+    2ec8:      	stp	x29, x30, [sp, #-0x10]!
+    2ecc:      	mov	x29, sp
+    2ed0:      	ldp	x29, x30, [sp], #0x10
+    2ed4:      	autibsp
+    2ed8:      	b	0x2ed8 <__RNvMNtCs7JOGy6zdqPG_4core3stre13from_utf8_mut+0x14>

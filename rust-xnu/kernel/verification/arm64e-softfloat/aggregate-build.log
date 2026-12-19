@@ -1,0 +1,93 @@
+     Locking 21 packages to latest Rust 1.97.0 compatible versions
+   Compiling compiler_builtins v0.1.160 (/workspace/scratch/8c93ee944195/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/workspace/scratch/8c93ee944195/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-bitmap v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bitmap)
+   Compiling xnu-libkern v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-libkern)
+   Compiling xnu-hash v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-hash)
+   Compiling xnu-logmem v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-logmem)
+   Compiling xnu-ipc-hash v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-ipc-hash)
+   Compiling xnu-inet v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-inet)
+   Compiling xnu-utfconv v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-utfconv)
+   Compiling xnu-ipc v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-ipc)
+   Compiling xnu-iokit-runtime v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-iokit-runtime)
+   Compiling xnu-bootargs v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bootargs)
+   Compiling xnu-arm64-platform v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-arm64-platform)
+   Compiling xnu-net-buffer v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-net-buffer)
+   Compiling xnu-bsd-lifecycle v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bsd-lifecycle)
+   Compiling xnu-scheduler v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-scheduler)
+   Compiling xnu-vfs-vnode v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-vfs-vnode)
+   Compiling xnu-bsd-abi v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bsd-abi)
+   Compiling xnu-iokit-memory v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-iokit-memory)
+   Compiling xnu-vm-map-store v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-vm-map-store)
+   Compiling xnu-vm-pager v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-vm-pager)
+   Compiling xnu-logmem-abi v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-logmem-abi)
+   Compiling xnu-priority-queue v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-priority-queue)
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bsd-abi/src/lib.rs:251:1
+    |
+251 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-bsd-abi` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs:183:1
+    |
+183 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-vfs-vnode` (lib) due to 1 previous error
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+  --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-iokit-runtime/src/matching.rs:81:1
+   |
+81 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-iokit-runtime` (lib) due to 1 previous error
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-vm-map-store/src/ffi.rs:241:1
+    |
+241 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-vm-map-store` (lib) due to 1 previous error
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-vm-pager/src/ffi.rs:198:1
+    |
+198 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs:154:1
+    |
+154 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs:171:1
+    |
+171 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs:198:1
+    |
+198 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-bsd-lifecycle` (lib) due to 3 previous errors
+error: could not compile `xnu-vm-pager` (lib) due to 1 previous error
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-iokit-memory/src/lib.rs:357:1
+    |
+357 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-iokit-memory` (lib) due to 1 previous error
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/crates/xnu-bootargs/src/ffi.rs:161:1
+    |
+161 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-bootargs` (lib) due to 1 previous error

@@ -187,3 +187,6 @@ mod tests {
         );
     }
 }
+
+#[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
