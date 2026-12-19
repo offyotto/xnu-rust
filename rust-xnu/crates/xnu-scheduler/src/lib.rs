@@ -17,3 +17,6 @@ pub mod run_queue;
 compile_error!("The current scheduler C bridge is LP64 only; original 32-bit C remains active");
 #[cfg(all(feature = "kernel-abi", target_endian = "big"))]
 compile_error!("The current scheduler C bridge has only little-endian ABI evidence");
+
+#[cfg(feature = "kernel-abi")]
+pub mod wait;

@@ -25,10 +25,11 @@ with tempfile.TemporaryDirectory(prefix="scheduler-audit-") as d:
         all_symbols+=subprocess.check_output(["llvm-nm","--defined-only",str(obj)],text=True)
         undefined.update(subprocess.check_output(["llvm-nm","--undefined-only",str(obj)],text=True).splitlines())
 expected=["runq_init","runq_enqueue","runq_dequeue","runq_remove","runq_peek","stats_update","timer_init","timer_start","timer_stop","timer_update"]
+expected += ["wait_timer_expire", "wait_unblock", "wait_allowed_handoff", "wait_go", "wait_mark", "wait_interrupt_level", "wait_remove_handoff", "wait_prepare_handoff", "wait_quantum_init"]
 for name in expected:
     assert re.search(r"\b_?xnu_sched_"+name+r"$",all_symbols,re.M),name
 for name in ["insert","remove"]:
     assert re.search(r"\b_?xnu_sched_clutch_"+name+r"_(?:un)?tagged$",all_symbols,re.M),name
-print(f"PASS {len(products)} product objects: 12 scheduler C exports; no FP/SIMD/SVE/SME/x18 register operands")
+print(f"PASS {len(products)} product objects: 21 scheduler C exports; no FP/SIMD/SVE/SME/x18 register operands")
 print("Unresolved product references (some resolve elsewhere in this archive):")
 print("\n".join(sorted(undefined)))

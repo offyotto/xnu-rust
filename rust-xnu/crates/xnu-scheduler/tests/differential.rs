@@ -75,3 +75,13 @@ fn native_atomic_timer_grab_can_race_rust_writer() {
     done.store(true, Ordering::Release);
     reader.join().unwrap();
 }
+
+#[test]
+fn native_wait_wake_handoff_matches_all_configuration_branches() {
+    extern "C" {
+        fn scheduler_wait_reference(seed: u64, steps: u32) -> i32;
+    }
+    for seed in [1, 0x1234_5678_9abc_def1, u64::MAX] {
+        assert_eq!(unsafe { scheduler_wait_reference(seed, 2048) }, 0);
+    }
+}

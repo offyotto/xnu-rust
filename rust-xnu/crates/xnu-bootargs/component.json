@@ -1,0 +1,12 @@
+{
+  "name": "bootargs",
+  "crate": "xnu-bootargs",
+  "features": [],
+  "gates": ["CONFIG_XNU_RUST_BOOTARGS"],
+  "sources": ["pexpert/gen/bootargs.c", "pexpert/pexpert/rust_bootargs.h"],
+  "exports": ["xnu_bootargs_parse", "xnu_bootargs_range", "xnu_bootargs_get_default"],
+  "hooks": [],
+  "architecture": "lp64",
+  "requires": {},
+  "status": "candidate_only"
+}

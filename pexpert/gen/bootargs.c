@@ -28,10 +28,18 @@
 #include <pexpert/pexpert.h>
 #include <pexpert/device_tree.h>
 
+#ifndef CONFIG_XNU_RUST_BOOTARGS
+#define CONFIG_XNU_RUST_BOOTARGS 0
+#endif
+#if CONFIG_XNU_RUST_BOOTARGS
+#include <pexpert/rust_bootargs.h>
+#endif
+
 #if defined(CONFIG_XNUPOST)
 #include <tests/xnupost.h>
 #endif
 
+#if !CONFIG_XNU_RUST_BOOTARGS
 typedef boolean_t (*argsep_func_t) (char c);
 
 static boolean_t isargsep( char c);
@@ -42,6 +50,7 @@ static int argstrcpy(char *from, char *to);
 static int argstrcpy2(char *from, char *to, unsigned maxlen);
 static int argnumcpy(long long val, void *to, unsigned maxlen);
 static int getval(char *s, long long *val, argsep_func_t issep, boolean_t skip_equal_sign);
+#endif
 boolean_t get_range_bounds(char * c, int64_t * lower, int64_t * upper);
 
 extern int IODTGetDefault(const char *key, void *infoAddr, unsigned int infoSize);
@@ -49,6 +58,7 @@ extern int IODTGetDefault(const char *key, void *infoAddr, unsigned int infoSize
 kern_return_t parse_boot_arg_test(void);
 #endif
 
+#if !CONFIG_XNU_RUST_BOOTARGS
 struct i24 {
 	int32_t i24 : 24;
 	int32_t _pad : 8;
@@ -56,6 +66,7 @@ struct i24 {
 
 #define NUM     0
 #define STR     1
+#endif
 
 static boolean_t
 PE_parse_boot_argn_internal(
@@ -65,6 +76,16 @@ PE_parse_boot_argn_internal(
 	int         max_len,
 	boolean_t   force_string)
 {
+#if CONFIG_XNU_RUST_BOOTARGS
+	/* Keep the original architecture-specific -1 parsing contract. */
+#if defined(__x86_64__)
+	const uint32_t legacy_unbounded = 1;
+#else
+	const uint32_t legacy_unbounded = 0;
+#endif
+	return (boolean_t)xnu_bootargs_parse(args, arg_string, arg_ptr, max_len,
+	           (uint32_t)force_string, legacy_unbounded);
+#else
 	char *cp, c;
 	uintptr_t i;
 	long long val = 0;
@@ -186,6 +207,7 @@ gotit:
 	}
 
 	return arg_found;
+#endif
 }
 
 boolean_t
@@ -317,6 +339,7 @@ parse_boot_arg_test(void)
 }
 #endif /* defined(CONFIG_XNUPOST) */
 
+#if !CONFIG_XNU_RUST_BOOTARGS
 static boolean_t
 isargsep(char c)
 {
@@ -498,11 +521,49 @@ getval(
 	return NUM;
 }
 
+#endif /* !CONFIG_XNU_RUST_BOOTARGS */
+
 boolean_t
 PE_imgsrc_mount_supported()
 {
 	return TRUE;
 }
+
+#if CONFIG_XNU_RUST_BOOTARGS
+static uint32_t
+xnu_bootargs_lookup_defaults(void const **entry)
+{
+	DTEntry native_entry;
+	if (SecureDTLookupEntry(NULL, "/defaults", &native_entry) != kSuccess) {
+		return 0;
+	}
+	*entry = native_entry;
+	return 1;
+}
+
+static uint32_t
+xnu_bootargs_get_property(void const *entry, char const *name, void const **data, uint32_t *size)
+{
+	unsigned int native_size;
+	if (SecureDTGetProperty((DTEntry)entry, name, data, &native_size) != kSuccess) {
+		return 0;
+	}
+	*size = native_size;
+	return 1;
+}
+
+static int32_t
+xnu_bootargs_io_default(char const *name, void *output, uint32_t size)
+{
+	return IODTGetDefault(name, output, size);
+}
+
+static struct xnu_bootargs_services const xnu_bootargs_native_services = {
+	.lookup_defaults = xnu_bootargs_lookup_defaults,
+	.get_property = xnu_bootargs_get_property,
+	.io_default = xnu_bootargs_io_default,
+};
+#endif
 
 boolean_t
 PE_get_default(
@@ -510,6 +571,10 @@ PE_get_default(
 	void            *property_ptr,
 	unsigned int max_property)
 {
+#if CONFIG_XNU_RUST_BOOTARGS
+	return (boolean_t)xnu_bootargs_get_default(property_name, property_ptr, max_property,
+	           &xnu_bootargs_native_services);
+#else
 	DTEntry         dte;
 	void const      *property_data;
 	unsigned int property_size;
@@ -545,6 +610,7 @@ PE_get_default(
 	 * Look for the property using I/O Kit's DT support.
 	 */
 	return IODTGetDefault(property_name, property_ptr, max_property) ? FALSE : TRUE;
+#endif
 }
 
 /* function: get_range_bounds
@@ -556,6 +622,9 @@ PE_get_default(
 boolean_t
 get_range_bounds(char *c, int64_t *lower, int64_t *upper)
 {
+#if CONFIG_XNU_RUST_BOOTARGS
+	return (boolean_t)xnu_bootargs_range(c, lower, upper);
+#else
 	if (c == NULL || lower == NULL || upper == NULL) {
 		return FALSE;
 	}
@@ -580,4 +649,5 @@ get_range_bounds(char *c, int64_t *lower, int64_t *upper)
 		return FALSE;
 	}
 	return TRUE;
+#endif
 }

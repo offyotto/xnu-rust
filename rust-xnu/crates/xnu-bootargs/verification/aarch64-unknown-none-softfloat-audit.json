@@ -1,0 +1,45 @@
+{
+  "exports_verified": 3,
+  "reachable_global_definitions": 8,
+  "panic_handlers": 0,
+  "unresolved_kernel_services": [],
+  "disassembly_sha256": "6798ccc0764940ba96b0f0c301868c93dbf97bcf7b2a85e831b383b1a9d38eb9",
+  "actual_native_entry_audit": {
+    "exports_verified": 10,
+    "reachable_global_definitions": 15,
+    "panic_handlers": 0,
+    "unresolved_kernel_services": [
+      "IODTGetDefault",
+      "PE_boot_args",
+      "SecureDTGetProperty",
+      "SecureDTLookupEntry"
+    ],
+    "disassembly_sha256": "9723ffb4a8f8cce1eb6631c1412110135aeae5fb84d28d85b5418611c8650335"
+  },
+  "target": "aarch64-unknown-none-softfloat",
+  "flags": [
+    "-Cpanic=abort",
+    "-Cno-redzone=yes",
+    "-Cforce-frame-pointers=yes",
+    "-Ccodegen-units=1",
+    "-Cforce-unwind-tables=no",
+    "-Cno-vectorize-loops",
+    "-Cno-vectorize-slp",
+    "-Crelocation-model=static",
+    "-Zfixed-x18"
+  ],
+  "source_hashes": {
+    "pexpert/gen/bootargs.c": "9dafc886959978db8176e4e4e2ba827fcab17ecfb4150de9dfa7678b806688f4",
+    "pexpert/pexpert/rust_bootargs.h": "c344a144d525011bd60e89eee327a8e0ec02775f44a402daa7ebc137ccffdca8",
+    "rust-xnu/kernel/runtime.rs": "a8e6f3b777829a559c2b0ee1aca7b6b0742dfa3e18d422baaf162f34a3a599f4",
+    "rust-xnu/crates/xnu-bootargs/src/ffi.rs": "ea673bc9453e6a5981906a3479374a7b9ea2ee0771e40a73810771f613f1b889",
+    "rust-xnu/crates/xnu-bootargs/src/lib.rs": "f5dfae0df319a6d7ce414d64fc62ce1a6676844eea597fc5aeeda83d73bb68ae",
+    "rust-xnu/crates/xnu-bootargs/src/parse.rs": "d84da3b5ce8c24ce3df897632deabb99d668650ae2d7864a69d8af914b4171c2"
+  },
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "clang": "ClangBuiltLinux clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "object_sha256": "18cf7167014f2e1c77a4d959008734c5c716af7ac03d053fb32b3f6fb7cb3aa9",
+  "native_sha256": "9f6e82bbfca5b933c44b24df57654b41af9a193deb9aab1f8a05d847e35ee479",
+  "sdk_declarations": "explicit_test_shims",
+  "kernel_boot_or_apple_sdk_link": false
+}

@@ -1,0 +1,8 @@
+Ported from pexpert/gen/bootargs.c at Apple XNU commit
+f6217f891ac0bb64f3d375211650a4c1ff8ca1ea.
+Copyright (c) 2000-2016 Apple Inc. All rights reserved.
+Original code and modifications are subject to Apple Public Source License 2.0.
+See the repository APPLE_LICENSE. Original license notices are retained in the
+production C reference. Rust translation, gated adapters and tests are provided
+under APSL-2.0 without warranties. No Apple SDK, firmware or private source is
+included or represented by the test-only declaration shims.

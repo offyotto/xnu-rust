@@ -748,6 +748,8 @@ check_monotonic_time(uint64_t ctime)
 }
 
 
+#include <kern/rust_sched_wait_adapter.inc>
+
 /*
  *	Thread wait timer expiration.
  *	Runs in timer interrupt context with interrupts disabled.
@@ -755,6 +757,9 @@ check_monotonic_time(uint64_t ctime)
 void
 thread_timer_expire(void *p0, __unused void *p1)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	xnu_sched_wait_timer_expire((thread_t)p0);
+#else
 	thread_t thread = (thread_t)p0;
 
 	assert_thread_magic(thread);
@@ -772,6 +777,7 @@ thread_timer_expire(void *p0, __unused void *p1)
 	thread->wait_timer_active--;
 
 	thread_unlock(thread);
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 /*
@@ -790,6 +796,9 @@ thread_unblock(
 	thread_t                thread,
 	wait_result_t   wresult)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	return xnu_sched_wait_unblock(thread, wresult);
+#else
 	boolean_t               ready_for_runq = FALSE;
 	thread_t                cthread = current_thread();
 	uint32_t                new_run_count;
@@ -938,6 +947,7 @@ thread_unblock(
 	DTRACE_SCHED2(wakeup, struct thread *, thread, struct proc *, current_proc());
 
 	return ready_for_runq;
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 /*
@@ -953,6 +963,9 @@ boolean_t
 thread_allowed_for_handoff(
 	thread_t         thread)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	return xnu_sched_wait_allowed_handoff(thread);
+#else
 	thread_t self = current_thread();
 
 	if (allow_direct_handoff &&
@@ -962,6 +975,7 @@ thread_allowed_for_handoff(
 	}
 
 	return FALSE;
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 /*
@@ -978,6 +992,9 @@ thread_go(
 	wait_result_t           wresult,
 	bool                    try_handoff)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	xnu_sched_wait_go(thread, wresult, try_handoff);
+#else
 	thread_t self = current_thread();
 
 	assert_thread_magic(thread);
@@ -1018,6 +1035,7 @@ thread_go(
 			thread_setrun(thread, SCHED_PREEMPT | SCHED_TAILQ);
 		}
 	}
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 /*
@@ -1035,6 +1053,9 @@ thread_mark_wait_locked(
 	thread_t                        thread,
 	wait_interrupt_t        interruptible_orig)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	return xnu_sched_wait_mark(thread, interruptible_orig);
+#else
 	boolean_t                       at_safe_point;
 	wait_interrupt_t        interruptible = interruptible_orig;
 
@@ -1096,6 +1117,7 @@ thread_mark_wait_locked(
 	thread->pending_block_hint = kThreadWaitNone;
 
 	return thread->wait_result = THREAD_INTERRUPTED;
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 /*
@@ -1116,12 +1138,16 @@ wait_interrupt_t
 thread_interrupt_level(
 	wait_interrupt_t new_level)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	return xnu_sched_wait_interrupt_level(new_level);
+#else
 	thread_t thread = current_thread();
 	wait_interrupt_t result = thread->options & TH_OPT_INTMASK;
 
 	thread->options = (thread->options & ~TH_OPT_INTMASK) | (new_level & TH_OPT_INTMASK);
 
 	return result;
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 /*
@@ -3928,6 +3954,9 @@ thread_continue(
 void
 thread_quantum_init(thread_t thread, uint64_t now)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	xnu_sched_wait_quantum_init(thread, now);
+#else
 	uint64_t new_quantum = 0;
 
 	switch (thread->sched_mode) {
@@ -3962,6 +3991,7 @@ thread_quantum_init(thread_t thread, uint64_t now)
 	assert3u(new_quantum, >, 0);
 
 	thread->quantum_remaining = (uint32_t)new_quantum;
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 uint32_t
@@ -6061,6 +6091,9 @@ set_sched_pri(
 thread_t
 thread_run_queue_remove_for_handoff(thread_t thread)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	return xnu_sched_wait_remove_handoff(thread);
+#else
 	thread_t pulled_thread = THREAD_NULL;
 
 	thread_lock(thread);
@@ -6093,6 +6126,7 @@ thread_run_queue_remove_for_handoff(thread_t thread)
 	thread_unlock(thread);
 
 	return pulled_thread;
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 /*
@@ -6113,6 +6147,9 @@ thread_run_queue_remove_for_handoff(thread_t thread)
 thread_t
 thread_prepare_for_handoff(thread_t thread, thread_handoff_option_t option)
 {
+#if defined(CONFIG_RUST_SCHEDULER) && CONFIG_RUST_SCHEDULER
+	return xnu_sched_wait_prepare_handoff(thread, option);
+#else
 	thread_t pulled_thread = THREAD_NULL;
 
 	if (option & THREAD_HANDOFF_SETRUN_NEEDED) {
@@ -6145,6 +6182,7 @@ thread_prepare_for_handoff(thread_t thread, thread_handoff_option_t option)
 	}
 
 	return pulled_thread;
+#endif /* CONFIG_RUST_SCHEDULER */
 }
 
 /*

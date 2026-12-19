@@ -28,6 +28,8 @@
 
 #include <IOKit/IOLib.h>
 #include <IOKit/IOMultiMemoryDescriptor.h>
+#include "../../rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h"
+
 
 #define super IOMemoryDescriptor
 OSDefineMetaClassAndStructors(IOMultiMemoryDescriptor, IOMemoryDescriptor)
@@ -168,9 +170,57 @@ IOMultiMemoryDescriptor::free()
 	super::free();
 }
 
+
+/* BEGIN XNU_RUST_IOKIT_MULTI_ADAPTERS */
+#if XNU_RUST_IOKIT_MEMORY
+static_assert(sizeof(IOByteCount) == sizeof(uint64_t), "private length ABI");
+static_assert(kIOReturnInternalError == (int32_t) 0xe00002c9, "private status ABI");
+static_assert(kIOMemoryPurgeableNonVolatile == 2 && kIOMemoryPurgeableVolatile == 3
+    && kIOMemoryPurgeableEmpty == 4, "private purgeable ABI");
+static_assert(kIOPreparationIDUnprepared == 0 && kIOPreparationIDUnsupported == 1,
+    "private preparation ABI");
+static const xnu_iokit_multi_ops xnu_iokit_native_multi_ops = {
+    [](void *ctx, uint32_t index, uint32_t direction) -> int32_t {
+        return static_cast<IOMemoryDescriptor **>(ctx)[index]->prepare((IODirection) direction);
+    },
+    [](void *ctx, uint32_t index, uint32_t direction) -> int32_t {
+        IOReturn status = static_cast<IOMemoryDescriptor **>(ctx)[index]->complete((IODirection) direction);
+        assert(status == kIOReturnSuccess);
+        return status;
+    },
+    [](void *ctx, uint32_t index) -> uint64_t {
+        return static_cast<IOMemoryDescriptor **>(ctx)[index]->getLength();
+    },
+    [](void *ctx, uint32_t index, uint64_t offset, uint64_t *length, uint32_t options) -> uint64_t {
+        return static_cast<IOMemoryDescriptor **>(ctx)[index]->getPhysicalSegment(offset, length, options);
+    },
+    [](void *ctx, uint32_t index, uint32_t state, uint32_t *old) -> int32_t {
+        return static_cast<IOMemoryDescriptor **>(ctx)[index]->setPurgeable(state, old);
+    },
+    [](void *ctx, uint32_t index, void *owner, int32_t tag, uint32_t options) -> int32_t {
+        return static_cast<IOMemoryDescriptor **>(ctx)[index]->setOwnership((task_t) owner, tag, options);
+    },
+    [](void *ctx, uint32_t index, uint64_t *resident, uint64_t *dirty, uint64_t *swapped) -> int32_t {
+        return static_cast<IOMemoryDescriptor **>(ctx)[index]->getPageCounts(resident, dirty, swapped);
+    },
+    [](void *ctx, uint32_t index) -> uint64_t {
+        return static_cast<IOMemoryDescriptor **>(ctx)[index]->getPreparationID();
+    }
+};
+#endif
+/* END XNU_RUST_IOKIT_MULTI_ADAPTERS */
+
 IOReturn
 IOMultiMemoryDescriptor::prepare(IODirection forDirection)
 {
+#if XNU_RUST_IOKIT_MEMORY
+	if (forDirection == kIODirectionNone) {
+		forDirection = getDirection();
+	}
+	return xnu_iokit_multi_prepare(_descriptors, _descriptorsCount,
+		forDirection, &xnu_iokit_native_multi_ops);
+#else
+
 	//
 	// Prepare the memory for an I/O transfer.
 	//
@@ -202,11 +252,20 @@ IOMultiMemoryDescriptor::prepare(IODirection forDirection)
 	}
 
 	return status;
+#endif
 }
 
 IOReturn
 IOMultiMemoryDescriptor::complete(IODirection forDirection)
 {
+#if XNU_RUST_IOKIT_MEMORY
+	if (forDirection == kIODirectionNone) {
+		forDirection = getDirection();
+	}
+	return xnu_iokit_multi_complete(_descriptors, _descriptorsCount,
+		forDirection, &xnu_iokit_native_multi_ops);
+#else
+
 	//
 	// Complete processing of the memory after an I/O transfer finishes.
 	//
@@ -231,6 +290,7 @@ IOMultiMemoryDescriptor::complete(IODirection forDirection)
 	}
 
 	return statusFinal;
+#endif
 }
 
 addr64_t
@@ -238,6 +298,12 @@ IOMultiMemoryDescriptor::getPhysicalSegment(IOByteCount   offset,
     IOByteCount * length,
     IOOptionBits  options)
 {
+#if XNU_RUST_IOKIT_MEMORY
+	assert(offset <= _length);
+	return xnu_iokit_multi_segment(_descriptors, _descriptorsCount, offset,
+		length, options, &xnu_iokit_native_multi_ops);
+#else
+
 	//
 	// This method returns the physical address of the byte at the given offset
 	// into the memory,  and optionally the length of the physically contiguous
@@ -258,6 +324,7 @@ IOMultiMemoryDescriptor::getPhysicalSegment(IOByteCount   offset,
 	}
 
 	return 0;
+#endif
 }
 
 #include "IOKitKernelInternal.h"
@@ -360,6 +427,11 @@ IOReturn
 IOMultiMemoryDescriptor::setPurgeable( IOOptionBits newState,
     IOOptionBits * oldState )
 {
+#if XNU_RUST_IOKIT_MEMORY
+	return xnu_iokit_multi_purgeable(_descriptors, _descriptorsCount,
+		newState, oldState, &xnu_iokit_native_multi_ops);
+#else
+
 	IOReturn     err;
 	IOOptionBits totalState, state;
 
@@ -388,6 +460,7 @@ IOMultiMemoryDescriptor::setPurgeable( IOOptionBits newState,
 	}
 
 	return err;
+#endif
 }
 
 IOReturn
@@ -395,6 +468,14 @@ IOMultiMemoryDescriptor::setOwnership( task_t newOwner,
     int newLedgerTag,
     IOOptionBits newLedgerOptions )
 {
+#if XNU_RUST_IOKIT_MEMORY
+	if (iokit_iomd_setownership_enabled == FALSE) {
+		return kIOReturnUnsupported;
+	}
+	return xnu_iokit_multi_ownership(_descriptors, _descriptorsCount,
+		newOwner, newLedgerTag, newLedgerOptions, &xnu_iokit_native_multi_ops);
+#else
+
 	IOReturn     err;
 
 	if (iokit_iomd_setownership_enabled == FALSE) {
@@ -410,12 +491,18 @@ IOMultiMemoryDescriptor::setOwnership( task_t newOwner,
 	}
 
 	return err;
+#endif
 }
 
 IOReturn
 IOMultiMemoryDescriptor::getPageCounts(IOByteCount * pResidentPageCount,
     IOByteCount * pDirtyPageCount, IOByteCount * pSwappedPageCount)
 {
+#if XNU_RUST_IOKIT_MEMORY
+	return xnu_iokit_multi_page_counts(_descriptors, _descriptorsCount,
+		pResidentPageCount, pDirtyPageCount, pSwappedPageCount, &xnu_iokit_native_multi_ops);
+#else
+
 	IOReturn    err;
 	IOByteCount totalResidentPageCount, totalDirtyPageCount, totalSwappedPageCount;
 	IOByteCount residentPageCount, dirtyPageCount, swappedPageCount;
@@ -443,6 +530,7 @@ IOMultiMemoryDescriptor::getPageCounts(IOByteCount * pResidentPageCount,
 	}
 
 	return err;
+#endif
 }
 
 IOReturn
@@ -455,6 +543,19 @@ IOMultiMemoryDescriptor::getPageCounts(IOByteCount * pResidentPageCount,
 uint64_t
 IOMultiMemoryDescriptor::getPreparationID( void )
 {
+#if XNU_RUST_IOKIT_MEMORY
+	if (!super::getKernelReserved()) {
+		return kIOPreparationIDUnsupported;
+	}
+	uint64_t preparationID = xnu_iokit_multi_preparation(_descriptors,
+		_descriptorsCount, &xnu_iokit_native_multi_ops);
+	if (preparationID == kIOPreparationIDUnsupported || preparationID == kIOPreparationIDUnprepared) {
+		return preparationID;
+	}
+	super::setPreparationID();
+	return super::getPreparationID();
+#else
+
 	if (!super::getKernelReserved()) {
 		return kIOPreparationIDUnsupported;
 	}
@@ -474,4 +575,5 @@ IOMultiMemoryDescriptor::getPreparationID( void )
 	super::setPreparationID();
 
 	return super::getPreparationID();
+#endif
 }

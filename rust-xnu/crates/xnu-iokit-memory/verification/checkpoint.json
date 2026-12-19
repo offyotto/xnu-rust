@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "worker": "xnu-29",
+  "baseline_integration": "63170cf",
+  "pinned_apple": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "status": "default-off candidate; original active; no verified kernel replacement",
+  "source_sha256": {
+    "iokit/Kernel/IODMACommand.cpp": "f8b92ff88541a6eb3e64acb289189cb0b5d6a9e677535c250e65165a80ff07f2",
+    "iokit/Kernel/IOMultiMemoryDescriptor.cpp": "0251e3b1304c1307dcb1bc0876e6c2d7c25ad528df1a77a25393559799d75908",
+    "iokit/Kernel/IOSubMemoryDescriptor.cpp": "01141bb87f8a7569acef8ba01e87946e32c04ccc5e89658138cc6015a5e78225",
+    "rust-xnu/crates/xnu-iokit-memory/.gitignore": "f5b8dc7e49c80845486a5531d813986779a744a535ddf23c5dd858b80ae4aff6",
+    "rust-xnu/crates/xnu-iokit-memory/Cargo.toml": "2e7725029096e4898b8fd3ceaddfc41984a64b4c3376ee837902089073c141e4",
+    "rust-xnu/crates/xnu-iokit-memory/NOTICE": "8d2484398c2fe0bc8fcb5cda2987dbfbb3f7b5d456c3c8f0c17c09eb7fc8f840",
+    "rust-xnu/crates/xnu-iokit-memory/README.md": "164c6b17eb6ad8e0e48ca79286d0417212276709c7da47476af1328e60631622",
+    "rust-xnu/crates/xnu-iokit-memory/build.rs": "7f283b9ece3485a43edf7fcbf3ec75d95cf38005b5d7ed7e44dc0684ddcf3664",
+    "rust-xnu/crates/xnu-iokit-memory/domain-ledger.tsv": "49640e70e0bd6bd9c48d2b1dee188c38e194634feb503c525d9fb10e33b192ed",
+    "rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h": "37ce1a2e33f0a28886bfb62916631f7dfd141073022d66e909d9646177956370",
+    "rust-xnu/crates/xnu-iokit-memory/source-map.tsv": "babad3dcac92b9b01486b16fffa067f80f18fcc11453343e42bfcbfd5c25a565",
+    "rust-xnu/crates/xnu-iokit-memory/src/lib.rs": "04571a492e586d56e932dd60305aac6f347cbb9b5574198e8887abceebb78bf1",
+    "rust-xnu/crates/xnu-iokit-memory/tests/abi_caller.c": "ecce7f5b17f5c889665b7dc3ab14c25e70d18e34bf081a0df256808f468fb693",
+    "rust-xnu/crates/xnu-iokit-memory/tests/behavior.rs": "fe061649b026fad63f8ab8d42de88ec62d68247be058ce529b49c57dd9a268bf",
+    "rust-xnu/crates/xnu-iokit-memory/tests/native-model.h": "be1d4a83b427367897b2dea43700844e054bc323e3bf78e18f527aa1e717e40b",
+    "rust-xnu/crates/xnu-iokit-memory/tests/native-prelude.h": "829a3058b3d714bc735c3467cc86f6c8e696cae82cc65d9d29225369b5d09779",
+    "rust-xnu/crates/xnu-iokit-memory/tests/native-wrapper.cpp": "ede57532240af664fc9afc5f8a29aa56abe4112824bce94dc7d2baf9bdf297ed",
+    "rust-xnu/crates/xnu-iokit-memory/tests/reference.rs": "1ccc306d1d2aaed7b36175ed1e10bcee59764544b0b2803480b9d79568b272e3",
+    "rust-xnu/crates/xnu-iokit-memory/tools/audit_object.py": "2c87b8d3111319b4a1312d2f4ec677f5e44b3b11108ab02797d8ab70436a3847",
+    "rust-xnu/crates/xnu-iokit-memory/tools/check_codegen.sh": "94135879b4ee7ac0278a3db1f2c2bc4348b55cf288ab4917b73e9ab2b1971ac6",
+    "rust-xnu/crates/xnu-iokit-memory/tools/check_coverage.py": "93b2c38d91fe1546988b6c99a23f87dd5cf61ecda90093739d630f770075cac9",
+    "rust-xnu/crates/xnu-iokit-memory/tools/run_arm64.py": "2a48648cd412a3386a9d4df3144cf1433a4c80e5cc7fb82d613765ce9a555210"
+  },
+  "toolchain": [
+    "rustc 1.97.0 (2d8144b78 2026-07-07)",
+    "binary: rustc",
+    "commit-hash: 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3",
+    "commit-date: 2026-07-07",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.97.0",
+    "LLVM version: 22.1.6"
+  ],
+  "tests": {
+    "portable_rust": 6,
+    "native_suites": 2,
+    "native_objects": 12,
+    "assertions_profiles": [
+      0,
+      1
+    ],
+    "page_shifts": [
+      12,
+      14
+    ],
+    "oracle_scenarios": 212992,
+    "candidate_comparisons": 425984,
+    "sanitizers": "Rust ASan; C++ ASan/UBSan; detect_leaks=0; all eight tests passed",
+    "workspace_default_tests_passed": 254,
+    "workspace_default_groups": 119,
+    "workspace_failures": 0,
+    "clippy_fmt_rustdoc_coverage": "passed"
+  },
+  "target_objects": {
+    "aarch64-unknown-none-softfloat": {
+      "iokit_memory.o": "7edac9abad945f135530532e4ef02fcf2d5fa5b633abb85754602311d37e00fb",
+      "abi_caller.o": "fa25323c76f3bc28c3ba08fc55520bc6cce3a4b78c670749e14b8d67049d4fe0",
+      "abi_caller_cpp.o": "8bf49efe929711ca95b5a52ab09073de4bcbd23fc3668e5c9314e53faab8b89f",
+      "undefined_symbols": "",
+      "integer_register_audit": "passed",
+      "relocatable_c_rust_link_sha256": "89af9f87d8625c4ec6bd886a9ff8dddf0b400964afa2d3ae28aac5d921f074e5"
+    },
+    "aarch64-apple-darwin": {
+      "iokit_memory.o": "befe2683afab398677471528aebc01656a738949bd7619251c9b634a5407117e",
+      "abi_caller.o": "cd0e29ad1733581963854f7c265e32f84c0a7421f771fc09894f6aaa1f4ae977",
+      "abi_caller_cpp.o": "236c31e51e63909a3afcac544d37709dda1bad4f1430eb19339bb1b355e6cdbc",
+      "undefined_symbols": "",
+      "integer_register_audit": "passed"
+    },
+    "x86_64-unknown-none": {
+      "iokit_memory.o": "7543cae237944bdc83889b415fe09368d53957e954116185b324a7e4d7b8f1c6",
+      "abi_caller.o": "0c7d0102c39f57d8898d20cef690e8d3ee5a7e0a82a4c8c3fefec1199db04d4c",
+      "abi_caller_cpp.o": "488054fdd098a5b6184ae3f7f9020ff9373e405b8c6bcbc9aedd2349cd6de635",
+      "undefined_symbols": "",
+      "integer_register_audit": "passed",
+      "relocatable_c_rust_link_sha256": "a2c1d1ac66410cdc5f23becb94ea94570022cf8a5f7f74547434b5d746e49aba"
+    },
+    "x86_64-apple-darwin": {
+      "iokit_memory.o": "0664550d67bdbcf5a55aa2a4e616936bc3918aaa4e567e759fc49b872b794982",
+      "abi_caller.o": "1aab587c01bbbf9340ad6a1a47cc360834eb503201e50783b3768fbd22ec6312",
+      "abi_caller_cpp.o": "05cd71aa28d34d99f0871e157762652344ec418c6e3bfbb023e1421d78ecec83",
+      "undefined_symbols": "",
+      "integer_register_audit": "passed"
+    }
+  },
+  "emulator": {
+    "target": "aarch64-unknown-none-softfloat",
+    "emulator": "Unicorn 2.1.4",
+    "native_c_callers": 8,
+    "all_eleven_exports_called": true,
+    "fp_simd_disabled": true,
+    "callee_saved_x18_sp_preserved": true,
+    "kernel_link_boot_or_pac_verified": false
+  },
+  "open": [
+    "Apple SDK/KDK and real C++ class/vtable/allocator ABI",
+    "whole translation units and native kernel link",
+    "boot/hardware/driver/SMP/weak-memory",
+    "arm64e/PAC/PPL/SPTM/sanitizer/tagging/protected text",
+    "all unported original active paths in complete domain ledger",
+    "real VM/pmap/wiring/cache/IOMMU operations; stack and performance"
+  ],
+  "apple_tu_attempt": {
+    "exit_code": 1,
+    "log": "apple-tu-attempt.log",
+    "command": "../../with-rust clang++ --target=aarch64-apple-darwin -std=c++17 -ffreestanding -fsyntax-only -ferror-limit=2 -DKERNEL=1 -DKERNEL_PRIVATE=1 -DIOKIT_PRIVATE=1 -DXNU_KERNEL_PRIVATE=1 -DXNU_RUST_IOKIT_MEMORY=1 -I iokit -I libkern -I osfmk -I bsd -I pexpert -I EXTERNAL_HEADERS iokit/Kernel/IOMultiMemoryDescriptor.cpp",
+    "reason": "Missing SDK header bits/libc-header-start.h after string.h resolves to Linux"
+  }
+}
