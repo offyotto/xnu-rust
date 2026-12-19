@@ -1,0 +1,11 @@
+[package]
+name = "xnu-bsd-queue"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0 AND BSD-3-Clause"
+description = "Allocation-free Rust counterparts of XNU BSD intrusive queue primitives"
+
+[features]
+default = []
+queue-debug = []
+c-oracle = []
