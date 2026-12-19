@@ -14,6 +14,7 @@ const MBUF: &[(&str, &str)] = &[
     ("m_fixhdr", "unsigned int"),
     ("m_length2", "unsigned int"),
     ("m_getptr", "struct mbuf *"),
+    ("m_append", "int"),
 ];
 const SOCKBUF: &[(&str, &str)] = &[
     ("sbreserve", "int"),
@@ -103,6 +104,11 @@ fn main() {
                 "MT_HEADER",
                 "MT_OOBDATA",
                 "MFREE",
+                "MCLHASREFERENCE",
+                "M_WRITABLE",
+                "M_START",
+                "M_SIZE",
+                "M_TRAILINGSPACE",
             ][..],
         ),
         (
@@ -127,6 +133,7 @@ fn main() {
             headers.push('\n');
         }
     }
+    headers += &macro_def(&pinned(root, "bsd/sys/malloc.h"), "M_WAITOK");
     fs::write(out.join("pinned-headers.h"), headers).unwrap();
     let cf = env::var("XNU_NET_TEST_CONTENT_FILTER").unwrap_or_else(|_| "1".into());
     assert!(cf == "0" || cf == "1");
@@ -161,10 +168,6 @@ fn main() {
         for (name, ret) in entries {
             let before = function(&original, name, ret);
             let after = function(&changed, name, ret);
-            if *name == "sbdroprecord" {
-                assert_eq!(before, after);
-                continue;
-            }
             let begin = after.find("\n#else").unwrap() + 6;
             let end = after.rfind(&format!("#endif /* {gate} */")).unwrap();
             let prefix = after.find('{').unwrap() + 1;

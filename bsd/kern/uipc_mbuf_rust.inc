@@ -45,3 +45,13 @@ xnu_mbuf_copydata_panic(uint32_t reason, void *m, int32_t off, int32_t len)
     }
     panic("%s: invalid mbuf chain %p [off %d, len %d]", "m_copydata", m, off, len);
 }
+
+int32_t xnu_mbuf_trailing_space(void *p) { return M_TRAILINGSPACE((struct mbuf *)p); }
+int32_t xnu_mbuf_mlen(void) { return MLEN; }
+void *xnu_mbuf_alloc_like(void *p) { return m_get(M_WAITOK, ((struct mbuf *)p)->m_type); }
+void
+xnu_mbuf_copyin(void *p, int32_t off, const void *src __sized_by(count), int32_t count)
+{
+    struct mbuf *m = p;
+    bcopy(src, mtod(m, caddr_t) + off, count);
+}

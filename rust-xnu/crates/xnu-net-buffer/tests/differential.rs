@@ -6,6 +6,7 @@ unsafe extern "C" {
     fn net_test_sockbuf(seed: u64, rounds: u32) -> i32;
     fn net_test_drop(seed: u64, rounds: u32) -> i32;
     fn net_test_panics() -> i32;
+    fn net_test_append(seed: u64, rounds: u32) -> i32;
 }
 #[test]
 fn chain_copy_trim_lengths_locations_and_aliases() {
@@ -32,7 +33,7 @@ fn limits_space_and_protocol_accounting() {
     );
 }
 #[test]
-fn actual_record_drop_caller_and_accounting_lifecycle() {
+fn actual_record_drop_entry_and_accounting_lifecycle() {
     assert_eq!(
         unsafe { net_test_drop(0x6c97e37a19, 20_000) },
         0,
@@ -42,4 +43,13 @@ fn actual_record_drop_caller_and_accounting_lifecycle() {
 #[test]
 fn native_fatal_argument_checks() {
     assert_eq!(unsafe { net_test_panics() }, 0, "C harness failing line");
+}
+
+#[test]
+fn native_allocation_partial_append_and_readonly_storage() {
+    assert_eq!(
+        unsafe { net_test_append(0xa8531e689c, 30_000) },
+        0,
+        "C harness failing line"
+    );
 }

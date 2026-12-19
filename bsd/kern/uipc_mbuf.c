@@ -4273,6 +4273,9 @@ m_normalize(struct mbuf *m)
 int
 m_append(struct mbuf *m0, int len0, caddr_t cp0 __sized_by(len0))
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	return xnu_rs_m_append(m0, len0, cp0);
+#else
 	struct mbuf *m, *n;
 	int remainder, space, len = len0;
 	caddr_t cp = cp0;
@@ -4314,6 +4317,7 @@ m_append(struct mbuf *m0, int len0, caddr_t cp0 __sized_by(len0))
 		m0->m_pkthdr.len += len - remainder;
 	}
 	return remainder == 0;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 struct mbuf *

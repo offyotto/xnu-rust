@@ -5,6 +5,8 @@
 #include <stdbool.h>
 /* Deliberately NOT a kernel layout. C accesses all field offsets. */
 #define MLEN 256
+#define MHLEN 128
+#define m_pktdat m_dat
 #define _MSIZE 512
 #define MTF_DATA (1 << MT_DATA)
 #define MTF_HEADER (1 << MT_HEADER)
@@ -13,12 +15,13 @@ typedef char *caddr_t;
 typedef unsigned int u_int;
 struct mbuf {
     uint64_t guard0;
-    uint8_t m_dat[MLEN];
+    char m_dat[MLEN];
     int32_t m_len;
     struct { int32_t len; uint32_t checksum_guard; } m_pkthdr;
     struct mbuf *m_nextpkt;
     uint16_t m_type, m_flags;
-    struct { uint32_t ext_size; } m_ext;
+    struct { uint32_t ext_size; char *ext_buf; } m_ext;
+    uint32_t readonly;
     uintptr_t m_data;
     struct mbuf *m_next;
     uint32_t freed;
@@ -49,6 +52,7 @@ struct sockbuf {
 #include "pinned-headers.h"
 #define MIN(a,b) ((a) < (b) ? (a) : (b))
 #define imin(a,b) MIN(a,b)
+#define min(a,b) MIN(a,b)
 #define __sized_by(x)
 #define __improbable(x) (x)
 #define mtod(m,t) ((t)((m)->m_data))
@@ -56,6 +60,8 @@ struct sockbuf {
 extern void bcopy(const void *, void *, size_t);
 extern void panic(const char *, ...) __attribute__((noreturn));
 extern struct mbuf *m_free(struct mbuf *);
+extern struct mbuf *m_get(int, int);
+extern int m_mclhasreference(struct mbuf *);
 extern void proto_memacct_add(struct protosw *, int);
 extern void proto_memacct_sub(struct protosw *, int);
 extern void inp_incr_sndbytes_total(struct socket *, int);
@@ -66,6 +72,7 @@ extern uint32_t sb_max, sb_efficiency;
 extern void m_copydata(struct mbuf *, int, int, void *);
 extern void m_cat(struct mbuf *, struct mbuf *);
 extern void m_adj(struct mbuf *, int);
+extern int m_append(struct mbuf *, int, caddr_t);
 extern unsigned int m_length(struct mbuf *);
 extern int m_chain_capacity(const struct mbuf *);
 extern struct mbuf *m_last(struct mbuf *);

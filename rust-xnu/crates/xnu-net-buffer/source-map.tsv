@@ -12,6 +12,7 @@ bsd/kern/uipc_socket2.c	sbreserve	src/sockbuf.rs:xnu_rs_sbreserve	CONFIG_XNU_RUS
 bsd/kern/uipc_socket2.c	sbspace	src/sockbuf.rs:xnu_rs_sbspace	CONFIG_XNU_RUST_SOCKBUF	candidate; native content filter retained
 bsd/kern/uipc_socket2.c	sballoc	src/sockbuf.rs:xnu_rs_sballoc	CONFIG_XNU_RUST_SOCKBUF	candidate; native protocol accounting retained
 bsd/kern/uipc_socket2.c	sbfree	src/sockbuf.rs:xnu_rs_sbfree	CONFIG_XNU_RUST_SOCKBUF	candidate; native protocol accounting retained
-bsd/kern/uipc_socket2.c	sbdroprecord	unchanged C caller tested through Rust sbfree	CONFIG_XNU_RUST_SOCKBUF	caller validation only; not a Rust replacement
+bsd/kern/uipc_socket2.c	sbdroprecord	src/sockbuf.rs:xnu_rs_sbdroprecord	CONFIG_XNU_RUST_SOCKBUF	candidate; native free and empty fixup retained
 bsd/kern/uipc_mbuf.c	all unlisted functions	original C	none	unimplemented in Rust by this checkpoint
 bsd/kern/uipc_socket2.c	all unlisted functions	original C	none	unimplemented in Rust by this checkpoint
+bsd/kern/uipc_mbuf.c	m_append	src/mbuf.rs:xnu_rs_m_append	CONFIG_XNU_RUST_MBUF_CHAIN	candidate; native writable-space and allocation retained

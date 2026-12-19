@@ -10,13 +10,13 @@ bsd/kern/socket_info.c	yes; default native build unchanged	not ported in this ch
 bsd/kern/sys_socket.c	yes; default native build unchanged	not ported in this checkpoint	none	no
 bsd/kern/uipc_domain.c	yes; default native build unchanged	not ported in this checkpoint	none	no
 bsd/kern/uipc_domain.h	yes; default native build unchanged	not ported in this checkpoint	none	no
-bsd/kern/uipc_mbuf.c	yes; default native build unchanged	xnu-net-buffer/src/mbuf.rs: nine chain entries only; rest original	CONFIG_XNU_RUST_MBUF_CHAIN=1; native C bridge and other functions remain	no
+bsd/kern/uipc_mbuf.c	yes; default native build unchanged	xnu-net-buffer/src/mbuf.rs: ten chain entries only; rest original	CONFIG_XNU_RUST_MBUF_CHAIN=1; native C bridge and other functions remain	no
 bsd/kern/uipc_mbuf2.c	yes; default native build unchanged	not ported in this checkpoint	none	no
 bsd/kern/uipc_mbuf_mcache.c	yes; default native build unchanged	not ported in this checkpoint	none	no
 bsd/kern/uipc_proto.c	yes; default native build unchanged	not ported in this checkpoint	none	no
 bsd/kern/uipc_socket.c	yes; default native build unchanged	not ported in this checkpoint	none	no
 bsd/kern/uipc_socket.h	yes; default native build unchanged	not ported in this checkpoint	none	no
-bsd/kern/uipc_socket2.c	yes; default native build unchanged	xnu-net-buffer/src/sockbuf.rs: sbreserve/sbspace/sballoc/sbfree only; rest original	CONFIG_XNU_RUST_SOCKBUF=1; native filters/accounting/layout remain	no
+bsd/kern/uipc_socket2.c	yes; default native build unchanged	xnu-net-buffer/src/sockbuf.rs: sbreserve/sbspace/sballoc/sbfree/sbdroprecord only; rest original	CONFIG_XNU_RUST_SOCKBUF=1; native filters/accounting/layout remain	no
 bsd/kern/uipc_syscalls.c	yes; default native build unchanged	not ported in this checkpoint	none	no
 bsd/kern/uipc_usrreq.c	yes; default native build unchanged	not ported in this checkpoint	none	no
 bsd/kern/vsock_domain.c	yes; default native build unchanged	not ported in this checkpoint	none	no
