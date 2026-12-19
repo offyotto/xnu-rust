@@ -41,6 +41,11 @@
 
 #include <kern/queue.h>
 
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+#include "../../rust-xnu/crates/xnu-iokit-runtime/include/xnu_iokit_runtime.h"
+#endif
+
+
 __BEGIN_DECLS
 size_t debug_ivars_size;
 __END_DECLS
@@ -101,12 +106,32 @@ getClassName(const OSObject *obj)
 int
 OSObject::getRetainCount() const
 {
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+	static_assert(sizeof(retainCount) == sizeof(uint32_t), "OSObject count ABI");
+	return (int)xnu_iokit_object_count((const uint32_t *)&retainCount);
+#else
 	return (int) ((UInt16) retainCount);
+#endif
 }
 
 bool
 OSObject::taggedTryRetain(const void *tag) const
 {
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+	uint32_t result = xnu_iokit_object_try_retain((uint32_t *)&retainCount,
+	    (const void *)OSTypeID(OSCollection) == tag,
+#if DEBUG
+	    1
+#else
+	    0
+#endif
+	    );
+	if (result == XNU_IOKIT_RETAIN_PEGGED) {
+		panic("OSObject(%p)::refcount: "
+		    "About to wrap the reference count, reference leak?", this);
+	}
+	return result != XNU_IOKIT_RETAIN_FREED;
+#else
 	volatile UInt32 *countP = (volatile UInt32 *) &retainCount;
 	UInt32 inc = 1;
 	UInt32 origCount;
@@ -146,6 +171,7 @@ OSObject::taggedTryRetain(const void *tag) const
 	} while (!OSCompareAndSwap(origCount, newCount, const_cast<UInt32 *>(countP)));
 
 	return true;
+#endif
 }
 
 void
@@ -165,6 +191,27 @@ OSObject::taggedRelease(const void *tag) const
 void
 OSObject::taggedRelease(const void *tag, const int when) const
 {
+#if defined(XNU_RUST_IOKIT_RUNTIME) && XNU_RUST_IOKIT_RUNTIME
+	uint32_t result = xnu_iokit_object_release((uint32_t *)&retainCount,
+	    (const void *)OSTypeID(OSCollection) == tag, when,
+#if DEBUG
+	    1
+#else
+	    0
+#endif
+	    );
+	if (result == XNU_IOKIT_RELEASE_PEGGED) {
+		panic("OSObject(%p)::refcount: %s",
+		    "About to unreference a pegged object, reference leak?", this);
+	}
+	if (result == XNU_IOKIT_RELEASE_CORRUPT) {
+		panic("A kext releasing a(n) %s %p has corrupted the registry.",
+		    getClassName(this), this);
+	}
+	if (result == XNU_IOKIT_RELEASE_FREE) {
+		(const_cast<OSObject *>(this))->free();
+	}
+#else
 	volatile UInt32 *countP = (volatile UInt32 *) &retainCount;
 	UInt32 dec = 1;
 	UInt32 origCount;
@@ -228,6 +275,7 @@ OSObject::taggedRelease(const void *tag, const int when) const
 	if (newCount == 0xffff) {
 		(const_cast<OSObject *>(this))->free();
 	}
+#endif
 }
 
 void
