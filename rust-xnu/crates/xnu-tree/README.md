@@ -133,3 +133,29 @@ check. The prebuilt standard library is not rebuilt with instrumentation. The
 host C oracle can additionally be instrumented using a `CC` wrapper that invokes
 Clang with `-fsanitize=address -fno-omit-frame-pointer`. Miri has not been run;
 address instrumentation is not a Rust aliasing/provenance proof.
+
+### Concrete cross-target code generation
+
+`tests/codegen/adapter.rs` instantiates both generic trees against a concrete
+embedded-node adapter. It is a compilation fixture, not a production ABI or a
+kernel caller. This catches issues that generic-only `cargo check` would miss.
+From this worktree:
+
+```sh
+CARGO_HOME=/tmp/xnu07-cargo-home ../../with-rust sh \
+  rust-xnu/crates/xnu-tree/tests/codegen/check.sh aarch64-unknown-none
+```
+
+The same command passed for `x86_64-unknown-none`, `aarch64-apple-darwin`, and
+`x86_64-apple-darwin`. It builds Rust core locally and emits an optimized object
+with `panic=abort` and red-zone use disabled. `llvm-nm -u` found no undefined
+symbols in any of those four fixture objects. This still does not link or boot
+XNU, execute those objects, or establish production kernel codegen policy.
+
+**Observed integration constraint:** the ordinary `aarch64-apple-darwin` target
+emits a `q0` vector copy for a linkage-field copy in this fixture. XNU's kernel
+build policy is not equivalent to that ordinary userspace target. A reviewed
+kernel target configuration must prohibit implicit SIMD/FP where the kernel
+context requires it (or establish the required register-state handling) before
+these routines are linked into a kernel. No claim of correct kernel SIMD,
+pointer-authentication, stack, or exception policy is made by the cross build.
