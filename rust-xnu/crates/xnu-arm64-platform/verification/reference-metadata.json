@@ -1,0 +1,18 @@
+{
+  "pin": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "pinned_sources_sha256": {
+    "osfmk/arm64/sleh.c": "93d0e76b996a091584f4b021658a7b128147e05fa1c7ccc1a929bbee6db67f75",
+    "osfmk/arm64/arm_vm_init.c": "75b485656c3e9cc587443ebdcefcafd3561079c32ab704192223710433a5bede",
+    "osfmk/arm/pmap/pmap_pt_geometry.h": "907e6976800f9fcc205590df56676861ab465bf05e75d0cc8b04923403de082a",
+    "osfmk/arm64/proc_reg.h": "7308c061ed6d2fede6bb90c7c5ede8dc09db79737d97c5a06726412b70560618",
+    "osfmk/mach/vm_prot.h": "59d96bfd2a737543b4e598bf9a43d1cbead3a08146114fab4c82ec1037f5277d"
+  },
+  "fixtures": {
+    "ref0": "d817298d6ac930de3366f1070117daa3fd91303d0414523f7593c422cfb8fd18",
+    "ref1": "cdf620a1afc8c6f4f228ab33211bc45dd329213cb943576712ae91a9b4e3affe",
+    "fallback0": "13262212be390c09962c8c0ca0661000107d39064ed85af7fbc7b4c0bb6e7e91",
+    "fallback1": "ee9512f4f24498360a6a1c2224304702d3ea78aeff6fa97609fc721b231839cd",
+    "candidate0": "66d7330411cdd317899cc76c84d221375551ce040fe25770bc652755624b0954",
+    "candidate1": "1496d6883d2125d715876b6050e815ddf69d3bdea373c049da624fb9d6fd233d"
+  }
+}

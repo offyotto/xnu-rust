@@ -1,0 +1,11 @@
+This crate translates selected implementation portions of Apple's public XNU
+commit f6217f891ac0bb64f3d375211650a4c1ff8ca1ea into Rust:
+- osfmk/arm64/sleh.c (Copyright 2012-2023 Apple Inc.)
+- osfmk/arm64/arm_vm_init.c (Copyright 2007-2011 Apple Inc.)
+- osfmk/arm/pmap/pmap_pt_geometry.h (Copyright 2020 Apple Inc.)
+- Constants from osfmk/arm64/proc_reg.h and osfmk/mach/vm_prot.h.
+Original notices remain in the source tree. The Apple Public Source License 2.0
+and additional original notices apply. See the repository's APPLE_LICENSE and
+the original files, including their Carnegie Mellon notices where present.
+The extracted test references retain original algorithms; only platform/header
+scaffolding and test wrappers are provided here. No original file is removed.

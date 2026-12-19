@@ -34,6 +34,14 @@
 #include <arm/rtclock.h>
 #include <arm/trap_internal.h> /* for IS_ARM_GDB_TRAP() et al */
 #include <arm64/proc_reg.h>
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+#include <arm64/rust_platform.h>
+#if defined(ARM64_BOARD_CONFIG_T6020)
+#define XNU_RUST_T6020 1u
+#else
+#define XNU_RUST_T6020 0u
+#endif
+#endif
 #include <arm64/machine_machdep.h>
 #include <arm64/monotonic.h>
 #include <arm64/instructions.h>
@@ -350,6 +358,10 @@ find_copyio_recovery_entry(uint64_t pc)
 static inline int
 is_vm_fault(fault_status_t status)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_fault_flags((uint32_t)status, XNU_RUST_T6020) & XNU_ARM64_FAULT_VM) != 0;
+#else
+
 	switch (status) {
 	case FSC_TRANSLATION_FAULT_L0:
 	case FSC_TRANSLATION_FAULT_L1:
@@ -365,11 +377,16 @@ is_vm_fault(fault_status_t status)
 	default:
 		return FALSE;
 	}
+#endif
 }
 
 static inline int
 is_translation_fault(fault_status_t status)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_fault_flags((uint32_t)status, XNU_RUST_T6020) & XNU_ARM64_FAULT_TRANSLATION) != 0;
+#else
+
 	switch (status) {
 	case FSC_TRANSLATION_FAULT_L0:
 	case FSC_TRANSLATION_FAULT_L1:
@@ -379,11 +396,16 @@ is_translation_fault(fault_status_t status)
 	default:
 		return FALSE;
 	}
+#endif
 }
 
 static inline int
 is_permission_fault(fault_status_t status)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_fault_flags((uint32_t)status, XNU_RUST_T6020) & XNU_ARM64_FAULT_PERMISSION) != 0;
+#else
+
 	switch (status) {
 	case FSC_PERMISSION_FAULT_L1:
 	case FSC_PERMISSION_FAULT_L2:
@@ -392,17 +414,27 @@ is_permission_fault(fault_status_t status)
 	default:
 		return FALSE;
 	}
+#endif
 }
 
 static inline int
 is_alignment_fault(fault_status_t status)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_fault_flags((uint32_t)status, XNU_RUST_T6020) & XNU_ARM64_FAULT_ALIGNMENT) != 0;
+#else
+
 	return status == FSC_ALIGNMENT_FAULT;
+#endif
 }
 
 static inline int
 is_parity_error(fault_status_t status)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_fault_flags((uint32_t)status, XNU_RUST_T6020) & XNU_ARM64_FAULT_PARITY) != 0;
+#else
+
 	switch (status) {
 #if defined(ARM64_BOARD_CONFIG_T6020)
 		/*
@@ -425,11 +457,16 @@ is_parity_error(fault_status_t status)
 	default:
 		return FALSE;
 	}
+#endif
 }
 
 static inline int
 is_sync_external_abort(fault_status_t status)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_fault_flags((uint32_t)status, XNU_RUST_T6020) & XNU_ARM64_FAULT_EXTERNAL) != 0;
+#else
+
 	switch (status) {
 #if defined(ARM64_BOARD_CONFIG_T6020)
 	/*
@@ -444,11 +481,16 @@ is_sync_external_abort(fault_status_t status)
 	default:
 		return FALSE;
 	}
+#endif
 }
 
 static inline int
 is_table_walk_error(fault_status_t status)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_fault_flags((uint32_t)status, XNU_RUST_T6020) & XNU_ARM64_FAULT_TABLE_WALK) != 0;
+#else
+
 	switch (status) {
 	case FSC_SYNC_EXT_ABORT_TT_L1:
 	case FSC_SYNC_EXT_ABORT_TT_L2:
@@ -467,6 +509,7 @@ is_table_walk_error(fault_status_t status)
 	default:
 		return FALSE;
 	}
+#endif
 }
 
 
@@ -1499,14 +1542,29 @@ handle_abort(arm_saved_state_t *state, uint64_t esr, vm_offset_t fault_addr,
 static void
 inspect_instruction_abort(uint32_t iss, fault_status_t *fault_code, vm_prot_t *fault_type)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	getCpuDatap()->cpu_stat.instr_ex_cnt++;
+	const uint64_t decoded = xnu_arm64_inspect_abort(iss, 1);
+	*fault_code = (fault_status_t)(uint32_t)decoded;
+	*fault_type = (vm_prot_t)(decoded >> 32);
+#else
+
 	getCpuDatap()->cpu_stat.instr_ex_cnt++;
 	*fault_code = ISS_IA_FSC(iss);
 	*fault_type = (VM_PROT_READ | VM_PROT_EXECUTE);
+#endif
 }
 
 static void
 inspect_data_abort(uint32_t iss, fault_status_t *fault_code, vm_prot_t *fault_type)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	getCpuDatap()->cpu_stat.data_ex_cnt++;
+	const uint64_t decoded = xnu_arm64_inspect_abort(iss, 0);
+	*fault_code = (fault_status_t)(uint32_t)decoded;
+	*fault_type = (vm_prot_t)(decoded >> 32);
+#else
+
 	getCpuDatap()->cpu_stat.data_ex_cnt++;
 	*fault_code = ISS_DA_FSC(iss);
 
@@ -1523,6 +1581,7 @@ inspect_data_abort(uint32_t iss, fault_status_t *fault_code, vm_prot_t *fault_ty
 	} else {
 		*fault_type = (VM_PROT_READ);
 	}
+#endif
 }
 
 #if __has_feature(ptrauth_calls)

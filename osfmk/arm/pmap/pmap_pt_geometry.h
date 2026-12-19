@@ -45,6 +45,9 @@
 #include <mach_assert.h>
 
 #include <arm64/proc_reg.h>
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+#include <arm64/rust_platform.h>
+#endif
 
 /**
  * arm/pmap.h is safe to be included in this file since it shouldn't rely on any
@@ -501,9 +504,15 @@ pt_attr_va_valid_mask(const pt_attr_t * const pt_attr)
 static inline unsigned int
 ttn_index(const pt_attr_t * const pt_attr, vm_map_address_t addr, unsigned int pt_level)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return xnu_arm64_ttn_index(addr, pt_attr_va_valid_mask(pt_attr),
+	           pt_attr_ln_index_mask(pt_attr, pt_level), pt_attr_ln_shift(pt_attr, pt_level));
+#else
+
 	const uint64_t addr_masked = addr & pt_attr_va_valid_mask(pt_attr);
 	const uint64_t index_unshifted = addr_masked & pt_attr_ln_index_mask(pt_attr, pt_level);
 	return (unsigned int)(index_unshifted >> pt_attr_ln_shift(pt_attr, pt_level));
+#endif
 }
 
 /**
@@ -539,7 +548,12 @@ pte_index(const pt_attr_t * const pt_attr, vm_map_address_t addr)
 static inline bool
 pte_is_valid(pt_entry_t pte)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_descriptor_flags(pte) & XNU_ARM64_PTE_VALID) != 0;
+#else
+
 	return (pte & ARM_PTE_TYPE_MASK) == ARM_PTE_TYPE_VALID;
+#endif
 }
 
 /**
@@ -554,7 +568,12 @@ pte_is_valid(pt_entry_t pte)
 static inline bool
 tte_is_valid_table(tt_entry_t tte)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_descriptor_flags(tte) & XNU_ARM64_TTE_VALID_TABLE) != 0;
+#else
+
 	return (tte & (ARM_TTE_TYPE_MASK | ARM_TTE_VALID)) == (ARM_TTE_TYPE_TABLE | ARM_TTE_VALID);
+#endif
 }
 
 
@@ -570,7 +589,12 @@ tte_is_valid_table(tt_entry_t tte)
 static inline bool
 tte_is_valid_block(tt_entry_t tte)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_descriptor_flags(tte) & XNU_ARM64_TTE_VALID_BLOCK) != 0;
+#else
+
 	return (tte & (ARM_TTE_TYPE_MASK | ARM_TTE_VALID)) == (ARM_TTE_TYPE_BLOCK | ARM_TTE_VALID);
+#endif
 }
 
 /**
@@ -582,7 +606,12 @@ tte_is_valid_block(tt_entry_t tte)
 static inline bool
 tte_is_table(tt_entry_t tte)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_descriptor_flags(tte) & XNU_ARM64_TTE_TABLE) != 0;
+#else
+
 	return (tte & (ARM_TTE_TYPE_MASK)) == (ARM_TTE_TYPE_TABLE);
+#endif
 }
 
 /**
@@ -594,7 +623,12 @@ tte_is_table(tt_entry_t tte)
 static inline bool
 tte_is_block(tt_entry_t tte)
 {
+#if CONFIG_XNU_RUST_ARM64_PLATFORM
+	return (xnu_arm64_descriptor_flags(tte) & XNU_ARM64_TTE_BLOCK) != 0;
+#else
+
 	return (tte & (ARM_TTE_TYPE_MASK)) == (ARM_TTE_TYPE_BLOCK);
+#endif
 }
 
 /**

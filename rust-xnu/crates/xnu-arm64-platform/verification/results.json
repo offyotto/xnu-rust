@@ -1,0 +1,58 @@
+{
+  "upstream": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "integration_start": "5a34553",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "native_tests": {
+    "behavior": 6,
+    "differential": 5,
+    "debug": "pass",
+    "release": "pass",
+    "no_default_features": "pass",
+    "clippy_all_targets_all_features_deny_warnings": "pass",
+    "rustdoc": "pass"
+  },
+  "targets": {
+    "aarch64-unknown-none-softfloat": {
+      "object_sha256": "bf3d0d640cc981b963f18da89eacded33592ce3b214bc5988841928e9ecef1c0",
+      "object_file_bytes": 5136,
+      "undefined_symbols": [],
+      "integer_only_register_audit": "pass",
+      "c_and_cpp_abi_callers": "compiled",
+      "negative_gates": {
+        "arm64e": "expected_compile_rejection",
+        "XNU_MONITOR": "expected_compile_rejection",
+        "CONFIG_SPTM": "expected_compile_rejection"
+      }
+    },
+    "aarch64-apple-darwin": {
+      "object_sha256": "e328754e713f6f4a98e4b64b57a8c17b8142cfb97ebae35501eb6be8bd610d66",
+      "object_file_bytes": 2544,
+      "undefined_symbols": [],
+      "integer_only_register_audit": "pass",
+      "c_and_cpp_abi_callers": "compiled",
+      "negative_gates": {
+        "arm64e": "expected_compile_rejection",
+        "XNU_MONITOR": "expected_compile_rejection",
+        "CONFIG_SPTM": "expected_compile_rejection"
+      }
+    }
+  },
+  "unverified": [
+    "complete Apple-header translation units",
+    "Apple SDK/KDK kernel link",
+    "arm64e/PPL/SPTM candidate integration",
+    "privileged execution",
+    "hardware boot/resume/SMP/VM stress",
+    "performance parity"
+  ],
+  "emulator": {
+    "target": "aarch64-unknown-none-softfloat",
+    "emulator": "Unicorn 2.1.4",
+    "calls": 16537,
+    "expected_panic_traps": 2877,
+    "callee_saved_sp_x18_preserved_on_return": true,
+    "fp_simd_disabled": true,
+    "c_to_rust_all_seven_exports": true,
+    "kernel_boot_or_apple_sdk_link": false
+  }
+}
