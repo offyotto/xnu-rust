@@ -1,0 +1,107 @@
+upstream_path	original_active	rust_counterpart	candidate_production_callsite	verified_kernel_replacement
+osfmk/vm/Makefile	yes; default build unchanged	native build retained; private Rust ABI header export added	header export only; kernel Rust object activation requires aggregate gate	no
+osfmk/vm/WKdm_new.h	yes; default build unchanged	xnu-wkdm (prior checkpoint)	none; original C/assembly symbols active	no
+osfmk/vm/analytics.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/bsd_vm.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/cpm_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/device_vm.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/lz4.c	yes; default build unchanged	xnu-lz4 (prior checkpoint)	none; original C/assembly symbols active	no
+osfmk/vm/lz4.h	yes; default build unchanged	xnu-lz4 (prior checkpoint)	none; original ABI active	no
+osfmk/vm/lz4_assembly_select.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/lz4_constants.h	yes; default build unchanged	xnu-lz4 (prior checkpoint)	none; original constants active	no
+osfmk/vm/memory_object.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/memory_object.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/memory_object_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/memory_object_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/memory_types.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/pmap.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/pmap_cs.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm32_user.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_apple_protect.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_algorithms.c	yes; default build unchanged	xnu-vm-compressor (prior checkpoint)	none; original C globals/calls still active	no
+osfmk/vm/vm_compressor_algorithms.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_algorithms_internal.h	yes; default build unchanged	xnu-vm-compressor (prior checkpoint)	none; existing public C ABI retained	no
+osfmk/vm/vm_compressor_algorithms_xnu.h	yes; default build unchanged	xnu-vm-compressor (prior checkpoint)	none; existing public C ABI retained	no
+osfmk/vm/vm_compressor_backing_store.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_backing_store_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_backing_store_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_info.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_pager.c	yes; default build unchanged	xnu-vm-pager/src/lib.rs;src/ffi.rs	XNU_USE_RUST_VM_PAGER=1: get/put/query control flow; remaining functions and opaque backend C	no
+osfmk/vm/vm_compressor_pager_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_pager_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_compressor_xnu.h	yes; default build unchanged	xnu-vm-compressor: population sentinel only (prior checkpoint)	none; slot layout/storage not ported	no
+osfmk/vm/vm_debug.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_debug_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_dyld_pager.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_dyld_pager.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_dyld_pager_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_external.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_far.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_fault.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_fault.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_fault_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_fault_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_init.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_init_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_iokit.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_kern.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_kern.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_kern_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_kern_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_lock_perf.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_log.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_map.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_map.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_map_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_map_store.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_map_store_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_map_store_ll.c	yes; default build unchanged	xnu-vm-map-store; all six entries select Rust topology/traversal; C policy/guards/accessors retained	XNU_USE_RUST_VM_MAP_STORE=1; original active by default	no
+osfmk/vm/vm_map_store_ll_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_map_store_rb.c	yes; default build unchanged	xnu-vm-map-store; vm_map_store_lookup_entry_rb only; RB mutation/hole maintenance original	XNU_USE_RUST_VM_MAP_STORE=1 for lookup only	no
+osfmk/vm/vm_map_store_rb_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_map_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_memory_entry.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_memory_entry.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_memory_entry_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_memtag.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_memtag.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_object.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_object_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_object_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_options.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_page.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_page_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_pageout.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_pageout.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_pageout_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_pageout_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_phantom_cache.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_phantom_cache_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_pmap.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_protos.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_protos_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_purgeable.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_purgeable_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_purgeable_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_reclaim.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_reclaim_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_reclaim_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_resident.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_sanitize.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_sanitize_error_compat.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_sanitize_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_sanitize_telemetry.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_sanitize_telemetry.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_shared_region.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_shared_region.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_shared_region_internal.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_shared_region_pager.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_shared_region_xnu.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_swapfile_pager.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_tests.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_ubc.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_upl.c	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_upl.h	yes; default build unchanged	not ported; required remaining VM work	none	no
+osfmk/vm/vm_user.c	yes; default build unchanged	not ported; required remaining VM work	none	no

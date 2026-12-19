@@ -57,6 +57,7 @@ XNU_ONLY_EXPORTS += \
 	vm_dyld_pager_internal.h \
 	vm_log.h \
 	vm_map_internal.h \
+	vm_map_store_rust.h \
 	vm_protos_internal.h \
 	vm_sanitize_internal.h \
 	vm_sanitize_telemetry.h \

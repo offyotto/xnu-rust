@@ -1,0 +1,103 @@
+{
+  "baseline": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "integration_start": "748f830",
+  "compiler": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "clang": "ClangBuiltLinux clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "source_sha256": {
+    "osfmk/vm/vm_map_store_ll.c": "9a49fdc3dd6246abe23705446f684315d275f543ef974944801415c5cb0263b0",
+    "osfmk/vm/vm_map_store_rb.c": "39cdfd181b9336ab736a81bc149952fffcb2c24d426bbad5a2aa8803a910a581",
+    "osfmk/vm/vm_map_store_rust.h": "51e192d80854965dc104612bd121cc15f2f507a145b8fcb6af71c5e9733dee60",
+    "rust-xnu/crates/xnu-vm-map-store/build.rs": "462dcaac299b918f40d8d1c81f3d22ff1bf9a3cc950b8cb5ee7ad5e29949683b",
+    "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs": "04fdeed135198c9b1ae1b57d97ab55f9276f51541211b156b36755dfd75d70d5",
+    "rust-xnu/crates/xnu-vm-map-store/src/lib.rs": "96369882f3070008c961facea560a2d1b4f8af42af15a7f89d07425418718606",
+    "rust-xnu/crates/xnu-vm-map-store/tests/abi_caller.c": "e3c638717bec5992471c1ca0becf5c581b18094f7b08ecb933934d3bc5fc9ff1",
+    "rust-xnu/crates/xnu-vm-map-store/tests/behavior.rs": "1086c5bea858659e998713468d960cebd963522564d8246487e1a8bb34501ee8",
+    "rust-xnu/crates/xnu-vm-map-store/tests/reference.rs": "347b4c9e70725838a9622d6d55f575afffbc6162359e4d861efd9ec18621d297",
+    "rust-xnu/crates/xnu-vm-map-store/tests/reference_prelude.h": "0319cb791c97f512820e23cbacd0d443f7dd03acdf2984c6d98ec0fe01d2c247",
+    "rust-xnu/crates/xnu-vm-map-store/tests/reference_wrapper.c": "7276f771746be8c2da094a28b0b21d850cd9d29f5e8839c81d3779b1b6f2a8f3",
+    "rust-xnu/crates/xnu-vm-map-store/tools/audit_object.py": "6340dbd5572503e9191b095db4bb37c686c72f1ee150f1af383bc7c71b83c041",
+    "rust-xnu/crates/xnu-vm-map-store/tools/check_codegen.sh": "25ffc3e3dee2c2d4dc3e3c9783b3a5602403618ff178e43497dcd2d918607448",
+    "rust-xnu/crates/xnu-vm-map-store/tools/run_arm64.py": "2b987f0a528c3b2f44bd828424e4b80449916c51db9504e158d697603e395ea4"
+  },
+  "native_differential": {
+    "portable_tests": 5,
+    "native_suites": 2,
+    "seeded_lifecycles": 2048,
+    "mutations_per_lifecycle": 100,
+    "boundary_fixtures": 192,
+    "assertion_modes": 2,
+    "variants": [
+      "pinned original",
+      "enabled actual source",
+      "disabled actual source"
+    ],
+    "page_shifts": [
+      12,
+      14
+    ],
+    "policy_combinations": 4,
+    "counts_links_packed_write_observations_outputs_and_guards_compared": true
+  },
+  "targets": {
+    "aarch64-unknown-none-softfloat": {
+      "object_sha256": "0b443ec2beeed9f51ae814652db69d33856837570cae5983a00153db5af00bbf",
+      "c_caller_sha256": "e9b23237b9308a3dcd9552b3a4876660e4a463f44544f318ffb569718c144cc6",
+      "cpp_caller_sha256": "219cbdce8260abe52b3be2673ed418046c1971830e40eefda6ab96c9d12ea902",
+      "six_exports_no_undefined_symbols_integer_register_audit": true,
+      "protected_and_32bit_candidate_rejected": true,
+      "default_disabled_headers_accepted": true,
+      "elf_relocatable_c_rust_link_no_undefined": true
+    },
+    "aarch64-apple-darwin": {
+      "object_sha256": "9f14b7531af5f21388be8bc781c088d9a432f412e8eb4dea415b072da43b1944",
+      "c_caller_sha256": "b20dd53d8358a9b6ed6b88f5da1eea5f01ccbf3bbfc31b58c9a8252326d33f80",
+      "cpp_caller_sha256": "c1c5a1a71d23d9ed9a0a4f8e6f345f982df18ecf62631191dac191d57df3812b",
+      "six_exports_no_undefined_symbols_integer_register_audit": true,
+      "protected_and_32bit_candidate_rejected": true,
+      "default_disabled_headers_accepted": true
+    },
+    "x86_64-unknown-none": {
+      "object_sha256": "e3a8b5677debf673d2fc6bdf41785db0f66d113b4e07ca575e87a40534fa9d24",
+      "c_caller_sha256": "c5c5b7026635c2187e90ade53e8bf31c1cfde7537cc6cceb94f181850f4a0010",
+      "cpp_caller_sha256": "b55a3aedcf2c1961ce4ebf5f230f453a73303cdbdf5572f895829570a80fa65c",
+      "six_exports_no_undefined_symbols_integer_register_audit": true,
+      "protected_and_32bit_candidate_rejected": true,
+      "default_disabled_headers_accepted": true,
+      "elf_relocatable_c_rust_link_no_undefined": true
+    },
+    "x86_64-apple-darwin": {
+      "object_sha256": "d5ff0386018bb31b79332db1d303e5e918aebd5e1cecebbad7acc75634266332",
+      "c_caller_sha256": "0d11ab09793e9b088487e414c29706b0d6ead2f1080624ab00795f74d78c1f3e",
+      "cpp_caller_sha256": "fe008e491e18ce22e16df283bfe5ec1edc8325b9e294251b658322ee5574c097",
+      "six_exports_no_undefined_symbols_integer_register_audit": true,
+      "protected_and_32bit_candidate_rejected": true,
+      "default_disabled_headers_accepted": true
+    }
+  },
+  "kernel_replacement_verified": false,
+  "open_gates": [
+    "complete Apple-header translation units",
+    "Apple SDK/KDK kernel link",
+    "arm64e/PAC",
+    "PPL/SPTM protected builds",
+    "hardware boot",
+    "SMP/VM stress",
+    "performance/stack policy",
+    "Miri"
+  ],
+  "arm64_emulation": {
+    "target": "aarch64-unknown-none-softfloat",
+    "emulator": "Unicorn 2.1.4",
+    "native_c_callers": 8,
+    "all_six_exports_called": true,
+    "fp_simd_disabled": true,
+    "callee_saved_x18_sp_preserved": true,
+    "kernel_link_boot_or_pac_verified": false
+  },
+  "sanitizers": {
+    "native_c_asan_ubsan": true,
+    "rust_instrumented": false,
+    "leaks_checked": false
+  },
+  "workspace_default_tests_and_doctests": "passed"
+}

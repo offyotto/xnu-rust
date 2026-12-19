@@ -1,0 +1,11 @@
+[package]
+name = "xnu-vm-map-store"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0"
+description = "Opaque XNU VM map topology, first-free traversal and lookup candidate"
+
+[features]
+default = []
+ffi = []
+reference-tests = ["ffi"]

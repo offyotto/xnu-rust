@@ -28,10 +28,48 @@
 
 #include <kern/backtrace.h>
 #include <vm/vm_map_xnu.h>
+#include <vm/vm_map_store_rust.h>
 
 RB_GENERATE(rb_head, vm_map_store, entry, rb_node_compare);
 
 #define VME_FOR_STORE(ptr) __container_of(ptr, struct vm_map_entry, store)
+
+/* XNU_RUST_VM_MAP_RB_ADAPTER_BEGIN */
+#if XNU_USE_RUST_VM_MAP_STORE
+static void *
+rust_map_tree_entry(void *node)
+{
+	return VME_FOR_STORE((struct vm_map_store *)node);
+}
+static uint64_t
+rust_map_tree_start(void *entry)
+{
+	return ((vm_map_entry_t)entry)->vme_start;
+}
+static uint64_t
+rust_map_tree_end(void *entry)
+{
+	return ((vm_map_entry_t)entry)->vme_end;
+}
+static void *
+rust_map_tree_left(void *node)
+{
+	return RB_LEFT((struct vm_map_store *)node, entry);
+}
+static void *
+rust_map_tree_right(void *node)
+{
+	return RB_RIGHT((struct vm_map_store *)node, entry);
+}
+static const struct xnu_rust_vm_map_tree_hooks rust_map_tree_hooks = {
+	.entry = rust_map_tree_entry,
+	.start = rust_map_tree_start,
+	.end = rust_map_tree_end,
+	.left = rust_map_tree_left,
+	.right = rust_map_tree_right,
+};
+#endif
+/* XNU_RUST_VM_MAP_RB_ADAPTER_END */
 
 void
 vm_map_store_init_rb( struct vm_map_header* hdr )
@@ -59,6 +97,13 @@ rb_node_compare(struct vm_map_store *node, struct vm_map_store *parent)
 bool
 vm_map_store_lookup_entry_rb(vm_map_t map, vm_map_offset_t address, vm_map_entry_t *vm_entry)
 {
+#if XNU_USE_RUST_VM_MAP_STORE
+	void *entry;
+	bool found = xnu_rust_vm_map_lookup(&rust_map_tree_hooks,
+	    RB_ROOT(&map->hdr.rb_head_store), vm_map_to_entry(map), address, &entry) != 0;
+	*vm_entry = entry;
+	return found;
+#else
 	struct vm_map_header *hdr = &map->hdr;
 	struct vm_map_store  *rb_entry = RB_ROOT(&hdr->rb_head_store);
 	vm_map_entry_t       cur = vm_map_to_entry(map);
@@ -82,6 +127,7 @@ vm_map_store_lookup_entry_rb(vm_map_t map, vm_map_offset_t address, vm_map_entry
 	}
 	*vm_entry = prev;
 	return FALSE;
+#endif
 }
 
 void
