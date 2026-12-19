@@ -1,0 +1,12 @@
+   Compiling xnu-libkern v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-libkern)
+   Compiling xnu-hash v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-hash)
+   Compiling xnu-ipc-hash v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-ipc-hash)
+   Compiling xnu-ipc v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-ipc)
+   Compiling xnu-bitmap v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-bitmap)
+   Compiling xnu-lz4 v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-lz4)
+   Compiling xnu-wkdm v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-wkdm)
+   Compiling xnu-vm-compressor v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-vm-compressor)
+   Compiling xnu-scheduler v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-scheduler)
+   Compiling xnu-vm-pager v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-vm-pager)
+    Checking xnu-priority-queue v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-priority-queue)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.53s

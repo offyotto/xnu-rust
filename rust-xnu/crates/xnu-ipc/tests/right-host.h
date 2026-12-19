@@ -1,4 +1,6 @@
-/* Test-only lock/ref/SMR/service model; NOT native XNU layout or concurrency. */
+/* Test-only lock/ref/SMR/service model; NOT native XNU layout or concurrency.
+ * The optional deterministic scheduler models legal mock-space interleavings,
+ * not live kernel timing, a vulnerability trigger, or weak-memory semantics. */
 #include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -63,6 +65,9 @@ struct fixture {
     uint32_t phase, loads, smr, event_count;
     uint64_t events[256];
     uint32_t out_bits, out_name, out_refs, out_entry, out_entry2, out_object;
+    uint32_t scheduled, growth_at, mutation_at, mutation_kind;
+    uint32_t growth_done, mutation_done, mutation_blocked, checkpoints;
+    uint32_t first_table, second_table, original_bits;
 };
 static _Thread_local struct fixture *F;
 static void event(uint32_t code, uint64_t a, uint64_t b) {
@@ -77,18 +82,80 @@ static uint32_t entry_id(ipc_entry_t e) {
     for (uint32_t i=0;i<8;i++) { if (e==&F->a.entries[i]) return i+1; if (e==&F->b.entries[i]) return i+17; }
     abort();
 }
+/* Reader checkpoints: before A, after A, after object-read/barrier, after L,
+ * after table reload, after SMR leave. G takes the space lock; M takes both
+ * space and the original object lock. A blocked writer does not run through a
+ * held reader lock. The retired table stays allocated until fixture teardown. */
+static void schedule_step(uint32_t at) {
+    if (!F->scheduled) return;
+    F->checkpoints |= 1u << at;
+    event(31, at, F->ports[0].locked);
+    if (F->growth_at == at) {
+        assert(!F->growth_done && !F->space.locked);
+        F->space.locked = 1;
+        assert(F->space.is_table == &F->a);
+        F->b = F->a;
+        F->b.count = 8;
+        F->space.is_table = &F->b;
+        F->growth_done = 1;
+        event(32, F->smr, F->ports[0].locked);
+        F->space.locked = 0;
+    }
+    if (F->mutation_at == at) {
+        assert(!F->mutation_done && !F->mutation_blocked);
+        if (F->space.locked || F->ports[0].locked) {
+            F->mutation_blocked = 1;
+            event(33, at, F->ports[0].locked);
+            return;
+        }
+        F->space.locked = 1;
+        F->ports[0].locked = 1;
+        ipc_entry_t e = &F->space.is_table->entries[1];
+        assert(e->ie_object == &F->ports[0] && e->ie_request == 0);
+        switch (F->mutation_kind) {
+        case 1: /* Add a user reference, no additional object reference. */
+            e->ie_bits += 1;
+            break;
+        case 2: /* Remove this mock entry, consuming its send/object reference. */
+            e->ie_bits &= IE_BITS_GEN_MASK | IE_BITS_ROLL_MASK;
+            e->ie_object = NULL;
+            assert(F->ports[0].ip_srights && F->ports[0].refs);
+            F->ports[0].ip_srights--;
+            F->ports[0].refs--;
+            break;
+        case 3: /* Abstract remove/recreate with same object, different generation. */
+            e->ie_bits ^= 0x04000000;
+            break;
+        default: abort();
+        }
+        F->mutation_done = 1;
+        event(34, F->mutation_kind, e->ie_bits);
+        F->ports[0].locked = 0;
+        F->space.locked = 0;
+    }
+}
 static void smr_ipc_enter(void) { assert(F->smr++ == 0); event(1,0,0); }
-static void smr_ipc_leave(void) { assert(F->smr-- == 1); event(2,0,0); }
+static void smr_ipc_leave(void) { assert(F->smr-- == 1); event(2,0,0); schedule_step(5); }
 static ipc_entry_table_t host_table(ipc_entry_table_t *p) {
-    assert(F->smr); F->loads++; event(3,F->loads,0); return *p;
+    assert(F->smr);
+    if (F->loads == 0) schedule_step(0);
+    ipc_entry_table_t captured = *p;
+    F->loads++; event(3,F->loads,0);
+    if (F->scheduled) {
+        uint32_t id = captured == &F->a ? 1 : captured == &F->b ? 2 : 0;
+        if (F->loads == 1) { F->first_table = id; schedule_step(1); }
+        else { F->second_table = id; schedule_step(4); }
+    }
+    return captured;
 }
 #define smr_entered_load(p) host_table(p)
 static ipc_entry_t ipc_entry_table_get(ipc_entry_table_t t, uint32_t i) { return i<t->count ? &t->entries[i] : NULL; }
 static ipc_entry_t ipc_entry_table_get_nocheck(ipc_entry_table_t t, uint32_t i) { assert(i<t->count); return &t->entries[i]; }
-static void os_atomic_barrier_before_lock_acquire(void) { event(4,0,0); }
+static void os_atomic_barrier_before_lock_acquire(void) { event(4,0,0); schedule_step(2); }
 static bool io_lock_allow_invalid(ipc_object_t p) {
     event(5,p->id,0); if (!p->lockable) return false;
     assert(!p->locked); p->locked=1;
+    schedule_step(3);
     /* Scheduled legitimate transition between hazardous load and object lock. */
     if (F->phase == 1) { F->b=F->a; F->space.is_table=&F->b; }
     if (F->phase == 2) { F->space.is_table=NULL; }

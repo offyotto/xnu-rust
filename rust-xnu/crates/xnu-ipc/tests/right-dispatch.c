@@ -80,4 +80,29 @@ uint64_t xnu26_right_layout(uint32_t index) {
     default:abort();
     }
 }
+void xnu26_right_schedule(void *ptr, uint32_t growth_at, uint32_t mutation_at, uint32_t kind) {
+    struct fixture *f = ptr;
+    assert(growth_at < 6 && mutation_at < 6 && kind >= 1 && kind <= 3);
+    assert(f->phase == 0 && f->space.is_table == &f->a);
+    f->scheduled = 1;
+    f->growth_at = growth_at;
+    f->mutation_at = mutation_at;
+    f->mutation_kind = kind;
+    f->original_bits = f->a.entries[1].ie_bits;
+    f->a.count = 4;
+    f->b.count = 4;
+}
+uint32_t xnu26_right_schedule_snapshot(void *ptr, uint64_t *out) {
+    struct fixture *f = ptr;
+    uint32_t n = 0;
+#define S(v) out[n++] = (uint64_t)(v)
+    S(f->growth_done); S(f->mutation_done); S(f->mutation_blocked); S(f->checkpoints);
+    S(f->first_table); S(f->second_table); S(f->original_bits);
+    S(f->a.entries[1].ie_bits); S(f->b.entries[1].ie_bits);
+    S(f->space.locked); S(f->ports[0].locked); S(f->smr);
+    S(f->ports[0].refs); S(f->ports[0].ip_srights);
+    S(f->out_bits); S(f->out_object);
+#undef S
+    return n;
+}
 #endif

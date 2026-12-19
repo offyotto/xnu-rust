@@ -1,0 +1,116 @@
+   Compiling xnu-lz4 v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-lz4)
+   Compiling xnu-wkdm v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-wkdm)
+   Compiling xnu-vm-compressor v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-vm-compressor)
+   Compiling xnu-vm-pager v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-vm-pager)
+   Compiling xnu-ipc v0.1.0 (/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-d/rust-xnu/crates/xnu-ipc)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.04s
+     Running unittests src/lib.rs (rust-xnu/target/verify-d/debug/deps/xnu_ipc-7fb6c7cb6555a895)
+
+running 1 test
+test ffi::layout_tests::bridge_records_match_native_c_not_kernel_structs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/circle_model.rs (rust-xnu/target/verify-d/debug/deps/circle_model-2222507c7153753b)
+
+running 3 tests
+test only_live_malformed_links_rejected_without_mutation ... ok
+test self_concat_retains_the_sources_defined_return_value ... ok
+test circle_head_not_sentinel_reuses_existing_links_across_three_queues ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/differential.rs (rust-xnu/target/verify-d/debug/deps/differential-b14bd61605ec14b1)
+
+running 4 tests
+test allocation_error_order_grow_retries_and_output_preservation ... ok
+test lookup_ignores_rollover_in_entry_but_rejects_unmasked_names_and_all_none_types ... ok
+test all_generation_states_claim_wrap_and_specific_name ... ok
+test exact_entry_state_and_production_bridge_random_sequences ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/kmsg_differential.rs (rust-xnu/target/verify-d/debug/deps/kmsg_differential-2f13a042ea3a3b6b)
+
+running 3 tests
+test self_concat_c_alias_case_is_retained ... ok
+test every_qos_byte_pair_and_head_change_boolean ... ok
+test actual_kmsg_macro_wrappers_qos_and_deferred_queue_paths_match_c_and_model ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+     Running tests/model.rs (rust-xnu/target/verify-d/debug/deps/model-9dbf88ea25bbde28)
+
+running 4 tests
+test specific_name_unlinks_interior_entry_and_marks_predecessor ... ok
+test concurrent_growth_handoff_model_exhausts_wake_termination_and_failure_paths ... ok
+test caller_must_clear_request_and_match_identity_before_deallocation ... ok
+test namespace_lifecycle_composes_with_existing_reverse_table ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests/notify_differential.rs (rust-xnu/target/verify-d/debug/deps/notify_differential-c50bcbdb979cfa63)
+
+running 4 tests
+test empty_token_is_noop ... ok
+test send_once_clear_before_release_kernel_callback_or_message ... ok
+test prepare_emit_preserves_token_kind_and_death_between_phases ... ok
+test notification_eligibility_and_consumption_even_when_mig_returns_error ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/right_differential.rs (rust-xnu/target/verify-d/debug/deps/right_differential-77bae998163d0cd9)
+
+running 6 tests
+test reverse_cancel_and_inuse_cover_native_paths ... ok
+test rights_bridge_record_abi ... ok
+test right_info_combines_request_types_and_releases_only_dead_references ... ok
+test lookup_outputs_lock_handoffs_and_scheduled_smr_transitions ... ok
+test destruction_termination_guard_pinned_and_notification_order ... ok
+test dead_name_conversion_preserves_urefs_and_exact_reference_obligations ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/right_interleaving.rs (rust-xnu/target/verify-d/debug/deps/right_interleaving-a9be7c8d9c38cbf6)
+
+running 1 test
+test identical_mock_schedules_preserve_lookup_contract ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (rust-xnu/target/verify-d/debug/deps/xnu_vm_pager-6e3b76e6df51576e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composed.rs (rust-xnu/target/verify-d/debug/deps/composed-8d5c8415bee846f8)
+
+running 4 tests
+test unmodified_page_flag_preserved_and_derived_from_slot ... ok
+test address_conversion_and_range_failures_have_original_distinctions ... ok
+test replacement_failure_and_success_account_for_evicted_page ... ok
+test actual_compressor_pageout_query_cow_swapin_and_consuming_fault_1440_pages ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests/reference.rs (rust-xnu/target/verify-d/debug/deps/reference-465f7bbaf08301ac)
+
+running 3 tests
+test actual_c_entry_bodies_match_120000_state_and_callback_traces ... ok
+test exhaustive_defined_read_results_and_ownership_flags ... ok
+test entry_guards_cover_offset_and_length_boundaries ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests xnu_ipc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_vm_pager
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
