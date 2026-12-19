@@ -1,0 +1,4 @@
+/kernel/target/
+/kernel/Cargo.lock
+
+/tools/__pycache__/

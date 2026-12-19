@@ -4495,9 +4495,14 @@ tty_pgrp_locked(struct tty *tp)
 	return pg;
 }
 
+#include "proc_transition_rust.h"
+
 int
 proc_transstart(proc_t p, int locked, int non_blocking)
 {
+#if XNU_RUST_PROC_TRANS
+	return xnu_rust_proc_transstart(p, locked, non_blocking, &xr_pt_ops);
+#else
 	if (locked == 0) {
 		proc_lock(p);
 	}
@@ -4517,11 +4522,15 @@ proc_transstart(proc_t p, int locked, int non_blocking)
 		proc_unlock(p);
 	}
 	return 0;
+#endif /* XNU_RUST_PROC_TRANS */
 }
 
 void
 proc_transcommit(proc_t p, int locked)
 {
+#if XNU_RUST_PROC_TRANS
+	xnu_rust_proc_transcommit(p, locked, &xr_pt_ops);
+#else
 	if (locked == 0) {
 		proc_lock(p);
 	}
@@ -4537,11 +4546,15 @@ proc_transcommit(proc_t p, int locked)
 	if (locked == 0) {
 		proc_unlock(p);
 	}
+#endif /* XNU_RUST_PROC_TRANS */
 }
 
 void
 proc_transend(proc_t p, int locked)
 {
+#if XNU_RUST_PROC_TRANS
+	xnu_rust_proc_transend(p, locked, &xr_pt_ops);
+#else
 	if (locked == 0) {
 		proc_lock(p);
 	}
@@ -4556,11 +4569,15 @@ proc_transend(proc_t p, int locked)
 	if (locked == 0) {
 		proc_unlock(p);
 	}
+#endif /* XNU_RUST_PROC_TRANS */
 }
 
 int
 proc_transwait(proc_t p, int locked)
 {
+#if XNU_RUST_PROC_TRANS
+	return xnu_rust_proc_transwait(p, locked, &xr_pt_ops);
+#else
 	if (locked == 0) {
 		proc_lock(p);
 	}
@@ -4578,6 +4595,7 @@ proc_transwait(proc_t p, int locked)
 		proc_unlock(p);
 	}
 	return 0;
+#endif /* XNU_RUST_PROC_TRANS */
 }
 
 void
