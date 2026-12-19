@@ -1,0 +1,10 @@
+[package]
+name = "xnu-inet"
+version = "0.1.0"
+edition = "2024"
+license-file = "LICENSES"
+description = "Allocation-free XNU IPv4 and IPv6 text conversion"
+
+[features]
+default = []
+reference-tests = []
