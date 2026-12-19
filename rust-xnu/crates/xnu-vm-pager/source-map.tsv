@@ -1,0 +1,10 @@
+upstream_path	symbol_or_region	rust_path	status
+osfmk/vm/vm_compressor_pager.c	vm_compressor_pager_get	src/lib.rs:get;src/ffi.rs:xnu_rust_vm_pager_get	Rust get control flow selected by opt-in source adapter; C entry statistics/offset panic/lookup guards and opaque backing implementation retained; native body/trace tested; Apple build/link/boot not verified
+osfmk/vm/vm_compressor_pager.c	vm_compressor_pager_put	src/lib.rs:put;src/ffi.rs:xnu_rust_vm_pager_put	Rust put control flow selected by opt-in source adapter; C entry statistics/offset panic/lookup guards and opaque backing implementation retained; native body/trace tested; Apple build/link/boot not verified
+osfmk/vm/vm_compressor_pager.c	compressor_memory_object_data_request	src/lib.rs:query;src/ffi.rs:xnu_rust_vm_pager_query	Presence-query control flow selectable; alignment/length/overflow panic and pager lookup guards retained C; native body/trace tested; no general data-request implementation invented
+osfmk/vm/vm_compressor_pager_internal.h	result codes and existing put/backend prototypes	src/lib.rs constants;osfmk/vm/vm_compressor_pager_rust.h	Unchanged public ABI; checked values at C bridge; private opaque hook API added
+osfmk/vm/vm_compressor_pager_xnu.h	get prototype and option values	src/lib.rs constants;osfmk/vm/vm_compressor_pager_rust.h	Unchanged public ABI; flags forwarded without truncation or filtering
+osfmk/vm/vm_fault.c	calls to vm_compressor_pager_get	unchanged	Candidate existing callsite reaches Rust only with explicit gate; map/object/page locks and ownership remain C; no fault file port claimed
+osfmk/vm/vm_pageout.c	vm_pageout_compress_page -> vm_compressor_pager_put	unchanged	Candidate existing callsite reaches Rust only with explicit gate; activity reference/page ownership/ledger update remain C; no pageout file port claimed
+osfmk/mach/kern_return.h	pager return values	src/lib.rs constants	Values sourced from pinned headers in host oracle and checked at kernel C bridge
+bsd/sys/kdebug.h	compressor fault-type values	src/lib.rs constants	Values sourced from pinned header in host oracle and checked at kernel C bridge
