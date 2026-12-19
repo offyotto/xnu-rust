@@ -1,0 +1,7 @@
+upstream_path	scope	rust_counterpart	production_status	verification
+osfmk/ipc/ipc_entry.c	name_mask;make_gen;next_gen;lookup;hold;claim;alloc;alloc_name;dealloc;modified	src/lib.rs;src/ffi.rs	original C default;CONFIG_XNU_RUST_IPC_ENTRY gated native caller candidate	host pinned-C differential and actual bridge linked;Apple link/boot unverified
+osfmk/ipc/ipc_entry.h	entry capability field contracts;type/generation/rollover metadata only	src/lib.rs;dependency xnu-ipc-hash	C layout retained;no Rust overlay	bridge layout checked only;PAC/SMR kernel struct ABI unverified
+osfmk/mach/port.h	name index/generation/make reused from xnu-ipc-hash;validity precondition	src/lib.rs	C public name width retained	native oracle macros from pinned header
+osfmk/mach/kern_return.h	six lifecycle return constants	src/lib.rs;ipc_entry_rust.inc static assertions	public errors unchanged	host differential;compile-time gate assertions
+osfmk/ipc/ipc_space.h	lock/active/table/free/hashed/modified metadata adapter contracts only	src/ffi.rs;ipc_entry_rust.inc	C synchronization and layout retained	modeled handoffs;real kernel concurrency unverified
+osfmk/ipc/ipc_entry.c	count_max;grow_table;grower state;sleep/wakeup;statistics;SMR rescan/publication	C dependency	original active only	not ported by this checkpoint

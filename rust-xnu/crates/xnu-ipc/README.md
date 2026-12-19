@@ -1,0 +1,142 @@
+# xnu-ipc: namespace-entry lifecycle checkpoint
+
+Baseline: Apple XNU `f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`.
+This is **not a complete Mach IPC rewrite or a bootable kernel**. It moves a
+connected entry-allocation/name-lookup/deallocation path behind an opt-in source
+bridge and retains all remaining C implementations and policy callers.
+
+## Covered connected path
+
+`ipc_object_alloc` / `ipc_object_alloc_name` and `ipc_object_copyout_name` continue
+to use their existing `ipc_entry_*` signatures. With
+`CONFIG_XNU_RUST_IPC_ENTRY=1`, those entry calls reach the Rust implementation;
+without that flag, exactly the original C bodies remain active.
+
+Ported from `osfmk/ipc/ipc_entry.c`:
+
+- `ipc_entry_name_mask`, `ipc_entry_make_gen`, `ipc_entry_next_gen`;
+- `ipc_entry_lookup`, `ipc_entries_hold`, `ipc_entry_claim`;
+- `ipc_entry_alloc`, `ipc_entry_alloc_name`;
+- `ipc_entry_dealloc`, `ipc_entry_modified`.
+
+`ipc_entry_table_count_max`, `ipc_entry_grow_table`, its grower/sleep/wakeup,
+allocator, statistics and rescan/SMR publication helpers remain **C dependencies**.
+All right construction, uref transitions, dead-name requests, reverse lookup
+policy, immovability/pinning, port/object destruction, message validation,
+copyin/copyout, OOL VM, and syscall policy remain in their original callers.
+Entry reservation does not implement or grant a Mach right on its own.
+
+## Layout and synchronization boundary
+
+The `Space` trait exposes entry snapshots and field-specific writes. The kernel
+adapter never casts a Rust struct to `ipc_entry`, `ipc_entry_table`, `ipc_space`,
+`ipc_object`, or a waitq. Native C accessors retain allocator metadata, signed
+pointer loads/stores, lock assertions, PRNG, resource-limit callbacks, trace,
+and the existing `ipc_entry_grow_table` operation.
+
+Entry zero's object/`ie_self` union is **not** read as `ie_object` by the bridge:
+its self-pointer has a different PAC discriminator. Only its freelist metadata
+is needed. No Rust pointer is converted to an integer in the real bridge.
+Objects are opaque `*mut c_void` values; C performs authenticated assignments.
+
+- Lookup: live active space, read or write lock held throughout.
+- Hold/claim/dealloc: active space write-locked throughout; native object-lock
+  conditions unchanged. Hold only checks capacity, it does not reserve.
+- Allocation: initially unlocked. Success retains the write lock; errors leave
+  it unlocked (or do not acquire it). A successful grow can mean the space died;
+  Rust restarts and checks active state before any table access.
+- Specific-name allocation: reject invalid rollover bits, index zero and
+  out-of-range names in original order. Existing right returned only on matching
+  generation. Interior free-list removal marks its predecessor for rescan.
+- Claim consumes the exact existing two-bit random source only on generation
+  overflow; named allocation always draws fresh rollover bits. No substitute RNG.
+- Deallocation expects the caller to remove reverse mappings and outstanding
+  requests. Generation and rollover bits survive; all right/uref/extended bits
+  are cleared. Independent hash fields are never overwritten.
+- Modified bounds and trace arguments preserve original behavior.
+
+Internal invariant failures call the native kernel panic boundary, not a new
+recoverable Mach error. Rust checks are always enabled (some original asserts
+are debug-only). A corrupt free-list walk is bounded and panics instead of
+looping indefinitely. Tests do not run malformed-state C cases. These are
+fail-closed precondition differences, not new supported kernel input behavior.
+
+The existing `xnu-ipc-hash` crate supplies name/generation constants/functions.
+An independent lifecycle test composes real `ReverseTable` insertion, deletion
+and rehashing with these allocation routines. Its serialized model is **not** a
+substitute for the still-C concurrent entry-table grow/retirement algorithm.
+
+The older queue contributions were inspected, not silently duplicated or wired
+with the wrong layout. Kmsg uses `circle_queue_t` (one head pointer and a circular
+ring), not the sentinel head in the existing `queue.h` Rust API. Mqueue/turnstile
+wakeups and message QoS propagation must preserve that distinction in a later
+connected message-path migration. No queue port is claimed by this checkpoint.
+
+## Build gate and reproduction
+
+The crate is `no_std`, allocation-free, and has no external package dependency.
+The default build contains generic Rust only. `kernel-ffi` exports the eight
+`xnu_rs_ipc_*` bridge names declared by `osfmk/ipc/ipc_entry_rust.h`. Native
+callbacks and the original public `ipc_entry_*` wrappers are implemented by
+`ipc_entry_rust.inc`, included only with `CONFIG_XNU_RUST_IPC_ENTRY=1`.
+
+The gate deliberately does **not** automatically enable a new kernel build or
+supply a panic handler. Kernel integration must link this rlib into its Rust
+runtime/archive (panic abort, never unwind through C) and supply all native
+callbacks. Enabling the C gate without Rust linkage fails at link time. This
+host lacks Apple's SDK/KDK and cannot verify a full native kernel build.
+
+From the worktree root:
+
+```sh
+../../with-rust cargo test --manifest-path rust-xnu/Cargo.toml -p xnu-ipc
+../../with-rust cargo test --manifest-path rust-xnu/Cargo.toml -p xnu-ipc --all-features
+../../with-rust cargo test --manifest-path rust-xnu/Cargo.toml -p xnu-ipc --all-features --release
+../../with-rust cargo clippy --manifest-path rust-xnu/Cargo.toml -p xnu-ipc --all-targets --all-features -- -D warnings
+../../with-rust cargo fmt --manifest-path rust-xnu/Cargo.toml -p xnu-ipc -- --check
+../../with-rust cargo doc --manifest-path rust-xnu/Cargo.toml -p xnu-ipc --all-features --no-deps
+```
+
+`c-oracle` is a host-only feature. It reads the immutable pinned source via
+`git show` (so that commit must be available), compiles its unmodified entry
+function bodies with explicit test-only platform contracts, and **also compiles
+the actual opt-in slice from the changed `ipc_entry.c`**. Thus the differential
+entry point is C public wrapper -> Rust FFI -> Rust algorithm -> native C
+adapter, not a second manually transcribed algorithm. Default source selection
+and resource-limit-disabled branches are additionally compile-checked. C `cc`
+and `ar` are required only for this feature; cross builds reject it.
+
+The test host replaces allocation/growth, lock implementation, object/waitq
+state, entropy, resource notifications and tracing. It compares every entry
+field (including untouched hash words), free/hashed counts, modification bounds,
+random consumption, return/output values, lock counts/state, growth retries,
+notification count and trace payload/digest. Opaque test object identities are
+never dereferenced; this is not real kernel object lifetime validation.
+
+Corpus: 72,000 mixed lifecycle iterations across six capacities; all 256 initial
+generation/rollover combinations through 100 claim/free cycles each; lookup
+masks/types; name error ordering; capacity/resource failure; termination during
+growth; retry wakeups; C/Rust bridge record size/alignment/offset equality.
+Independent tests: 36,000 namespace/reverse-table model iterations, 40 scheduled
+growth/wake/termination/failure interleavings, predecessor rescan tracking and
+Rust-only rejected invariant cases with unchanged storage.
+
+Cross code generation (not link/target execution):
+
+```sh
+CARGO_HOME="$PWD/../../cargo-home" RUSTC_BOOTSTRAP=1 ../../with-rust cargo build \
+  --manifest-path rust-xnu/Cargo.toml -p xnu-ipc --lib --features kernel-ffi \
+  --target TARGET -Z build-std=core,compiler_builtins
+```
+
+Targets: `aarch64-unknown-none`, `x86_64-unknown-none`, `aarch64-apple-darwin`,
+`x86_64-apple-darwin`, `i686-unknown-linux-gnu`.
+
+## Still unverified / handoff
+
+Apple SDK/KDK C compilation and kernel link; ARM64e PAC runtime; real waitq,
+SMR, table-growth race/interruption behavior; locked caller contracts; kernel
+performance; actual Mach IPC rights/messages/syscalls; hardware boot. Host
+record-layout checks are only for the new private bridge records, never a claim
+about complete XNU structures. The full-domain source dependency ledger is in
+`dependencies.md`; all remaining files stay in scope and original-active.
