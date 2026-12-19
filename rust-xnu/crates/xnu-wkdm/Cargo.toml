@@ -1,0 +1,13 @@
+[package]
+name = "xnu-wkdm"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0"
+description = "Allocation-free Rust implementation of XNU WKdm VM page compression"
+
+[features]
+default = []
+# Adds the original kernel symbols, with their documented raw-pointer contracts.
+ffi = []
+# Test-only: compiles the pinned original x86_64 assembly on x86_64 Linux.
+upstream-oracle = []
