@@ -1,0 +1,11 @@
+[package]
+name = "xnu-vfs-vnode"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0 AND BSD-4-Clause"
+description = "Gated XNU vnode iocount lifecycle control with opaque native service hooks"
+
+[features]
+default = []
+ffi = []
+reference-tests = ["ffi"]

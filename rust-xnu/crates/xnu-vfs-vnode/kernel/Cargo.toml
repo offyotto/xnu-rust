@@ -1,0 +1,13 @@
+[package]
+name = "xnu-vfs-vnode-kernel"
+version = "0.1.0"
+edition = "2024"
+license-file = "../../../../../APPLE_LICENSE"
+[workspace]
+[lib]
+crate-type = ["staticlib"]
+[dependencies]
+xnu-vfs-vnode = { path = "..", features = ["ffi"] }
+[profile.release]
+panic = "abort"
+codegen-units = 1
