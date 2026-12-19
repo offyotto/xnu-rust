@@ -1,0 +1,12 @@
+upstream_path	upstream_interface	rust_implementation	coverage_and_remaining_dependencies
+osfmk/kern/mpsc_ring.h	struct mpsc_ring	Ring/Storage/WriterSlot	Ownership-safe replacement, not C layout or ABI; backing atomic bytes and widened holds
+osfmk/kern/mpsc_ring.h	mpsc_ring_cursor_t	CursorState/ReadCursor	Three-u32 snapshot layout verified; mutation and transaction ownership encapsulated
+osfmk/kern/mpsc_ring.c	mpsc_ring_init	Ring::new/Storage::ring/OwnedStorage::new	Dimensions, zero state, writer initialization implemented; fallible alloc storage optional; XNU kalloc tags/panic/preemptible init integration pending
+osfmk/kern/mpsc_ring.c	_mpsc_ring_copy	Ring::copy_in/copy_out	Two-piece wrap copy over AtomicU8 cells; no memcpy performance parity claim
+osfmk/kern/mpsc_ring.c	mpsc_ring_write	Producer::begin_write/write/PendingWrite::publish	Reserve-copy-publish and strict full test implemented; SeqCst operations, checked lengths, explicit errors and u64 hold sentinel
+osfmk/kern/mpsc_ring.c	mpsc_ring_read_start	Ring::snapshot/Consumer::read	Snapshot and earliest hold; modular-distance filtering intentionally replaces raw integer minimum
+osfmk/kern/mpsc_ring.c	mpsc_ring_cursor_advance	ReadCursor::advance	All-or-nothing checked copy and wrapping cursor update
+osfmk/kern/mpsc_ring.c	mpsc_ring_cursor_commit	ReadCursor::commit	Local commit point only, no early consumption
+osfmk/kern/mpsc_ring.c	mpsc_ring_read_finish	ReadCursor::finish/Ring::consume_to	Commits tail via whole-pair atomic CAS instead of overlapping 32-bit store
+osfmk/kern/mpsc_ring.c	mpsc_ring_read_cancel	ReadCursor::cancel/drop	No consumption, including after a local commit
+osfmk/kern/telemetry.c	_telemetry_init/_telemetry_take_sample_kernel/telemetry_kernel_gather	Not ported by this crate	Identified caller migration only; no source/build replacement or production caller change

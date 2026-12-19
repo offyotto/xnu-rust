@@ -1,0 +1,11 @@
+[package]
+name = "xnu-mpsc-ring"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0"
+description = "Bounded multi-producer single-consumer diagnostic ring from XNU"
+
+[features]
+default = []
+alloc = []
+c-oracle = []
