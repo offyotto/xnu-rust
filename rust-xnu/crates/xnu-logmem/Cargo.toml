@@ -1,0 +1,13 @@
+[package]
+name = "xnu-logmem"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0"
+description = "Caller-owned buddy-tree allocator for XNU logging"
+
+[dependencies]
+xnu-bitmap = { path = "../xnu-bitmap" }
+
+[features]
+default = []
+c-oracle = []
