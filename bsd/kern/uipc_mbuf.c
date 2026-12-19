@@ -74,10 +74,6 @@
 #include <sys/systm.h>
 #include <sys/malloc.h>
 #include <sys/mbuf.h>
-
-#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
-#include "uipc_mbuf_rust.inc"
-#endif
 #include <sys/kernel.h>
 #include <sys/sysctl.h>
 #include <sys/syslog.h>
@@ -3309,6 +3305,10 @@ nospace:
 }
 #endif /* !CONFIG_MBUF_MCACHE */
 
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+#include "uipc_mbuf_rust.inc"
+#endif
+
 /*
  * Copy data from an mbuf chain starting "off" bytes from the beginning,
  * continuing for "len" bytes, into the indicated buffer.
@@ -3481,6 +3481,9 @@ m_adj(struct mbuf *mp, int req_len)
 struct mbuf *
 m_pullup(struct mbuf *n, int len)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	return xnu_rs_m_pullup(n, len);
+#else
 	struct mbuf *m;
 	int count;
 	int space;
@@ -3557,6 +3560,7 @@ m_pullup(struct mbuf *n, int len)
 bad:
 	m_freem(n);
 	return 0;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 /*
@@ -3567,6 +3571,10 @@ bad:
 __private_extern__ struct mbuf *
 m_copyup(struct mbuf *n, int len, int dstoff)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	VERIFY(len >= 0 && dstoff >= 0);
+	return xnu_rs_m_copyup(n, len, dstoff);
+#else
 	struct mbuf *m;
 	int count, space;
 
@@ -3610,6 +3618,7 @@ bad:
 	m_freem(n);
 
 	return NULL;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 /*

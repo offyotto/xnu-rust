@@ -55,3 +55,57 @@ xnu_mbuf_copyin(void *p, int32_t off, const void *src __sized_by(count), int32_t
     struct mbuf *m = p;
     bcopy(src, mtod(m, caddr_t) + off, count);
 }
+
+/* These native checks retain bounds/log behavior; no raw integer substitute
+ * for the native bounded-data accessors is used in Rust. */
+bool
+xnu_mbuf_pullup_valid(void *p, int32_t len)
+{
+    struct mbuf *n = p;
+    if (n == NULL) { panic("%s: n == NULL", "m_pullup"); }
+    if (len < 0) {
+        os_log_info(OS_LOG_DEFAULT, "%s: failed negative len %d", "m_pullup", len);
+        return false;
+    }
+    if (len > MLEN) {
+        os_log_info(OS_LOG_DEFAULT, "%s: failed len %d too big", "m_pullup", len);
+        return false;
+    }
+    if ((n->m_flags & M_EXT) == 0 &&
+        m_mtod_current(n) >= m_mtod_upper_bound(n)) {
+        os_log_info(OS_LOG_DEFAULT, "%s: m_data out of bounds", "m_pullup");
+        return false;
+    }
+    return true;
+}
+bool xnu_mbuf_has_ext(void *p) { return (((struct mbuf *)p)->m_flags & M_EXT) != 0; }
+int32_t xnu_mbuf_upper_span(void *p) { struct mbuf *m = p; return m_mtod_upper_bound(m) - m_mtod_current(m); }
+int32_t xnu_mbuf_end_space(void *p) { struct mbuf *m = p; return m_mtod_upper_bound(m) - m_mtod_end(m); }
+int32_t xnu_mbuf_mhlen(void) { return MHLEN; }
+int32_t xnu_mbuf_max_protohdr(void) { return max_protohdr; }
+void *
+xnu_mbuf_alloc_nowait(void *p, bool optimized)
+{
+    struct mbuf *m, *n = p;
+    if (optimized) { _MGET(m, M_DONTWAIT, n->m_type); }
+    else { MGET(m, M_DONTWAIT, n->m_type); }
+    return m;
+}
+void
+xnu_mbuf_move_header(void *p, void *q)
+{
+    struct mbuf *m = p, *n = q;
+    m_copy_pkthdr(m, n);
+    n->m_flags &= ~M_PKTHDR;
+}
+void
+xnu_mbuf_copy_between(void *p, void *q, int32_t count, bool nonoverlapping)
+{
+    struct mbuf *m = p, *n = q;
+    if (nonoverlapping) {
+        memcpy(mtod(m, caddr_t) + m->m_len, mtod(n, caddr_t), (unsigned)count);
+    } else {
+        bcopy(mtod(n, caddr_t), mtod(m, caddr_t) + m->m_len, (unsigned)count);
+    }
+}
+void xnu_mbuf_free_chain(void *p) { m_freem((struct mbuf *)p); }
