@@ -25,7 +25,10 @@
       "hooks": [],
       "architecture": "lp64",
       "requires": {},
-      "status": "candidate_only"
+      "status": "candidate_only",
+      "interfaces": [
+        "bsd/vfs/vfs_utfconv_rust.h"
+      ]
     },
     {
       "name": "inet",
@@ -49,7 +52,10 @@
       "hooks": [],
       "architecture": "lp64",
       "requires": {},
-      "status": "candidate_only"
+      "status": "candidate_only",
+      "interfaces": [
+        "libkern/net/inet_rust.h"
+      ]
     },
     {
       "name": "iokit-runtime",
@@ -72,7 +78,10 @@
       "hooks": [],
       "architecture": "lp64",
       "requires": {},
-      "status": "candidate_only"
+      "status": "candidate_only",
+      "interfaces": [
+        "rust-xnu/crates/xnu-iokit-runtime/include/xnu_iokit_runtime.h"
+      ]
     },
     {
       "name": "vm-pager",
@@ -94,7 +103,10 @@
       "hooks": [],
       "architecture": "lp64",
       "requires": {},
-      "status": "candidate_only"
+      "status": "candidate_only",
+      "interfaces": [
+        "osfmk/vm/vm_compressor_pager_rust.h"
+      ]
     },
     {
       "name": "arm64-platform",
@@ -167,7 +179,11 @@
       ],
       "architecture": "lp64",
       "requires": {},
-      "status": "candidate_only"
+      "status": "candidate_only",
+      "interfaces": [
+        "osfmk/ipc/ipc_entry_rust.h",
+        "osfmk/ipc/ipc_entry_rust.inc"
+      ]
     },
     {
       "name": "ipc-kmsg",
@@ -198,7 +214,11 @@
       ],
       "architecture": "lp64",
       "requires": {},
-      "status": "candidate_only"
+      "status": "candidate_only",
+      "interfaces": [
+        "osfmk/ipc/ipc_kmsg_rust.h",
+        "osfmk/ipc/ipc_kmsg_rust.inc"
+      ]
     },
     {
       "name": "scheduler",
@@ -215,7 +235,9 @@
         "osfmk/kern/thread.c",
         "osfmk/kern/timer.c",
         "osfmk/kern/timer.h",
-        "osfmk/kern/rust_sched.h"
+        "osfmk/kern/rust_sched.h",
+        "osfmk/kern/rust_sched_wait.h",
+        "osfmk/kern/rust_sched_wait_adapter.inc"
       ],
       "exports": [
         "xnu_sched_runq_init",
@@ -229,7 +251,16 @@
         "xnu_sched_timer_update",
         "xnu_sched_stats_update",
         "xnu_sched_clutch_insert_{tagging}",
-        "xnu_sched_clutch_remove_{tagging}"
+        "xnu_sched_clutch_remove_{tagging}",
+        "xnu_sched_wait_timer_expire",
+        "xnu_sched_wait_unblock",
+        "xnu_sched_wait_allowed_handoff",
+        "xnu_sched_wait_go",
+        "xnu_sched_wait_mark",
+        "xnu_sched_wait_interrupt_level",
+        "xnu_sched_wait_remove_handoff",
+        "xnu_sched_wait_prepare_handoff",
+        "xnu_sched_wait_quantum_init"
       ],
       "hooks": [
         "xnu_sched_thread_priority",
@@ -240,13 +271,478 @@
         "thread_clear_runq",
         "xnu_sched_priority_urgent",
         "xnu_sched_stats_change",
-        "xnu_sched_fail"
+        "xnu_sched_fail",
+        "xnu_sched_wait_current_thread",
+        "xnu_sched_wait_current_processor",
+        "xnu_sched_wait_read",
+        "xnu_sched_wait_write",
+        "xnu_sched_wait_op"
       ],
       "architecture": "lp64",
       "requires": {
         "CONFIG_SCHED_TIMESHARE_CORE": 1
       },
       "status": "candidate_only"
+    },
+    {
+      "name": "proc-transition",
+      "crate": "xnu-bsd-lifecycle",
+      "features": [],
+      "gates": [
+        "XNU_RUST_PROC_TRANS"
+      ],
+      "sources": [
+        "bsd/kern/kern_proc.c",
+        "bsd/kern/proc_transition_rust.h"
+      ],
+      "exports": [
+        "xnu_rust_proc_transstart",
+        "xnu_rust_proc_transcommit",
+        "xnu_rust_proc_transend",
+        "xnu_rust_proc_transwait"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "fork",
+      "crate": "xnu-bsd-lifecycle",
+      "features": [],
+      "gates": [
+        "XNU_RUST_FORK"
+      ],
+      "sources": [
+        "bsd/kern/kern_fork.c",
+        "bsd/kern/fork_lifecycle_rust.h"
+      ],
+      "exports": [
+        "xnu_rust_fork1",
+        "xnu_rust_fork"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "wait4",
+      "crate": "xnu-bsd-lifecycle",
+      "features": [],
+      "gates": [
+        "XNU_RUST_WAIT4"
+      ],
+      "sources": [
+        "bsd/kern/kern_exit.c",
+        "bsd/kern/wait4_lifecycle_rust.h"
+      ],
+      "exports": [
+        "xnu_rust_wait4"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "vnode",
+      "crate": "xnu-vfs-vnode",
+      "features": [
+        "ffi"
+      ],
+      "gates": [
+        "XNU_RUST_VNODE"
+      ],
+      "sources": [
+        "bsd/vfs/vfs_subr.c"
+      ],
+      "exports": [
+        "xnu_rust_vnode_get_locked",
+        "xnu_rust_vnode_getiocount",
+        "xnu_rust_vnode_dropiocount",
+        "xnu_rust_vnode_put_locked"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only",
+      "interfaces": [
+        "bsd/vfs/vfs_vnode_rust.h"
+      ]
+    },
+    {
+      "name": "mbuf-chain",
+      "crate": "xnu-net-buffer",
+      "features": [
+        "mbuf-ffi"
+      ],
+      "gates": [
+        "CONFIG_XNU_RUST_MBUF_CHAIN"
+      ],
+      "sources": [
+        "bsd/kern/uipc_mbuf.c"
+      ],
+      "exports": [
+        "xnu_rs_m_copydata",
+        "xnu_rs_m_cat",
+        "xnu_rs_m_adj",
+        "xnu_rs_m_length",
+        "xnu_rs_m_chain_capacity",
+        "xnu_rs_m_last",
+        "xnu_rs_m_fixhdr",
+        "xnu_rs_m_length2",
+        "xnu_rs_m_getptr",
+        "xnu_rs_m_append",
+        "xnu_rs_m_pullup",
+        "xnu_rs_m_copyup"
+      ],
+      "hooks": [
+        "xnu_mbuf_next",
+        "xnu_mbuf_set_next",
+        "xnu_mbuf_len",
+        "xnu_mbuf_set_len",
+        "xnu_mbuf_advance",
+        "xnu_mbuf_has_header",
+        "xnu_mbuf_header_len",
+        "xnu_mbuf_set_header_len",
+        "xnu_mbuf_capacity",
+        "xnu_mbuf_copyout",
+        "xnu_mbuf_can_coalesce",
+        "xnu_mbuf_coalesce_copy",
+        "xnu_mbuf_free",
+        "xnu_mbuf_copydata_panic",
+        "xnu_mbuf_trailing_space",
+        "xnu_mbuf_mlen",
+        "xnu_mbuf_alloc_like",
+        "xnu_mbuf_copyin",
+        "xnu_mbuf_pullup_valid",
+        "xnu_mbuf_has_ext",
+        "xnu_mbuf_upper_span",
+        "xnu_mbuf_end_space",
+        "xnu_mbuf_mhlen",
+        "xnu_mbuf_max_protohdr",
+        "xnu_mbuf_alloc_nowait",
+        "xnu_mbuf_move_header",
+        "xnu_mbuf_copy_between",
+        "xnu_mbuf_free_chain"
+      ],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only",
+      "interfaces": [
+        "bsd/kern/uipc_mbuf_rust.h",
+        "bsd/kern/uipc_mbuf_rust.inc"
+      ]
+    },
+    {
+      "name": "sockbuf",
+      "crate": "xnu-net-buffer",
+      "features": [
+        "sockbuf-ffi"
+      ],
+      "gates": [
+        "CONFIG_XNU_RUST_SOCKBUF"
+      ],
+      "sources": [
+        "bsd/kern/uipc_socket2.c"
+      ],
+      "exports": [
+        "xnu_rs_sbreserve",
+        "xnu_rs_sbspace",
+        "xnu_rs_sballoc",
+        "xnu_rs_sbfree",
+        "xnu_rs_sbdroprecord"
+      ],
+      "hooks": [
+        "xnu_sockbuf_cc",
+        "xnu_sockbuf_ctl",
+        "xnu_sockbuf_mbcnt",
+        "xnu_sockbuf_hiwat",
+        "xnu_sockbuf_mbmax",
+        "xnu_sockbuf_lowat",
+        "xnu_sockbuf_preconn_hiwat",
+        "xnu_sockbuf_set_cc",
+        "xnu_sockbuf_set_ctl",
+        "xnu_sockbuf_set_mbcnt",
+        "xnu_sockbuf_set_hiwat",
+        "xnu_sockbuf_set_mbmax",
+        "xnu_sockbuf_set_lowat",
+        "xnu_sockbuf_limited",
+        "xnu_sockbuf_kctl",
+        "xnu_sockbuf_sendbyte",
+        "xnu_sockbuf_sendhead_enabled",
+        "xnu_sockbuf_sendhead",
+        "xnu_sockbuf_clear_sendhead",
+        "xnu_sockbuf_pending",
+        "xnu_sockbuf_mbuf_len",
+        "xnu_sockbuf_mbuf_capacity",
+        "xnu_sockbuf_mbuf_control",
+        "xnu_sockbuf_mem_add",
+        "xnu_sockbuf_mem_sub",
+        "xnu_sockbuf_send_total_add",
+        "xnu_sockbuf_send_unsent_add",
+        "xnu_sockbuf_send_total_sub",
+        "xnu_sockbuf_first",
+        "xnu_sockbuf_set_first",
+        "xnu_sockbuf_mbuf_next_record",
+        "xnu_sockbuf_mbuf_free",
+        "xnu_sockbuf_empty_fixup"
+      ],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only",
+      "interfaces": [
+        "bsd/kern/uipc_sockbuf_rust.h",
+        "bsd/kern/uipc_sockbuf_rust.inc"
+      ]
+    },
+    {
+      "name": "vm-map-store",
+      "crate": "xnu-vm-map-store",
+      "features": [
+        "ffi"
+      ],
+      "gates": [
+        "XNU_USE_RUST_VM_MAP_STORE"
+      ],
+      "sources": [
+        "osfmk/vm/vm_map_store_ll.c",
+        "osfmk/vm/vm_map_store_rb.c",
+        "osfmk/vm/vm_map_store_rust.h"
+      ],
+      "exports": [
+        "xnu_rust_vm_map_init",
+        "xnu_rust_vm_map_link",
+        "xnu_rust_vm_map_unlink",
+        "xnu_rust_vm_map_copy_reset",
+        "xnu_rust_vm_map_first_free",
+        "xnu_rust_vm_map_lookup"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "ipc-right",
+      "crate": "xnu-ipc",
+      "features": [
+        "right-ffi"
+      ],
+      "gates": [
+        "CONFIG_XNU_RUST_IPC_RIGHT"
+      ],
+      "sources": [
+        "osfmk/ipc/ipc_right.c"
+      ],
+      "exports": [
+        "xnu_rs_ipc_right_lookup_read",
+        "xnu_rs_ipc_right_lookup_write",
+        "xnu_rs_ipc_right_lookup_two_write",
+        "xnu_rs_ipc_right_reverse",
+        "xnu_rs_ipc_right_request_cancel",
+        "xnu_rs_ipc_right_inuse",
+        "xnu_rs_ipc_right_check",
+        "xnu_rs_ipc_right_terminate",
+        "xnu_rs_ipc_right_destroy",
+        "xnu_rs_ipc_right_info"
+      ],
+      "hooks": [
+        "xnu_ipc_right_smr_enter",
+        "xnu_ipc_right_smr_leave",
+        "xnu_ipc_right_table",
+        "xnu_ipc_right_table_entry",
+        "xnu_ipc_right_volatile_object",
+        "xnu_ipc_right_before_lock",
+        "xnu_ipc_right_object_lock",
+        "xnu_ipc_right_object_unlock",
+        "xnu_ipc_right_space_lock",
+        "xnu_ipc_right_space_unlock",
+        "xnu_ipc_right_space_active",
+        "xnu_ipc_right_lookup",
+        "xnu_ipc_right_entry_bits",
+        "xnu_ipc_right_entry_request",
+        "xnu_ipc_right_entry_object",
+        "xnu_ipc_right_entry_port",
+        "xnu_ipc_right_entry_pset",
+        "xnu_ipc_right_port_object",
+        "xnu_ipc_right_pset_object",
+        "xnu_ipc_right_set_bits",
+        "xnu_ipc_right_set_request",
+        "xnu_ipc_right_clear_object",
+        "xnu_ipc_right_port_lock",
+        "xnu_ipc_right_port_unlock",
+        "xnu_ipc_right_port_active",
+        "xnu_ipc_right_port_valid",
+        "xnu_ipc_right_port_held",
+        "xnu_ipc_right_require_active",
+        "xnu_ipc_right_in_space",
+        "xnu_ipc_right_receiver_name",
+        "xnu_ipc_right_hash_lookup",
+        "xnu_ipc_right_hash_delete",
+        "xnu_ipc_right_cancel",
+        "xnu_ipc_right_request_type",
+        "xnu_ipc_right_send_dec",
+        "xnu_ipc_right_sonce_dec",
+        "xnu_ipc_right_modified",
+        "xnu_ipc_right_dealloc",
+        "xnu_ipc_right_pset_lock",
+        "xnu_ipc_right_pset_active",
+        "xnu_ipc_right_pset_destroy",
+        "xnu_ipc_right_port_destroy",
+        "xnu_ipc_right_sonce_notify_unlock",
+        "xnu_ipc_right_release",
+        "xnu_ipc_right_no_senders_prepare",
+        "xnu_ipc_right_no_senders_emit",
+        "xnu_ipc_right_deleted",
+        "xnu_ipc_right_guarded",
+        "xnu_ipc_right_context",
+        "xnu_ipc_right_invalid_name",
+        "xnu_ipc_right_guard_destroy",
+        "xnu_ipc_right_guard_pinned",
+        "xnu_ipc_right_unreachable"
+      ],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only",
+      "interfaces": [
+        "osfmk/ipc/ipc_right_rust.h",
+        "osfmk/ipc/ipc_right_rust.inc"
+      ]
+    },
+    {
+      "name": "ipc-notify",
+      "crate": "xnu-ipc",
+      "features": [
+        "notify-ffi"
+      ],
+      "gates": [
+        "CONFIG_XNU_RUST_IPC_NOTIFY"
+      ],
+      "sources": [
+        "osfmk/ipc/ipc_notify.c",
+        "osfmk/ipc/ipc_notify.h"
+      ],
+      "exports": [
+        "xnu_rs_ipc_notify_message",
+        "xnu_rs_ipc_notify_port_destroyed",
+        "xnu_rs_ipc_notify_prepare",
+        "xnu_rs_ipc_notify_kobject",
+        "xnu_rs_ipc_notify_emit",
+        "xnu_rs_ipc_notify_send_once_unlock"
+      ],
+      "hooks": [
+        "xnu_ipc_notify_active",
+        "xnu_ipc_notify_release_sonce",
+        "xnu_ipc_notify_mach_dead_name",
+        "xnu_ipc_notify_mach_send_possible",
+        "xnu_ipc_notify_mach_port_deleted",
+        "xnu_ipc_notify_mach_no_senders",
+        "xnu_ipc_notify_mach_port_destroyed",
+        "xnu_ipc_notify_type",
+        "xnu_ipc_notify_lock_held",
+        "xnu_ipc_notify_is_kobject",
+        "xnu_ipc_notify_policy",
+        "xnu_ipc_notify_require_policy",
+        "xnu_ipc_notify_reference",
+        "xnu_ipc_notify_get_request",
+        "xnu_ipc_notify_clear_request",
+        "xnu_ipc_notify_count",
+        "xnu_ipc_notify_kobject_no_senders",
+        "xnu_ipc_notify_release",
+        "xnu_ipc_notify_clear_reply",
+        "xnu_ipc_notify_release_sonce_unlock",
+        "xnu_ipc_notify_kernel_space",
+        "xnu_ipc_notify_kernel_full",
+        "xnu_ipc_notify_kobject_sonce_unlock",
+        "xnu_ipc_notify_unlock",
+        "xnu_ipc_notify_mach_send_once"
+      ],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only",
+      "interfaces": [
+        "osfmk/ipc/ipc_notify_rust.h",
+        "osfmk/ipc/ipc_notify_rust.inc"
+      ]
+    },
+    {
+      "name": "bootargs",
+      "crate": "xnu-bootargs",
+      "features": [],
+      "gates": [
+        "CONFIG_XNU_RUST_BOOTARGS"
+      ],
+      "sources": [
+        "pexpert/gen/bootargs.c",
+        "pexpert/pexpert/rust_bootargs.h"
+      ],
+      "exports": [
+        "xnu_bootargs_parse",
+        "xnu_bootargs_range",
+        "xnu_bootargs_get_default"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "iokit-memory",
+      "crate": "xnu-iokit-memory",
+      "features": [],
+      "gates": [
+        "XNU_RUST_IOKIT_MEMORY"
+      ],
+      "sources": [
+        "iokit/Kernel/IODMACommand.cpp",
+        "iokit/Kernel/IOMultiMemoryDescriptor.cpp",
+        "iokit/Kernel/IOSubMemoryDescriptor.cpp",
+        "rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h"
+      ],
+      "exports": [
+        "xnu_iokit_multi_prepare",
+        "xnu_iokit_multi_complete",
+        "xnu_iokit_multi_segment",
+        "xnu_iokit_multi_purgeable",
+        "xnu_iokit_multi_ownership",
+        "xnu_iokit_multi_page_counts",
+        "xnu_iokit_multi_preparation",
+        "xnu_iokit_sub_segment",
+        "xnu_iokit_dma_set",
+        "xnu_iokit_dma_clear",
+        "xnu_iokit_dma_complete"
+      ],
+      "hooks": [],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only"
+    },
+    {
+      "name": "logmem",
+      "crate": "xnu-logmem-abi",
+      "features": [],
+      "gates": [
+        "XNU_RUST_LOGMEM"
+      ],
+      "sources": [
+        "libkern/os/log_mem.c"
+      ],
+      "exports": [
+        "xnu_logmem_allocate",
+        "xnu_logmem_release"
+      ],
+      "hooks": [
+        "xnu_logmem_native_lock",
+        "xnu_logmem_native_unlock"
+      ],
+      "architecture": "lp64",
+      "requires": {},
+      "status": "candidate_only",
+      "interfaces": [
+        "libkern/os/log_mem_rust.h"
+      ]
     }
   ],
   "external_kernel_services": [
@@ -256,7 +752,8 @@
     "memset",
     "memcmp",
     "bcmp",
-    "bzero"
+    "bzero",
+    "strlen"
   ],
   "rejected_configurations": [
     "arm64e / ptrauth_calls",
