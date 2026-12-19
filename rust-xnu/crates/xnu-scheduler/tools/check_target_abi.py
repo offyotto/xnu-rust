@@ -40,6 +40,27 @@ for f in ["sched_prim.c","sched_clutch.c","timer.c"]:
     # Only bridge assertions, identified by their Rust diagnostic text.
     source+="\n".join(re.findall(r"^[ \t]*_Static_assert\([^\n]*Rust[^\n]*",current,re.M))+"\n"
 source+='#include "'+str(root/"osfmk/kern/rust_sched.h")+'"\n'
+source+='#include "'+str(root/"osfmk/kern/rust_sched_wait.h")+'"\n'
+for name in ['wait_result_t', 'wait_interrupt_t']:
+    source+=re.search(r'typedef[^;]*\b'+name+r';',original('osfmk/kern/kern_types.h'))[0]+'\n'
+assert re.search(r'__options_decl\(thread_handoff_option_t, uint32_t,',original('osfmk/kern/sched_prim.h'))
+source+='typedef uint32_t thread_handoff_option_t;\n'
+for path,pattern in [("thread.h",r"TH_(?:WAIT|RUN|UNINT|TERMINATE|WAIT_REPORT|WAKING|OPT_INTMASK|SFLAG_ABORT|SFLAG_ABORTSAFELY|SFLAG_ABORTED_MASK)"),("kern_types.h",r"THREAD_(?:UNINT|ABORTSAFE|WAITING|INTERRUPTED|WAIT_NOREPORT_KERNEL|WAIT_NOREPORT_USER)"),("ast.h",r"AST_NONE")]:
+    for line in re.findall(r"^#define\s+(?:"+pattern+r")\s+[^\n]*",original("osfmk/kern/"+path),re.M):
+        source+=line.split("/*")[0]+"\n"
+source+='#define UINT64_MAX __UINT64_MAX__\n'
+sched=original("osfmk/kern/sched.h")
+source+=re.search(r"typedef enum \{\s*TH_MODE_NONE = 0,[\s\S]*?} sched_mode_t;",sched)[0]+"\n"
+for p,n in [("thread.h","THREAD_TAG_CALLOUT"),("sched_prim.h","THREAD_HANDOFF_SETRUN_NEEDED"),("block_hint.h","kThreadWaitNone")]:
+    declaration=re.search(n+r"\s*=\s*[^,]*",original("osfmk/kern/"+p))[0]
+    source+="enum { "+declaration+" };\n"
+adapter=(root/"osfmk/kern/rust_sched_wait_adapter.inc").read_text()
+source+="\n".join(re.findall(r"^_Static_assert\([^\n]*Rust[^\n]*",adapter,re.M))+"\n"
+# Verify selector ABI shared by Rust and every C native configuration.
+header=(root/"osfmk/kern/rust_sched_wait.h").read_text()
+rust=(root/"rust-xnu/crates/xnu-scheduler/src/wait_constants.rs").read_text()
+for name,value in re.findall(r"XSW_([FO]_\w+)\s*=\s*(\d+)",header):
+    assert re.search(r"const "+name+r": u32 = "+value+r";",rust),name
 source+="_Static_assert(sizeof(struct runq_stats)==16,\"stats layout\");\n"
 source+="_Static_assert(_Alignof(struct run_queue)==8,\"runqueue alignment\");\n"
 with tempfile.TemporaryDirectory(prefix="scheduler-target-abi-") as d:
