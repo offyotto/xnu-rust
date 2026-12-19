@@ -1,0 +1,4 @@
+upstream_path	rust_path	status	verification	remaining
+osfmk/kern/bits.h	src/bits.rs;src/bitmap.rs	algorithms_ported_not_integrated	Host C differential and Rust behavior tests; Apple cross-codegen	Kernel allocator and caller migration; C ABI bridge; Apple link/boot
+bsd/sys/bitstring.h	src/bitstring.rs	algorithms_ported_not_integrated	Host C differential and Rust behavior tests; Apple cross-codegen	Kernel caller migration; C ABI bridge; Apple link/boot
+osfmk/tests/bitmap_test.c	tests/behavior.rs	behavior_ported_and_extended	Linux host debug/release test execution	Kernel POST harness integration and target execution

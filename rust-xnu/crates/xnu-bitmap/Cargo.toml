@@ -1,0 +1,11 @@
+[package]
+name = "xnu-bitmap"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0 AND BSD-3-Clause"
+description = "Rust bit, bitmap and byte-bitstring primitives for the XNU rewrite"
+
+[features]
+default = []
+alloc = []
+c-oracle = []
