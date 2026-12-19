@@ -1,0 +1,17 @@
+[package]
+name = "xnu-net-buffer-kernel"
+version = "0.1.0"
+edition = "2021"
+license-file = "../LICENSES"
+
+[workspace]
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+xnu-net-buffer = { path = "..", features = ["mbuf-ffi", "sockbuf-ffi"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1

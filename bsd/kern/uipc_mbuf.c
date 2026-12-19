@@ -74,6 +74,10 @@
 #include <sys/systm.h>
 #include <sys/malloc.h>
 #include <sys/mbuf.h>
+
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+#include "uipc_mbuf_rust.inc"
+#endif
 #include <sys/kernel.h>
 #include <sys/sysctl.h>
 #include <sys/syslog.h>
@@ -3312,6 +3316,9 @@ nospace:
 void
 m_copydata(struct mbuf *m, int off, int len0, void *vp __sized_by(len0))
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	xnu_rs_m_copydata(m, off, len0, vp);
+#else
 	int off0 = off, len = len0;
 	struct mbuf *m0 = m;
 	unsigned count;
@@ -3347,6 +3354,7 @@ m_copydata(struct mbuf *m, int off, int len0, void *vp __sized_by(len0))
 		off = 0;
 		m = m->m_next;
 	}
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 /*
@@ -3356,6 +3364,9 @@ m_copydata(struct mbuf *m, int off, int len0, void *vp __sized_by(len0))
 void
 m_cat(struct mbuf *m, struct mbuf *n)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	xnu_rs_m_cat(m, n);
+#else
 	while (m->m_next) {
 		m = m->m_next;
 	}
@@ -3372,11 +3383,15 @@ m_cat(struct mbuf *m, struct mbuf *n)
 		m->m_len += n->m_len;
 		n = m_free(n);
 	}
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 void
 m_adj(struct mbuf *mp, int req_len)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	xnu_rs_m_adj(mp, req_len);
+#else
 	int len = req_len;
 	struct mbuf *m;
 	int count;
@@ -3452,6 +3467,7 @@ m_adj(struct mbuf *mp, int req_len)
 			m->m_len = 0;
 		}
 	}
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 /*
@@ -3718,6 +3734,9 @@ extpacket:
 unsigned int
 m_length(struct mbuf *m)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	return xnu_rs_m_length(m);
+#else
 	struct mbuf *m0;
 	unsigned int pktlen;
 
@@ -3730,11 +3749,15 @@ m_length(struct mbuf *m)
 		pktlen += m0->m_len;
 	}
 	return pktlen;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 int
 m_chain_capacity(const struct mbuf *m)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	return xnu_rs_m_chain_capacity(m);
+#else
 	int rawlen = 0;
 	while (m) {
 		rawlen += m_capacity(m);
@@ -3742,6 +3765,7 @@ m_chain_capacity(const struct mbuf *m)
 	}
 
 	return rawlen;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 
@@ -4295,15 +4319,23 @@ m_append(struct mbuf *m0, int len0, caddr_t cp0 __sized_by(len0))
 struct mbuf *
 m_last(struct mbuf *m)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	return xnu_rs_m_last(m);
+#else
 	while (m->m_next != NULL) {
 		m = m->m_next;
 	}
 	return m;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 unsigned int
 m_fixhdr(struct mbuf *m0)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	VERIFY(m0->m_flags & M_PKTHDR);
+	return xnu_rs_m_fixhdr(m0);
+#else
 	u_int len;
 
 	VERIFY(m0->m_flags & M_PKTHDR);
@@ -4311,11 +4343,15 @@ m_fixhdr(struct mbuf *m0)
 	len = m_length2(m0, NULL);
 	m0->m_pkthdr.len = len;
 	return len;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 unsigned int
 m_length2(struct mbuf *m0, struct mbuf **last)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	return xnu_rs_m_length2(m0, last);
+#else
 	struct mbuf *m;
 	u_int len;
 
@@ -4330,6 +4366,7 @@ m_length2(struct mbuf *m0, struct mbuf **last)
 		*last = m;
 	}
 	return len;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 /*
@@ -4454,6 +4491,9 @@ m_mtod(struct mbuf *m)
 struct mbuf *
 m_getptr(struct mbuf *m, int loc, int *off)
 {
+#if defined(CONFIG_XNU_RUST_MBUF_CHAIN) && CONFIG_XNU_RUST_MBUF_CHAIN
+	return xnu_rs_m_getptr(m, loc, off);
+#else
 	while (loc >= 0) {
 		/* Normal end of search. */
 		if (m->m_len > loc) {
@@ -4473,6 +4513,7 @@ m_getptr(struct mbuf *m, int loc, int *off)
 		}
 	}
 	return NULL;
+#endif /* CONFIG_XNU_RUST_MBUF_CHAIN */
 }
 
 static uint32_t

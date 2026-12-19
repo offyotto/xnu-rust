@@ -109,6 +109,10 @@
 
 #include <net/sockaddr_utils.h>
 
+#if defined(CONFIG_XNU_RUST_SOCKBUF) && CONFIG_XNU_RUST_SOCKBUF
+#include "uipc_sockbuf_rust.inc"
+#endif
+
 extern uint32_t net_wake_pkt_debug;
 
 #define DBG_FNC_SBDROP          NETDBG_CODE(DBG_NETSOCK, 4)
@@ -805,6 +809,9 @@ soreserve_preconnect(struct socket *so, unsigned int pre_cc)
 int
 sbreserve(struct sockbuf *sb, uint32_t cc)
 {
+#if defined(CONFIG_XNU_RUST_SOCKBUF) && CONFIG_XNU_RUST_SOCKBUF
+	return xnu_rs_sbreserve(sb, cc, sb_max, sb_efficiency);
+#else
 	if (cc > sb_max) {
 		/* We would not end up changing sb_cc, so return 0 */
 		if (sb->sb_hiwat == sb_max) {
@@ -821,6 +828,7 @@ sbreserve(struct sockbuf *sb, uint32_t cc)
 		sb->sb_lowat = sb->sb_hiwat;
 	}
 	return 1;
+#endif /* CONFIG_XNU_RUST_SOCKBUF */
 }
 
 /*
@@ -2297,6 +2305,9 @@ sb_notify(struct sockbuf *sb)
 int
 sbspace(struct sockbuf *sb)
 {
+#if defined(CONFIG_XNU_RUST_SOCKBUF) && CONFIG_XNU_RUST_SOCKBUF
+	return xnu_rs_sbspace(sb);
+#else
 	int pending = 0;
 	int space;
 
@@ -2325,6 +2336,7 @@ sbspace(struct sockbuf *sb)
 	}
 
 	return space;
+#endif /* CONFIG_XNU_RUST_SOCKBUF */
 }
 
 /* do we have to send all at once on a socket? */
@@ -2431,6 +2443,9 @@ sowriteable(struct socket *so)
 void
 sballoc(struct sockbuf *sb, struct mbuf *m)
 {
+#if defined(CONFIG_XNU_RUST_SOCKBUF) && CONFIG_XNU_RUST_SOCKBUF
+	xnu_rs_sballoc(sb, m);
+#else
 	int mbcnt = m_capacity(m);
 
 	sb->sb_cc += m->m_len;
@@ -2449,12 +2464,16 @@ sballoc(struct sockbuf *sb, struct mbuf *m)
 		inp_incr_sndbytes_total(sb->sb_so, m->m_len);
 		inp_incr_sndbytes_unsent(sb->sb_so, m->m_len);
 	}
+#endif /* CONFIG_XNU_RUST_SOCKBUF */
 }
 
 /* adjust counters in sb reflecting freeing of m */
 void
 sbfree(struct sockbuf *sb, struct mbuf *m)
 {
+#if defined(CONFIG_XNU_RUST_SOCKBUF) && CONFIG_XNU_RUST_SOCKBUF
+	xnu_rs_sbfree(sb, m);
+#else
 	int mbcnt = m_capacity(m);
 
 	sb->sb_cc -= m->m_len;
@@ -2478,6 +2497,7 @@ sbfree(struct sockbuf *sb, struct mbuf *m)
 			sb->sb_sendhead = NULL;
 		}
 	}
+#endif /* CONFIG_XNU_RUST_SOCKBUF */
 }
 
 /*

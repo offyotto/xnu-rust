@@ -1,0 +1,45 @@
+#![cfg(feature = "c-oracle")]
+use xnu_net_buffer as _;
+unsafe extern "C" {
+    fn net_test_chain(seed: u64, rounds: u32) -> i32;
+    fn net_test_cat(seed: u64, rounds: u32) -> i32;
+    fn net_test_sockbuf(seed: u64, rounds: u32) -> i32;
+    fn net_test_drop(seed: u64, rounds: u32) -> i32;
+    fn net_test_panics() -> i32;
+}
+#[test]
+fn chain_copy_trim_lengths_locations_and_aliases() {
+    assert_eq!(
+        unsafe { net_test_chain(0xd573e371, 30_000) },
+        0,
+        "C harness failing line"
+    );
+}
+#[test]
+fn coalescing_free_order_and_exact_capacity() {
+    assert_eq!(
+        unsafe { net_test_cat(0xbec143777b, 30_000) },
+        0,
+        "C harness failing line"
+    );
+}
+#[test]
+fn limits_space_and_protocol_accounting() {
+    assert_eq!(
+        unsafe { net_test_sockbuf(0x164abc38717, 100_000) },
+        0,
+        "C harness failing line"
+    );
+}
+#[test]
+fn actual_record_drop_caller_and_accounting_lifecycle() {
+    assert_eq!(
+        unsafe { net_test_drop(0x6c97e37a19, 20_000) },
+        0,
+        "C harness failing line"
+    );
+}
+#[test]
+fn native_fatal_argument_checks() {
+    assert_eq!(unsafe { net_test_panics() }, 0, "C harness failing line");
+}

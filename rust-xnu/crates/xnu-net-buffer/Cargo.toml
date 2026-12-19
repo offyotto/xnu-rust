@@ -1,0 +1,12 @@
+[package]
+name = "xnu-net-buffer"
+version = "0.1.0"
+edition = "2021"
+license-file = "LICENSES"
+description = "Connected XNU mbuf chain and socket-buffer accounting candidates"
+
+[features]
+default = []
+mbuf-ffi = []
+sockbuf-ffi = []
+c-oracle = ["mbuf-ffi", "sockbuf-ffi"]
