@@ -1,0 +1,10 @@
+[package]
+name = "xnu-bootargs"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0"
+description = "Gated platform boot argument and default-property production paths"
+
+[features]
+default = []
+reference-tests = []
