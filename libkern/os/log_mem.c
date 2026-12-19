@@ -29,6 +29,13 @@
 
 #include "log_mem.h"
 
+#ifndef XNU_RUST_LOGMEM
+#define XNU_RUST_LOGMEM 0
+#endif
+#if XNU_RUST_LOGMEM
+#include "log_mem_rust.h"
+#endif
+
 #define BLOCK_INVALID ((size_t)-1)
 #define BLOCK_LEVEL_BASE(level) ((1 << (level)) - 1)
 #define BLOCK_SIZE(level) (1 << (level))
@@ -49,6 +56,31 @@
 #define logmem_unlock(lock, lm) if ((lock)) lck_spin_unlock(&(lm)->lm_lock)
 
 static LCK_GRP_DECLARE(logmem_lck_grp, "logmem_lck_grp");
+
+#if XNU_RUST_LOGMEM
+static struct xnu_logmem_view
+logmem_rust_view(logmem_t *lm)
+{
+	return (struct xnu_logmem_view) {
+		.memory = lm->lm_mem, .bitmap = lm->lm_mem_map,
+		.capacity_order = lm->lm_cap_order, .minimum_order = lm->lm_min_order,
+		.maximum_order = lm->lm_max_order,
+		.counters = { &lm->lm_cnt_allocations, &lm->lm_cnt_failed_size,
+			      &lm->lm_cnt_failed_full, &lm->lm_cnt_failed_lmoff,
+			      &lm->lm_cnt_free }
+	};
+}
+void
+xnu_logmem_native_lock(void *context)
+{
+	lck_spin_lock(&((logmem_t *)context)->lm_lock);
+}
+void
+xnu_logmem_native_unlock(void *context)
+{
+	lck_spin_unlock(&((logmem_t *)context)->lm_lock);
+}
+#else
 
 
 static bool
@@ -171,11 +203,16 @@ block_reserve(logmem_t *lm, size_t level)
 	return BLOCK_INVALID;
 }
 
+#endif /* !XNU_RUST_LOGMEM */
+
 static void *
 logmem_alloc_impl(logmem_t *lm, size_t *amount, bool lock_lm)
 {
 	assert(amount);
-
+#if XNU_RUST_LOGMEM
+	struct xnu_logmem_view view = logmem_rust_view(lm);
+	return xnu_logmem_allocate(lm, &view, amount, lock_lm);
+#else
 	os_atomic_inc(&lm->lm_cnt_allocations, relaxed);
 
 	if (!lm->lm_mem) {
@@ -202,6 +239,7 @@ logmem_alloc_impl(logmem_t *lm, size_t *amount, bool lock_lm)
 	os_atomic_sub(&lm->lm_cnt_free, (uint32_t)*amount, relaxed);
 
 	return &lm->lm_mem[block * *amount];
+#endif
 }
 
 void *
@@ -221,7 +259,13 @@ logmem_free_impl(logmem_t *lm, void *addr, size_t amount, bool lock_lm)
 {
 	assert(addr);
 	assert(amount > 0 && ((amount & (amount - 1)) == 0));
-
+#if XNU_RUST_LOGMEM
+	assert(lm->lm_mem);
+	struct xnu_logmem_view view = logmem_rust_view(lm);
+	uint32_t error = xnu_logmem_release(lm, &view, addr, amount, lock_lm);
+	assert(error == 0);
+	(void)error;
+#else
 	size_t block = BLOCK_INVALID;
 	size_t level = block_locate(lm, addr, amount, &block);
 	assert(level != BLOCK_INVALID);
@@ -235,6 +279,7 @@ logmem_free_impl(logmem_t *lm, void *addr, size_t amount, bool lock_lm)
 	logmem_unlock(lock_lm, lm);
 
 	os_atomic_add(&lm->lm_cnt_free, (uint32_t)amount, relaxed);
+#endif
 }
 
 void
@@ -279,6 +324,10 @@ logmem_init(logmem_t *lm, void *lm_mem, size_t lm_mem_size, size_t size_order, s
 	assert(lm_mem_size >= logmem_required_size(size_order, min_order));
 	assert(size_order >= max_order);
 	assert(max_order >= min_order);
+#if XNU_RUST_LOGMEM
+	/* Equal-order roots require separate original-C parity verification. */
+	assert(size_order < 31 && max_order < size_order);
+#endif
 
 	bzero(lm, sizeof(*lm));
 	bzero(lm_mem, lm_mem_size);

@@ -1,0 +1,12 @@
+{
+  "name": "logmem",
+  "crate": "xnu-logmem-abi",
+  "features": [],
+  "gates": ["XNU_RUST_LOGMEM"],
+  "sources": ["libkern/os/log_mem.c"],
+  "exports": ["xnu_logmem_allocate", "xnu_logmem_release"],
+  "hooks": ["xnu_logmem_native_lock", "xnu_logmem_native_unlock"],
+  "architecture": "lp64",
+  "requires": {},
+  "status": "candidate_only"
+}
