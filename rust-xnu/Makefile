@@ -12,10 +12,10 @@ rust-inventory:
 	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) inventory
 
 rust-candidate:
-	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) build --target $(RUST_TARGET) --components $(RUST_COMPONENTS) --out $(RUST_OUTPUT) $(if $(filter 1,$(RUST_TAGGED)),--tagged,)
+	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) build --target "$(RUST_TARGET)" --components "$(RUST_COMPONENTS)" --out "$(RUST_OUTPUT)" $(if $(filter 1,$(RUST_TAGGED)),--tagged,)
 
 rust-candidate-test:
 	$(RUST_PYTHON) $(SRCROOT)/rust-xnu/tools/test_aggregate.py
 
 rust-kernel:
-	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) native --target $(RUST_TARGET)
+	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) native --target "$(RUST_TARGET)"

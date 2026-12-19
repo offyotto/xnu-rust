@@ -27,7 +27,8 @@ in front of `make`; `CARGO_HOME="$PWD/../../cargo-home"` contains the offline
 build-std dependencies. The tool does not install/download packages. It uses
 bundled Rust source with `-Zbuild-std=core,compiler_builtins` and the supplied
 compiler's `RUSTC_BOOTSTRAP=1` support. This experimental toolchain requirement
-is itself an open native-release boundary. Ambient `RUSTFLAGS`, encoded flags,
+is itself an open native-release boundary. The supplied softfloat core emits
+a known future-compatibility warning; it is not a clean future compiler guarantee. Ambient `RUSTFLAGS`, encoded flags,
 compiler wrappers and target overrides are rejected rather than silently mixed
 with the audited recipe.
 
@@ -102,7 +103,7 @@ symbol names or weaken the fail-closed audit for an unexplained reference.
 | Variant | Current evidence / activation |
 |---|---|
 | Bare x86_64 ELF | Connected LP64 aggregate relocation/object checks only; ARM-only gates reported disabled |
-| Bare AArch64 softfloat ELF | All baseline gates; ordinary codegen checks; isolated tagged mode is not native kernel execution |
+| Bare AArch64 softfloat ELF | All baseline gates; ordinary and isolated tagged codegen checks; no native kernel execution |
 | Apple x86_64 and ordinary ARM64 | Prior workers have Mach-O leaf codegen/ABI excerpts; stock Rust Darwin targets are user-space targets, **not approved kernel targets** |
 | ARM64e / authenticated callbacks | Rejected; real PAC/ABI/compiler integration not verified |
 | PPL / SPTM / protected text | Rejected; no protection or linker policy may be disabled to enable Rust |

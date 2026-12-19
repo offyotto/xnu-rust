@@ -2,7 +2,6 @@
 """Fail-closed and concrete-object regression tests; no Apple SDK assumed."""
 import copy
 import importlib.util
-import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -81,6 +80,17 @@ class AggregateContract(unittest.TestCase):
         obj = self.object('void entry(void) { __asm__ volatile("mov x18, x0"); }', "aarch64-none-elf")
         with self.assertRaisesRegex(ValueError, "Forbidden FP"):
             a.audit_object(obj, ["entry"], set(), "aarch64-unknown-none-softfloat")
+
+    def test_real_object_rejects_wrong_architecture_and_redzone(self):
+        obj = self.object("void entry(void) {}")
+        with self.assertRaisesRegex(ValueError, "format/architecture"):
+            a.audit_object(obj, ["entry"], set(), "aarch64-unknown-none-softfloat")
+        obj = self.object('void entry(void) { __asm__ volatile("movb $0, -1(%rsp)"); }')
+        with self.assertRaisesRegex(ValueError, "Red-zone"):
+            a.audit_object(obj, ["entry"], set(), "x86_64-unknown-none")
+        obj = self.object('void entry(void) { __asm__ volatile("fldz"); }')
+        with self.assertRaisesRegex(ValueError, "Forbidden FP"):
+            a.audit_object(obj, ["entry"], set(), "x86_64-unknown-none")
 
     def test_real_object_rejects_unwind_and_tls(self):
         obj = self.object("void entry(void) {}", extra=("-funwind-tables",))

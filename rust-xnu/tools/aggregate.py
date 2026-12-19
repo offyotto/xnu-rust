@@ -188,6 +188,10 @@ def symbol_table(path):
 
 
 def audit_object(obj, expected, allowed, target):
+    headers = output(["llvm-readobj", "--file-headers", obj])
+    architecture = "aarch64" if target.startswith("aarch64") else "x86_64"
+    if f"Arch: {architecture}\n" not in headers or "Type: Relocatable (0x1)" not in headers or "AddressSize: 64bit" not in headers:
+        fail("Object format/architecture does not match selected ELF LP64 ABI")
     defined, undefined = symbol_table(obj)
     missing = set(expected) - defined
     unexpected = undefined - allowed
@@ -205,15 +209,15 @@ def audit_object(obj, expected, allowed, target):
         if "<unknown>" in instruction:
             fail("Undecoded instruction in reachable object: " + line)
         if target.startswith("aarch64"):
-            forbidden = r"\b(?:[vqdshbzp][0-9]+|za|x18|w18)\b"
+            forbidden = r"\b(?:[vqdshbzp][0-9]+|za|x18|w18|fpcr|fpsr|smstart|smstop)\b"
         else:
-            forbidden = r"%[xyz]mm\d+|%mm\d+|%st(?:\(|\b)|\b(?:ldmxcsr|stmxcsr|fxsave\w*|fxrstor\w*|xsave\w*|xrstor\w*|f(?:ld|st|add|sub|mul|div|com|ucom|sqrt|abs|chs|sin|cos|tan|yl2|scale|prem|rnd|incstp|decstp|free|xch|init|clex|save|rstor|wait)\w*)\b"
+            forbidden = r"%[xyzt]mm\d+|%mm\d+|%st(?:\(|\b)|\b(?:ldmxcsr|stmxcsr|emms|femms|vzeroall|vzeroupper|tile[a-z]+|wait|fxsave\w*|fxrstor\w*|xsave\w*|xrstor\w*|f(?:ld|st|add|sub|mul|div|com|ucom|sqrt|abs|chs|sin|cos|tan|yl2|scale|prem|rnd|incstp|decstp|free|xch|init|clex|save|rstor|wait)\w*)\b"
         if target.startswith("x86_64") and re.search(r"-(?:0x)?[0-9a-f]+\(%rsp", instruction):
             fail("Red-zone memory operand below stack pointer: " + line)
         if re.search(forbidden, instruction):
             fail("Forbidden FP/SIMD/reserved-register use: " + line)
     sections = output(["llvm-readobj", "--sections", obj])
-    if re.search(r"Name: (?:\.eh_frame|\.gcc_except_table|\.tdata|\.tbss)(?:\b|\.)", sections):
+    if re.search(r"Name: (?:\.eh_frame|\.gcc_except_table|\.tdata|\.tbss|\.init_array|\.fini_array|\.ctors|\.dtors)(?:\b|\.)", sections):
         fail("Reachable object contains unwind or thread-local storage sections")
     panic_handlers = [s for s in defined if "rust_begin_unwind" in s]
     if len(panic_handlers) > 1 or ("panic" in undefined and len(panic_handlers) != 1):
@@ -239,7 +243,7 @@ def file_hashes(selected):
 
 def build(args, manifest):
     # Ambient target flags/configs can invalidate the contract or inject linked code.
-    forbidden = [k for k in os.environ if (k in ("RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER") or k.startswith("CARGO_TARGET_") and k != "CARGO_TARGET_DIR") and os.environ[k]]
+    forbidden = [k for k in os.environ if (k in ("RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER") or (k.startswith("CARGO_TARGET_") and k != "CARGO_TARGET_DIR") or k.startswith("CARGO_PROFILE_")) and os.environ[k]]
     if forbidden:
         fail("Unset unreviewed build environment: " + ", ".join(sorted(forbidden)))
     selected = select(manifest, args.components, args.target, args.tagged)
