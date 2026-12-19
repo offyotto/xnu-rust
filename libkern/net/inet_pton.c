@@ -26,6 +26,10 @@ static const char rcsid[] = "$Id: inet_pton.c,v 1.3.18.2 2005/07/28 07:38:07 mar
 
 #include <netinet/in.h>
 
+#if defined(XNU_RUST_INET) && XNU_RUST_INET
+#include "inet_rust.h"
+#endif
+
 /*%
  * WARNING: Don't even consider trying to compile this on a system where
  * sizeof(int) < 4.  sizeof(int) > 4 is fine; all the world's not a VAX.
@@ -48,6 +52,9 @@ static int      inet_pton6(const char *src, u_char *dst);
 int
 inet_pton(int af, const char *src, void *dst)
 {
+#if defined(XNU_RUST_INET) && XNU_RUST_INET
+	return xnu_rust_inet_pton(af, src, dst);
+#endif
 	switch (af) {
 	case AF_INET:
 		return inet_pton4(src, dst);

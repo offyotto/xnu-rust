@@ -31,10 +31,17 @@
 
 #include <netinet/in.h>
 
+#if defined(XNU_RUST_INET) && XNU_RUST_INET
+#include "inet_rust.h"
+#endif
+
 char *
 inet_ntoa(struct in_addr ina)
 {
 	static char buf[4 * sizeof "123"];
+#if defined(XNU_RUST_INET) && XNU_RUST_INET
+	return xnu_rust_inet_ntoa_r(ina.s_addr, buf, sizeof(buf));
+#endif
 	unsigned char *ucp = (unsigned char *)&ina;
 
 	snprintf(buf, sizeof(buf), "%d.%d.%d.%d",
@@ -48,6 +55,9 @@ inet_ntoa(struct in_addr ina)
 char *
 inet_ntoa_r(struct in_addr ina, char *buf, size_t buflen)
 {
+#if defined(XNU_RUST_INET) && XNU_RUST_INET
+	return xnu_rust_inet_ntoa_r(ina.s_addr, buf, buflen);
+#endif
 	unsigned char *ucp = (unsigned char *)&ina;
 
 	snprintf(buf, buflen, "%d.%d.%d.%d",

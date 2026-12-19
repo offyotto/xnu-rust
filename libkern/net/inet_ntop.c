@@ -25,6 +25,10 @@ static const char rcsid[] = "$Id: inet_ntop.c,v 1.3.18.2 2005/11/03 23:02:22 mar
 
 #include <netinet/in.h>
 
+#if defined(XNU_RUST_INET) && XNU_RUST_INET
+#include "inet_rust.h"
+#endif
+
 /*%
  * WARNING: Don't even consider trying to compile this on a system where
  * sizeof(int) < 4.  sizeof(int) > 4 is fine; all the world's not a VAX.
@@ -44,6 +48,9 @@ static char     *inet_ntop6(const u_char *src, char *dst, socklen_t size);
 const char *
 inet_ntop(int af, const void *src, char *dst, socklen_t size)
 {
+#if defined(XNU_RUST_INET) && XNU_RUST_INET
+	return xnu_rust_inet_ntop(af, src, dst, size);
+#endif
 	memset(dst, 0, size);
 	switch (af) {
 	case AF_INET:

@@ -1,3 +1,5 @@
+mod build_inet;
+
 use std::{env, fs, path::PathBuf, process::Command};
 
 fn run(command: &mut Command) {
@@ -144,4 +146,5 @@ fn main() {
     println!("cargo:rerun-if-changed=tests/runtime.c");
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=bsd_integration");
+    build_inet::build(&here, &root, &out);
 }

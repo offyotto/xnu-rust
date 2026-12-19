@@ -99,3 +99,45 @@ Still open: full SDK/KDK compile/link; kernel target policy and PAC; mounted-vol
 and DTrace runtime; interrupt/concurrency/stack/performance validation; syscall,
 process, descriptor, socket/network, vnode/mount/namecache and all other BSD
 implementation migration. No lifecycle or data-structure ABI has changed here.
+
+## Network entry checkpoint
+
+`XNU_RUST_INET=1` independently selects the reused `xnu-inet` algorithms from
+all five public functions in `libkern/net/{inet_aton,inet_ntoa,inet_pton,inet_ntop}.c`.
+These are actual kernel conversion entry points used throughout BSD networking,
+not a stand-alone Rust demonstration. No packet, protocol, routing, socket,
+process or syscall state machine has yet been replaced. The aton migration is
+LP64-only; C remains active on historical non-LP64 configurations.
+
+- `inet_aton` retains optional-null output, legacy numeric grammar and network
+  bytes in in_addr_t. `inet_pton` retains 1/0/-1 and untouched failure outputs.
+- Unsupported parser families inspect neither pointer. C strings are parsed
+  fully before output writes, retaining valid original in-place parse behavior.
+- `inet_ntop` zeros the entire destination **before** reading the source, even
+  for aliases, and returns the original destination pointer or NULL. No truncation.
+- `inet_ntoa_r` truncates with a NUL when capacity is nonzero; tail bytes are
+  unchanged. The original C `inet_ntoa` still owns its 16-byte static buffer,
+  retaining pointer identity/overwrite/nonreentrancy instead of silently changing
+  a public lifetime contract. Rust does not create references to shared storage.
+- C static assertions enforce the unsigned 32-bit socklen_t/in_addr_t and original
+  in_addr field layout. The Rust FFI takes raw bytes or an in_addr_t scalar, not
+  a guessed Rust sockaddr structure. Buffers may initially be uninitialized.
+
+Five network differential suites reuse the previous corpus through compiled
+actual C entries: all IPv4 octets, IPv6 zero-run masks/all small capacities,
+100,000 seeded addresses, 100,000 grammar strings and 70,000 base-zero forms.
+Five more suites cover alias ordering, default-gate C, static buffer lifetime
+and tails, optional/null/unsupported-family behavior, exact returned pointers,
+and uninitialized output. No tests send network traffic.
+
+The network oracle compiles all four exact pinned conversion files and the
+pinned IOKit strtoul dependency, with declaration/string-format shims. Candidate
+and disabled copies compile the actual modified C files. The original full
+network public headers/TCP caller translation units are **not** SDK-compiled.
+`check-targets.py` now compiles all five changed production TUs for each target;
+the two ELF configurations also pass a combined C→Rust relocatable link with
+only allocator-shim and panic services unresolved. A relocatable link is not
+an SDK kernel link, executable kernel image or hardware/runtime verification.
+
+The reused xnu-inet dependency retains its ISC/MIT/BSD-derived source notices
+in its own LICENSES file; preserve those notices with redistributed artifacts.

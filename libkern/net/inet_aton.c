@@ -28,6 +28,10 @@
 
 #include <netinet/in.h>
 
+#if defined(XNU_RUST_INET) && XNU_RUST_INET
+#include "inet_rust.h"
+#endif
+
 /* XXX ctype.h is missing, see libkern/stdio/scanf.c */
 #if 1
 static inline int
@@ -40,6 +44,9 @@ isspace(char c)
 int
 inet_aton(const char *cp, struct in_addr *addr)
 {
+#if defined(XNU_RUST_INET) && XNU_RUST_INET && defined(__LP64__)
+	return xnu_rust_inet_aton(cp, addr);
+#endif
 	u_long parts[4];
 	in_addr_t val = 0;
 	const char *c;

@@ -4,3 +4,10 @@ bsd/vfs/vfs_utfconvdata.h	Unicode 3.2 data	reused xnu-utfconv tables;pinned equa
 bsd/sys/utfconv.h	seven C public entry declarations	unchanged;actual declarations included in integration compile	SDK ABI/configurations;export installation
 bsd/vfs/vfs_xattr.c	xattr_validatename;vn_getxattr/vn_setxattr/vn_removexattr	original active;real validation body compiled against changed public entry	whole translation-unit compile;authorization/vnode/MAC/syscall runtime
 bsd/dev/dtrace/fasttrap.c	utf8_validatestr consumer	original active;public ABI unchanged	native DTrace compile/runtime
+libkern/net/inet_aton.c	inet_aton	candidate LP64 production gate;host C/Rust differential-tested;default original active	legacy 32-bit fallback;kernel build/link/runtime
+libkern/net/inet_ntoa.c	inet_ntoa;inet_ntoa_r	candidate production gate;C static storage retained;host ABI/lifetime/truncation tested	original nonreentrant shared-buffer contract;kernel runtime
+libkern/net/inet_pton.c	inet_pton	candidate production gate;host C/Rust differential-tested;default original active	kernel integration and consumers
+libkern/net/inet_ntop.c	inet_ntop	candidate production gate;host zero-before-error/alias semantics tested;default original active	kernel integration and consumers
+bsd/netinet/in.h	in_addr;in_addr_t;inet public ABI	original active;C gate statically asserts layout	full SDK header and BSD caller compile
+bsd/netinet/tcp_usrreq.c	inet_ntop logging consumer	original active;existing public ABI retained	full TCP lifecycle/caller runtime
+bsd/netinet6/ip6_input.c	inet_ntop consumers	original active;existing public ABI retained	IPv6 processing/caller runtime
