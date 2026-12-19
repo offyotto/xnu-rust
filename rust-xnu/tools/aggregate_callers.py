@@ -5,10 +5,6 @@ check-targets.py. Algorithms and conditional callsites come from the worktree.
 Allocator hooks are explicit test shims, not fake kernel implementations.
 This is NOT an authentic Apple-header whole-TU compile, kernel link or boot.
 """
-from pathlib import Path
-import subprocess
-
-
 def no_platform_includes(text):
     return "\n".join(line for line in text.splitlines() if not line.startswith("#include <"))
 
@@ -54,7 +50,7 @@ extern int snprintf(char *, size_t, const char *, ...);
     caller_dir = out / "callers"
     caller_dir.mkdir(exist_ok=True)
     flags = ["-mgeneral-regs-only", "-ffixed-x18"] if target.startswith("aarch64") else ["-mno-red-zone", "-mgeneral-regs-only"]
-    requirements = {k: v for c in selected for k, v in c["requires"].items()}
+    requirements = a.component_requirements(selected)
     objects = []
     for name, text, include, references in units:
         c = caller_dir / (name + ".c")
@@ -71,7 +67,8 @@ extern int snprintf(char *, size_t, const char *, ...);
     # not a tiny ABI-only library with a separate panic or a partial link.
     a.run(["ld.lld", "-r", "--gc-sections", *[f"--undefined={s}" for s in [*expected, *native_entries]], *objects, out / "xnu-rust-candidate.o", "-o", linked])
     caller_allowed = allowed | {"bsd_harness_allocate", "bsd_harness_deallocate"}
-    result = a.audit_object(linked, [*expected, *native_entries], caller_allowed, target)
+    hooks = {s for c in selected for s in c["hooks"]}
+    result = a.audit_object(linked, [*expected, *native_entries], caller_allowed, target, hooks)
     result.update(status="actual_BSD_C_to_shared_aggregate_relocatable_link_not_SDK_kernel", sources=sources,
                   native_entries=native_entries, sdk_declarations="explicit_test_shims", allocator="unresolved_harness_hooks")
     return result

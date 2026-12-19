@@ -24,7 +24,8 @@ class AggregateContract(unittest.TestCase):
 
     def test_inventory_is_complete(self):
         rows = a.inventory(self.manifest)
-        self.assertGreaterEqual(len(rows), 70)
+        self.assertGreaterEqual(len(rows), len(self.manifest["components"]))
+        self.assertEqual(len(rows), len(set(rows)))
         modified = copy.deepcopy(self.manifest)
         modified["components"].pop()
         with self.assertRaisesRegex(ValueError, "Unregistered"):
@@ -33,6 +34,29 @@ class AggregateContract(unittest.TestCase):
         modified["components"][0]["sources"] = []
         with self.assertRaisesRegex(ValueError, "source path"):
             a.inventory(modified)
+        modified = copy.deepcopy(self.manifest)
+        modified["components"][0]["sources"].append("bsd/kern/kern_proc.c")
+        with self.assertRaisesRegex(ValueError, "no matching numeric conditions"):
+            a.inventory(modified)
+
+    def test_inventory_logical_line_and_numeric_gate_rules(self):
+        source = ("/*\n#if XNU_RUST_NOT_A_GATE\n*/\n"
+                  "#ifndef XNU_RUST_DEFAULT\n#define XNU_RUST_DEFAULT 0\n#endif\n"
+                  "#if defined(XNU_RUST_REAL) && \\\n XNU_RUST_REAL\n#endif\n")
+        self.assertEqual(list(a.gate_conditionals("fixture.h", source)), [(7, "XNU_RUST_REAL")])
+        for bad in ("#ifdef XNU_RUST_REAL", "#if defined(XNU_RUST_REAL)", "#elifndef XNU_RUST_REAL"):
+            with self.assertRaisesRegex(ValueError, "numeric value"):
+                list(a.gate_conditionals("fixture.h", bad))
+
+    def test_product_inputs_must_exist(self):
+        for key, value, error in (("crate", "xnu-not-present", "missing product crate"),
+                                  ("features", ["unavailable-ffi"], "absent product feature"),
+                                  ("interfaces", ["bsd/not-present.h"], "missing production input"),
+                                  ("architecture", "mach-o", "unknown candidate architecture")):
+            modified = copy.deepcopy(self.manifest)
+            modified["components"][0][key] = value
+            with self.assertRaisesRegex(ValueError, error):
+                a.validate_manifest(modified)
 
     def test_selection_is_explicit(self):
         with self.assertRaisesRegex(ValueError, "Unknown"):
@@ -72,6 +96,14 @@ class AggregateContract(unittest.TestCase):
             a.audit_object(obj, ["absent"], set(), "x86_64-unknown-none")
         with self.assertRaisesRegex(ValueError, "unresolved"):
             a.audit_object(obj, ["entry"], set(), "x86_64-unknown-none")
+        with self.assertRaisesRegex(ValueError, "hook no longer referenced"):
+            a.audit_object(obj, ["entry"], {"unwanted", "missing_hook"}, "x86_64-unknown-none", {"missing_hook"})
+
+    def test_real_object_rejects_data_and_weak_exports(self):
+        for source in ("int entry = 1;", "__attribute__((weak)) void entry(void) {}"):
+            obj = self.object(source)
+            with self.assertRaisesRegex(ValueError, "strong ELF function definition"):
+                a.audit_object(obj, ["entry"], set(), "x86_64-unknown-none")
 
     def test_real_object_rejects_vector_and_reserved_registers(self):
         obj = self.object('void entry(void) { __asm__ volatile("pxor %xmm0, %xmm0"); }')

@@ -40,9 +40,11 @@ to native builds: individual leaf adapters are not a complete target approval.
 
 ## What one build does
 
-1. Validate every manifest crate, product feature and source input. Enumerate
-   all tracked production conditionals with Rust gate names and fail on an
-   unregistered gate or source path. This covers already-gated callsites, **not**
+1. Validate every manifest crate, product feature, source and interface input.
+   Enumerate logical production conditionals with Rust gate names once each and
+   reject unregistered or stale source paths. Gates must test numeric 0/1, not
+   just macro existence, because the candidate header defines disabled gates to 0.
+   This covers already-gated callsites, **not**
    source paths with no Rust counterpart; the complete upstream ledger stays open.
 2. Generate a private Cargo package under the output directory with only selected
    local rlib dependencies, default features off, and one shared abort-to-native
@@ -54,7 +56,9 @@ to native builds: individual leaf adapters are not a complete target approval.
    disabling required Apple target features.
 4. Relocatably link **every selected C export as a root** and discard unreachable
    sections. Audit the resulting object, including reachable core/compiler_builtins
-   code. Check all expected exports, exact approved external hooks/services,
+   code. Check all expected exports are strong ELF functions; match the exact
+   named native hook set and allow only approved common external services.
+   Check for
    no FP/SIMD/SVE/SME/reserved-x18 operands, no unrecognized instructions, no
    unwind/TLS sections and no allocation/unwind/TLS runtime. One panic handler
    is required if its native panic boundary remains reachable. The complete
@@ -83,6 +87,7 @@ checkout. Each record names:
 
 - stable component name, normal rlib package and only product FFI features;
 - every source gate and exact production source/header containing its conditionals;
+  put additional bridge headers/includes without gate conditionals in `interfaces`;
 - exact prefixed C exports (version ABI variants in their symbol names);
 - exact unresolved native hook names, or none if immutable callback tables are used;
 - architecture restriction and required original configuration values.
@@ -93,10 +98,16 @@ aggregate first. C/C++ continues to own authenticated storage, native object
 layout, locks, allocator policies, entitlement/right checks, traps and all
 unported control flow. A source gate's macro name is not a replacement claim.
 
-To extend a component, run its exact-source differential/ABI tests, then both
-applicable aggregate builds and `make rust-candidate-test`. Update allowed hooks
-only after reviewing the matching native declaration; do not wildcard runtime
-symbol names or weaken the fail-closed audit for an unexplained reference.
+For a registry refresh: start from the accepted integration tip, compare
+gate/source changes and the worker's precise ABI handoff, then update or add
+the component record. Reuse the existing component for additional exports and
+hooks under its already-registered gate. Run its exact-source differential/ABI
+tests, `make rust-inventory`, `make rust-candidate-test`, and both applicable
+aggregate builds. Review the `audit.json` files for expected functions and exact
+native hooks; retain the source commit, input fingerprint, and object hashes as
+evidence. Only register landed code. Update hooks only after reviewing the
+matching native declaration; do not wildcard runtime symbol names or weaken the
+fail-closed audit for an unexplained reference.
 
 ## Architecture and security boundaries, all still open
 
