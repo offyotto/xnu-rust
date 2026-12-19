@@ -1,0 +1,2 @@
+upstream_path	upstream_scope	rust_implementation	status
+libkern/os/hash.h	All six static-inline bodies (five names; both Jenkins overloads)	src/lib.rs	ported;native functional differential verified;kernel callers and ABI integration pending

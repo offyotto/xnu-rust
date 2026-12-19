@@ -1,0 +1,13 @@
+[package]
+name = "xnu-ipc-hash"
+version = "0.1.0"
+edition = "2024"
+license-file = "LICENSES"
+description = "Allocation-free XNU IPC reverse object-to-name table"
+
+[dependencies]
+xnu-hash = { path = "../xnu-hash" }
+
+[features]
+default = []
+c-oracle = []

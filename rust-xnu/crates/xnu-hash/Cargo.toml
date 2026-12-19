@@ -1,0 +1,10 @@
+[package]
+name = "xnu-hash"
+version = "0.1.0"
+edition = "2024"
+license = "APSL-2.0"
+description = "XNU's non-cryptographic integer, kernel-address and incremental byte hash primitives"
+
+[features]
+default = []
+c-oracle = []
