@@ -1,0 +1,11 @@
+[package]
+name = "xnu-utfconv"
+version = "0.1.0"
+edition = "2024"
+license-file = "../../../../APPLE_LICENSE"
+description = "Allocation-free XNU VFS Unicode 3.2 filename conversion"
+
+[features]
+default = []
+# Native host tests only. Compiles the pinned upstream C as a comparison oracle.
+reference-tests = []
