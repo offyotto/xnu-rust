@@ -1,0 +1,11 @@
+[package]
+name = "xnu-sort"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0 AND BSD-4-Clause"
+description = "Allocation-free Rust port of XNU kernel quicksort and binary search"
+
+[features]
+default = []
+c-abi = []
+c-oracle = []

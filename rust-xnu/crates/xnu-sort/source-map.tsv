@@ -1,0 +1,6 @@
+upstream_path	upstream_scope	rust_implementation	status
+bsd/kern/qsort.c	All algorithms and both public functions qsort/kx_qsort	src/lib.rs;src/ffi.rs	ported;native differential verified;production integration pending
+bsd/kern/qsort.h	cmpfunc_t and qsort declaration	src/ffi.rs;include/xnu_sort.h	C ABI host verified;Darwin target compile checked;kernel linkage pending
+bsd/sys/kpi_private.h	kx_qsort declaration only	src/ffi.rs;include/xnu_sort.h	C ABI host verified;other header context unchanged
+bsd/dev/dtrace/dtrace_glue.c	bsearch function only	src/lib.rs;src/ffi.rs	ported;native differential verified;rest of file not ported here
+bsd/sys/dtrace_glue.h	bsearch declaration only	src/ffi.rs;include/xnu_sort.h	C ABI host verified;rest of header not ported here
