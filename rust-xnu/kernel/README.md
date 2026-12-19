@@ -142,24 +142,44 @@ replaced by a fabricated stub or declared complete.
 ## arm64e kernel target attempt (blocked)
 
 `targets/arm64e-apple-xnu.json` requests Mach-O/Darwin arm64e, no red zone,
-no FP/NEON, the kernel code model, abort panic, no unwind tables, static
-relocation and no TLS. It is an **unaccepted target experiment**, not an
-approved build target. It deliberately keeps the Apple ABI rather than
-substituting the bare AArch64 softfloat ABI to get past a compiler error.
+softfloat with NEON disabled, the small code model, abort panic, no unwind
+tables, static relocation and no TLS. It retains `arm64e-apple-macosx` and
+`os = "macos"`. This is an **unaccepted target experiment**, not evidence
+that custom softfloat matches Apple's native C ABI. The probe explicitly uses
+`-Zbranch-protection=pac-ret,b-key`, reserves x18 and rebuilds both sysroot
+crates with `-Zbuild-std=core,compiler_builtins`.
 
 ```sh
 make rust-ptrauth-check   # expected failure: direct signed callback boundaries
 make rust-arm64e-check   # genuine aggregate staticlib attempt; expected failure
 ```
 
-The supplied rustc 1.97 rejects the target before code generation with
-`target feature neon is required by the ABI but gets disabled in target spec`.
-The corrected Cargo invocation includes `-Zjson-target-spec`; Cargo exits 101
-and no staticlib is created. Kernel code-model support and generated no-FP,
-no-unwind, PAC/return, x18 and red-zone behavior are therefore **not verified**.
-The driver records the exact command, compiler version, target/log hashes and
-all selected components in `target/arm64e-probe/result.json`. It never creates
-an activation config, C shim stubs, kernel image or success waiver.
+The original hard-float experiment failed on the mandatory NEON feature. The
+softfloat spec parses and rebuilds `core` and `compiler_builtins` on the
+supplied rustc 1.97. Its AArch64 backend rejects `-Ccode-model=kernel` on
+actual code generation, even though the generic option list prints `kernel`.
+The full aggregate still exits 101: eight selected crates fail their existing
+Apple AArch64 PAC callback guards. No aggregate staticlib was emitted.
+
+The driver rejects FP source types before Cargo, including Rust aliases,
+callback types and record fields and registered C/C++ bridge header float
+types. This conservative policy covers local product Rust sources and checked
+headers, not generated/native ASTs or sysroot FFI. It disassembles the actual
+Mach-O prerequisite rlibs and a separate two-function integer-only object;
+neither replaces the missing aggregate. The object audit rejects missing
+decoded byte coverage, FP/SIMD/x18 operands, unwind/TLS/init sections, below-SP
+operands, and LR-saving blocks that fail the strict `PACIBSP`/`RETAB` policy.
+The real integer object passes; other emitted blocks fail the exact opcode
+policy, including non-returning functions and cases with `AUTIBSP; RET` or
+authenticated tail exits. These patterns are not all unsigned returns. The
+audit is symbol-local, not a control-flow or complete PAC ABI proof.
+
+Each attempt has a fresh `target/arm64e-probe/run-*` directory with its exact
+commands, logs, artifacts, disassembly and `result.json`. The top-level
+`target/arm64e-probe/result.json` points to the recorded run. The driver never
+creates a native activation config, C shim stubs, kernel image or success waiver.
+The original hard-float evidence is retained in `verification/arm64e/`; new
+evidence is in `verification/arm64e-softfloat/`.
 
 [PTRAUTH.md](PTRAUTH.md) lists every identified Rust callback field/type and the
 inspected native signed-data C boundaries. There are 170 callback declarations

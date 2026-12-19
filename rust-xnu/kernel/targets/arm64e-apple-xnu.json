@@ -1,4 +1,5 @@
 {
+  "abi": "softfloat",
   "abi-return-struct-as-int": true,
   "arch": "aarch64",
   "archive-format": "darwin",
@@ -32,11 +33,12 @@
   "target-pointer-width": 64,
   "vendor": "apple",
   "disable-redzone": true,
-  "features": "+v8.3a,+pauth,+strict-align,-neon,-fp-armv8",
-  "code-model": "kernel",
+  "features": "+v8a,+strict-align,-neon",
+  "code-model": "small",
   "panic-strategy": "abort",
   "default-uwtable": false,
   "requires-uwtable": false,
   "executables": false,
-  "relocation-model": "static"
+  "relocation-model": "static",
+  "rustc-abi": "softfloat"
 }

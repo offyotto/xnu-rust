@@ -1,0 +1,1 @@
+rustc-LLVM ERROR: Only small, tiny and large code models are allowed on AArch64

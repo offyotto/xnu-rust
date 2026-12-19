@@ -66,9 +66,9 @@ Pure Rust function-pointer forms also exist: `xnu-priority-queue::CompareFn` and
 
 ## Required resolution before activation
 
-1. A compiler-supported Apple kernel ABI that satisfies no-FP/no-SIMD without substituting bare softfloat.
+1. Verify the actual Apple kernel ABI and no-FP/no-SIMD output. The custom arm64e softfloat target now rebuilds `core` and `compiler_builtins`, but its acceptance is not evidence of native ABI compatibility or a complete aggregate.
 2. Replace every direct native callback boundary above with named C/C++ call thunks, taking opaque context and scalar/data arguments. Keep signed storage and native declarations in C. Do not strip PAC or copy its bits into Rust.
 3. Complete native AST/alias/offset inventory, including macro-derived and manually signed data, and validate all C shims with the real Apple headers/toolchain and build flags.
-4. Validate no-FP/SIMD, code model, x18, red zone, unwind, linkage and authenticated call/return behavior from real objects. No such kernel artifact was produced here.
+4. Validate no-FP/SIMD, code model, x18, red zone, unwind, linkage and authenticated call/return behavior in the complete aggregate. A separate integer-only witness confirms signed returns for those two functions, not for the blocked kernel build.
 
 The installed compiler already lists a tier-3 `arm64e-apple-darwin` target. Its existence is not evidence for this XNU kernel target or custom signed-storage qualifiers. [Rust target documentation](https://doc.rust-lang.org/rustc/platform-support/arm64e-apple-darwin.html)

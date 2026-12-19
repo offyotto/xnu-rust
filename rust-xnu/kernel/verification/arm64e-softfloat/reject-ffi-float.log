@@ -1,0 +1,6 @@
+python3 /workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/tools/arm64e_probe.py --out "/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/target/arm64e-probe"
+arm64e-probe: Floating-point kernel FFI/source types forbidden:
+  rust-xnu/crates/xnu-bootargs/src/__verify_b_temporary_float_ffi.rs:1: f64
+  rust-xnu/crates/xnu-bootargs/src/__verify_b_temporary_float_ffi.rs:2: f32
+  rust-xnu/crates/xnu-bootargs/src/__verify_b_temporary_float_ffi.rs:2: f32
+make: *** [/workspace/scratch/8c93ee944195/astra-xnu/review/vphase-b/rust-xnu/Makefile:33: rust-arm64e-check] Error 1
