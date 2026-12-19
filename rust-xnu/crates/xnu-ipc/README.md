@@ -1,4 +1,4 @@
-# xnu-ipc: namespace-entry lifecycle checkpoint
+# xnu-ipc: namespace lifecycle and connected kmsg queues
 
 Baseline: Apple XNU `f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`.
 This is **not a complete Mach IPC rewrite or a bootable kernel**. It moves a
@@ -66,16 +66,67 @@ An independent lifecycle test composes real `ReverseTable` insertion, deletion
 and rehashing with these allocation routines. Its serialized model is **not** a
 substitute for the still-C concurrent entry-table grow/retirement algorithm.
 
-The older queue contributions were inspected, not silently duplicated or wired
-with the wrong layout. Kmsg uses `circle_queue_t` (one head pointer and a circular
-ring), not the sentinel head in the existing `queue.h` Rust API. Mqueue/turnstile
-wakeups and message QoS propagation must preserve that distinction in a later
-connected message-path migration. No queue port is claimed by this checkpoint.
+## Connected kmsg queue checkpoint
+
+`CONFIG_XNU_RUST_IPC_KMSG_QUEUE=1` independently redirects the existing
+`ipc_kmsg_enqueue` / `ipc_kmsg_rmqueue` macros and the two
+`ipc_kmsg_{enqueue,override}_qos` functions. The existing deferred-destroy
+single-message and whole-queue wrappers also reach the same Rust ring mechanics.
+Consequently the existing mqueue send/receive/remove and per-thread reaper
+callers remain connected, with unchanged locking, returned QoS booleans and
+right/message-validation policies. The reaper and message destruction remain C.
+
+`circle::{enqueue_tail,dequeue,concat_tail}` port only those three mutations
+from `osfmk/kern/circle_queue.h`. They reuse the existing
+`xnu_libkern::queue::QueueEntry`, linkage insertion and live-link validation.
+The head is explicitly **one pointer to the first node**, not a sentinel node.
+C passes the address of that real pointer field. Link size/alignment/next/prev
+layout is guarded by native static assertions; Rust never overlays a kmsg.
+C callbacks compute enclosing-message offsets and access only its QoS byte.
+
+- Caller retains exclusive access through the native mqueue lock or per-thread
+  deferred queue ownership. Rust does not add a lock or emulate a waitq.
+- All nodes and links must be live/stationary. Cross-queue membership and object
+  lifetime remain unsafe caller obligations; backlink checks are not arbitrary
+  address validation. The C bridge maps failures to the original linkage trap
+  with the source's source/head/tail diagnostic address for original checks.
+- Head advancement and null-link cleanup preserve the native circular layout;
+  no C++/PAC metadata, message signature, descriptor or right is touched.
+- The existing insertion helper adds a compiler fence, **not** an SMP barrier
+  or a proof of debugger/interrupt-visible intermediate states.
+- Concatenating a head with itself retains pinned C's defined behavior: ring
+  unchanged, return true if nonempty and false if empty. Distinct heads must
+  describe disjoint rings. Corrupt concatenations are validated before any
+  mutation, rather than potentially clearing source before the native trap.
+- Kernel-private validation/cleanup is required. The native opt-in gate fails
+  compilation without `KERNEL_PRIVATE`; default source is unaffected.
+- The QoS implementation preserves uint8 width, backwards propagation and the
+  exact "head changed" return value, including empty-queue insertion with QoS
+  zero. No QoS normalization or scheduler priority decision is added.
+
+The separate `kmsg-ffi` Cargo feature exports the five `xnu_rs_ipc_circle_*` and
+`xnu_rs_ipc_kmsg_*` bridge functions. It can be enabled without `kernel-ffi`:
+the original namespace bridge feature keeps its previous meaning. Match each
+Cargo feature to its C gate/callbacks, or enable both for a combined archive.
+Full kernel archive/runtime integration remains the build owner's next gate.
+
+Pinned-C tests compile the real circular-list header and original QoS bodies,
+then compare actual changed C header macros/functions -> Rust -> C callbacks.
+They cover 100,000 mixed operations across three queues; all 65,536 QoS byte
+pairs; empty, singleton, head/middle/tail deletion; deferred single/whole queues;
+self-concatenation; return values and every link/QoS/guard field. An independent
+VecDeque/suffix model checks order, backlinks and QoS propagation. Default Rust
+also runs 50,000 three-queue model steps plus self-alias and Rust-only malformed
+live-link checks. Host kmsgs deliberately put links/QoS at different offsets
+from native kmsgs to verify the callback boundary, not a claimed kernel layout.
+The host thread queue uses TLS, so parallel test cases cannot share its state.
+The gate-off QoS bodies and queue macros are checked byte-identical to the pin.
 
 ## Build gate and reproduction
 
 The crate is `no_std`, allocation-free, and has no external package dependency.
-The default build contains generic Rust only. `kernel-ffi` exports the eight
+The default build contains Rust only, including the unsafe circular-link API.
+`kernel-ffi` exports the eight
 `xnu_rs_ipc_*` bridge names declared by `osfmk/ipc/ipc_entry_rust.h`. Native
 callbacks and the original public `ipc_entry_*` wrappers are implemented by
 `ipc_entry_rust.inc`, included only with `CONFIG_XNU_RUST_IPC_ENTRY=1`.
@@ -97,7 +148,8 @@ From the worktree root:
 ../../with-rust cargo doc --manifest-path rust-xnu/Cargo.toml -p xnu-ipc --all-features --no-deps
 ```
 
-`c-oracle` is a host-only feature. It reads the immutable pinned source via
+`c-oracle` is a host-only feature enabling both bridge families. It reads the
+immutable pinned source via
 `git show` (so that commit must be available), compiles its unmodified entry
 function bodies with explicit test-only platform contracts, and **also compiles
 the actual opt-in slice from the changed `ipc_entry.c`**. Thus the differential
@@ -125,7 +177,7 @@ Cross code generation (not link/target execution):
 
 ```sh
 CARGO_HOME="$PWD/../../cargo-home" RUSTC_BOOTSTRAP=1 ../../with-rust cargo build \
-  --manifest-path rust-xnu/Cargo.toml -p xnu-ipc --lib --features kernel-ffi \
+  --manifest-path rust-xnu/Cargo.toml -p xnu-ipc --lib --features kernel-ffi,kmsg-ffi \
   --target TARGET -Z build-std=core,compiler_builtins
 ```
 
@@ -136,7 +188,8 @@ Targets: `aarch64-unknown-none`, `x86_64-unknown-none`, `aarch64-apple-darwin`,
 
 Apple SDK/KDK C compilation and kernel link; ARM64e PAC runtime; real waitq,
 SMR, table-growth race/interruption behavior; locked caller contracts; kernel
-performance; actual Mach IPC rights/messages/syscalls; hardware boot. Host
+performance; actual Mach IPC rights/full messages/syscalls; hardware boot. Host
 record-layout checks are only for the new private bridge records, never a claim
 about complete XNU structures. The full-domain source dependency ledger is in
-`dependencies.md`; all remaining files stay in scope and original-active.
+`dependencies.md` and `domain-inventory.tsv`; every pinned path under
+`osfmk/ipc` stays tracked and original-active by default.

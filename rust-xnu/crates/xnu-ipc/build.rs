@@ -1,3 +1,5 @@
+mod build_kmsg;
+
 use std::{
     env, fs,
     path::{Path, PathBuf},
@@ -190,4 +192,5 @@ fn main() {
     );
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=xnu_ipc_entry_reference");
+    build_kmsg::build(root, &manifest, &out);
 }

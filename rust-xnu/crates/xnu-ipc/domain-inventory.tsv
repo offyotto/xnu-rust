@@ -1,0 +1,41 @@
+upstream_path	lines_at_pin	original_active_default	rust_counterpart	candidate_gate	native_kernel_verified	scope_or_remaining
+osfmk/ipc/Makefile	29	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_entry.c	844	yes	xnu-ipc entry lifecycle	CONFIG_XNU_RUST_IPC_ENTRY	no	10 bodies;table maximum/growth/wakeup/SMR remain C
+osfmk/ipc/ipc_entry.h	218	yes	xnu-ipc / xnu-ipc-hash contracts	native C layout adapter	no	partial field/type/generation contracts;full header and PAC/SMR ABI remain C
+osfmk/ipc/ipc_eventlink.c	1151	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_eventlink.h	136	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_hash.c	419	yes	xnu-ipc-hash	none;safe helper only	no	6 earlier reverse-table bodies;production callers still C
+osfmk/ipc/ipc_hash.h	132	yes	xnu-ipc-hash	none;safe helper only	no	earlier Rust contracts;native exports unchanged
+osfmk/ipc/ipc_importance.c	3906	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_importance.h	261	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_init.c	172	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_kmsg.c	5693	yes	xnu-ipc kmsg/circle	CONFIG_XNU_RUST_IPC_KMSG_QUEUE	no	2 QoS bodies plus enqueue/concat wrapper routing;all other message logic C
+osfmk/ipc/ipc_kmsg.h	423	yes	xnu-ipc kmsg macro bridge	CONFIG_XNU_RUST_IPC_KMSG_QUEUE	no	2 enqueue/remove macros only;real kmsg layout remains C
+osfmk/ipc/ipc_machdep.h	98	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_mqueue.c	1401	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_mqueue.h	213	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_notify.c	201	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_notify.h	269	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_object.c	1282	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_object.h	603	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_policy.c	1629	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_policy.h	785	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_port.c	3462	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_port.h	1022	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_pset.c	1260	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_pset.h	153	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_right.c	2792	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_right.h	235	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_service_port.c	246	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_service_port.h	82	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_space.c	631	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_space.h	348	yes	xnu-ipc Space boundary	native C callbacks	no	metadata/lock callback contracts only;space implementation remains C
+osfmk/ipc/ipc_types.h	323	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_voucher.c	2736	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/ipc_voucher.h	325	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mach_debug.c	697	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mach_kernelrpc.c	804	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mach_msg.c	1206	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mach_port.c	3113	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/mig_log.c	127	yes	none	none	no	unported;entire path remains in full rewrite scope
+osfmk/ipc/port.h	90	yes	none	none	no	unported;entire path remains in full rewrite scope

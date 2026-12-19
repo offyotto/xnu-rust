@@ -13,7 +13,7 @@ in the coordination notes. Headers continue to define the real kernel ABI.
 | ipc_object.c / ipc_object.h | Original active, unchanged entry callers now eligible for opt-in bridge. Object refs/state/labels, allocation, copyin/copyout and right-policy checks need Rust port. |
 | ipc_port.c / ipc_port.h / port.h | Original active. Port state, waitq/turnstile, ownership, references, destruction, requests and special rights remain native. |
 | ipc_pset.c / ipc_pset.h | Original active. Port-set membership, waitq links and prepost concurrency depend on scheduler. |
-| ipc_kmsg.c / ipc_kmsg.h | Original active. Allocation, ownership, descriptors, OOL, trailer/validation, signatures, right cleanup and QoS remain native. kmsg uses circle_queue_t, not a sentinel head. |
+| ipc_kmsg.c / ipc_kmsg.h | Original active by default. Separate opt-in Rust circle enqueue/remove/concat and QoS propagation now connect existing mqueue and deferred-reaper callers. Allocation, message ownership, descriptors, OOL, trailer/validation, signatures and right cleanup remain native. Real waitq/concurrent operation remains unverified. |
 | ipc_mqueue.c / ipc_mqueue.h | Original active. Send/receive ordering, limits, wakeups, sequence numbers, QoS and turnstile contracts require connected message-path work. |
 | mach_msg.c / mach_port.c / mach_kernelrpc.c | Original active. Userspace Mach syscall/trap errors, guards/policies, copyin/out and capabilities remain unchanged. Coordinate BSD and ARM64 trap owners. |
 | ipc_notify.c / ipc_notify.h | Original active. Notification message construction, rights ownership and queue interactions remain native. |
@@ -33,5 +33,7 @@ These are dependencies, not implementations supplied by the host shim.
 The VM and scheduler workers confirmed no interface changes at this checkpoint.
 The BSD worker confirmed unchanged IPC entry/right callers. Sleep/wakeup with
 inheritor, priority donation and waitq ordering are never approximated in the
-production adapter. Queue contribution reuse must distinguish `queue.h`'s
-sentinel head, BSD queue variants, MPSC publication and kmsg's `circle_queue_t`.
+production adapter. Queue contribution reuse now explicitly distinguishes `queue.h`'s sentinel
+head from kmsg's `circle_queue_t`; the latter reuses common links/validation
+through its own head adapter. BSD queue variants and MPSC publication remain
+different data structures, not substitutes.

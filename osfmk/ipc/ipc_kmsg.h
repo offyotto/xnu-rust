@@ -216,11 +216,19 @@ typedef circle_queue_t                  ipc_kmsg_queue_t;
 #define ipc_kmsg_queue_next(queue, elt) \
 	cqe_queue_next(&(elt)->ikm_link, queue, struct ipc_kmsg, ikm_link)
 
+#if defined(CONFIG_XNU_RUST_IPC_KMSG_QUEUE) && CONFIG_XNU_RUST_IPC_KMSG_QUEUE
+extern bool ipc_kmsg_enqueue_rust(ipc_kmsg_queue_t queue, ipc_kmsg_t kmsg);
+extern void ipc_kmsg_rmqueue_rust(ipc_kmsg_queue_t queue, ipc_kmsg_t kmsg);
+#define ipc_kmsg_enqueue(queue, kmsg) ipc_kmsg_enqueue_rust((queue), (kmsg))
+#define ipc_kmsg_rmqueue(queue, kmsg) ipc_kmsg_rmqueue_rust((queue), (kmsg))
+#else
 #define ipc_kmsg_enqueue(queue, kmsg) \
 	circle_enqueue_tail(queue, &(kmsg)->ikm_link)
 
 #define ipc_kmsg_rmqueue(queue, kmsg) \
 	circle_dequeue(queue, &(kmsg)->ikm_link)
+
+#endif /* CONFIG_XNU_RUST_IPC_KMSG_QUEUE */
 
 extern bool ipc_kmsg_enqueue_qos(
 	ipc_kmsg_queue_t        queue,

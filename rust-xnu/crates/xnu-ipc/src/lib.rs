@@ -21,6 +21,11 @@ use xnu_ipc_hash::{
 #[cfg(feature = "kernel-ffi")]
 pub mod ffi;
 
+pub mod circle;
+pub mod kmsg;
+#[cfg(feature = "kmsg-ffi")]
+pub mod kmsg_ffi;
+
 pub const KERN_SUCCESS: i32 = 0;
 pub const KERN_NO_SPACE: i32 = 3;
 pub const KERN_FAILURE: i32 = 5;

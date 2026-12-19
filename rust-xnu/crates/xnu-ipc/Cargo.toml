@@ -7,8 +7,10 @@ description = "XNU IPC entry lifecycle with an opt-in native kernel adapter"
 
 [dependencies]
 xnu-ipc-hash = { path = "../xnu-ipc-hash" }
+xnu-libkern = { path = "../xnu-libkern" }
 
 [features]
 default = []
 kernel-ffi = []
-c-oracle = ["kernel-ffi"]
+kmsg-ffi = []
+c-oracle = ["kernel-ffi", "kmsg-ffi"]
