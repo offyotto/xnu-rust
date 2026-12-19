@@ -1,0 +1,14 @@
+[package]
+name = "xnu-mpsc"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0"
+description = "Allocation-free XNU MPSC batch queues and daemon transition engine"
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+upstream-reference = []
+c-abi = []
