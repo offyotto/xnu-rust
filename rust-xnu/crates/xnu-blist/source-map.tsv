@@ -1,0 +1,9 @@
+upstream_path	covered_entry_points_or_data	rust_interface	remaining_dependencies
+bsd/dev/dtrace/blist.c	blist_create;blist_destroy;blst_radix_init	Layout::new;Blist::new;Blist::into_storage;OwnedBlist::try_new;Rust ownership	Kernel kalloc zone/wait policy;original C struct and symbols not installed
+bsd/dev/dtrace/blist.c	blist_alloc;blst_leaf_alloc;blst_meta_alloc	Blist::allocate	Production C callers and panic adaptation
+bsd/dev/dtrace/blist.c	blist_free;blst_leaf_free;blst_meta_free	Blist::free	Production C callers;checked errors replace invalid-input C panic/undefined behavior
+bsd/dev/dtrace/blist.c	blist_resize;blst_copy	Blist::resized_into;OwnedBlist::try_resize	Kernel backing allocator;growth/deallocation contexts
+bsd/dev/dtrace/blist.c	blist_print;blst_radix_print;BLIST_DEBUG main	Blist::inspect;Blist::write_tree;examples/blist.rs	Kernel console adapter;interactive CLI is adapted not byte-for-byte main
+bsd/dev/dtrace/blist.h	constants;LOG2 use;blmeta_t;blist_t operations	Metadata;Layout;Blist;MAX_ALLOC;MAX_BLOCKS	Blist is not repr(C);no legacy pointer ABI;size limit rejects signed radix overflow
+bsd/dev/dtrace/dtrace_glue.c	vmem_create;vmem_alloc;vmem_free;vmem_destroy only	Identifiers	Other glue functions entirely outstanding;kernel allocator;vmem pointer ABI and flags adapter
+bsd/sys/dtrace_glue.h	vmem resource-ID declarations and VMC_IDENTIFIER usage only	Identifiers typed resource-ID API	All unrelated declarations and original C types remain

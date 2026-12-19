@@ -1,0 +1,15 @@
+[package]
+name = "xnu-blist"
+version = "0.1.0"
+edition = "2021"
+license-file = "LICENSES"
+description = "Checked no_std Rust port of XNU DTrace's radix bitmap resource allocator"
+
+[features]
+default = []
+alloc = []
+c-oracle = []
+
+[[example]]
+name = "blist"
+required-features = ["alloc"]
