@@ -1,0 +1,11 @@
+[package]
+name = "xnu-libkern"
+version = "0.1.0"
+edition = "2021"
+license = "APSL-2.0 AND BSD-3-Clause AND BSD-4-Clause"
+description = "Allocation-free Rust replacements for XNU kernel support routines"
+
+[features]
+default = []
+# Host-only behavioral oracle, never part of the kernel implementation.
+c-reference = []
