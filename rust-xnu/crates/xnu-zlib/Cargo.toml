@@ -1,0 +1,13 @@
+[package]
+name = "xnu-zlib"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "APSL-2.0 AND Zlib"
+
+[features]
+default = []
+oracle = []
+
+[lib]
+path = "src/lib.rs"

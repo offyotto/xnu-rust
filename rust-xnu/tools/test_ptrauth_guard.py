@@ -31,6 +31,23 @@ unsafe extern "C" { fn named_c_shim(x: *mut core::ffi::c_void); }
         self.assertEqual([(r['owner'], r['name']) for r in rows],
                          [('<type alias>', 'Callback'), ('Table', 'handler'), ('Table', 'other'), ('Table', 'saved')])
 
+    def test_optional_alias_and_explicit_cast_stay_blocked(self):
+        code = """pub type Alloc = Option<unsafe extern "C" fn(u32)>;
+struct Stream { alloc: Alloc, }
+fn convert() { let _ = Some(f as unsafe extern "C" fn(u32)); }
+"""
+        rows = p.rust_callbacks(code, 'generated.rs')
+        self.assertEqual([r['kind'] for r in rows],
+                         ['function-pointer-type', 'function-pointer-cast', 'stored-function-pointer-alias'])
+        self.assertEqual([r['name'] for r in rows], ['Alloc', '<explicit cast>', 'alloc'])
+        self.assertTrue(all(not r['guarded'] for r in rows))
+        with self.assertRaisesRegex(ValueError, '3 direct/unresolved'):
+            p.require_c_shims({'callbacks': rows, 'native_protected_tokens': []})
+
+    def test_unknown_function_pointer_spelling_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, 'unclassified'):
+            p.rust_callbacks('fn f() { let _ = core::mem::size_of::<unsafe extern "C" fn()>(); }', 'unknown.rs')
+
     def test_comments_are_not_accesses(self):
         code = '// ie_object\n/* nested /* ie_object */ comment */\nfn f() {}'
         self.assertEqual(p.direct_native_tokens(code, 'fixture.rs', {'ie_object'}), [])
@@ -41,10 +58,10 @@ unsafe extern "C" { fn named_c_shim(x: *mut core::ffi::c_void); }
         self.assertEqual(p.rust_callbacks('unsafe extern "C" { fn read_entry(p: *mut core::ffi::c_void); }', 'fixture.rs'), [])
 
     def test_every_current_callback_module_has_hard_rejection(self):
-        self.assertEqual(len(self.report['callbacks']), 170)
+        self.assertEqual(len(self.report['callbacks']), 221)
         self.assertEqual(self.report['native_protected_tokens'], [])
         self.assertTrue(all(row['guarded'] for row in self.report['callbacks']))
-        self.assertEqual(len({row['path'] for row in self.report['callbacks']}), 12)
+        self.assertEqual(len({row['path'] for row in self.report['callbacks']}), 19)
         for row in self.report['callbacks']:
             self.assertIn(p.GUARD.strip(), (p.ROOT / row['path']).read_text())
 

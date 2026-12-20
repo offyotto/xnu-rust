@@ -1,0 +1,107 @@
+[
+  {
+    "path": "libkern/libkern/zconf.h",
+    "sha256": "71d589d47bebbe0f7ce5fc05210faf1e993d9622e85c882439c32456ff12d6ed",
+    "physical_lines": 359
+  },
+  {
+    "path": "libkern/libkern/zlib.h",
+    "sha256": "a3aa40faa1ecb75e48f7d384fbbe281aa01d126e73a3afa29fbbe030f5c2303d",
+    "physical_lines": 1404
+  },
+  {
+    "path": "libkern/zlib/adler32.c",
+    "sha256": "20f6c760852c9a7c6303d9df2be3e8e448804bb673ca96779655d4694fb1c713",
+    "physical_lines": 179
+  },
+  {
+    "path": "libkern/zlib/compress.c",
+    "sha256": "d1400a25d0301f42501bcdb46b1b389a19366c9b9863fdcb6bc1bd00931da1dc",
+    "physical_lines": 104
+  },
+  {
+    "path": "libkern/zlib/crc32.h",
+    "sha256": "d647ca4940f08ae60f34487be1899e9307592769d491a148edd3ae49e26e8f3b",
+    "physical_lines": 468
+  },
+  {
+    "path": "libkern/zlib/deflate.c",
+    "sha256": "ef52e684aa8dcfa1d428e0aed47f4434cc544ee5a378c07a9def101db99ff78d",
+    "physical_lines": 1768
+  },
+  {
+    "path": "libkern/zlib/deflate.h",
+    "sha256": "f7fd32d56c28a8e66c7206d6e1447f6516f5ec754996b896673cba356234cbad",
+    "physical_lines": 360
+  },
+  {
+    "path": "libkern/zlib/infback.c",
+    "sha256": "15a64031a7ad0b9dfe93d30c02528d987a1678e9d3b1c875be4dd219aa32e619",
+    "physical_lines": 648
+  },
+  {
+    "path": "libkern/zlib/inffast.c",
+    "sha256": "2713b48be4bdd42919459dc36e38de5aff48a7e36660351029377feb17496644",
+    "physical_lines": 328
+  },
+  {
+    "path": "libkern/zlib/inffast.h",
+    "sha256": "3bfade4d1d38ad26f6bd06ed68133e0bd76d89297b5afba2ce06de333d939c37",
+    "physical_lines": 38
+  },
+  {
+    "path": "libkern/zlib/inffixed.h",
+    "sha256": "d29ac76459a03b1685eaaea3f004566eef13b081c673014c8fd4ca35f51dec62",
+    "physical_lines": 121
+  },
+  {
+    "path": "libkern/zlib/inflate.c",
+    "sha256": "86112e965107ce0138ebf6a6dc0ca5c8ed0cd97885b7f918ea8f4f1b999e6915",
+    "physical_lines": 1407
+  },
+  {
+    "path": "libkern/zlib/inflate.h",
+    "sha256": "4e0718ed7fc8390dcea2409ebce32bcafa9268e6b6a745d7d3db98066262e79f",
+    "physical_lines": 142
+  },
+  {
+    "path": "libkern/zlib/inftrees.c",
+    "sha256": "9cb091f381b65b73f1f02f579c7ffeb57bbf27d255f30dae1a46949fffc6b703",
+    "physical_lines": 351
+  },
+  {
+    "path": "libkern/zlib/inftrees.h",
+    "sha256": "018a9993972d9c17f7a8d583d9c4e664532c69e9a00e615534ce1a5506a21c05",
+    "physical_lines": 82
+  },
+  {
+    "path": "libkern/zlib/trees.c",
+    "sha256": "b368f7bc7c8875b17e71f485fb3c68f09d250ad67abf7abf1596498a8b7386bf",
+    "physical_lines": 1292
+  },
+  {
+    "path": "libkern/zlib/trees.h",
+    "sha256": "54dc408dc94529ed8f623549b65f825e25526bf46a564267195128e69573faa0",
+    "physical_lines": 155
+  },
+  {
+    "path": "libkern/zlib/uncompr.c",
+    "sha256": "9bb73b3d5dd3fed69fec2d706bee4e46fd40df7637336b1bcf843bbc017bde9f",
+    "physical_lines": 89
+  },
+  {
+    "path": "libkern/zlib/z_crc32.c",
+    "sha256": "d035a6b08ece78c22757e8e853b107e5851973e11922a5c59b87a3ac6f9db026",
+    "physical_lines": 442
+  },
+  {
+    "path": "libkern/zlib/zutil.c",
+    "sha256": "12bbb09c85d3f5ca9e64f025a22e9e02b5f88e4e20ebd919c7cc530484e92e87",
+    "physical_lines": 351
+  },
+  {
+    "path": "libkern/zlib/zutil.h",
+    "sha256": "232a04f543b0a29ba129436a42ee2c984e209b80413031935c5cba312261bd19",
+    "physical_lines": 313
+  }
+]

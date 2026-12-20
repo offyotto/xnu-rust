@@ -36,3 +36,8 @@ rust-arm64e-check:
 
 rust-kernel:
 	$(RUST_PYTHON) $(RUST_AGGREGATE_TOOL) native --target "$(RUST_TARGET)"
+
+# Host-only, namespaced C/Rust parity; does not register a native component.
+.PHONY: rust-zlib-test
+rust-zlib-test:
+	cargo test --manifest-path "$(SRCROOT)/rust-xnu/Cargo.toml" -p xnu-zlib --features oracle -- --nocapture

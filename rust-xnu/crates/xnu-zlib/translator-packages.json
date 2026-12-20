@@ -1,0 +1,74 @@
+[
+  {
+    "name": "c2rust",
+    "version": "0.21.0-r0",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/community/x86_64/c2rust-0.21.0-r0.apk",
+    "sha256": "7633998a648f792613391f1ac5ce9f5167cca83e711987ae4187bd56ed1764b2"
+  },
+  {
+    "name": "libtinycbor",
+    "version": "0.6.1-r0",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/community/x86_64/libtinycbor-0.6.1-r0.apk",
+    "sha256": "974f04958d259075b443b053a387cfb33b93fce9f78257058d6f8827751b731e"
+  },
+  {
+    "name": "musl",
+    "version": "1.2.5-r24",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/musl-1.2.5-r24.apk",
+    "sha256": "d49d703392f1a6d2fe822db1b57e61735063077e1ad846d5f40d79fe507ec727"
+  },
+  {
+    "name": "libstdc++",
+    "version": "15.2.0-r2",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/libstdc++-15.2.0-r2.apk",
+    "sha256": "d4be2967a06d78b499f5e136323f4ebe51ad367b381933b3369539499c4f5752"
+  },
+  {
+    "name": "libgcc",
+    "version": "15.2.0-r2",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/libgcc-15.2.0-r2.apk",
+    "sha256": "4279d14cbf43311312d3a7d43619f4c15ede2e46d5608ba421ed157ded57c700"
+  },
+  {
+    "name": "clang21-libs",
+    "version": "21.1.2-r2",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/clang21-libs-21.1.2-r2.apk",
+    "sha256": "ac8adc660c57477719226d87e1825a771930ad94c1dcbc583a229f4092f854c1"
+  },
+  {
+    "name": "llvm21-libs",
+    "version": "21.1.2-r1",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/llvm21-libs-21.1.2-r1.apk",
+    "sha256": "a77fe85f4deb73621739a04918badeeee85b1b6e4963186a9bdacde4a46e7db8"
+  },
+  {
+    "name": "zstd-libs",
+    "version": "1.6.0-r1",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/zstd-libs-1.6.0-r1.apk",
+    "sha256": "6b4ba996d4d41a361bd7d1fd2cd0fedd2436d3cec5fc944d7b489ad7f5621960"
+  },
+  {
+    "name": "zlib",
+    "version": "1.4-r0",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/zlib-1.4-r0.apk",
+    "sha256": "22ff5ae6b704ac1786d6565dcb3f5dde489e44a5038297a565382b76f656ee08"
+  },
+  {
+    "name": "libxml2",
+    "version": "2.13.9-r2",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/libxml2-2.13.9-r2.apk",
+    "sha256": "53cd72242e178e4887431abaf6c04f21307f406d578781f290f691569e8c7f0a"
+  },
+  {
+    "name": "xz-libs",
+    "version": "5.8.5-r0",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/xz-libs-5.8.5-r0.apk",
+    "sha256": "c3787b5f5704a95f5915731013eaf295683b3d0673d15e6252f6c1470d17431a"
+  },
+  {
+    "name": "libffi",
+    "version": "3.8.3-r0",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/libffi-3.8.3-r0.apk",
+    "sha256": "c988223d8d3c998f9e2e802f589dc4ee88f1f3288c4681780bfd4ae9175fe1c1"
+  }
+]

@@ -91,15 +91,16 @@ def rust_callbacks(source, path):
         prefix_start = max(text.rfind(';', 0, match.start()), text.rfind('{', 0, match.start()),
                            text.rfind('}', 0, match.start()), text.rfind(',', 0, match.start())) + 1
         prefix = text[prefix_start:match.start()]
-        alias = re.search(r'\btype\s+(\w+)\s*=\s*(?:unsafe\s*)?$', prefix)
+        alias = re.search(r'\btype\s+(\w+)\s*=\s*(?:Option\s*<\s*)?(?:unsafe\s*)?$', prefix)
         field = re.search(r'\b(\w+)\s*:\s*(?:Option\s*<\s*)?(?:unsafe\s*)?$', prefix)
-        if not (alias or field):
+        cast = re.search(r'\bas\s*(?:unsafe\s*)?$', prefix)
+        if not (alias or field or cast):
             raise ValueError(f"{path}: unclassified function-pointer spelling at line {text.count(chr(10), 0, match.start()) + 1}")
         owner = next((name for name, start, end in scopes if start < match.start() < end), None)
-        name = alias.group(1) if alias else field.group(1)
+        name = alias.group(1) if alias else field.group(1) if field else '<explicit cast>'
         rows.append({"path": str(path), "line": text.count('\n', 0, match.start()) + 1,
                      "owner": owner or "<type alias>", "name": name,
-                     "kind": "function-pointer-type" if alias else "signed-function-pointer-field",
+                     "kind": "function-pointer-type" if alias else "signed-function-pointer-field" if field else "function-pointer-cast",
                      "state": "blocked-needs-C-call-shim", "guarded": GUARD.strip() in source})
     # Include stored copies of aliases, not only their original type definition.
     aliases = [r['name'] for r in rows if r['kind'] == 'function-pointer-type']
