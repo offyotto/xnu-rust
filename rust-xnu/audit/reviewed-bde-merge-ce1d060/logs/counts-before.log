@@ -1,0 +1,42 @@
+$ python3 -c 'import importlib.util, pathlib, sys; p=pathlib.Path("../../reports/reviewed-merge/evidence/audit_unsafe_panics.from-E.py"); s=importlib.util.spec_from_file_location("audit",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.ROOT=pathlib.Path("rust-xnu").resolve(); sys.argv=[str(p),"--json","../../reports/reviewed-merge/evidence/counts-before.json"]; m.main()'
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:28:31.660080+00:00
+
+| Crate | unsafe blocks | without SAFETY | explicit panic sites |
+|---|---:|---:|---:|
+| (shared runtime) | 1 | 1 | 0 |
+| xnu-arm64-platform | 10 | 10 | 0 |
+| xnu-bitmap | 0 | 0 | 0 |
+| xnu-blist | 0 | 0 | 1 |
+| xnu-bootargs | 15 | 14 | 5 |
+| xnu-bsd-abi | 26 | 20 | 2 |
+| xnu-bsd-lifecycle | 10 | 9 | 0 |
+| xnu-bsd-queue | 72 | 72 | 0 |
+| xnu-hash | 0 | 0 | 0 |
+| xnu-inet | 0 | 0 | 3 |
+| xnu-iokit-memory | 11 | 10 | 4 |
+| xnu-iokit-runtime | 5 | 2 | 2 |
+| xnu-ipc | 49 | 49 | 40 |
+| xnu-ipc-hash | 0 | 0 | 1 |
+| xnu-libkern | 36 | 31 | 2 |
+| xnu-logmem | 0 | 0 | 6 |
+| xnu-logmem-abi | 3 | 0 | 4 |
+| xnu-lz4 | 18 | 0 | 1 |
+| xnu-mpsc | 22 | 0 | 7 |
+| xnu-mpsc-ring | 0 | 0 | 1 |
+| xnu-net-buffer | 1 | 0 | 0 |
+| xnu-priority-queue | 29 | 29 | 10 |
+| xnu-refcnt | 0 | 0 | 36 |
+| xnu-scheduler | 51 | 51 | 9 |
+| xnu-sort | 7 | 0 | 0 |
+| xnu-tree | 38 | 38 | 0 |
+| xnu-utfconv | 0 | 0 | 1 |
+| xnu-vfs-vnode | 14 | 4 | 5 |
+| xnu-vm-compressor | 0 | 0 | 4 |
+| xnu-vm-map-store | 22 | 2 | 18 |
+| xnu-vm-pager | 14 | 3 | 10 |
+| xnu-wkdm | 4 | 0 | 1 |
+| **Total** | **458** | **345** | **173** |
+
+EXIT=0
+ELAPSED_SECONDS=0.203

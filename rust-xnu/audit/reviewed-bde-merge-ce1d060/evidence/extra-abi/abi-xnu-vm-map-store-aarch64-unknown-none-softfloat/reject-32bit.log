@@ -1,0 +1,41 @@
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+In file included from <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/vm-map-codegen/aarch64-unknown-none-softfloat/header-only.c:1:
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:67:26: error: static assertion failed due to requirement 'sizeof(void *) == 8': VM map Rust candidate requires 64-bit ABI
+   67 | XNU_VM_MAP_STATIC_ASSERT(sizeof(void *) == 8, "VM map Rust candidate requires 64-bit ABI");
+      |                          ^~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:67:41: note: expression evaluates to '4 == 8'
+   67 | XNU_VM_MAP_STATIC_ASSERT(sizeof(void *) == 8, "VM map Rust candidate requires 64-bit ABI");
+      |                          ~~~~~~~~~~~~~~~^~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:68:26: error: static assertion failed due to requirement 'sizeof(struct xnu_rust_vm_map_store_hooks) == 80': map hooks size
+   68 | XNU_VM_MAP_STATIC_ASSERT(sizeof(struct xnu_rust_vm_map_store_hooks) == 80, "map hooks size");
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:68:69: note: expression evaluates to '40 == 80'
+   68 | XNU_VM_MAP_STATIC_ASSERT(sizeof(struct xnu_rust_vm_map_store_hooks) == 80, "map hooks size");
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:69:26: error: static assertion failed due to requirement '__builtin_offsetof(struct xnu_rust_vm_map_store_hooks, set_count) == 72': map hooks offsets
+   69 | XNU_VM_MAP_STATIC_ASSERT(offsetof(struct xnu_rust_vm_map_store_hooks, set_count) == 72, "map hooks offsets");
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/clang/22/include/__stddef_offsetof.h:16:24: note: expanded from macro 'offsetof'
+   16 | #define offsetof(t, d) __builtin_offsetof(t, d)
+      |                        ^
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:69:82: note: expression evaluates to '36 == 72'
+   69 | XNU_VM_MAP_STATIC_ASSERT(offsetof(struct xnu_rust_vm_map_store_hooks, set_count) == 72, "map hooks offsets");
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:70:26: error: static assertion failed due to requirement 'sizeof(struct xnu_rust_vm_map_tree_hooks) == 40': tree hooks size
+   70 | XNU_VM_MAP_STATIC_ASSERT(sizeof(struct xnu_rust_vm_map_tree_hooks) == 40, "tree hooks size");
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:70:68: note: expression evaluates to '20 == 40'
+   70 | XNU_VM_MAP_STATIC_ASSERT(sizeof(struct xnu_rust_vm_map_tree_hooks) == 40, "tree hooks size");
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:71:26: error: static assertion failed due to requirement '__builtin_offsetof(struct xnu_rust_vm_map_tree_hooks, right) == 32': tree hooks offsets
+   71 | XNU_VM_MAP_STATIC_ASSERT(offsetof(struct xnu_rust_vm_map_tree_hooks, right) == 32, "tree hooks offsets");
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/clang/22/include/__stddef_offsetof.h:16:24: note: expanded from macro 'offsetof'
+   16 | #define offsetof(t, d) __builtin_offsetof(t, d)
+      |                        ^
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:71:77: note: expression evaluates to '16 == 32'
+   71 | XNU_VM_MAP_STATIC_ASSERT(offsetof(struct xnu_rust_vm_map_tree_hooks, right) == 32, "tree hooks offsets");
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+5 errors generated.

@@ -1,0 +1,52 @@
+$ ../../with-rust cargo fmt --manifest-path rust-xnu/Cargo.toml --all --check
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:32:22.918506+00:00
+
+Diff in <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bootargs/src/ffi.rs:204:
+ }
+ 
+ #[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+-compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
++compile_error!(
++    "Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads"
++);
+ 
+Diff in <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-abi/src/lib.rs:284:
+ }
+ 
+ #[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+-compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
++compile_error!(
++    "Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads"
++);
+ 
+Diff in <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs:200:
+ }
+ 
+ #[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+-compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
++compile_error!(
++    "Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads"
++);
+ 
+Diff in <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vm-map-store/src/ffi.rs:256:
+ }
+ 
+ #[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+-compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
++compile_error!(
++    "Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads"
++);
+ 
+Diff in <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vm-pager/src/ffi.rs:212:
+ }
+ 
+ #[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+-compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
++compile_error!(
++    "Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads"
++);
+ 
+
+EXIT=1
+ELAPSED_SECONDS=0.355

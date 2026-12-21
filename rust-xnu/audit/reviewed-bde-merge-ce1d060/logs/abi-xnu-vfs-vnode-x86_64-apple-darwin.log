@@ -1,0 +1,15 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust python3 rust-xnu/crates/xnu-vfs-vnode/tools/check-targets.py --target x86_64-apple-darwin --out <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-x86_64-apple-darwin
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:32:56.548494+00:00
+
++ cargo build --manifest-path <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/kernel/Cargo.toml --release --target x86_64-apple-darwin -Z build-std=core --offline
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling xnu-vfs-vnode v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-vfs-vnode-kernel v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/kernel)
+    Finished `release` profile [optimized] target(s) in 16.86s
++ clang --target=x86_64-apple-darwin -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -Wno-unused-function -mno-red-zone -mkernel -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-x86_64-apple-darwin/vnode_candidate.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/vfs -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-x86_64-apple-darwin/x86_64-apple-darwin-vnode.o
+x86_64-apple-darwin private ABI + actual entry codegen passed; native SDK/link/boot OPEN
+
+EXIT=0
+ELAPSED_SECONDS=17.269

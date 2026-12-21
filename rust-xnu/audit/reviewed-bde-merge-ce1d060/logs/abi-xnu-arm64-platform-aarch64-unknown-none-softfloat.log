@@ -1,0 +1,15 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust sh rust-xnu/crates/xnu-arm64-platform/tools/check_codegen.sh aarch64-unknown-none-softfloat
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:30:48.119284+00:00
+
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-arm64-platform v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-arm64-platform)
+    Finished `release` profile [optimized] target(s) in 16.41s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+Object audit: seven C exports, no undefined symbols, no FP/SIMD/SVE/SME/x18 operands
+Concrete integer-only C ABI object checked: <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/arm64-platform-codegen/aarch64-unknown-none-softfloat/platform.o
+
+EXIT=0
+ELAPSED_SECONDS=16.632

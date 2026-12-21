@@ -1,0 +1,604 @@
+
+File: <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/vm-map-codegen/aarch64-unknown-none-softfloat/map_store.o
+Format: elf64-littleaarch64
+Arch: aarch64
+AddressSize: 64bit
+LoadName: <Not found>
+ElfHeader {
+  Ident {
+    Magic: (7F 45 4C 46)
+    Class: 64-bit (0x2)
+    DataEncoding: LittleEndian (0x1)
+    FileVersion: 1
+    OS/ABI: SystemV (0x0)
+    ABIVersion: 0
+    Unused: (00 00 00 00 00 00 00)
+  }
+  Type: Relocatable (0x1)
+  Machine: EM_AARCH64 (0xB7)
+  Version: 1
+  Entry: 0x0
+  ProgramHeaderOffset: 0x0
+  SectionHeaderOffset: 0x15E8
+  Flags [ (0x0)
+  ]
+  HeaderSize: 64
+  ProgramHeaderEntrySize: 0
+  ProgramHeaderCount: 0
+  SectionHeaderEntrySize: 64
+  SectionHeaderCount: 26
+  StringTableSectionIndex: 1
+}
+Relocations [
+  Section (24) .rela.eh_frame {
+    0x1C R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count 0x0
+    0x44 R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next 0x0
+    0x6C R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev 0x0
+    0x94 R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end 0x0
+    0xBC R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next 0x0
+    0xE4 R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev 0x0
+    0x10C R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start 0x0
+    0x134 R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next 0x0
+    0x15C R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev 0x0
+    0x184 R_AARCH64_PREL32 .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count 0x0
+    0x1AC R_AARCH64_PREL32 .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left 0x0
+    0x1D4 R_AARCH64_PREL32 .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right 0x0
+    0x1FC R_AARCH64_PREL32 .text.xnu_rust_vm_map_copy_reset 0x0
+    0x22C R_AARCH64_PREL32 .text.xnu_rust_vm_map_first_free 0x0
+    0x264 R_AARCH64_PREL32 .text.xnu_rust_vm_map_init 0x0
+    0x294 R_AARCH64_PREL32 .text.xnu_rust_vm_map_link 0x0
+    0x2C4 R_AARCH64_PREL32 .text.xnu_rust_vm_map_lookup 0x0
+    0x2FC R_AARCH64_PREL32 .text.xnu_rust_vm_map_unlink 0x0
+  }
+]
+Symbols [
+  Symbol {
+    Name:  (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: xnu_vm_map_store.7cd4a59b6c5ccbff-cgu.0 (1537)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: File (0x4)
+    Other: 0
+    Section: Absolute (0xFFF1)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count (0x3)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count (0x3)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next (0x4)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next (0x4)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev (0x5)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev (0x5)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end (0x6)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end (0x6)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next (0x7)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next (0x7)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev (0x8)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev (0x8)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start (0x9)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start (0x9)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next (0xA)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next (0xA)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev (0xB)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev (0xB)
+  }
+  Symbol {
+    Name: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count (0xC)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count (0xC)
+  }
+  Symbol {
+    Name: .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left (0xD)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left (0xD)
+  }
+  Symbol {
+    Name: .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right (0xE)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right (0xE)
+  }
+  Symbol {
+    Name: .text.xnu_rust_vm_map_copy_reset (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_copy_reset (0xF)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_copy_reset (0xF)
+  }
+  Symbol {
+    Name: .text.xnu_rust_vm_map_first_free (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_first_free (0x10)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_first_free (0x10)
+  }
+  Symbol {
+    Name: .text.xnu_rust_vm_map_init (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_init (0x11)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_init (0x11)
+  }
+  Symbol {
+    Name: .text.xnu_rust_vm_map_link (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_link (0x12)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_link (0x12)
+  }
+  Symbol {
+    Name: .text.xnu_rust_vm_map_lookup (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_lookup (0x13)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_lookup (0x13)
+  }
+  Symbol {
+    Name: .text.xnu_rust_vm_map_unlink (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_unlink (0x14)
+  }
+  Symbol {
+    Name: $x (80)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_unlink (0x14)
+  }
+  Symbol {
+    Name: $d (1518)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .comment (0x15)
+  }
+  Symbol {
+    Name: $d (1518)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .eh_frame (0x17)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count (795)
+    Value: 0x0
+    Size: 32
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count (0x3)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next (451)
+    Value: 0x0
+    Size: 32
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next (0x4)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev (177)
+    Value: 0x0
+    Size: 32
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev (0x5)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end (1364)
+    Value: 0x0
+    Size: 28
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end (0x6)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next (547)
+    Value: 0x0
+    Size: 28
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next (0x7)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev (273)
+    Value: 0x0
+    Size: 28
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev (0x8)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start (631)
+    Value: 0x0
+    Size: 28
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start (0x9)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next (363)
+    Value: 0x0
+    Size: 32
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next (0xA)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev (89)
+    Value: 0x0
+    Size: 32
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev (0xB)
+  }
+  Symbol {
+    Name: _RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count (888)
+    Value: 0x0
+    Size: 32
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count (0xC)
+  }
+  Symbol {
+    Name: _RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left (1098)
+    Value: 0x0
+    Size: 44
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left (0xD)
+  }
+  Symbol {
+    Name: _RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right (1013)
+    Value: 0x0
+    Size: 44
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right (0xE)
+  }
+  Symbol {
+    Name: xnu_rust_vm_map_copy_reset (1182)
+    Value: 0x0
+    Size: 88
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_copy_reset (0xF)
+  }
+  Symbol {
+    Name: xnu_rust_vm_map_first_free (1331)
+    Value: 0x0
+    Size: 192
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_first_free (0x10)
+  }
+  Symbol {
+    Name: xnu_rust_vm_map_init (986)
+    Value: 0x0
+    Size: 72
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_init (0x11)
+  }
+  Symbol {
+    Name: xnu_rust_vm_map_link (1273)
+    Value: 0x0
+    Size: 148
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_link (0x12)
+  }
+  Symbol {
+    Name: xnu_rust_vm_map_lookup (1215)
+    Value: 0x0
+    Size: 176
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_lookup (0x13)
+  }
+  Symbol {
+    Name: xnu_rust_vm_map_unlink (1244)
+    Value: 0x0
+    Size: 140
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_rust_vm_map_unlink (0x14)
+  }
+  Symbol {
+    Name: _RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree3end (1441)
+    Value: 0x0
+    Size: 28
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start (0x9)
+  }
+  Symbol {
+    Name: _RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5start (710)
+    Value: 0x0
+    Size: 28
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev (0x8)
+  }
+  Symbol {
+    Name: _RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5entry (1)
+    Value: 0x0
+    Size: 28
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next (0x7)
+  }
+]

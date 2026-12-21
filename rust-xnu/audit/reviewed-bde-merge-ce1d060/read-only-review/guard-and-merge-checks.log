@@ -1,0 +1,104 @@
+=== git log -4 --first-parent ===
+ce1d06095efb98beacbc64f79ac21a58a870e890 1ed8c43bd61c0a3c7f42d815bfd260e6f7d1b140 cb6f11373aad451aa55cc3fd37a456b4e8e4704f Merge reviewed Worker E unsafe-contract and panic-policy audit last
+1ed8c43bd61c0a3c7f42d815bfd260e6f7d1b140 cd73076b9aa09470a10f05a1ff4c9178e58ad85f 467a0232ad954b5e5b055829b329931a97e3e9a3 Merge reviewed Worker D concurrency contract and IPC interleaving verification
+cd73076b9aa09470a10f05a1ff4c9178e58ad85f 681ecdb1a52b5e9dd364fac897e257c7237c84f2 a6406b98cd0a4761d686383dec449aa115eff098 Merge reviewed Worker B arm64e and pointer-authentication verification
+681ecdb1a52b5e9dd364fac897e257c7237c84f2 ff7e7f4ed178f8a764efa300376a02f476a8ad0b 4445e8ac33cf1d58490684caa513f62d582bcc1e Integrate xnu-31: registered and audited kext-version bridge
+=== git rev-parse rust-integration ===
+681ecdb1a52b5e9dd364fac897e257c7237c84f2
+=== paths outside rust-xnu ===
+Makefile
+=== git diff common baseline..HEAD -- Makefile makedefs ===
+diff --git a/Makefile b/Makefile
+index 8760897..8691d56 100644
+--- a/Makefile
++++ b/Makefile
+@@ -38,7 +38,7 @@ export PATCH_GLOB ?= $(PATCH_PREFIX)*.diff
+ 
+ 
+ # Rust aggregate checks are explicit and isolated from the Apple build bootstrap.
+-RUST_CANDIDATE_GOALS := rust-inventory rust-candidate rust-candidate-test rust-kernel
++RUST_CANDIDATE_GOALS := rust-inventory rust-candidate rust-candidate-test rust-kernel rust-ptrauth-check rust-arm64e-check
+ ifneq ($(filter $(RUST_CANDIDATE_GOALS),$(MAKECMDGOALS)),)
+ ifneq ($(filter-out $(RUST_CANDIDATE_GOALS),$(MAKECMDGOALS)),)
+ $(error Do not mix candidate Rust checks and native XNU build goals)
+=== native inputs diff ===
+EXIT=0
+=== git rev-parse shared baseline and merged MakeInc.rust blobs ===
+90846b011c8e2d86abedee7c3e11079717d09cab
+90846b011c8e2d86abedee7c3e11079717d09cab
+=== make -n XNU_RUST_ENABLE=1 ===
+<workspace>/astra-xnu/review/merge-reviewed-bde/makedefs/MakeInc.rust:5: *** Native Rust kernel activation is unverified; retain original implementations. Use make rust-candidate for isolated object checks only.  Stop.
+EXIT=2
+=== make -n XNU_RUST_COMPONENTS=all ===
+<workspace>/astra-xnu/review/merge-reviewed-bde/makedefs/MakeInc.rust:8: *** XNU_RUST_COMPONENTS cannot activate a native kernel; all native ABI/link/security gates remain open.  Stop.
+EXIT=2
+=== make -n XNU_RUST_ENABLE=bogus ===
+<workspace>/astra-xnu/review/merge-reviewed-bde/makedefs/MakeInc.rust:5: *** Native Rust kernel activation is unverified; retain original implementations. Use make rust-candidate for isolated object checks only.  Stop.
+EXIT=2
+=== make -n rust-ptrauth-check all ===
+Makefile:44: *** Do not mix candidate Rust checks and native XNU build goals.  Stop.
+EXIT=2
+=== isolated MakeInc.rust default / explicit 0: [] ===
+:
+EXIT=0
+=== isolated MakeInc.rust default / explicit 0: [XNU_RUST_ENABLE=0] ===
+:
+EXIT=0
+=== git show --remerge-diff for each B, D, E merge commit ===
+cd73076 Merge reviewed Worker B arm64e and pointer-authentication verification
+EXIT=0
+1ed8c43 Merge reviewed Worker D concurrency contract and IPC interleaving verification
+EXIT=0
+ce1d060 Merge reviewed Worker E unsafe-contract and panic-policy audit last
+EXIT=0
+=== git diff --check common baseline..HEAD ===
+rust-xnu/kernel/verification/arm64e-softfloat/elf-candidate-gate.log:1: trailing whitespace.
++python3 <workspace>/astra-xnu/review/vphase-b/rust-xnu/tools/aggregate.py build --target "arm64e-apple-xnu" --components "all" --out "<workspace>/astra-xnu/review/vphase-b/rust-xnu/target/aggregate-arm64e-apple-xnu" 
+rust-xnu/kernel/verification/arm64e/build.log:10: new blank line at EOF.
+rust-xnu/kernel/verification/arm64e/elf-arm64.log:1: trailing whitespace.
++python3 <workspace>/astra-xnu/review/vphase-b/rust-xnu/tools/aggregate.py build --target "aarch64-unknown-none-softfloat" --components "all" --out "<workspace>/astra-xnu/review/vphase-b/rust-xnu/target/b-elf-arm64" 
+rust-xnu/kernel/verification/arm64e/elf-x86.log:1: trailing whitespace.
++python3 <workspace>/astra-xnu/review/vphase-b/rust-xnu/tools/aggregate.py build --target "x86_64-unknown-none" --components "all" --out "<workspace>/astra-xnu/review/vphase-b/rust-xnu/target/b-elf-x86" 
+rust-xnu/kernel/verification/arm64e/target-spec-error.log:5: new blank line at EOF.
+rust-xnu/kernel/verification/arm64e/workspace-tests.log:1236: new blank line at EOF.
+EXIT=2
+=== git diff --check with raw verification evidence excluded ===
+EXIT=0
+=== python3 -B rust-xnu/tools/audit_unsafe_panics.py --check ===
+PASS: every production unsafe block has SAFETY; all explicit panic sites classified; native assertions cfg-gated
+| Crate | unsafe blocks | without SAFETY | explicit panic sites |
+|---|---:|---:|---:|
+| (shared runtime) | 1 | 0 | 0 |
+| xnu-arm64-platform | 10 | 0 | 0 |
+| xnu-bitmap | 0 | 0 | 0 |
+| xnu-blist | 0 | 0 | 0 |
+| xnu-bootargs | 15 | 0 | 5 |
+| xnu-bsd-abi | 26 | 0 | 2 |
+| xnu-bsd-lifecycle | 10 | 0 | 0 |
+| xnu-bsd-queue | 72 | 0 | 0 |
+| xnu-hash | 0 | 0 | 0 |
+| xnu-inet | 0 | 0 | 1 |
+| xnu-iokit-memory | 11 | 0 | 4 |
+| xnu-iokit-runtime | 5 | 0 | 2 |
+| xnu-ipc | 49 | 0 | 40 |
+| xnu-ipc-hash | 0 | 0 | 0 |
+| xnu-libkern | 36 | 0 | 0 |
+| xnu-logmem | 0 | 0 | 5 |
+| xnu-logmem-abi | 3 | 0 | 4 |
+| xnu-lz4 | 18 | 0 | 0 |
+| xnu-mpsc | 22 | 0 | 7 |
+| xnu-mpsc-ring | 0 | 0 | 1 |
+| xnu-net-buffer | 1 | 0 | 0 |
+| xnu-priority-queue | 29 | 0 | 10 |
+| xnu-refcnt | 0 | 0 | 36 |
+| xnu-scheduler | 51 | 0 | 9 |
+| xnu-sort | 7 | 0 | 0 |
+| xnu-tree | 38 | 0 | 0 |
+| xnu-utfconv | 0 | 0 | 1 |
+| xnu-vfs-vnode | 14 | 0 | 5 |
+| xnu-vm-compressor | 0 | 0 | 0 |
+| xnu-vm-map-store | 22 | 0 | 18 |
+| xnu-vm-pager | 14 | 0 | 10 |
+| xnu-wkdm | 4 | 0 | 0 |
+| **Total** | **458** | **0** | **160** |
+EXIT=0

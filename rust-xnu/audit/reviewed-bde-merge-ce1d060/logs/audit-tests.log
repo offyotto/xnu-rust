@@ -1,0 +1,12 @@
+$ python3 rust-xnu/tools/test_audit_unsafe_panics.py
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:29:25.702203+00:00
+
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+
+EXIT=0
+ELAPSED_SECONDS=0.051

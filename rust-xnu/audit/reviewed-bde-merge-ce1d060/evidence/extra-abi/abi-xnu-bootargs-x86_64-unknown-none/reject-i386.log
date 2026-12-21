@@ -1,0 +1,44 @@
+In file included from <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bootargs/tests/abi_caller.c:2:
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:19:2: error: "Rust bootargs target integration is not verified; retain original implementation"
+   19 | #error "Rust bootargs target integration is not verified; retain original implementation"
+      |  ^
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:35:21: error: static assertion failed due to requirement 'sizeof(void *) == 8': bootargs LP64 pointer/count ABI
+   35 | XNU_BOOTARGS_ASSERT(sizeof(void *) == 8 && sizeof(size_t) == 8, "bootargs LP64 pointer/count ABI");
+      |                     ^~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:35:36: note: expression evaluates to '4 == 8'
+   35 | XNU_BOOTARGS_ASSERT(sizeof(void *) == 8 && sizeof(size_t) == 8, "bootargs LP64 pointer/count ABI");
+      |                     ~~~~~~~~~~~~~~~^~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:37:21: error: static assertion failed due to requirement '_Alignof(struct xnu_bootargs_services) == 8': bootargs service ABI alignment
+   37 | XNU_BOOTARGS_ASSERT(XNU_BOOTARGS_ALIGNOF(struct xnu_bootargs_services) == 8, "bootargs service ABI alignment");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:28:30: note: expanded from macro 'XNU_BOOTARGS_ALIGNOF'
+   28 | #define XNU_BOOTARGS_ALIGNOF _Alignof
+      |                              ^
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:37:72: note: expression evaluates to '4 == 8'
+   37 | XNU_BOOTARGS_ASSERT(XNU_BOOTARGS_ALIGNOF(struct xnu_bootargs_services) == 8, "bootargs service ABI alignment");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:38:21: error: static assertion failed due to requirement 'sizeof(struct xnu_bootargs_services) == 24': bootargs service ABI size
+   38 | XNU_BOOTARGS_ASSERT(sizeof(struct xnu_bootargs_services) == 24, "bootargs service ABI size");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:38:58: note: expression evaluates to '12 == 24'
+   38 | XNU_BOOTARGS_ASSERT(sizeof(struct xnu_bootargs_services) == 24, "bootargs service ABI size");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:40:21: error: static assertion failed due to requirement '__builtin_offsetof(struct xnu_bootargs_services, get_property) == 8': property ABI offset
+   40 | XNU_BOOTARGS_ASSERT(offsetof(struct xnu_bootargs_services, get_property) == 8, "property ABI offset");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/clang/22/include/__stddef_offsetof.h:16:24: note: expanded from macro 'offsetof'
+   16 | #define offsetof(t, d) __builtin_offsetof(t, d)
+      |                        ^
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:40:74: note: expression evaluates to '4 == 8'
+   40 | XNU_BOOTARGS_ASSERT(offsetof(struct xnu_bootargs_services, get_property) == 8, "property ABI offset");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:41:21: error: static assertion failed due to requirement '__builtin_offsetof(struct xnu_bootargs_services, io_default) == 16': IOKit ABI offset
+   41 | XNU_BOOTARGS_ASSERT(offsetof(struct xnu_bootargs_services, io_default) == 16, "IOKit ABI offset");
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/clang/22/include/__stddef_offsetof.h:16:24: note: expanded from macro 'offsetof'
+   16 | #define offsetof(t, d) __builtin_offsetof(t, d)
+      |                        ^
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:41:72: note: expression evaluates to '8 == 16'
+   41 | XNU_BOOTARGS_ASSERT(offsetof(struct xnu_bootargs_services, io_default) == 16, "IOKit ABI offset");
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+6 errors generated.

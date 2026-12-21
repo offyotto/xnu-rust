@@ -1,0 +1,24 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust python3 rust-xnu/crates/xnu-bsd-abi/tools/check-targets.py --target x86_64-unknown-none --out <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:30:17.414156+00:00
+
++ cargo build --manifest-path <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-abi/kernel/Cargo.toml --release --target x86_64-unknown-none -Z build-std=core --offline
+     Locking 3 packages to latest Rust 1.97.0 compatible versions
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-utfconv v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-utfconv)
+   Compiling xnu-inet v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-inet)
+   Compiling xnu-bsd-abi v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-abi)
+   Compiling xnu-bsd-kernel v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-abi/kernel)
+    Finished `release` profile [optimized] target(s) in 14.49s
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -Wno-sign-compare -fno-strict-aliasing -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/vfs_utfconv_candidate.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/vfs -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-vfs_utfconv.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -Wno-sign-compare -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/inet_aton_candidate.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern/net -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-inet_aton.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -Wno-sign-compare -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/inet_ntoa_candidate.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern/net -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-inet_ntoa.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -Wno-sign-compare -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/inet_pton_candidate.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern/net -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-inet_pton.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -Wno-sign-compare -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/inet_ntop_candidate.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern/net -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-inet_ntop.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-vfs_utfconv.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-inet_aton.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-inet_ntoa.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-inet_pton.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-inet_ntop.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_kernel.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-abi-x86_64-unknown-none/x86_64-unknown-none-candidate-relocatable.o
+Relocatable candidate link; remaining external services: ['bsd_harness_allocate', 'bsd_harness_deallocate', 'panic']
+x86_64-unknown-none archive exports and actual C-to-Rust references verified; not kernel-linked
+
+EXIT=0
+ELAPSED_SECONDS=14.791

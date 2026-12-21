@@ -1,0 +1,1 @@
+Initial report-helper generation failed before any file was written because nested Python triple-quoted strings caused a SyntaxError (invalid decimal literal). Replaced the report-only construction with a direct file write; no repository source/index/ref was affected.

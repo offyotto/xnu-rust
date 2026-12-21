@@ -1,0 +1,59 @@
+$ ../../with-rust make rust-candidate-test
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:29:15.548189+00:00
+
+python3 <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/tools/test_aggregate.py
+test_generated_config_rejects_unsupported_variants (__main__.AggregateContract.test_generated_config_rejects_unsupported_variants) ... ok
+test_inventory_is_complete (__main__.AggregateContract.test_inventory_is_complete) ... ok
+test_inventory_logical_line_and_numeric_gate_rules (__main__.AggregateContract.test_inventory_logical_line_and_numeric_gate_rules) ... ok
+test_mach_assert_contract (__main__.AggregateContract.test_mach_assert_contract) ... ok
+test_native_make_is_closed (__main__.AggregateContract.test_native_make_is_closed) ... ok
+test_product_inputs_must_exist (__main__.AggregateContract.test_product_inputs_must_exist) ... ok
+test_real_archive_retains_native_service_ownership (__main__.AggregateContract.test_real_archive_retains_native_service_ownership) ... + llvm-ar dD <tmp>/xnu-aggregate-test-huj_cdqw/filtered.a compiler_builtins-test.o
++ llvm-ar dD <tmp>/xnu-aggregate-test-huj_cdqw/filtered.a compiler_builtins-test.o
++ llvm-ar dD <tmp>/xnu-aggregate-test-huj_cdqw/filtered.a compiler_builtins-test.o
+ok
+test_real_object_missing_and_unexpected_symbols (__main__.AggregateContract.test_real_object_missing_and_unexpected_symbols) ... ok
+test_real_object_rejects_data_and_weak_exports (__main__.AggregateContract.test_real_object_rejects_data_and_weak_exports) ... ok
+test_real_object_rejects_unwind_and_tls (__main__.AggregateContract.test_real_object_rejects_unwind_and_tls) ... ok
+test_real_object_rejects_vector_and_reserved_registers (__main__.AggregateContract.test_real_object_rejects_vector_and_reserved_registers) ... ok
+test_real_object_rejects_wrong_architecture_and_redzone (__main__.AggregateContract.test_real_object_rejects_wrong_architecture_and_redzone) ... ok
+test_selection_is_explicit (__main__.AggregateContract.test_selection_is_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.230s
+
+OK
+python3 <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/tools/test_ptrauth_guard.py
+test_ffi_float_gate_rejects_aliases_callbacks_and_c_headers (__main__.Arm64eMachineCode.test_ffi_float_gate_rejects_aliases_callbacks_and_c_headers) ... ok
+test_missing_or_late_signing_and_ret_without_retab (__main__.Arm64eMachineCode.test_missing_or_late_signing_and_ret_without_retab) ... ok
+test_rejects_fp_simd_x18_and_undecoded_bytes (__main__.Arm64eMachineCode.test_rejects_fp_simd_x18_and_undecoded_bytes) ... ok
+test_requires_executable_byte_coverage_and_no_unwind (__main__.Arm64eMachineCode.test_requires_executable_byte_coverage_and_no_unwind) ... ok
+test_signed_lr_spill_and_authenticated_return (__main__.Arm64eMachineCode.test_signed_lr_spill_and_authenticated_return) ... ok
+test_comments_are_not_accesses (__main__.PtrauthBoundary.test_comments_are_not_accesses) ... ok
+test_empty_text_scan_never_opens_native_gate (__main__.PtrauthBoundary.test_empty_text_scan_never_opens_native_gate) ... ok
+test_every_current_callback_module_has_hard_rejection (__main__.PtrauthBoundary.test_every_current_callback_module_has_hard_rejection) ... ok
+test_multiline_fields_aliases_and_stored_copies (__main__.PtrauthBoundary.test_multiline_fields_aliases_and_stored_copies) ... ok
+test_named_c_shim_only_is_not_a_callback_load (__main__.PtrauthBoundary.test_named_c_shim_only_is_not_a_callback_load) ... ok
+test_new_unreviewed_callback_fails_guard (__main__.PtrauthBoundary.test_new_unreviewed_callback_fails_guard) ... ok
+test_real_rustc_guard_rejects_apple_aarch64_even_without_callback (__main__.PtrauthBoundary.test_real_rustc_guard_rejects_apple_aarch64_even_without_callback) ... ok
+test_saved_inventory_matches_live_sources (__main__.PtrauthBoundary.test_saved_inventory_matches_live_sources) ... FAIL
+test_target_constraints_are_not_silently_relaxed (__main__.PtrauthBoundary.test_target_constraints_are_not_silently_relaxed) ... ok
+
+======================================================================
+FAIL: test_saved_inventory_matches_live_sources (__main__.PtrauthBoundary.test_saved_inventory_matches_live_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/tools/test_ptrauth_guard.py", line 65, in test_saved_inventory_matches_live_sources
+    self.assertEqual(json.loads(saved.read_text()), self.report)
+AssertionError: {'sch[823 chars]e': 153, 'owner': '<type alias>', 'name': 'All[75704 chars]er']} != {'sch[823 chars]e': 177, 'owner': '<type alias>', 'name': 'All[75704 chars]er']}
+Diff is 149226 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.481s
+
+FAILED (failures=1)
+make: *** [<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/Makefile:27: rust-candidate-test] Error 1
+
+EXIT=2
+ELAPSED_SECONDS=6.841

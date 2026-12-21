@@ -1,0 +1,106 @@
+$ git merge --no-ff --no-edit -m 'Merge reviewed Worker E unsafe-contract and panic-policy audit last' cb6f11373aad451aa55cc3fd37a456b4e8e4704f
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:28:32.069109+00:00
+
+Auto-merging rust-xnu/Makefile
+Auto-merging rust-xnu/crates/xnu-bootargs/src/ffi.rs
+Auto-merging rust-xnu/crates/xnu-bsd-abi/src/lib.rs
+Auto-merging rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs
+Auto-merging rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs
+Auto-merging rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs
+Auto-merging rust-xnu/crates/xnu-iokit-memory/src/lib.rs
+Auto-merging rust-xnu/crates/xnu-iokit-runtime/src/matching.rs
+Auto-merging rust-xnu/crates/xnu-priority-queue/src/c_abi.rs
+Auto-merging rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs
+Auto-merging rust-xnu/crates/xnu-vm-map-store/src/ffi.rs
+Auto-merging rust-xnu/crates/xnu-vm-pager/src/ffi.rs
+Auto-merging rust-xnu/kernel/runtime.rs
+Merge made by the 'ort' strategy.
+ rust-xnu/Makefile                                  |    4 +-
+ rust-xnu/audit/E-after.json                        | 5724 +++++++++++++++++++
+ rust-xnu/audit/E-before.json                       | 5854 ++++++++++++++++++++
+ rust-xnu/audit/E-counts.md                         |   35 +
+ rust-xnu/audit/E-panic-classification.json         | 2597 +++++++++
+ rust-xnu/audit/E-panic-ledger.md                   |  179 +
+ rust-xnu/audit/README.md                           |   93 +
+ rust-xnu/build_support/mach_assert.rs              |   16 +
+ rust-xnu/crates/xnu-arm64-platform/src/ffi.rs      |   33 +-
+ rust-xnu/crates/xnu-blist/src/owned.rs             |    4 +-
+ rust-xnu/crates/xnu-bootargs/src/ffi.rs            |   46 +
+ rust-xnu/crates/xnu-bsd-abi/src/inet.rs            |   22 +
+ rust-xnu/crates/xnu-bsd-abi/src/lib.rs             |   36 +
+ .../crates/xnu-bsd-lifecycle/kernel/src/lib.rs     |    3 +
+ rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs      |    8 +
+ .../crates/xnu-bsd-lifecycle/src/transition.rs     |   16 +
+ rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs     |    8 +
+ rust-xnu/crates/xnu-bsd-queue/src/circleq.rs       |   51 +
+ rust-xnu/crates/xnu-bsd-queue/src/legacy.rs        |   15 +
+ rust-xnu/crates/xnu-bsd-queue/src/lib.rs           |    3 +
+ rust-xnu/crates/xnu-bsd-queue/src/list.rs          |   47 +
+ rust-xnu/crates/xnu-bsd-queue/src/slist.rs         |   47 +
+ rust-xnu/crates/xnu-bsd-queue/src/stailq.rs        |   47 +
+ rust-xnu/crates/xnu-bsd-queue/src/tailq.rs         |   66 +
+ rust-xnu/crates/xnu-inet/src/lib.rs                |    4 +-
+ rust-xnu/crates/xnu-iokit-memory/src/lib.rs        |   44 +-
+ rust-xnu/crates/xnu-iokit-runtime/src/matching.rs  |    8 +-
+ rust-xnu/crates/xnu-iokit-runtime/src/object.rs    |    6 +
+ rust-xnu/crates/xnu-ipc-hash/src/lib.rs            |    4 +-
+ rust-xnu/crates/xnu-ipc/README.md                  |    7 +-
+ rust-xnu/crates/xnu-ipc/build.rs                   |    4 +
+ rust-xnu/crates/xnu-ipc/src/circle.rs              |   15 +
+ rust-xnu/crates/xnu-ipc/src/ffi.rs                 |   80 +
+ rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs            |   30 +
+ rust-xnu/crates/xnu-ipc/src/notify_ffi.rs          |   28 +
+ rust-xnu/crates/xnu-ipc/src/right_ffi.rs           |  113 +
+ rust-xnu/crates/xnu-libkern/src/bytes.rs           |    3 +-
+ .../crates/xnu-libkern/src/kext_version_ffi.rs     |    5 +-
+ rust-xnu/crates/xnu-libkern/src/queue.rs           |  123 +-
+ rust-xnu/crates/xnu-logmem-abi/src/lib.rs          |   16 +-
+ rust-xnu/crates/xnu-logmem/src/tree.rs             |    3 +-
+ rust-xnu/crates/xnu-lz4/src/encode.rs              |    5 +-
+ rust-xnu/crates/xnu-lz4/src/ffi.rs                 |   16 +-
+ rust-xnu/crates/xnu-mpsc/src/daemon.rs             |    4 +-
+ rust-xnu/crates/xnu-mpsc/src/ffi.rs                |   12 +-
+ rust-xnu/crates/xnu-mpsc/src/lib.rs                |   16 +-
+ rust-xnu/crates/xnu-priority-queue/README.md       |   10 +
+ rust-xnu/crates/xnu-priority-queue/build.rs        |    6 +
+ rust-xnu/crates/xnu-priority-queue/src/c_abi.rs    |   29 +
+ rust-xnu/crates/xnu-priority-queue/src/lib.rs      |   99 +
+ rust-xnu/crates/xnu-refcnt/README.md               |    5 +-
+ rust-xnu/crates/xnu-refcnt/build.rs                |    4 +
+ rust-xnu/crates/xnu-refcnt/src/lib.rs              |    5 +-
+ rust-xnu/crates/xnu-refcnt/tests/behavior.rs       |   11 +
+ rust-xnu/crates/xnu-scheduler/src/abi.rs           |   87 +
+ rust-xnu/crates/xnu-scheduler/src/clutch.rs        |    8 +
+ rust-xnu/crates/xnu-scheduler/src/run_queue.rs     |   34 +
+ rust-xnu/crates/xnu-scheduler/src/wait.rs          |   64 +
+ .../xnu-scheduler/tools/kernel-static/src/lib.rs   |    3 +
+ rust-xnu/crates/xnu-tree/src/rb.rs                 |  114 +
+ rust-xnu/crates/xnu-tree/src/splay.rs              |   65 +
+ rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs           |   24 +-
+ rust-xnu/crates/xnu-vm-compressor/src/dispatch.rs  |    8 +-
+ rust-xnu/crates/xnu-vm-map-store/src/ffi.rs        |   28 +-
+ rust-xnu/crates/xnu-vm-pager/src/ffi.rs            |   25 +-
+ rust-xnu/crates/xnu-wkdm/src/ffi.rs                |   25 +-
+ rust-xnu/crates/xnu-wkdm/src/lib.rs                |    5 +-
+ rust-xnu/kernel/components.json                    |    4 +
+ rust-xnu/kernel/runtime.rs                         |    3 +
+ rust-xnu/tools/aggregate.py                        |   27 +-
+ rust-xnu/tools/aggregate_callers.py                |    4 +-
+ rust-xnu/tools/audit_unsafe_panics.py              |  207 +
+ rust-xnu/tools/test_aggregate.py                   |   16 +
+ rust-xnu/tools/test_audit_unsafe_panics.py         |   47 +
+ 74 files changed, 16394 insertions(+), 73 deletions(-)
+ create mode 100644 rust-xnu/audit/E-after.json
+ create mode 100644 rust-xnu/audit/E-before.json
+ create mode 100644 rust-xnu/audit/E-counts.md
+ create mode 100644 rust-xnu/audit/E-panic-classification.json
+ create mode 100644 rust-xnu/audit/E-panic-ledger.md
+ create mode 100644 rust-xnu/audit/README.md
+ create mode 100644 rust-xnu/build_support/mach_assert.rs
+ create mode 100644 rust-xnu/crates/xnu-priority-queue/build.rs
+ create mode 100644 rust-xnu/tools/audit_unsafe_panics.py
+ create mode 100644 rust-xnu/tools/test_audit_unsafe_panics.py
+
+EXIT=0
+ELAPSED_SECONDS=0.059

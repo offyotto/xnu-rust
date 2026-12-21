@@ -1,0 +1,337 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust python3 rust-xnu/crates/xnu-bsd-lifecycle/tools/check-targets.py --target x86_64-unknown-none --out <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:31:20.178723+00:00
+
++ cargo build --manifest-path <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-lifecycle/kernel/Cargo.toml --release --target x86_64-unknown-none -Z build-std=core --offline
+     Locking 1 package to latest compatible version
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling xnu-bsd-lifecycle v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-lifecycle)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-bsd-lifecycle-kernel-fixture v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-lifecycle/kernel)
+    Finished `release` profile [optimized] target(s) in 14.39s
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/candidate-trans0-fork0-cfg0.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans0-fork0-cfg0.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/candidate-trans0-fork0-cfg1.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans0-fork0-cfg1.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/candidate-trans1-fork1-cfg0.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork1-cfg0.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork1-cfg0.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_lifecycle_kernel_fixture.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork1-cfg0-linked.o
+remaining native/mock services (not kernel linked):
+                 U chgproccnt
+                 U cloneproc
+                 U current_proc
+                 U current_thread
+                 U fixture_audit_pid
+                 U get_bsdtask_info
+                 U get_bsdthreadtask_info
+                 U get_task_map
+                 U get_threadtask
+                 U ipc_task_enable
+                 U kauth_getruid
+                 U maxproc
+                 U msleep
+                 U nprocs
+                 U panic
+                 U proc_getpid
+                 U proc_knote
+                 U proc_limitgetcur
+                 U proc_list_lock
+                 U proc_list_unlock
+                 U proc_lock
+                 U proc_signalend
+                 U proc_task
+                 U proc_ucred_unsafe
+                 U proc_unlock
+                 U set_security_token
+                 U tablefull
+                 U task_bank_init
+                 U task_clear_return_wait
+                 U task_copyout_control_port
+                 U task_deallocate
+                 U task_terminate_internal
+                 U thread_deallocate
+                 U thread_dup
+                 U thread_is_active
+                 U thread_set_child
+                 U vm_map_setup
+                 U wakeup
+
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/candidate-trans1-fork1-cfg1.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork1-cfg1.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork1-cfg1.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_lifecycle_kernel_fixture.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork1-cfg1-linked.o
+remaining native/mock services (not kernel linked):
+                 U chgproccnt
+                 U cloneproc
+                 U current_proc
+                 U current_thread
+                 U dtrace_proc_fork
+                 U dtrace_proc_waitfor_exec_ptr
+                 U fixture_audit_pid
+                 U fixture_dtrace_create
+                 U get_bsdtask_info
+                 U get_bsdthreadtask_info
+                 U get_task_map
+                 U get_threadtask
+                 U ipc_task_enable
+                 U kauth_getruid
+                 U mac_cred_label_associate_fork
+                 U mac_proc_check_fork
+                 U maxproc
+                 U msleep
+                 U nprocs
+                 U panic
+                 U proc_getpid
+                 U proc_knote
+                 U proc_limitgetcur
+                 U proc_list_lock
+                 U proc_list_unlock
+                 U proc_lock
+                 U proc_signalend
+                 U proc_task
+                 U proc_ucred_unsafe
+                 U proc_unlock
+                 U set_security_token
+                 U tablefull
+                 U task_bank_init
+                 U task_clear_return_wait
+                 U task_copyout_control_port
+                 U task_deallocate
+                 U task_terminate_internal
+                 U thread_deallocate
+                 U thread_dup
+                 U thread_is_active
+                 U thread_set_child
+                 U vm_map_setup
+                 U wakeup
+
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/candidate-trans0-fork1-cfg0.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans0-fork1-cfg0.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans0-fork1-cfg0.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_lifecycle_kernel_fixture.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans0-fork1-cfg0-linked.o
+remaining native/mock services (not kernel linked):
+                 U chgproccnt
+                 U cloneproc
+                 U current_proc
+                 U current_thread
+                 U fixture_audit_pid
+                 U get_bsdtask_info
+                 U get_bsdthreadtask_info
+                 U get_task_map
+                 U get_threadtask
+                 U ipc_task_enable
+                 U kauth_getruid
+                 U maxproc
+                 U msleep
+                 U nprocs
+                 U panic
+                 U proc_getpid
+                 U proc_knote
+                 U proc_limitgetcur
+                 U proc_list_lock
+                 U proc_list_unlock
+                 U proc_lock
+                 U proc_signalend
+                 U proc_task
+                 U proc_ucred_unsafe
+                 U proc_unlock
+                 U set_security_token
+                 U tablefull
+                 U task_bank_init
+                 U task_clear_return_wait
+                 U task_copyout_control_port
+                 U task_deallocate
+                 U task_terminate_internal
+                 U thread_deallocate
+                 U thread_dup
+                 U thread_is_active
+                 U thread_set_child
+                 U vm_map_setup
+                 U wakeup
+
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/candidate-trans0-fork1-cfg1.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans0-fork1-cfg1.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans0-fork1-cfg1.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_lifecycle_kernel_fixture.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans0-fork1-cfg1-linked.o
+remaining native/mock services (not kernel linked):
+                 U chgproccnt
+                 U cloneproc
+                 U current_proc
+                 U current_thread
+                 U dtrace_proc_fork
+                 U dtrace_proc_waitfor_exec_ptr
+                 U fixture_audit_pid
+                 U fixture_dtrace_create
+                 U get_bsdtask_info
+                 U get_bsdthreadtask_info
+                 U get_task_map
+                 U get_threadtask
+                 U ipc_task_enable
+                 U kauth_getruid
+                 U mac_cred_label_associate_fork
+                 U mac_proc_check_fork
+                 U maxproc
+                 U msleep
+                 U nprocs
+                 U panic
+                 U proc_getpid
+                 U proc_knote
+                 U proc_limitgetcur
+                 U proc_list_lock
+                 U proc_list_unlock
+                 U proc_lock
+                 U proc_signalend
+                 U proc_task
+                 U proc_ucred_unsafe
+                 U proc_unlock
+                 U set_security_token
+                 U tablefull
+                 U task_bank_init
+                 U task_clear_return_wait
+                 U task_copyout_control_port
+                 U task_deallocate
+                 U task_terminate_internal
+                 U thread_deallocate
+                 U thread_dup
+                 U thread_is_active
+                 U thread_set_child
+                 U vm_map_setup
+                 U wakeup
+
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/candidate-trans1-fork0-cfg0.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork0-cfg0.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork0-cfg0.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_lifecycle_kernel_fixture.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork0-cfg0-linked.o
+remaining native/mock services (not kernel linked):
+                 U chgproccnt
+                 U cloneproc
+                 U current_proc
+                 U current_thread
+                 U fixture_audit_pid
+                 U get_bsdtask_info
+                 U get_bsdthreadtask_info
+                 U get_task_map
+                 U get_threadtask
+                 U ipc_task_enable
+                 U kauth_getruid
+                 U maxproc
+                 U msleep
+                 U nprocs
+                 U panic
+                 U proc_getpid
+                 U proc_knote
+                 U proc_limitgetcur
+                 U proc_list_lock
+                 U proc_list_unlock
+                 U proc_lock
+                 U proc_signalend
+                 U proc_task
+                 U proc_ucred_unsafe
+                 U proc_unlock
+                 U set_security_token
+                 U tablefull
+                 U task_bank_init
+                 U task_clear_return_wait
+                 U task_copyout_control_port
+                 U task_deallocate
+                 U task_terminate_internal
+                 U thread_deallocate
+                 U thread_dup
+                 U thread_is_active
+                 U thread_set_child
+                 U vm_map_setup
+                 U wakeup
+
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/candidate-trans1-fork0-cfg1.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork0-cfg1.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork0-cfg1.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_lifecycle_kernel_fixture.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-trans1-fork0-cfg1-linked.o
+remaining native/mock services (not kernel linked):
+                 U chgproccnt
+                 U cloneproc
+                 U current_proc
+                 U current_thread
+                 U dtrace_proc_fork
+                 U dtrace_proc_waitfor_exec_ptr
+                 U fixture_audit_pid
+                 U fixture_dtrace_create
+                 U get_bsdtask_info
+                 U get_bsdthreadtask_info
+                 U get_task_map
+                 U get_threadtask
+                 U ipc_task_enable
+                 U kauth_getruid
+                 U mac_cred_label_associate_fork
+                 U mac_proc_check_fork
+                 U maxproc
+                 U msleep
+                 U nprocs
+                 U panic
+                 U proc_getpid
+                 U proc_knote
+                 U proc_limitgetcur
+                 U proc_list_lock
+                 U proc_list_unlock
+                 U proc_lock
+                 U proc_signalend
+                 U proc_task
+                 U proc_ucred_unsafe
+                 U proc_unlock
+                 U set_security_token
+                 U tablefull
+                 U task_bank_init
+                 U task_clear_return_wait
+                 U task_copyout_control_port
+                 U task_deallocate
+                 U task_terminate_internal
+                 U thread_deallocate
+                 U thread_dup
+                 U thread_is_active
+                 U thread_set_child
+                 U vm_map_setup
+                 U wakeup
+
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/wait4-gate0-mac0.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -I <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-wait4-gate0-mac0.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/wait4-gate0-mac1.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -I <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-wait4-gate0-mac1.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/wait4-gate1-mac0.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -I <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-wait4-gate1-mac0.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-wait4-gate1-mac0.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_lifecycle_kernel_fixture.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-wait4-gate1-mac0-linked.o
+remaining wait4 native services (not kernel linked):
+                 U OSBitAndAtomic
+                 U __pthread_testcancel
+                 U bzero
+                 U copyout
+                 U current_proc
+                 U current_thread
+                 U current_uthread
+                 U get_bsdthread_info
+                 U msleep
+                 U msleep0
+                 U proc_getpid
+                 U proc_is_shadow
+                 U proc_list_lock
+                 U proc_list_mlock
+                 U proc_list_unlock
+                 U proc_lock
+                 U proc_unlock
+                 U reap_child_locked
+                 U thread_set_pending_block_hint
+                 U wait_audit_pid
+                 U wakeup
+
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -mno-red-zone -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/wait4-gate1-mac1.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/kern -I <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-wait4-gate1-mac1.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-wait4-gate1-mac1.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_bsd_lifecycle_kernel_fixture.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-bsd-lifecycle-x86_64-unknown-none/x86_64-unknown-none-wait4-gate1-mac1-linked.o
+remaining wait4 native services (not kernel linked):
+                 U OSBitAndAtomic
+                 U __pthread_testcancel
+                 U bzero
+                 U copyout
+                 U current_proc
+                 U current_thread
+                 U current_uthread
+                 U get_bsdthread_info
+                 U mac_proc_check_wait
+                 U msleep
+                 U msleep0
+                 U proc_getpid
+                 U proc_is_shadow
+                 U proc_list_lock
+                 U proc_list_mlock
+                 U proc_list_unlock
+                 U proc_lock
+                 U proc_unlock
+                 U reap_child_locked
+                 U thread_set_pending_block_hint
+                 U wait_audit_pid
+                 U wakeup
+
+x86_64-unknown-none candidate codegen and C→Rust symbol references passed; native layouts/link/boot remain open
+
+EXIT=0
+ELAPSED_SECONDS=15.475

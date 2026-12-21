@@ -1,0 +1,376 @@
+
+<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/vm-map-codegen/aarch64-unknown-none-softfloat/map_store.o:	file format elf64-littleaarch64
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count:
+
+0000000000000000 <_RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	mov	x0, x1
+      10:      	ldr	x3, [x8, #0x40]
+      14:      	mov	w1, w2
+      18:      	ldp	x29, x30, [sp], #0x10
+      1c:      	br	x3
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next:
+
+0000000000000000 <_RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	mov	x0, x1
+      10:      	ldr	x3, [x8, #0x30]
+      14:      	mov	x1, x2
+      18:      	ldp	x29, x30, [sp], #0x10
+      1c:      	br	x3
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev:
+
+0000000000000000 <_RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	mov	x0, x1
+      10:      	ldr	x3, [x8, #0x38]
+      14:      	mov	x1, x2
+      18:      	ldp	x29, x30, [sp], #0x10
+      1c:      	br	x3
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end:
+
+0000000000000000 <_RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	ldr	x2, [x8, #0x18]
+      10:      	mov	x0, x1
+      14:      	ldp	x29, x30, [sp], #0x10
+      18:      	br	x2
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next:
+
+0000000000000000 <_RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5entry>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	ldr	x2, [x8]
+      10:      	mov	x0, x1
+      14:      	ldp	x29, x30, [sp], #0x10
+      18:      	br	x2
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev:
+
+0000000000000000 <_RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5start>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	ldr	x2, [x8, #0x8]
+      10:      	mov	x0, x1
+      14:      	ldp	x29, x30, [sp], #0x10
+      18:      	br	x2
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start:
+
+0000000000000000 <_RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree3end>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	ldr	x2, [x8, #0x10]
+      10:      	mov	x0, x1
+      14:      	ldp	x29, x30, [sp], #0x10
+      18:      	br	x2
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next:
+
+0000000000000000 <_RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	mov	x0, x1
+      10:      	ldr	x3, [x8, #0x20]
+      14:      	mov	x1, x2
+      18:      	ldp	x29, x30, [sp], #0x10
+      1c:      	br	x3
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev:
+
+0000000000000000 <_RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	mov	x0, x1
+      10:      	ldr	x3, [x8, #0x28]
+      14:      	mov	x1, x2
+      18:      	ldp	x29, x30, [sp], #0x10
+      1c:      	br	x3
+
+Disassembly of section .text._RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count:
+
+0000000000000000 <_RNvXNtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	mov	x0, x1
+      10:      	ldr	x3, [x8, #0x48]
+      14:      	mov	w1, w2
+      18:      	ldp	x29, x30, [sp], #0x10
+      1c:      	br	x3
+
+Disassembly of section .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left:
+
+0000000000000000 <_RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	mov	x0, x1
+      10:      	ldr	x8, [x8, #0x18]
+      14:      	blr	x8
+      18:      	cmp	x0, #0x0
+      1c:      	mov	x1, x0
+      20:      	cset	w0, ne
+      24:      	ldp	x29, x30, [sp], #0x10
+      28:      	ret
+
+Disassembly of section .text._RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right:
+
+0000000000000000 <_RNvXs_NtCsaItb6BwDGtD_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	ldr	x8, [x0]
+       c:      	mov	x0, x1
+      10:      	ldr	x8, [x8, #0x20]
+      14:      	blr	x8
+      18:      	cmp	x0, #0x0
+      1c:      	mov	x1, x0
+      20:      	cset	w0, ne
+      24:      	ldp	x29, x30, [sp], #0x10
+      28:      	ret
+
+Disassembly of section .text.xnu_rust_vm_map_copy_reset:
+
+0000000000000000 <xnu_rust_vm_map_copy_reset>:
+       0:      	stp	x29, x30, [sp, #-0x30]!
+       4:      	str	x21, [sp, #0x10]
+       8:      	stp	x20, x19, [sp, #0x20]
+       c:      	mov	x29, sp
+      10:      	ldr	x8, [x0, #0x48]
+      14:      	mov	x20, x0
+      18:      	mov	x21, x1
+      1c:      	mov	x0, x1
+      20:      	mov	w1, wzr
+      24:      	mov	x19, x2
+      28:      	blr	x8
+      2c:      	ldr	x8, [x20, #0x30]
+      30:      	mov	x0, x21
+      34:      	mov	x1, x19
+      38:      	blr	x8
+      3c:      	ldr	x2, [x20, #0x38]
+      40:      	mov	x0, x21
+      44:      	mov	x1, x19
+      48:      	ldp	x20, x19, [sp, #0x20]
+      4c:      	ldr	x21, [sp, #0x10]
+      50:      	ldp	x29, x30, [sp], #0x30
+      54:      	br	x2
+
+Disassembly of section .text.xnu_rust_vm_map_first_free:
+
+0000000000000000 <xnu_rust_vm_map_first_free>:
+       0:      	stp	x29, x30, [sp, #-0x40]!
+       4:      	stp	x24, x23, [sp, #0x10]
+       8:      	stp	x22, x21, [sp, #0x20]
+       c:      	stp	x20, x19, [sp, #0x30]
+      10:      	mov	x29, sp
+      14:      	ldr	x8, [x0]
+      18:      	mov	x19, x0
+      1c:      	mov	x0, x2
+      20:      	mov	x22, x3
+      24:      	mov	x21, x2
+      28:      	mov	x20, x1
+      2c:      	blr	x8
+      30:      	mvn	x24, x22
+      34:      	b	0x50 <xnu_rust_vm_map_first_free+0x50>
+      38:      	ldr	x8, [x19]
+      3c:      	mov	x0, x22
+      40:      	blr	x8
+      44:      	cmp	x22, x20
+      48:      	mov	x21, x22
+      4c:      	b.eq	0xa8 <xnu_rust_vm_map_first_free+0xa8>
+      50:      	ldr	x8, [x19, #0x10]
+      54:      	mov	x22, x0
+      58:      	blr	x8
+      5c:      	ldr	x8, [x19, #0x18]
+      60:      	mov	x23, x0
+      64:      	mov	x0, x21
+      68:      	blr	x8
+      6c:      	eor	x8, x0, x23
+      70:      	tst	x8, x24
+      74:      	b.eq	0x38 <xnu_rust_vm_map_first_free+0x38>
+      78:      	ldr	x8, [x19, #0x10]
+      7c:      	mov	x0, x22
+      80:      	blr	x8
+      84:      	ldr	x8, [x19, #0x10]
+      88:      	mov	x23, x0
+      8c:      	mov	x0, x21
+      90:      	blr	x8
+      94:      	cmp	x22, x20
+      98:      	b.eq	0xa8 <xnu_rust_vm_map_first_free+0xa8>
+      9c:      	eor	x8, x0, x23
+      a0:      	and	x8, x8, x24
+      a4:      	cbz	x8, 0x38 <xnu_rust_vm_map_first_free+0x38>
+      a8:      	mov	x0, x21
+      ac:      	ldp	x20, x19, [sp, #0x30]
+      b0:      	ldp	x22, x21, [sp, #0x20]
+      b4:      	ldp	x24, x23, [sp, #0x10]
+      b8:      	ldp	x29, x30, [sp], #0x40
+      bc:      	ret
+
+Disassembly of section .text.xnu_rust_vm_map_init:
+
+0000000000000000 <xnu_rust_vm_map_init>:
+       0:      	stp	x29, x30, [sp, #-0x30]!
+       4:      	str	x21, [sp, #0x10]
+       8:      	stp	x20, x19, [sp, #0x20]
+       c:      	mov	x29, sp
+      10:      	ldr	x8, [x0, #0x30]
+      14:      	mov	x20, x0
+      18:      	mov	x21, x1
+      1c:      	mov	x0, x1
+      20:      	mov	x1, x2
+      24:      	mov	x19, x2
+      28:      	blr	x8
+      2c:      	ldr	x2, [x20, #0x38]
+      30:      	mov	x0, x21
+      34:      	mov	x1, x19
+      38:      	ldp	x20, x19, [sp, #0x20]
+      3c:      	ldr	x21, [sp, #0x10]
+      40:      	ldp	x29, x30, [sp], #0x30
+      44:      	br	x2
+
+Disassembly of section .text.xnu_rust_vm_map_link:
+
+0000000000000000 <xnu_rust_vm_map_link>:
+       0:      	stp	x29, x30, [sp, #-0x30]!
+       4:      	str	x21, [sp, #0x10]
+       8:      	stp	x20, x19, [sp, #0x20]
+       c:      	mov	x29, sp
+      10:      	ldr	x8, [x0, #0x40]
+      14:      	mov	x21, x0
+      18:      	mov	x0, x1
+      1c:      	mov	w1, #0x1                // =1
+      20:      	mov	x19, x3
+      24:      	mov	x20, x2
+      28:      	blr	x8
+      2c:      	ldr	x8, [x21, #0x28]
+      30:      	mov	x0, x19
+      34:      	mov	x1, x20
+      38:      	blr	x8
+      3c:      	ldr	x8, [x21]
+      40:      	mov	x0, x20
+      44:      	blr	x8
+      48:      	ldr	x8, [x21, #0x20]
+      4c:      	mov	x1, x0
+      50:      	mov	x0, x19
+      54:      	blr	x8
+      58:      	ldr	x8, [x21, #0x8]
+      5c:      	mov	x0, x19
+      60:      	blr	x8
+      64:      	ldr	x8, [x21, #0x20]
+      68:      	mov	x1, x19
+      6c:      	blr	x8
+      70:      	ldr	x8, [x21]
+      74:      	mov	x0, x19
+      78:      	blr	x8
+      7c:      	ldr	x2, [x21, #0x28]
+      80:      	mov	x1, x19
+      84:      	ldp	x20, x19, [sp, #0x20]
+      88:      	ldr	x21, [sp, #0x10]
+      8c:      	ldp	x29, x30, [sp], #0x30
+      90:      	br	x2
+
+Disassembly of section .text.xnu_rust_vm_map_lookup:
+
+0000000000000000 <xnu_rust_vm_map_lookup>:
+       0:      	stp	x29, x30, [sp, #-0x40]!
+       4:      	stp	x24, x23, [sp, #0x10]
+       8:      	stp	x22, x21, [sp, #0x20]
+       c:      	stp	x20, x19, [sp, #0x30]
+      10:      	mov	x29, sp
+      14:      	mov	x19, x4
+      18:      	mov	x20, x2
+      1c:      	cbz	x1, 0x88 <xnu_rust_vm_map_lookup+0x88>
+      20:      	mov	x21, x3
+      24:      	mov	x23, x1
+      28:      	mov	x22, x0
+      2c:      	b	0x44 <xnu_rust_vm_map_lookup+0x44>
+      30:      	ldr	x8, [x8]
+      34:      	mov	x0, x23
+      38:      	blr	x8
+      3c:      	mov	x23, x0
+      40:      	cbz	x0, 0x98 <xnu_rust_vm_map_lookup+0x98>
+      44:      	ldr	x8, [x22]
+      48:      	mov	x0, x23
+      4c:      	blr	x8
+      50:      	ldr	x8, [x22, #0x8]
+      54:      	mov	x24, x0
+      58:      	blr	x8
+      5c:      	cmp	x21, x0
+      60:      	add	x8, x22, #0x18
+      64:      	b.lo	0x30 <xnu_rust_vm_map_lookup+0x30>
+      68:      	ldr	x8, [x22, #0x10]
+      6c:      	mov	x0, x24
+      70:      	blr	x8
+      74:      	cmp	x21, x0
+      78:      	b.lo	0x90 <xnu_rust_vm_map_lookup+0x90>
+      7c:      	add	x8, x22, #0x20
+      80:      	mov	x20, x24
+      84:      	b	0x30 <xnu_rust_vm_map_lookup+0x30>
+      88:      	mov	w0, wzr
+      8c:      	b	0x98 <xnu_rust_vm_map_lookup+0x98>
+      90:      	mov	w0, #0x1                // =1
+      94:      	mov	x20, x24
+      98:      	str	x20, [x19]
+      9c:      	ldp	x20, x19, [sp, #0x30]
+      a0:      	ldp	x22, x21, [sp, #0x20]
+      a4:      	ldp	x24, x23, [sp, #0x10]
+      a8:      	ldp	x29, x30, [sp], #0x40
+      ac:      	ret
+
+Disassembly of section .text.xnu_rust_vm_map_unlink:
+
+0000000000000000 <xnu_rust_vm_map_unlink>:
+       0:      	stp	x29, x30, [sp, #-0x30]!
+       4:      	str	x21, [sp, #0x10]
+       8:      	stp	x20, x19, [sp, #0x20]
+       c:      	mov	x29, sp
+      10:      	ldr	x8, [x0, #0x40]
+      14:      	mov	x20, x0
+      18:      	mov	x0, x1
+      1c:      	mov	w1, #-0x1               // =-1
+      20:      	mov	x19, x2
+      24:      	blr	x8
+      28:      	ldr	x8, [x20]
+      2c:      	mov	x0, x19
+      30:      	blr	x8
+      34:      	ldr	x8, [x20, #0x8]
+      38:      	mov	x21, x0
+      3c:      	mov	x0, x19
+      40:      	blr	x8
+      44:      	ldr	x8, [x20, #0x28]
+      48:      	mov	x1, x0
+      4c:      	mov	x0, x21
+      50:      	blr	x8
+      54:      	ldr	x8, [x20, #0x8]
+      58:      	mov	x0, x19
+      5c:      	blr	x8
+      60:      	ldr	x8, [x20]
+      64:      	mov	x21, x0
+      68:      	mov	x0, x19
+      6c:      	blr	x8
+      70:      	ldr	x2, [x20, #0x20]
+      74:      	mov	x1, x0
+      78:      	mov	x0, x21
+      7c:      	ldp	x20, x19, [sp, #0x20]
+      80:      	ldr	x21, [sp, #0x10]
+      84:      	ldp	x29, x30, [sp], #0x30
+      88:      	br	x2

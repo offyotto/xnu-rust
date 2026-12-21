@@ -1,0 +1,8 @@
+In file included from <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-iokit-memory/tests/abi_caller.c:2:
+<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h:12:2: error: "IOKit memory Rust protected integration is not verified"
+   12 | #error "IOKit memory Rust protected integration is not verified"
+      |  ^
+<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h:16:2: error: "IOKit memory Rust authenticated integration is not verified"
+   16 | #error "IOKit memory Rust authenticated integration is not verified"
+      |  ^
+2 errors generated.

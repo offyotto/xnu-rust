@@ -1,0 +1,23 @@
+$ bash -c 'set -eu; test "$(git branch --show-current)" = merge-reviewed-bde; test "$(git rev-parse HEAD)" = 681ecdb1a52b5e9dd364fac897e257c7237c84f2; test -z "$(git status --porcelain)"; for head in a6406b98cd0a4761d686383dec449aa115eff098 467a0232ad954b5e5b055829b329931a97e3e9a3 cb6f11373aad451aa55cc3fd37a456b4e8e4704f; do printf "%s merge-base " "$head"; git merge-base HEAD "$head"; test "$(git merge-base HEAD "$head")" = "$(git rev-parse HEAD)"; done; printf "rust-integration "; git rev-parse rust-integration; git status --short --branch; git config user.name; git config user.email; uname -a; ../../with-rust rustc --version --verbose; ../../with-rust cargo --version; command -v clang; command -v llvm-objdump; command -v xcrun || true'
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:28:31.509520+00:00
+
+a6406b98cd0a4761d686383dec449aa115eff098 merge-base 681ecdb1a52b5e9dd364fac897e257c7237c84f2
+467a0232ad954b5e5b055829b329931a97e3e9a3 merge-base 681ecdb1a52b5e9dd364fac897e257c7237c84f2
+cb6f11373aad451aa55cc3fd37a456b4e8e4704f merge-base 681ecdb1a52b5e9dd364fac897e257c7237c84f2
+rust-integration 681ecdb1a52b5e9dd364fac897e257c7237c84f2
+## merge-reviewed-bde
+XNU Rust Workspace
+xnu-rust@localhost
+Linux <runner> 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+rustc 1.97.0 (2d8144b78 2026-07-07)
+binary: rustc
+commit-hash: 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3
+commit-date: 2026-07-07
+host: x86_64-unknown-linux-gnu
+release: 1.97.0
+LLVM version: 22.1.6
+cargo 1.97.0 (c980f4866 2026-06-30)
+
+EXIT=1
+ELAPSED_SECONDS=0.121

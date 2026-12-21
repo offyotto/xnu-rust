@@ -1,0 +1,18 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust sh rust-xnu/crates/xnu-iokit-memory/tools/check_codegen.sh aarch64-apple-darwin
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:32:09.663600+00:00
+
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-iokit-memory v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-iokit-memory)
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> crates/xnu-iokit-memory/src/lib.rs:399:1
+    |
+399 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-iokit-memory` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+
+EXIT=101
+ELAPSED_SECONDS=15.693

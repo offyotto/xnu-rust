@@ -1,0 +1,1081 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/review/merge-reviewed-bde/../../cargo-home ../../with-rust cargo test --manifest-path rust-xnu/Cargo.toml --workspace
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:28:46.642721+00:00
+
+   Compiling xnu-libkern v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-libkern)
+   Compiling xnu-hash v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-hash)
+   Compiling xnu-bitmap v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bitmap)
+   Compiling xnu-lz4 v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-lz4)
+   Compiling xnu-wkdm v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-wkdm)
+   Compiling xnu-ipc-hash v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-ipc-hash)
+   Compiling xnu-inet v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-inet)
+   Compiling xnu-priority-queue v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-priority-queue)
+   Compiling xnu-utfconv v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-utfconv)
+   Compiling xnu-ipc v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-ipc)
+   Compiling xnu-logmem v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-logmem)
+   Compiling xnu-vm-compressor v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vm-compressor)
+   Compiling xnu-bsd-abi v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-abi)
+   Compiling xnu-mpsc v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-mpsc)
+   Compiling xnu-mpsc-ring v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-mpsc-ring)
+   Compiling xnu-sort v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-sort)
+   Compiling xnu-tree v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-tree)
+   Compiling xnu-refcnt v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-refcnt)
+   Compiling xnu-bootargs v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bootargs)
+   Compiling xnu-vm-pager v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vm-pager)
+   Compiling xnu-blist v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-blist)
+   Compiling xnu-vm-map-store v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vm-map-store)
+   Compiling xnu-scheduler v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-scheduler)
+   Compiling xnu-iokit-memory v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-iokit-memory)
+   Compiling xnu-iokit-runtime v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-iokit-runtime)
+   Compiling xnu-bsd-queue v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-queue)
+   Compiling xnu-bsd-lifecycle v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bsd-lifecycle)
+   Compiling xnu-arm64-platform v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-arm64-platform)
+   Compiling xnu-logmem-abi v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-logmem-abi)
+   Compiling xnu-net-buffer v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-net-buffer)
+   Compiling xnu-vfs-vnode v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.17s
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_arm64_platform-e30d6e50cacbeacd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-d4bc3e0208c0845b)
+
+running 6 tests
+test abi_layout_is_explicit ... ok
+test aperture_order_zero_terminator_and_bounds ... ok
+test aperture_range_updates_before_failure ... ok
+test wrapping_upper_bounds_are_not_reinterpreted ... ok
+test geometry_preserves_leaf_vs_block_and_va_mask ... ok
+test faults_keep_cache_maintenance_and_erratum_policy ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-b5d4510c9483b270)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_bitmap-bf2e9c9df49e7bd7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-3b86cf1dad490a24)
+
+running 8 tests
+test padding_semantics_are_explicit ... ok
+test invalid_inputs_are_rejected_before_mutation_and_empty_maps_are_defined ... ok
+test scalar_post_test_and_return_conventions ... ok
+test atomic_bitmaps_are_linearizable_under_contention ... ok
+test upstream_bitmap_post_test ... ok
+test bitstring_ranges_match_individual_bit_updates ... ok
+test scans_and_boolean_algebra_match_bit_model ... ok
+test scalar_scans_fields_and_rotations ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/c_oracle.rs (rust-xnu/target/debug/deps/c_oracle-30b813afa992191e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_blist-043586daecd0af3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-959c53808436ff02)
+
+running 6 tests
+test allocation_policy_and_leaf_boundary ... ok
+test debug_writer_and_inspection_match_collapsed_semantics ... ok
+test layouts_and_capacity_are_checked_before_writes ... ok
+test invalid_and_double_free_are_transactional_even_across_subtrees ... ok
+test copy_resize_keeps_source_and_preserves_overlapping_map ... ok
+test deterministic_operation_model_covers_hints_and_collapsed_states ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.43s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-4cca291d54506990)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_bootargs-9c45f76d39416953)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-bc9be8d3b8f9bf89)
+
+running 4 tests
+test empty_or_absent_output_paths_do_not_dereference_it ... ok
+test duplicate_and_truncation_contracts ... ok
+test architecture_and_range_partial_outputs_are_explicit ... ok
+test values_keep_native_grammar_and_modular_arithmetic ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-cbc1b115ca600704)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_bsd_abi-686200c0826e8909)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boundary.rs (rust-xnu/target/debug/deps/boundary-4147beca00c7beda)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/inet_boundary.rs (rust-xnu/target/debug/deps/inet_boundary-3e6fa4d3d2c2a58e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/inet_integration.rs (rust-xnu/target/debug/deps/inet_integration-a44bd1cfd56d8ff1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (rust-xnu/target/debug/deps/integration-32a4537df053c09d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_bsd_lifecycle-f85981d739f3a10d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (rust-xnu/target/debug/deps/integration-488f128855374eaa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/wait4_integration.rs (rust-xnu/target/debug/deps/wait4_integration-b32a6ff2957e84c6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_bsd_queue-1db3ea325a257d97)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-45dc4ff04c0c3dcf)
+
+running 7 tests
+test empty_extensions_same_head_and_absent_node_errors ... ok
+test deletion_tolerant_forward_and_reverse_cursors ... ok
+test legacy_remove_clears_only_previous ... ok
+test independent_embedded_memberships_and_prevpointer_cursor ... ok
+test live_address_consistency_errors_are_transactional ... ok
+test target_consumer_entry_point_runs_on_host ... ok
+test all_families_against_independent_sequence_and_link_invariants ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.43s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-32af2db208e91d32)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_hash-1d4ea3ad16c669ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-8feaf2de9df6610f)
+
+running 3 tests
+test evaluated_at_compile_time ... ok
+test known_values_and_wrapping ... ok
+test updates_are_chunk_independent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-5b73cb6767feb11b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_inet-9f57a768e536376b)
+
+running 9 tests
+test tests::formatter_clears_destination_including_failure ... ok
+test tests::ipv6_canonical_zero_runs_and_mapped_text ... ok
+test tests::ipv6_basic_forms_and_embedded_ipv4 ... ok
+test tests::parser_failure_preserves_destination_and_family_is_darwin ... ok
+test tests::owned_and_truncating_ipv4_formatters ... ok
+test tests::legacy_ipv4_bases_shorthand_and_narrow_whitespace ... ok
+test tests::legacy_lp64_truncation_and_unsigned_saturation ... ok
+test tests::strict_ipv4_grammar_and_nul_termination ... ok
+test tests::deterministic_parser_and_formatter_roundtrips ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-7bbcc18a2f605064)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_iokit_memory-52b4de9117b01a3c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-d365e5cf15c19712)
+
+running 6 tests
+test aggregate_errors_dominance_output_aliases_and_preparation_order ... ok
+test prepare_rollback_and_last_completion_error ... ok
+test failed_prepare_unwinds_and_busy_retarget_is_unchanged ... ok
+test nested_completion_and_unmap_error_precedence ... ok
+test segment_boundaries_and_zero_child_lengths ... ok
+test subrange_optional_output_clipping_and_native_wrap ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reference.rs (rust-xnu/target/debug/deps/reference-e3bd7b4b7b163da8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_iokit_runtime-dd52086f37d161e6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-a1c4fd72f89529a3)
+
+running 8 tests
+test corruption_is_checked_after_cas_and_before_free ... ok
+test saturation_never_wraps_to_a_live_small_count ... ok
+test private_c_callback_layout ... ok
+test signed_release_threshold_and_zero_count_match_source ... ok
+test tagged_buckets_and_final_free ... ok
+test concurrent_tagged_retain_release_balances_both_buckets ... ok
+test try_retain_racing_final_drop_cannot_resurrect ... ok
+test only_final_releaser_frees_and_observes_preceding_writes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-70ff94b7c1ca4d50)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_ipc-0ace4147222959a5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/circle_model.rs (rust-xnu/target/debug/deps/circle_model-3a88be9877b78a65)
+
+running 3 tests
+test only_live_malformed_links_rejected_without_mutation ... ok
+test self_concat_retains_the_sources_defined_return_value ... ok
+test circle_head_not_sentinel_reuses_existing_links_across_three_queues ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-97cb5c5519e7495f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kmsg_differential.rs (rust-xnu/target/debug/deps/kmsg_differential-b91301a86c856af8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/model.rs (rust-xnu/target/debug/deps/model-a9e4f35ca57ea4ec)
+
+running 4 tests
+test specific_name_unlinks_interior_entry_and_marks_predecessor ... ok
+test concurrent_growth_handoff_model_exhausts_wake_termination_and_failure_paths ... ok
+test caller_must_clear_request_and_match_identity_before_deallocation ... ok
+test namespace_lifecycle_composes_with_existing_reverse_table ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests/notify_differential.rs (rust-xnu/target/debug/deps/notify_differential-d75227a32a012d9f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/right_differential.rs (rust-xnu/target/debug/deps/right_differential-d1e8d7d679203f1c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/right_interleaving.rs (rust-xnu/target/debug/deps/right_interleaving-76837b65ec6b462b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_ipc_hash-c0d7fcf2a69c0684)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-fd4b48a2fbafd573)
+
+running 6 tests
+test empty_table_preserves_data_and_reserves_entry_zero_only ... ok
+test import_checks_indices_displacements_paths_and_duplicates ... ok
+test name_and_generation_macros_match_all_low_byte_values ... ok
+test rehash_retains_capabilities_not_unused_new_storage ... ok
+test rejected_mutations_are_transactional ... ok
+test model_checked_operation_traces ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-00b5456a8df39414)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_libkern-ebac3b0256e6de56)
+
+running 12 tests
+test bytes::tests::memchr_integer_semantics ... ok
+test bytes::tests::scanc_returns_remaining_length ... ok
+test bytes::tests::tables_retain_original_domain ... ok
+test bytes::tests::url_compatibility_edge_cases ... ok
+test queue::tests::rejects_inconsistent_live_links_before_mutation ... ok
+test version::tests::versions_sort_by_stage ... ok
+test bytes::tests::tokenization_includes_empty_fields_and_changing_delimiters ... ok
+test version::tests::canonical_formats_and_buffer_contract ... ok
+test version::tests::rejects_original_invalid_cases ... ok
+test queue::tests::element_links_use_container_addresses_and_support_multiple_memberships ... ok
+test queue::tests::abi_and_linkage_operations ... ok
+test version::tests::accepts_original_grammar ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-ed311149398074aa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kext_version_native.rs (rust-xnu/target/debug/deps/kext_version_native-a61768a255cac537)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_logmem-1b036df914229517)
+
+running 1 test
+test tests::counters_retain_upstream_unsigned_wrap_semantics ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-20b561ff4e0b366a)
+
+running 6 tests
+test foreign_handles_are_returned_without_mutation ... ok
+test first_fit_rounding_full_and_coalescing ... ok
+test equal_order_root_arena_and_single_leaf_arena ... ok
+test initialization_disabled_and_failure_counters ... ok
+test layout_rounding_and_validation ... ok
+test deterministic_allocation_sequence_matches_flat_memory_model ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/c_oracle.rs (rust-xnu/target/debug/deps/c_oracle-a6110aad1fe6a9b0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_logmem_abi-db3e0f36b3e30a6f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (rust-xnu/target/debug/deps/integration-f0094115dcc1d514)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_lz4-c126576af44227e4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-72576a80b93e959e)
+
+running 13 tests
+test checked_decoder_errors_and_last_good_progress ... ok
+test encoder_range_errors_do_not_mutate_output ... ok
+test history_is_readable_but_not_overwritten ... ok
+test final_literals_and_length_extensions ... ok
+test short_output_returns_prefix_and_original_cursor ... ok
+test skip_literals_can_make_zero_progress ... ok
+test repeated_match_uses_forward_copy_not_memmove ... ok
+test table_layout_and_initial_state ... ok
+test xnu_margin_budget_is_not_wire_length ... ok
+test optional_early_abort_is_per_session ... ok
+test incremental_worker_concatenation ... ok
+test empty_and_small_buffers ... ok
+test large_roundtrip_corpus ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.50s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-562aea878189ea8e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_mpsc-c62d09aa88f5e55e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/daemon.rs (rust-xnu/target/debug/deps/daemon-2abd9b0f1dd7a8a9)
+
+running 9 tests
+test cancellation_only_wake_is_not_an_infinite_redrain ... ok
+test cancel_during_wait_installation ... ok
+test invalid_transition_does_not_change_state ... ok
+test enqueue_during_invoke_redrains_even_after_work_already_consumed ... ok
+test batch_end_callback_can_append_new_work ... ok
+test inactive_daemon_batches_and_thread_waits ... ok
+test state_activation_and_cancellation_contracts ... ok
+test state_wakeup_suppression_and_late_work ... ok
+test two_real_worker_pingpong_and_synchronous_cancel ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-49559273b4013307)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ffi.rs (rust-xnu/target/debug/deps/ffi-839fba991fda9ce5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/queues.rs (rust-xnu/target/debug/deps/queues-795c4b30a59e418c)
+
+running 13 tests
+test detached_interior_gap_and_tail_boundary ... ok
+test append_private_list_and_poison_reuse ... ok
+test head_publication_gap_is_waited_out ... ok
+test layouts_and_initialization ... ok
+test restore_entire_and_partial_batches ... ok
+test fifo_and_empty_transition ... ok
+test token_drop_completes_and_reports_empty ... ok
+test restore_waits_for_racing_producer ... ok
+test transfer_batch_between_queues ... ok
+test restore_under_concurrent_production ... ok
+test concurrent_append_lists_are_contiguous_and_ordered ... ok
+test mutable_payload_visibility_across_repeated_queue_hops ... ok
+test concurrent_producers_with_immediate_free_and_payload_visibility ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_mpsc_ring-327cab9e04badf82)
+
+running 9 tests
+test tests::cursor_commit_cancel_snapshot_and_failure_are_precise ... ok
+test tests::debug_is_bounded_and_does_not_expose_payload_or_source ... ok
+test tests::exact_full_rule_zero_length_and_physical_wrap ... ok
+test tests::exclusive_endpoint_claims_and_reuse ... ok
+test tests::dropping_or_unwinding_pending_write_completes_but_forgetting_cannot_expose_it ... ok
+test tests::reserve_publish_blocks_at_earliest_hold ... ok
+test tests::positions_wrap_with_pending_writes_at_every_u32_boundary ... ok
+test tests::speculative_holds_outside_snapshot_do_not_regress_cursor ... ok
+test tests::validates_dimensions_before_modifying_backing ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/concurrency.rs (rust-xnu/target/debug/deps/concurrency-00e1c73d69ce4c69)
+
+running 3 tests
+test held_writer_and_concurrent_later_publication_bound_the_reader ... ok
+test cursor_keeps_unconsumed_bytes_reserved_during_concurrent_writes ... ok
+test simultaneous_writers_preserve_whole_records_order_and_delivery ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-22958011c0c4dfd8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/model.rs (rust-xnu/target/debug/deps/model-1e6576a108731499)
+
+running 1 test
+test byte_deque_model_matches_bounded_transactions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_net_buffer-7e0b16f7c694ad3d)
+
+running 1 test
+test tests::signed_space_and_filter_limits ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-d46d9831f5fd8c90)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_priority_queue-6ea1394f0b23f368)
+
+running 4 tests
+test encoding_tests::address_and_key_round_trip ... ok
+test encoding_tests::rejects_noncanonical_address ... ok
+test encoding_tests::key_update_preserves_packed_child ... ok
+test encoding_tests::layouts_match_lp64_source ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-6efdb3f6a5a20850)
+
+running 17 tests
+test container_of_handles_real_offsets_and_null ... ok
+test equal_deadline_tie_behavior_is_not_scheduler_tie_behavior ... ok
+test queue_can_move_and_removed_nodes_can_be_reinserted ... ok
+test destroy_callback_unwind_keeps_queue_poisoned ... ok
+test destroy_can_free_entries_and_queue_can_be_reinitialized ... ok
+test rejects_reinitializing_nonempty_queue ... ok
+test singleton_updates_never_lose_root ... ok
+test stable_timestamps_preemption_and_exact_ties ... ok
+test upstream_scheduler_case_and_root_change_contract ... ok
+test randomized_scheduler_min ... ok
+test randomized_deadline_min ... ok
+test randomized_deadline_max ... ok
+test randomized_stable_max ... ok
+test randomized_generic_max ... ok
+test randomized_scheduler_max ... ok
+test randomized_stable_min ... ok
+test randomized_generic_min ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/tagged_low_address.rs (rust-xnu/target/debug/deps/tagged_low_address-893ead04994a1c1f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_refcnt-4ff030c435f41f9b)
+
+running 4 tests
+test percpu::tests::kill_between_live_load_and_live_release_rmw ... ok
+test percpu::tests::kill_between_live_load_and_release_rmw ... ok
+test percpu::tests::kill_between_live_load_and_retain_rmw ... ok
+test percpu::tests::redirect_to_root_during_partially_completed_kill ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-b465e9f102e73a22)
+
+running 16 tests
+test disabled_and_always_enabled_groups ... ok
+test initialization_matches_defined_unsigned_shift_behavior ... ok
+test invariant_violations_panic ... ok
+test native_mach_assert_policy ... ok
+test percpu_cross_cpu_debt_consolidates ... ok
+test old_value_guard_boundary_and_mask_flags ... ok
+test percpu_preserves_source_debug_child_accounting ... ok
+test tracked_groups_and_masked_final_flags ... ok
+test percpu_waiter_enrollment_and_final_wake ... ok
+test regular_lifecycle_and_floor ... ok
+test percpu_wait_cancels_when_death_precedes_enrollment ... ok
+test masked_concurrent_flags_and_references ... ok
+test atomic_concurrent_balance ... ok
+test percpu_kill_races_balanced_cross_cpu_work ... ok
+test final_release_observes_prior_publication ... ok
+test retain_try_races_final_release_without_resurrection ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-0ec901738e687859)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_scheduler-4c5172cd34e7c2b4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-854e16965c723e16)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/state.rs (rust-xnu/target/debug/deps/state-890b7b809df60649)
+
+running 9 tests
+test empty_and_invalid_priority_do_not_mutate ... ok
+test clear_runq_releases_priority_ownership_before_accounting ... ok
+test arbitrary_remove_accounts_before_releasing_priority ... ok
+test initialize_preserves_statistics_and_clears_every_priority ... ok
+test head_and_tail_have_different_default_semantics ... ok
+test live_link_corruption_is_detected_not_silently_unlinked ... ok
+test timer_preserves_stop_and_wrap_contract ... ok
+test all_priorities_options_and_reinsertion ... ok
+test externally_locked_cross_thread_enqueue_remove ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_sort-a036a7d9809e3e77)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/basic.rs (rust-xnu/target/debug/deps/basic-5a79943355fa7c88)
+
+running 8 tests
+test empty_singleton_and_zero_sized_elements ... ok
+test noncopy_elements_are_relocated_and_dropped_once ... ok
+test records_preserve_payloads_and_unaligned_boundaries ... ok
+test records_validate_dimensions_transactionally ... ok
+test panic_preserves_ownership_at_every_comparison_boundary ... ok
+test search_duplicate_midpoints_and_comparator_orientation ... ok
+test all_small_and_boundary_lengths ... ok
+test inconsistent_safe_comparators_preserve_permutation ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-7a05813f76b886fe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ffi.rs (rust-xnu/target/debug/deps/ffi-bbc263d7a784c729)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_tree-3e136eed09486a72)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-baa34616ec0e9e12)
+
+running 10 tests
+test empty_heads_and_explicit_splay_extensions ... ok
+test entry_layout_and_tagged_parent_preserve_identity ... ok
+test explicit_link_and_rebalance_primitives ... ok
+test multiple_rb_fields_and_reverse_comparator_are_independent ... ok
+test cursor_allows_remove_and_free_current_in_both_directions ... ok
+test rb_and_splay_can_share_objects_through_distinct_entries ... ok
+test splay_exhaustive_five_node_insertion_and_removal_orders ... ok
+test rb_exhaustive_five_node_insertion_and_removal_orders ... ok
+test splay_randomized_model_with_legacy_remove_and_read_only_search ... ok
+test rb_randomized_model_and_bounds ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.86s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-5f7e13fc626b6c1c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_utfconv-5623d0b7c486479e)
+
+running 16 tests
+test tests::classification_and_historical_exclusions ... ok
+test tests::illegal_sequences_and_bounded_escaping ... ok
+test tests::endian_conversion_and_failure_legacy ... ok
+test tests::normalization_exact_capacity_and_long_ascii ... ok
+test tests::normalization_fast_path_and_whole_input_non_ascii_path ... ok
+test tests::estimate_preserves_legacy_surrogate_and_sfm_behavior ... ok
+test tests::normalization_preserves_prefix_on_failure_and_checks_flags ... ok
+test tests::nul_and_alternate_slash_are_not_general_unicode_semantics ... ok
+test tests::precise_capacity_and_error_precedence ... ok
+test tests::precomposition_and_hangul ... ok
+test tests::supplementary_scalars_and_partial_surrogate ... ok
+test tests::recursive_decomposition_and_canonical_order ... ok
+test tests::sfm_filename_mapping_including_trailing_rules ... ok
+test tests::all_hangul_syllables_roundtrip_algorithmically ... ok
+test tests::every_decomposable_bmp_unit_has_a_bounded_nonempty_sequence ... ok
+test tests::deterministic_bounded_slice_stress ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-3b3f0e8ca019029d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_vfs_vnode-69bc9b0454fbe7d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reference.rs (rust-xnu/target/debug/deps/reference-4d7a6e794ed43b9d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_vm_compressor-5e81c02bd3aeb184)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-a93e42c1ef2b1f98)
+
+running 10 tests
+test counters_wrap_and_statistics_can_be_disabled ... ok
+test bootstrap_policy_is_architecture_specific ... ok
+test checked_decode_errors_do_not_claim_page_success ... ok
+test default_codec_is_not_invented_here ... ok
+test hybrid_does_not_fall_back_after_lz4_failure ... ok
+test invalid_backend_sizes_are_explicit ... ok
+test preflight_errors_leave_state_and_output_unchanged ... ok
+test negative_threshold_can_replace_uniform_with_lz4 ... ok
+test scratch_sizes_and_population_sentinel ... ok
+test real_composed_page_roundtrips ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+     Running tests/differential.rs (rust-xnu/target/debug/deps/differential-9acc27658ab5dd5b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_vm_map_store-471df3c98d85707c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-523008e79bc2d854)
+
+running 5 tests
+test link_unlink_preserve_original_mutation_order_and_removed_links ... ok
+test copy_reset_does_not_invalidate_detached_entry_chain ... ok
+test init_preserves_count_and_header_store_order ... ok
+test first_free_page_equivalence_and_sentinel_wrap ... ok
+test lookup_uses_half_open_ranges_and_predecessor_on_every_miss ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reference.rs (rust-xnu/target/debug/deps/reference-a65ee0e513934699)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_vm_pager-a8041c328544b28e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/composed.rs (rust-xnu/target/debug/deps/composed-85669de3424b0755)
+
+running 4 tests
+test address_conversion_and_range_failures_have_original_distinctions ... ok
+test unmodified_page_flag_preserved_and_derived_from_slot ... ok
+test replacement_failure_and_success_account_for_evicted_page ... ok
+test actual_compressor_pageout_query_cow_swapin_and_consuming_fault_1440_pages ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running tests/reference.rs (rust-xnu/target/debug/deps/reference-a85b1d3ae4b80f00)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (rust-xnu/target/debug/deps/xnu_wkdm-c02e23186777c6a8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/behavior.rs (rust-xnu/target/debug/deps/behavior-1f85495583ddf917)
+
+running 12 tests
+test early_checkpoint_rejects_incompressible_prefix ... ok
+test accepts_unaligned_byte_streams ... ok
+test decoder_checks_bounds_before_writing_output ... ok
+test budget_boundaries_keep_partial_stream_strictness ... ok
+test preserves_architecture_specific_initial_budget_policy ... ok
+test inconsistent_section_counts_and_offsets_are_rejected ... ok
+test short_input_scratch_and_output_are_errors_without_output_changes ... ok
+test sparse_repeated_indices_follow_upstream_last_write_behavior ... ok
+test sparse_wire_format_and_final_word_offset ... ok
+test every_stream_truncation_is_rejected_transactionally ... ok
+test zero_and_uniform_pages_are_out_of_band ... ok
+test deterministic_roundtrips_all_profiles ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests/upstream.rs (rust-xnu/target/debug/deps/upstream-26c79372b9e4db6d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_arm64_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_bitmap
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_blist
+
+running 1 test
+test crates/xnu-blist/src/lib.rs - (line 13) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests xnu_bootargs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_bsd_abi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_bsd_lifecycle
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_bsd_queue
+
+running 1 test
+test crates/xnu-bsd-queue/src/lib.rs - (line 15) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.20s; merged doctests compilation took 0.19s
+   Doc-tests xnu_hash
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_inet
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_iokit_memory
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_iokit_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_ipc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_ipc_hash
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_libkern
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_logmem
+
+running 2 tests
+test crates/xnu-logmem/src/lib.rs - Allocation (line 158) - compile fail ... ok
+test crates/xnu-logmem/src/lib.rs - Allocation (line 171) - compile fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests xnu_logmem_abi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_lz4
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_mpsc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_mpsc_ring
+
+running 1 test
+test crates/xnu-mpsc-ring/src/lib.rs - (line 23) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.30s; merged doctests compilation took 0.30s
+   Doc-tests xnu_net_buffer
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_priority_queue
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_refcnt
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_scheduler
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_sort
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_tree
+
+running 1 test
+test crates/xnu-tree/src/lib.rs - (line 23) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.15s; merged doctests compilation took 0.14s
+   Doc-tests xnu_utfconv
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_vfs_vnode
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_vm_compressor
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_vm_map_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_vm_pager
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xnu_wkdm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+EXIT=0
+ELAPSED_SECONDS=28.875

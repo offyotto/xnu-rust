@@ -1,0 +1,27 @@
+$ bash -c 'set -eu; test "$(git branch --show-current)" = merge-reviewed-bde; test "$(git rev-parse HEAD)" = ce1d06095efb98beacbc64f79ac21a58a870e890; test "$(git rev-parse rust-integration)" = 681ecdb1a52b5e9dd364fac897e257c7237c84f2; test -z "$(git status --porcelain)"; git diff --quiet HEAD; git diff --cached --quiet; outside=$(git diff --name-only 681ecdb1a52b5e9dd364fac897e257c7237c84f2 HEAD -- . ":!rust-xnu/**"); test "$outside" = Makefile; git diff --exit-code 681ecdb1a52b5e9dd364fac897e257c7237c84f2 HEAD -- makedefs; echo "Final worktree/index clean; only Makefile changed outside rust-xnu; rust-integration unchanged"; git status --short --branch; git log --first-parent -3 --format="%H %P %s"; echo "MakeInc.rust blob:"; git rev-parse HEAD:makedefs/MakeInc.rust; git diff 681ecdb1a52b5e9dd364fac897e257c7237c84f2 HEAD -- Makefile'
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:37:11.717319+00:00
+
+Final worktree/index clean; only Makefile changed outside rust-xnu; rust-integration unchanged
+## merge-reviewed-bde
+ce1d06095efb98beacbc64f79ac21a58a870e890 1ed8c43bd61c0a3c7f42d815bfd260e6f7d1b140 cb6f11373aad451aa55cc3fd37a456b4e8e4704f Merge reviewed Worker E unsafe-contract and panic-policy audit last
+1ed8c43bd61c0a3c7f42d815bfd260e6f7d1b140 cd73076b9aa09470a10f05a1ff4c9178e58ad85f 467a0232ad954b5e5b055829b329931a97e3e9a3 Merge reviewed Worker D concurrency contract and IPC interleaving verification
+cd73076b9aa09470a10f05a1ff4c9178e58ad85f 681ecdb1a52b5e9dd364fac897e257c7237c84f2 a6406b98cd0a4761d686383dec449aa115eff098 Merge reviewed Worker B arm64e and pointer-authentication verification
+MakeInc.rust blob:
+90846b011c8e2d86abedee7c3e11079717d09cab
+diff --git a/Makefile b/Makefile
+index 8760897..8691d56 100644
+--- a/Makefile
++++ b/Makefile
+@@ -38,7 +38,7 @@ export PATCH_GLOB ?= $(PATCH_PREFIX)*.diff
+ 
+ 
+ # Rust aggregate checks are explicit and isolated from the Apple build bootstrap.
+-RUST_CANDIDATE_GOALS := rust-inventory rust-candidate rust-candidate-test rust-kernel
++RUST_CANDIDATE_GOALS := rust-inventory rust-candidate rust-candidate-test rust-kernel rust-ptrauth-check rust-arm64e-check
+ ifneq ($(filter $(RUST_CANDIDATE_GOALS),$(MAKECMDGOALS)),)
+ ifneq ($(filter-out $(RUST_CANDIDATE_GOALS),$(MAKECMDGOALS)),)
+ $(error Do not mix candidate Rust checks and native XNU build goals)
+
+EXIT=0
+ELAPSED_SECONDS=0.052

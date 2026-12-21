@@ -1,0 +1,19 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust python3 rust-xnu/crates/xnu-vfs-vnode/tools/check-targets.py --target aarch64-unknown-none-softfloat --out <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-aarch64-unknown-none-softfloat
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:32:39.235953+00:00
+
++ cargo build --manifest-path <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/kernel/Cargo.toml --release --target aarch64-unknown-none-softfloat -Z build-std=core --offline
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling xnu-vfs-vnode v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-vfs-vnode-kernel v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/kernel)
+    Finished `release` profile [optimized] target(s) in 17.10s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
++ clang --target=aarch64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -std=c11 -O2 -Wall -Wextra -Werror -Wno-unused-function -mgeneral-regs-only -ffixed-x18 -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-aarch64-unknown-none-softfloat/vnode_candidate.c -I <workspace>/astra-xnu/review/merge-reviewed-bde/bsd/vfs -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-aarch64-unknown-none-softfloat/aarch64-unknown-none-softfloat-vnode.o
++ ld.lld -r <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-aarch64-unknown-none-softfloat/aarch64-unknown-none-softfloat-vnode.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-aarch64-unknown-none-softfloat/cargo/aarch64-unknown-none-softfloat/release/libxnu_vfs_vnode_kernel.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-aarch64-unknown-none-softfloat/aarch64-unknown-none-softfloat-vnode-linked.o
+ELF relocatable link and FP/SIMD/reserved-register scan passed. Remaining native services: ['VNOP_INACTIVE', 'current_thread', 'lck_mtx_assert', 'msleep', 'panic', 'record_vp', 'ubc_cs_free_and_vnode_unlock', 'vfs_context_current', 'vfs_isunmount', 'vnode_async_list_add', 'vnode_drop_and_unlock', 'vnode_hold', 'vnode_istty', 'vnode_list_add', 'vnode_list_remove', 'vnode_lock_convert', 'vnode_lock_spin', 'vnode_reclaim_internal', 'vnode_unlock', 'wakeup']
+aarch64-unknown-none-softfloat private ABI + actual entry codegen passed; native SDK/link/boot OPEN
+
+EXIT=0
+ELAPSED_SECONDS=17.271

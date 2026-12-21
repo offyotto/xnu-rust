@@ -1,0 +1,16 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust sh rust-xnu/crates/xnu-iokit-memory/tools/check_codegen.sh x86_64-apple-darwin
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:31:53.013902+00:00
+
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-iokit-memory v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-iokit-memory)
+    Finished `release` profile [optimized] target(s) in 16.09s
+Eleven C exports; no undefined symbols or vector/reserved-register operands
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+Integer-only C ABI candidate object checked: <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/iokit-memory-codegen/x86_64-apple-darwin/iokit_memory.o
+
+EXIT=0
+ELAPSED_SECONDS=16.622

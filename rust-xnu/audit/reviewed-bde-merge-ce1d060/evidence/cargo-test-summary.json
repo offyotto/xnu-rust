@@ -1,0 +1,20 @@
+{
+  "cargo-workspace": {
+    "passed": 259,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "cargo-allfeatures-assert0": {
+    "passed": 429,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  },
+  "cargo-allfeatures-assert1": {
+    "passed": 429,
+    "failed": 0,
+    "ignored": 0,
+    "exit": 0
+  }
+}

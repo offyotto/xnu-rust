@@ -1,0 +1,387 @@
+
+<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/vm-map-codegen/x86_64-unknown-none/map_store.o:	file format elf64-x86-64
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count:
+
+0000000000000000 <_RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	0x40(%rax), %rax
+       b:      	movq	%rsi, %rdi
+       e:      	movl	%edx, %esi
+      10:      	popq	%rbp
+      11:      	jmpq	*%rax
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next:
+
+0000000000000000 <_RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	0x30(%rax), %rax
+       b:      	movq	%rsi, %rdi
+       e:      	movq	%rdx, %rsi
+      11:      	popq	%rbp
+      12:      	jmpq	*%rax
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev:
+
+0000000000000000 <_RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	0x38(%rax), %rax
+       b:      	movq	%rsi, %rdi
+       e:      	movq	%rdx, %rsi
+      11:      	popq	%rbp
+      12:      	jmpq	*%rax
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end:
+
+0000000000000000 <_RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	%rsi, %rdi
+       a:      	popq	%rbp
+       b:      	jmpq	*0x18(%rax)
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next:
+
+0000000000000000 <_RNvXs_NtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5entry>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	%rsi, %rdi
+       a:      	popq	%rbp
+       b:      	jmpq	*(%rax)
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev:
+
+0000000000000000 <_RNvXs_NtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5start>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	%rsi, %rdi
+       a:      	popq	%rbp
+       b:      	jmpq	*0x8(%rax)
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start:
+
+0000000000000000 <_RNvXs_NtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree3end>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	%rsi, %rdi
+       a:      	popq	%rbp
+       b:      	jmpq	*0x10(%rax)
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next:
+
+0000000000000000 <_RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	0x20(%rax), %rax
+       b:      	movq	%rsi, %rdi
+       e:      	movq	%rdx, %rsi
+      11:      	popq	%rbp
+      12:      	jmpq	*%rax
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev:
+
+0000000000000000 <_RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	0x28(%rax), %rax
+       b:      	movq	%rsi, %rdi
+       e:      	movq	%rdx, %rsi
+      11:      	popq	%rbp
+      12:      	jmpq	*%rax
+
+Disassembly of section .text._RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count:
+
+0000000000000000 <_RNvXNtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	0x48(%rax), %rax
+       b:      	movq	%rsi, %rdi
+       e:      	movl	%edx, %esi
+      10:      	popq	%rbp
+      11:      	jmpq	*%rax
+
+Disassembly of section .text._RNvXs_NtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left:
+
+0000000000000000 <_RNvXs_NtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	%rsi, %rdi
+       a:      	callq	*0x18(%rax)
+       d:      	movq	%rax, %rdx
+      10:      	xorl	%eax, %eax
+      12:      	testq	%rdx, %rdx
+      15:      	setne	%al
+      18:      	popq	%rbp
+      19:      	retq
+
+Disassembly of section .text._RNvXs_NtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right:
+
+0000000000000000 <_RNvXs_NtCs1Gc6cO335Y9_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	movq	(%rdi), %rax
+       7:      	movq	%rsi, %rdi
+       a:      	callq	*0x20(%rax)
+       d:      	movq	%rax, %rdx
+      10:      	xorl	%eax, %eax
+      12:      	testq	%rdx, %rdx
+      15:      	setne	%al
+      18:      	popq	%rbp
+      19:      	retq
+
+Disassembly of section .text.xnu_rust_vm_map_copy_reset:
+
+0000000000000000 <xnu_rust_vm_map_copy_reset>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%rbx
+       9:      	pushq	%rax
+       a:      	movq	%rdx, %rbx
+       d:      	movq	%rsi, %r14
+      10:      	movq	%rdi, %r15
+      13:      	movq	%rsi, %rdi
+      16:      	xorl	%esi, %esi
+      18:      	callq	*0x48(%r15)
+      1c:      	movq	%r14, %rdi
+      1f:      	movq	%rbx, %rsi
+      22:      	callq	*0x30(%r15)
+      26:      	movq	0x38(%r15), %rax
+      2a:      	movq	%r14, %rdi
+      2d:      	movq	%rbx, %rsi
+      30:      	addq	$0x8, %rsp
+      34:      	popq	%rbx
+      35:      	popq	%r14
+      37:      	popq	%r15
+      39:      	popq	%rbp
+      3a:      	jmpq	*%rax
+
+Disassembly of section .text.xnu_rust_vm_map_first_free:
+
+0000000000000000 <xnu_rust_vm_map_first_free>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r13
+       a:      	pushq	%r12
+       c:      	pushq	%rbx
+       d:      	pushq	%rax
+       e:      	movq	%rcx, %rbx
+      11:      	movq	%rdx, %r12
+      14:      	movq	%rsi, -0x30(%rbp)
+      18:      	movq	%rdi, %r15
+      1b:      	movq	%rdx, %rdi
+      1e:      	callq	*(%r15)
+      21:      	notq	%rbx
+      24:      	jmp	0x3f <xnu_rust_vm_map_first_free+0x3f>
+      26:      	nopw	%cs:(%rax,%rax)
+      30:      	movq	%r13, %rdi
+      33:      	callq	*(%r15)
+      36:      	movq	%r13, %r12
+      39:      	cmpq	-0x30(%rbp), %r13
+      3d:      	je	0x7a <xnu_rust_vm_map_first_free+0x7a>
+      3f:      	movq	%rax, %r13
+      42:      	movq	%rax, %rdi
+      45:      	callq	*0x10(%r15)
+      49:      	movq	%rax, %r14
+      4c:      	movq	%r12, %rdi
+      4f:      	callq	*0x18(%r15)
+      53:      	xorq	%r14, %rax
+      56:      	testq	%rbx, %rax
+      59:      	je	0x30 <xnu_rust_vm_map_first_free+0x30>
+      5b:      	movq	%r13, %rdi
+      5e:      	callq	*0x10(%r15)
+      62:      	movq	%rax, %r14
+      65:      	movq	%r12, %rdi
+      68:      	callq	*0x10(%r15)
+      6c:      	cmpq	-0x30(%rbp), %r13
+      70:      	je	0x7a <xnu_rust_vm_map_first_free+0x7a>
+      72:      	xorq	%r14, %rax
+      75:      	andq	%rbx, %rax
+      78:      	je	0x30 <xnu_rust_vm_map_first_free+0x30>
+      7a:      	movq	%r12, %rax
+      7d:      	addq	$0x8, %rsp
+      81:      	popq	%rbx
+      82:      	popq	%r12
+      84:      	popq	%r13
+      86:      	popq	%r14
+      88:      	popq	%r15
+      8a:      	popq	%rbp
+      8b:      	retq
+
+Disassembly of section .text.xnu_rust_vm_map_init:
+
+0000000000000000 <xnu_rust_vm_map_init>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%rbx
+       9:      	pushq	%rax
+       a:      	movq	%rdx, %rbx
+       d:      	movq	%rsi, %r14
+      10:      	movq	%rdi, %r15
+      13:      	movq	%rsi, %rdi
+      16:      	movq	%rdx, %rsi
+      19:      	callq	*0x30(%r15)
+      1d:      	movq	0x38(%r15), %rax
+      21:      	movq	%r14, %rdi
+      24:      	movq	%rbx, %rsi
+      27:      	addq	$0x8, %rsp
+      2b:      	popq	%rbx
+      2c:      	popq	%r14
+      2e:      	popq	%r15
+      30:      	popq	%rbp
+      31:      	jmpq	*%rax
+
+Disassembly of section .text.xnu_rust_vm_map_link:
+
+0000000000000000 <xnu_rust_vm_map_link>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%rbx
+       9:      	pushq	%rax
+       a:      	movq	%rcx, %rbx
+       d:      	movq	%rdx, %r15
+      10:      	movq	%rdi, %r14
+      13:      	movq	%rsi, %rdi
+      16:      	movl	$0x1, %esi
+      1b:      	callq	*0x40(%r14)
+      1f:      	movq	%rbx, %rdi
+      22:      	movq	%r15, %rsi
+      25:      	callq	*0x28(%r14)
+      29:      	movq	%r15, %rdi
+      2c:      	callq	*(%r14)
+      2f:      	movq	%rbx, %rdi
+      32:      	movq	%rax, %rsi
+      35:      	callq	*0x20(%r14)
+      39:      	movq	%rbx, %rdi
+      3c:      	callq	*0x8(%r14)
+      40:      	movq	%rax, %rdi
+      43:      	movq	%rbx, %rsi
+      46:      	callq	*0x20(%r14)
+      4a:      	movq	%rbx, %rdi
+      4d:      	callq	*(%r14)
+      50:      	movq	0x28(%r14), %rcx
+      54:      	movq	%rax, %rdi
+      57:      	movq	%rbx, %rsi
+      5a:      	addq	$0x8, %rsp
+      5e:      	popq	%rbx
+      5f:      	popq	%r14
+      61:      	popq	%r15
+      63:      	popq	%rbp
+      64:      	jmpq	*%rcx
+
+Disassembly of section .text.xnu_rust_vm_map_lookup:
+
+0000000000000000 <xnu_rust_vm_map_lookup>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r13
+       a:      	pushq	%r12
+       c:      	pushq	%rbx
+       d:      	pushq	%rax
+       e:      	movq	%rdx, %r14
+      11:      	xorl	%eax, %eax
+      13:      	testq	%rsi, %rsi
+      16:      	je	0x7b <xnu_rust_vm_map_lookup+0x7b>
+      18:      	movq	%rcx, %r15
+      1b:      	movq	%rsi, %r13
+      1e:      	movq	%rdi, %r12
+      21:      	movq	%r8, -0x30(%rbp)
+      25:      	jmp	0x3d <xnu_rust_vm_map_lookup+0x3d>
+      27:      	nopw	(%rax,%rax)
+      30:      	movq	%r13, %rdi
+      33:      	callq	*(%rcx)
+      35:      	movq	%rax, %r13
+      38:      	testq	%rax, %rax
+      3b:      	je	0x70 <xnu_rust_vm_map_lookup+0x70>
+      3d:      	movq	%r13, %rdi
+      40:      	callq	*(%r12)
+      44:      	movq	%rax, %rbx
+      47:      	movq	%rax, %rdi
+      4a:      	callq	*0x8(%r12)
+      4f:      	leaq	0x18(%r12), %rcx
+      54:      	cmpq	%rax, %r15
+      57:      	jb	0x30 <xnu_rust_vm_map_lookup+0x30>
+      59:      	movq	%rbx, %rdi
+      5c:      	callq	*0x10(%r12)
+      61:      	cmpq	%rax, %r15
+      64:      	jb	0x80 <xnu_rust_vm_map_lookup+0x80>
+      66:      	leaq	0x20(%r12), %rcx
+      6b:      	movq	%rbx, %r14
+      6e:      	jmp	0x30 <xnu_rust_vm_map_lookup+0x30>
+      70:      	movq	%r14, %rbx
+      73:      	movq	-0x30(%rbp), %r8
+      77:      	xorl	%eax, %eax
+      79:      	jmp	0x89 <xnu_rust_vm_map_lookup+0x89>
+      7b:      	movq	%r14, %rbx
+      7e:      	jmp	0x89 <xnu_rust_vm_map_lookup+0x89>
+      80:      	movl	$0x1, %eax
+      85:      	movq	-0x30(%rbp), %r8
+      89:      	movq	%rbx, (%r8)
+      8c:      	addq	$0x8, %rsp
+      90:      	popq	%rbx
+      91:      	popq	%r12
+      93:      	popq	%r13
+      95:      	popq	%r14
+      97:      	popq	%r15
+      99:      	popq	%rbp
+      9a:      	retq
+
+Disassembly of section .text.xnu_rust_vm_map_unlink:
+
+0000000000000000 <xnu_rust_vm_map_unlink>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%rbx
+       9:      	pushq	%rax
+       a:      	movq	%rdx, %r14
+       d:      	movq	%rdi, %rbx
+      10:      	movq	%rsi, %rdi
+      13:      	movl	$0xffffffff, %esi       # imm = 0xFFFFFFFF
+      18:      	callq	*0x40(%rbx)
+      1b:      	movq	%r14, %rdi
+      1e:      	callq	*(%rbx)
+      20:      	movq	%rax, %r15
+      23:      	movq	%r14, %rdi
+      26:      	callq	*0x8(%rbx)
+      29:      	movq	%r15, %rdi
+      2c:      	movq	%rax, %rsi
+      2f:      	callq	*0x28(%rbx)
+      32:      	movq	%r14, %rdi
+      35:      	callq	*0x8(%rbx)
+      38:      	movq	%rax, %r15
+      3b:      	movq	%r14, %rdi
+      3e:      	callq	*(%rbx)
+      40:      	movq	0x20(%rbx), %rcx
+      44:      	movq	%r15, %rdi
+      47:      	movq	%rax, %rsi
+      4a:      	addq	$0x8, %rsp
+      4e:      	popq	%rbx
+      4f:      	popq	%r14
+      51:      	popq	%r15
+      53:      	popq	%rbp
+      54:      	jmpq	*%rcx

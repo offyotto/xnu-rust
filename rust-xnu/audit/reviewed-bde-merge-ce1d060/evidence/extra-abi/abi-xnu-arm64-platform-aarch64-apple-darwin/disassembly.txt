@@ -1,0 +1,375 @@
+
+<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/arm64-platform-codegen/aarch64-apple-darwin/platform.o:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000000000000 <ltmp0>:
+       0:      	stp	x29, x30, [sp, #-0x10]!
+       4:      	mov	x29, sp
+       8:      	mov	x8, x0
+       c:      	and	w0, w0, #0x3f
+      10:      	tbz	w1, #0x0, 0x20 <ltmp0+0x20>
+      14:      	mov	w1, #0x5                ; =5
+      18:      	ldp	x29, x30, [sp], #0x10
+      1c:      	ret
+      20:      	tbnz	w8, #0x6, 0x30 <ltmp0+0x30>
+      24:      	mov	w1, #0x1                ; =1
+      28:      	ldp	x29, x30, [sp], #0x10
+      2c:      	ret
+      30:      	tbnz	w8, #0x8, 0x40 <ltmp0+0x40>
+      34:      	mov	w1, #0x3                ; =3
+      38:      	ldp	x29, x30, [sp], #0x10
+      3c:      	ret
+      40:      	cmp	w0, #0x1f
+      44:      	b.hi	0x64 <ltmp0+0x64>
+      48:      	mov	w1, #0x1                ; =1
+      4c:      	lsl	w8, w1, w0
+      50:      	mov	w9, #-0x1cff0000        ; =-486473728
+      54:      	tst	w8, w9
+      58:      	b.eq	0x64 <ltmp0+0x64>
+      5c:      	ldp	x29, x30, [sp], #0x10
+      60:      	ret
+      64:      	sub	w8, w0, #0x10
+      68:      	cmn	w8, #0x3
+      6c:      	b.lo	0x24 <ltmp0+0x24>
+      70:      	b	0x34 <ltmp0+0x34>
+
+0000000000000074 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19physical_to_virtual>:
+      74:      	stp	x29, x30, [sp, #-0x10]!
+      78:      	mov	x29, sp
+      7c:      	sub	x8, x0, #0x10
+      80:      	add	x9, x1, x1, lsl #1
+      84:      	lsl	x9, x9, #3
+      88:      	cbz	x9, 0xc4 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19physical_to_virtual+0x50>
+      8c:      	ldr	x10, [x0, #0x10]
+      90:      	cbz	x10, 0xc4 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19physical_to_virtual+0x50>
+      94:      	ldr	x11, [x0], #0x18
+      98:      	add	x12, x11, x10
+      9c:      	add	x8, x8, #0x18
+      a0:      	sub	x9, x9, #0x18
+      a4:      	subs	x10, x3, x11
+      a8:      	ccmp	x3, x12, #0x2, hs
+      ac:      	b.hs	0x88 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19physical_to_virtual+0x14>
+      b0:      	mov	x0, #0x0                ; =0
+      b4:      	ldr	x8, [x8]
+      b8:      	add	x1, x10, x8
+      bc:      	ldp	x29, x30, [sp], #0x10
+      c0:      	ret
+      c4:      	ldr	x8, [x2]
+      c8:      	subs	x8, x3, x8
+      cc:      	b.lo	0xf0 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19physical_to_virtual+0x7c>
+      d0:      	ldr	x9, [x2, #0x10]
+      d4:      	cmp	x8, x9
+      d8:      	b.hs	0xf0 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19physical_to_virtual+0x7c>
+      dc:      	mov	x0, #0x0                ; =0
+      e0:      	ldr	x9, [x2, #0x8]
+      e4:      	add	x1, x9, x8
+      e8:      	ldp	x29, x30, [sp], #0x10
+      ec:      	ret
+      f0:      	mov	w0, #0x1                ; =1
+      f4:      	ldp	x29, x30, [sp], #0x10
+      f8:      	ret
+
+00000000000000fc <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19virtual_to_physical>:
+      fc:      	stp	x29, x30, [sp, #-0x10]!
+     100:      	mov	x29, sp
+     104:      	add	x8, x0, #0x10
+     108:      	add	x9, x1, x1, lsl #1
+     10c:      	lsl	x9, x9, #3
+     110:      	cbz	x9, 0x14c <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19virtual_to_physical+0x50>
+     114:      	ldr	x10, [x8]
+     118:      	cbz	x10, 0x14c <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19virtual_to_physical+0x50>
+     11c:      	ldur	x11, [x8, #-0x8]
+     120:      	add	x12, x11, x10
+     124:      	add	x8, x8, #0x18
+     128:      	sub	x9, x9, #0x18
+     12c:      	subs	x10, x3, x11
+     130:      	ccmp	x3, x12, #0x2, hs
+     134:      	b.hs	0x110 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19virtual_to_physical+0x14>
+     138:      	mov	x0, #0x0                ; =0
+     13c:      	ldur	x8, [x8, #-0x28]
+     140:      	add	x1, x10, x8
+     144:      	ldp	x29, x30, [sp], #0x10
+     148:      	ret
+     14c:      	ldr	x8, [x2, #0x8]
+     150:      	subs	x8, x3, x8
+     154:      	b.lo	0x178 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19virtual_to_physical+0x7c>
+     158:      	ldr	x9, [x2, #0x10]
+     15c:      	cmp	x8, x9
+     160:      	b.hs	0x178 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture19virtual_to_physical+0x7c>
+     164:      	mov	x0, #0x0                ; =0
+     168:      	ldr	x9, [x2]
+     16c:      	add	x1, x9, x8
+     170:      	ldp	x29, x30, [sp], #0x10
+     174:      	ret
+     178:      	mov	w0, #0x1                ; =1
+     17c:      	ldp	x29, x30, [sp], #0x10
+     180:      	ret
+
+0000000000000184 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture25physical_to_virtual_range>:
+     184:      	stp	x29, x30, [sp, #-0x10]!
+     188:      	mov	x29, sp
+     18c:      	sub	x8, x0, #0x10
+     190:      	add	x9, x1, x1, lsl #1
+     194:      	lsl	x9, x9, #3
+     198:      	cbz	x9, 0x1e8 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture25physical_to_virtual_range+0x64>
+     19c:      	ldr	x10, [x0, #0x10]
+     1a0:      	cbz	x10, 0x1e8 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture25physical_to_virtual_range+0x64>
+     1a4:      	ldr	x11, [x0], #0x18
+     1a8:      	add	x12, x11, x10
+     1ac:      	add	x8, x8, #0x18
+     1b0:      	sub	x9, x9, #0x18
+     1b4:      	subs	x11, x3, x11
+     1b8:      	ccmp	x3, x12, #0x2, hs
+     1bc:      	b.hs	0x198 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture25physical_to_virtual_range+0x14>
+     1c0:      	mov	x0, #0x0                ; =0
+     1c4:      	ldr	x8, [x8]
+     1c8:      	add	x1, x8, x11
+     1cc:      	ldr	x8, [x5]
+     1d0:      	sub	x9, x10, x11
+     1d4:      	cmp	x9, x8
+     1d8:      	csel	x8, x9, x8, lo
+     1dc:      	str	x8, [x5]
+     1e0:      	ldp	x29, x30, [sp], #0x10
+     1e4:      	ret
+     1e8:      	sub	x8, x4, #0x1
+     1ec:      	and	x8, x8, x3
+     1f0:      	ldr	x9, [x5]
+     1f4:      	sub	x8, x4, x8
+     1f8:      	cmp	x8, x9
+     1fc:      	csel	x8, x8, x9, lo
+     200:      	str	x8, [x5]
+     204:      	ldr	x8, [x2]
+     208:      	subs	x8, x3, x8
+     20c:      	b.lo	0x230 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture25physical_to_virtual_range+0xac>
+     210:      	ldr	x9, [x2, #0x10]
+     214:      	cmp	x8, x9
+     218:      	b.hs	0x230 <__RNvNtCs5Nmnd31P9sC_18xnu_arm64_platform8aperture25physical_to_virtual_range+0xac>
+     21c:      	mov	x0, #0x0                ; =0
+     220:      	ldr	x9, [x2, #0x8]
+     224:      	add	x1, x9, x8
+     228:      	ldp	x29, x30, [sp], #0x10
+     22c:      	ret
+     230:      	mov	w0, #0x1                ; =1
+     234:      	ldp	x29, x30, [sp], #0x10
+     238:      	ret
+
+000000000000023c <_xnu_arm64_descriptor_flags>:
+     23c:      	stp	x29, x30, [sp, #-0x10]!
+     240:      	mov	x29, sp
+     244:      	and	x8, x0, #0x3
+     248:      	cmp	x8, #0x1
+     24c:      	mov	w9, #0x4                ; =4
+     250:      	csel	w9, w9, wzr, eq
+     254:      	cmp	x8, #0x3
+     258:      	mov	w8, #0x3                ; =3
+     25c:      	csel	w8, w8, w9, eq
+     260:      	tst	x0, #0x2
+     264:      	mov	w9, #0x8                ; =8
+     268:      	mov	w10, #0x10              ; =16
+     26c:      	csel	w9, w10, w9, eq
+     270:      	orr	w0, w8, w9
+     274:      	ldp	x29, x30, [sp], #0x10
+     278:      	ret
+
+000000000000027c <_xnu_arm64_fault_flags>:
+     27c:      	stp	x29, x30, [sp, #-0x10]!
+     280:      	mov	x29, sp
+     284:      	mov	x8, x0
+     288:      	and	w9, w0, #0xfffffffc
+     28c:      	sub	w10, w0, #0x9
+     290:      	cmp	w10, #0x3
+     294:      	cset	w10, lo
+     298:      	sub	w11, w0, #0xd
+     29c:      	cmp	w11, #0x3
+     2a0:      	csinc	w10, w10, wzr, hs
+     2a4:      	cmp	w9, #0x4
+     2a8:      	csinc	w9, w10, wzr, ne
+     2ac:      	orr	w10, w9, #0x2
+     2b0:      	csel	w10, w10, w9, eq
+     2b4:      	orr	w12, w10, #0x4
+     2b8:      	cmp	w11, #0x3
+     2bc:      	csel	w10, w12, w10, lo
+     2c0:      	orr	w11, w10, #0x8
+     2c4:      	cmp	w0, #0x21
+     2c8:      	csel	w0, w11, w10, eq
+     2cc:      	cbz	w1, 0x308 <_xnu_arm64_fault_flags+0x8c>
+     2d0:      	orr	w10, w8, #0x8
+     2d4:      	cmp	w10, #0x18
+     2d8:      	b.ne	0x2e0 <_xnu_arm64_fault_flags+0x64>
+     2dc:      	orr	w0, w9, #0x20
+     2e0:      	sub	w9, w8, #0x15
+     2e4:      	cmp	w9, #0x3
+     2e8:      	b.lo	0x2fc <_xnu_arm64_fault_flags+0x80>
+     2ec:      	cbz	w1, 0x344 <_xnu_arm64_fault_flags+0xc8>
+     2f0:      	sub	w8, w8, #0x1d
+     2f4:      	cmp	w8, #0x3
+     2f8:      	b.hs	0x344 <_xnu_arm64_fault_flags+0xc8>
+     2fc:      	orr	w0, w0, #0x40
+     300:      	ldp	x29, x30, [sp], #0x10
+     304:      	ret
+     308:      	cmp	w8, #0x1f
+     30c:      	b.hi	0x338 <_xnu_arm64_fault_flags+0xbc>
+     310:      	mov	w10, #0x1               ; =1
+     314:      	lsl	w10, w10, w8
+     318:      	mov	w11, #-0x1d000000       ; =-486539264
+     31c:      	tst	w10, w11
+     320:      	b.eq	0x330 <_xnu_arm64_fault_flags+0xb4>
+     324:      	orr	w0, w9, #0x10
+     328:      	ldp	x29, x30, [sp], #0x10
+     32c:      	ret
+     330:      	cmp	w8, #0x10
+     334:      	b.eq	0x2dc <_xnu_arm64_fault_flags+0x60>
+     338:      	sub	w8, w8, #0x15
+     33c:      	cmp	w8, #0x2
+     340:      	b.ls	0x2fc <_xnu_arm64_fault_flags+0x80>
+     344:      	ldp	x29, x30, [sp], #0x10
+     348:      	ret
+
+000000000000034c <_xnu_arm64_inspect_abort>:
+     34c:      	stp	x29, x30, [sp, #-0x10]!
+     350:      	mov	x29, sp
+     354:      	and	w8, w0, #0x3f
+     358:      	cbz	w1, 0x364 <_xnu_arm64_inspect_abort+0x18>
+     35c:      	mov	x9, #0x500000000        ; =21474836480
+     360:      	b	0x394 <_xnu_arm64_inspect_abort+0x48>
+     364:      	tbz	w0, #0x6, 0x390 <_xnu_arm64_inspect_abort+0x44>
+     368:      	tbnz	w0, #0x8, 0x374 <_xnu_arm64_inspect_abort+0x28>
+     36c:      	mov	x9, #0x300000000        ; =12884901888
+     370:      	b	0x394 <_xnu_arm64_inspect_abort+0x48>
+     374:      	cmp	w8, #0x1f
+     378:      	b.hi	0x3a0 <_xnu_arm64_inspect_abort+0x54>
+     37c:      	mov	w9, #0x1                ; =1
+     380:      	lsl	w9, w9, w8
+     384:      	mov	w10, #-0x1cff0000       ; =-486473728
+     388:      	tst	w9, w10
+     38c:      	b.eq	0x3a0 <_xnu_arm64_inspect_abort+0x54>
+     390:      	mov	x9, #0x100000000        ; =4294967296
+     394:      	orr	x0, x9, x8
+     398:      	ldp	x29, x30, [sp], #0x10
+     39c:      	ret
+     3a0:      	sub	w9, w8, #0x10
+     3a4:      	cmn	w9, #0x3
+     3a8:      	b.hs	0x36c <_xnu_arm64_inspect_abort+0x20>
+     3ac:      	b	0x390 <_xnu_arm64_inspect_abort+0x44>
+
+00000000000003b0 <_xnu_arm64_phystokv>:
+     3b0:      	stp	x29, x30, [sp, #-0x10]!
+     3b4:      	mov	x29, sp
+     3b8:      	ldp	x10, x8, [x2]
+     3bc:      	ldr	x9, [x2, #0x10]
+     3c0:      	sub	x11, x0, #0x10
+     3c4:      	add	x12, x1, x1, lsl #1
+     3c8:      	lsl	x12, x12, #3
+     3cc:      	cbz	x12, 0x400 <_xnu_arm64_phystokv+0x50>
+     3d0:      	ldr	x13, [x0, #0x10]
+     3d4:      	cbz	x13, 0x400 <_xnu_arm64_phystokv+0x50>
+     3d8:      	ldr	x14, [x0], #0x18
+     3dc:      	add	x15, x14, x13
+     3e0:      	add	x11, x11, #0x18
+     3e4:      	sub	x12, x12, #0x18
+     3e8:      	subs	x13, x3, x14
+     3ec:      	ccmp	x3, x15, #0x2, hs
+     3f0:      	b.hs	0x3cc <_xnu_arm64_phystokv+0x1c>
+     3f4:      	ldr	x8, [x11]
+     3f8:      	add	x8, x13, x8
+     3fc:      	b	0x414 <_xnu_arm64_phystokv+0x64>
+     400:      	subs	x10, x3, x10
+     404:      	b.lo	0x424 <_xnu_arm64_phystokv+0x74>
+     408:      	cmp	x10, x9
+     40c:      	b.hs	0x424 <_xnu_arm64_phystokv+0x74>
+     410:      	add	x8, x8, x10
+     414:      	str	x8, [x4]
+     418:      	mov	w0, #0x1                ; =1
+     41c:      	ldp	x29, x30, [sp], #0x10
+     420:      	ret
+     424:      	mov	w0, #0x0                ; =0
+     428:      	ldp	x29, x30, [sp], #0x10
+     42c:      	ret
+
+0000000000000430 <_xnu_arm64_phystokv_range>:
+     430:      	stp	x29, x30, [sp, #-0x10]!
+     434:      	mov	x29, sp
+     438:      	ldp	x10, x8, [x2]
+     43c:      	ldr	x9, [x2, #0x10]
+     440:      	sub	x11, x0, #0x10
+     444:      	add	x12, x1, x1, lsl #1
+     448:      	lsl	x12, x12, #3
+     44c:      	cbz	x12, 0x494 <_xnu_arm64_phystokv_range+0x64>
+     450:      	ldr	x13, [x0, #0x10]
+     454:      	cbz	x13, 0x494 <_xnu_arm64_phystokv_range+0x64>
+     458:      	ldr	x14, [x0], #0x18
+     45c:      	add	x15, x14, x13
+     460:      	add	x11, x11, #0x18
+     464:      	sub	x12, x12, #0x18
+     468:      	subs	x14, x3, x14
+     46c:      	ccmp	x3, x15, #0x2, hs
+     470:      	b.hs	0x44c <_xnu_arm64_phystokv_range+0x1c>
+     474:      	ldr	x8, [x11]
+     478:      	add	x8, x8, x14
+     47c:      	ldr	x9, [x5]
+     480:      	sub	x10, x13, x14
+     484:      	cmp	x10, x9
+     488:      	csel	x9, x10, x9, lo
+     48c:      	str	x9, [x5]
+     490:      	b	0x4c8 <_xnu_arm64_phystokv_range+0x98>
+     494:      	mov	w0, #0x0                ; =0
+     498:      	sub	x11, x4, #0x1
+     49c:      	and	x11, x11, x3
+     4a0:      	ldr	x12, [x5]
+     4a4:      	sub	x11, x4, x11
+     4a8:      	cmp	x11, x12
+     4ac:      	csel	x11, x11, x12, lo
+     4b0:      	str	x11, [x5]
+     4b4:      	subs	x10, x3, x10
+     4b8:      	b.lo	0x4d0 <_xnu_arm64_phystokv_range+0xa0>
+     4bc:      	cmp	x10, x9
+     4c0:      	b.hs	0x4d0 <_xnu_arm64_phystokv_range+0xa0>
+     4c4:      	add	x8, x8, x10
+     4c8:      	str	x8, [x6]
+     4cc:      	mov	w0, #0x1                ; =1
+     4d0:      	ldp	x29, x30, [sp], #0x10
+     4d4:      	ret
+
+00000000000004d8 <_xnu_arm64_static_vtop>:
+     4d8:      	stp	x29, x30, [sp, #-0x10]!
+     4dc:      	mov	x29, sp
+     4e0:      	ldp	x8, x10, [x2]
+     4e4:      	ldr	x9, [x2, #0x10]
+     4e8:      	add	x11, x0, #0x10
+     4ec:      	add	x12, x1, x1, lsl #1
+     4f0:      	lsl	x12, x12, #3
+     4f4:      	cbz	x12, 0x528 <_xnu_arm64_static_vtop+0x50>
+     4f8:      	ldr	x13, [x11]
+     4fc:      	cbz	x13, 0x528 <_xnu_arm64_static_vtop+0x50>
+     500:      	ldur	x14, [x11, #-0x8]
+     504:      	add	x15, x14, x13
+     508:      	add	x11, x11, #0x18
+     50c:      	sub	x12, x12, #0x18
+     510:      	subs	x13, x3, x14
+     514:      	ccmp	x3, x15, #0x2, hs
+     518:      	b.hs	0x4f4 <_xnu_arm64_static_vtop+0x1c>
+     51c:      	ldur	x8, [x11, #-0x28]
+     520:      	add	x8, x13, x8
+     524:      	b	0x53c <_xnu_arm64_static_vtop+0x64>
+     528:      	subs	x10, x3, x10
+     52c:      	b.lo	0x54c <_xnu_arm64_static_vtop+0x74>
+     530:      	cmp	x10, x9
+     534:      	b.hs	0x54c <_xnu_arm64_static_vtop+0x74>
+     538:      	add	x8, x10, x8
+     53c:      	str	x8, [x4]
+     540:      	mov	w0, #0x1                ; =1
+     544:      	ldp	x29, x30, [sp], #0x10
+     548:      	ret
+     54c:      	mov	w0, #0x0                ; =0
+     550:      	ldp	x29, x30, [sp], #0x10
+     554:      	ret
+
+0000000000000558 <_xnu_arm64_ttn_index>:
+     558:      	stp	x29, x30, [sp, #-0x10]!
+     55c:      	mov	x29, sp
+     560:      	and	x8, x1, x0
+     564:      	and	x8, x8, x2
+     568:      	lsr	x0, x8, x3
+     56c:      	ldp	x29, x30, [sp], #0x10
+     570:      	ret

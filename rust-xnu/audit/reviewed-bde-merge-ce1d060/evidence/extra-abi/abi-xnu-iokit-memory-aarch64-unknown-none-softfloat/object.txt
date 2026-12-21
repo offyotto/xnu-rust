@@ -1,0 +1,381 @@
+
+File: <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/iokit-memory-codegen/aarch64-unknown-none-softfloat/iokit_memory.o
+Format: elf64-littleaarch64
+Arch: aarch64
+AddressSize: 64bit
+LoadName: <Not found>
+ElfHeader {
+  Ident {
+    Magic: (7F 45 4C 46)
+    Class: 64-bit (0x2)
+    DataEncoding: LittleEndian (0x1)
+    FileVersion: 1
+    OS/ABI: SystemV (0x0)
+    ABIVersion: 0
+    Unused: (00 00 00 00 00 00 00)
+  }
+  Type: Relocatable (0x1)
+  Machine: EM_AARCH64 (0xB7)
+  Version: 1
+  Entry: 0x0
+  ProgramHeaderOffset: 0x0
+  SectionHeaderOffset: 0x10E0
+  Flags [ (0x0)
+  ]
+  HeaderSize: 64
+  ProgramHeaderEntrySize: 0
+  ProgramHeaderCount: 0
+  SectionHeaderEntrySize: 64
+  SectionHeaderCount: 19
+  StringTableSectionIndex: 1
+}
+Relocations [
+  Section (17) .rela.eh_frame {
+    0x1C R_AARCH64_PREL32 .text.xnu_iokit_dma_clear 0x0
+    0x4C R_AARCH64_PREL32 .text.xnu_iokit_dma_complete 0x0
+    0x80 R_AARCH64_PREL32 .text.xnu_iokit_dma_set 0x0
+    0xB4 R_AARCH64_PREL32 .text.xnu_iokit_multi_complete 0x0
+    0xEC R_AARCH64_PREL32 .text.xnu_iokit_multi_ownership 0x0
+    0x128 R_AARCH64_PREL32 .text.xnu_iokit_multi_page_counts 0x0
+    0x170 R_AARCH64_PREL32 .text.xnu_iokit_multi_preparation 0x0
+    0x1A8 R_AARCH64_PREL32 .text.xnu_iokit_multi_prepare 0x0
+    0x1F8 R_AARCH64_PREL32 .text.xnu_iokit_multi_purgeable 0x0
+    0x238 R_AARCH64_PREL32 .text.xnu_iokit_multi_segment 0x0
+    0x28C R_AARCH64_PREL32 .text.xnu_iokit_sub_segment 0x0
+  }
+]
+Symbols [
+  Symbol {
+    Name:  (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: xnu_iokit_memory.e2b9577282eda405-cgu.0 (399)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: File (0x4)
+    Other: 0
+    Section: Absolute (0xFFF1)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_dma_clear (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_dma_clear (0x3)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_dma_clear (0x3)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_dma_complete (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_dma_complete (0x4)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_dma_complete (0x4)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_dma_set (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_dma_set (0x5)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_dma_set (0x5)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_multi_complete (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_multi_complete (0x6)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_multi_complete (0x6)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_multi_ownership (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_multi_ownership (0x7)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_multi_ownership (0x7)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_multi_page_counts (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_multi_page_counts (0x8)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_multi_page_counts (0x8)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_multi_preparation (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_multi_preparation (0x9)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_multi_preparation (0x9)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_multi_prepare (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_multi_prepare (0xA)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_multi_prepare (0xA)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_multi_purgeable (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_multi_purgeable (0xB)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_multi_purgeable (0xB)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_multi_segment (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_multi_segment (0xC)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_multi_segment (0xC)
+  }
+  Symbol {
+    Name: .text.xnu_iokit_sub_segment (0)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: Section (0x3)
+    Other: 0
+    Section: .text.xnu_iokit_sub_segment (0xD)
+  }
+  Symbol {
+    Name: $x (1)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .text.xnu_iokit_sub_segment (0xD)
+  }
+  Symbol {
+    Name: $d (380)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .comment (0xE)
+  }
+  Symbol {
+    Name: $d (380)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .eh_frame (0x10)
+  }
+  Symbol {
+    Name: xnu_iokit_dma_clear (141)
+    Value: 0x0
+    Size: 136
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_dma_clear (0x3)
+  }
+  Symbol {
+    Name: xnu_iokit_dma_complete (280)
+    Value: 0x0
+    Size: 240
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_dma_complete (0x4)
+  }
+  Symbol {
+    Name: xnu_iokit_dma_set (83)
+    Value: 0x0
+    Size: 232
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_dma_set (0x5)
+  }
+  Symbol {
+    Name: xnu_iokit_multi_complete (249)
+    Value: 0x0
+    Size: 120
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_multi_complete (0x6)
+  }
+  Symbol {
+    Name: xnu_iokit_multi_ownership (167)
+    Value: 0x0
+    Size: 136
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_multi_ownership (0x7)
+  }
+  Symbol {
+    Name: xnu_iokit_multi_page_counts (107)
+    Value: 0x0
+    Size: 224
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_multi_page_counts (0x8)
+  }
+  Symbol {
+    Name: xnu_iokit_multi_preparation (199)
+    Value: 0x0
+    Size: 120
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_multi_preparation (0x9)
+  }
+  Symbol {
+    Name: xnu_iokit_multi_prepare (309)
+    Value: 0x0
+    Size: 168
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_multi_prepare (0xA)
+  }
+  Symbol {
+    Name: xnu_iokit_multi_purgeable (354)
+    Value: 0x0
+    Size: 216
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_multi_purgeable (0xB)
+  }
+  Symbol {
+    Name: xnu_iokit_multi_segment (25)
+    Value: 0x0
+    Size: 200
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_multi_segment (0xC)
+  }
+  Symbol {
+    Name: xnu_iokit_sub_segment (55)
+    Value: 0x0
+    Size: 132
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text.xnu_iokit_sub_segment (0xD)
+  }
+]

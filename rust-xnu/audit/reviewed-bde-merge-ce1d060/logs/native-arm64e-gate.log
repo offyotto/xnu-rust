@@ -1,0 +1,10 @@
+$ ../../with-rust make rust-kernel RUST_TARGET=arm64e-apple-xnu
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:30:36.843157+00:00
+
+python3 <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/tools/aggregate.py native --target "arm64e-apple-xnu"
+aggregate: Native kernel activation rejected: no target has SDK/KDK ABI, PAC/PPL/SPTM, linker placement, hardware and boot validation. Keep original implementations; do not disable protections.
+make: *** [<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/Makefile:38: rust-kernel] Error 1
+
+EXIT=2
+ELAPSED_SECONDS=0.053

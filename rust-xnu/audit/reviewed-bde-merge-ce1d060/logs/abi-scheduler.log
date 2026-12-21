@@ -1,0 +1,17 @@
+$ ../../with-rust python3 rust-xnu/crates/xnu-scheduler/tools/check_target_abi.py
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:29:24.927421+00:00
+
+PASS C declaration/layout gate aarch64-none-elf tagged=0
+PASS C declaration/layout gate aarch64-none-elf tagged=1
+PASS C declaration/layout gate x86_64-none-elf tagged=0
+PASS C declaration/layout gate x86_64-none-elf tagged=1
+PASS C declaration/layout gate arm64-apple-darwin tagged=0
+PASS C declaration/layout gate arm64-apple-darwin tagged=1
+PASS C declaration/layout gate arm64e-apple-darwin tagged=0
+PASS C declaration/layout gate arm64e-apple-darwin tagged=1
+PASS C declaration/layout gate x86_64-apple-darwin tagged=0
+PASS C declaration/layout gate x86_64-apple-darwin tagged=1
+
+EXIT=0
+ELAPSED_SECONDS=0.213

@@ -1,0 +1,8 @@
+$ python3 -c 'import pathlib,subprocess,shutil; found=subprocess.check_output(["git","ls-files","--others","--exclude-standard","-z"]).decode().split("\0"); found=[x for x in found if x]; assert found==["rust-xnu/Cargo.lock"], found; p=pathlib.Path(found[0]); dest=pathlib.Path("../../reports/reviewed-merge/evidence/generated-Cargo.lock"); shutil.copyfile(p,dest); p.unlink(); print("Preserved test-generated Cargo.lock in report evidence and removed only that untracked file.")'
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:37:11.631434+00:00
+
+Preserved test-generated Cargo.lock in report evidence and removed only that untracked file.
+
+EXIT=0
+ELAPSED_SECONDS=0.053

@@ -1,0 +1,41 @@
+$ ../../with-rust make -n
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:30:37.017303+00:00
+
+sysctl: cannot stat /proc/sys/hw/physicalcpu: No such file or directory
+sysctl: cannot stat /proc/sys/hw/logicalcpu: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: sw_vers: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make: /usr/bin/xcrun: No such file or directory
+make  -r --jobs=1 -f <workspace>/astra-xnu/review/merge-reviewed-bde/makedefs/MakeInc.top all
+make[1]: Entering directory '<workspace>/astra-xnu/review/merge-reviewed-bde'
+sysctl: cannot stat /proc/sys/hw/memsize: No such file or directory
+/bin/sh: 1: [: -le: unexpected operator
+/bin/sh: 1: arithmetic expression: expecting primary: " * 4294967296"
+<workspace>/astra-xnu/review/merge-reviewed-bde/makedefs/MakeInc.cmd:567: *** invalid second argument to 'wordlist' function: empty value.  Stop.
+make[1]: Leaving directory '<workspace>/astra-xnu/review/merge-reviewed-bde'
+make: *** [Makefile:248: all] Error 2
+
+EXIT=2
+ELAPSED_SECONDS=0.044

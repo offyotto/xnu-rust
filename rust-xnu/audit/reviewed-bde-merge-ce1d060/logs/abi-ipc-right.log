@@ -1,0 +1,13 @@
+$ ../../with-rust sh rust-xnu/crates/xnu-ipc/tests/check-right-abi.sh
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:29:24.824441+00:00
+
+private bridge declaration ABI: aarch64-none-elf passed
+private bridge declaration ABI: x86_64-none-elf passed
+private bridge declaration ABI: arm64-apple-darwin passed
+private bridge declaration ABI: arm64e-apple-darwin passed
+private bridge declaration ABI: x86_64-apple-darwin passed
+private bridge declaration ABI: i686-unknown-linux-gnu passed
+
+EXIT=0
+ELAPSED_SECONDS=0.071

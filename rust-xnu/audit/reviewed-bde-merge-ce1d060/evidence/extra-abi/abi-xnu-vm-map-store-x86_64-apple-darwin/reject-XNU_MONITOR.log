@@ -1,0 +1,5 @@
+In file included from <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vm-map-store/tests/abi_caller.c:2:
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/vm/vm_map_store_rust.h:18:2: error: "Rust VM map-store protected configuration integration is not verified"
+   18 | #error "Rust VM map-store protected configuration integration is not verified"
+      |  ^
+1 error generated.

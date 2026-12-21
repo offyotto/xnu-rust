@@ -1,0 +1,26 @@
+{
+  "x86_64-unknown-none": {
+    "exports_verified": 11,
+    "native_hooks_verified": 0,
+    "reachable_global_definitions": 37,
+    "panic_handlers": 1,
+    "unresolved_kernel_services": [
+      "bzero",
+      "lck_spin_init",
+      "lck_spin_lock",
+      "lck_spin_unlock",
+      "page_mask",
+      "panic"
+    ],
+    "disassembly_sha256": "ad863a2b29aebfaf506df77b20bb1c7de0a8e8791bc3ce6a09cc9e15ee6b8e72"
+  },
+  "inputs": {
+    "libkern/os/log_mem.c": "aae56a9f0553604b0e697bb2cfe22b1da7fbcd4b54bd82b3b88ce9831541059b",
+    "libkern/os/log_mem.h": "6fb515e76d4a35b3364582e013d688776bc88f55df20bc0b3db28db6b3415e46",
+    "libkern/os/log_mem_rust.h": "beb3c3d82e793d90574e74c784aa72b6a6407801a12e22c2365890a1aede3b4d",
+    "rust-xnu/crates/xnu-logmem-abi/src/lib.rs": "dff4eac4865e3f8dc9ac3413ae0abe102f47cf6daf8b7024d103d8c46464d213",
+    "rust-xnu/crates/xnu-logmem/src/tree.rs": "ec642c9278420d6bc5be78a3a287db9d5de22c58f87c22f229aac0afe6e3d16d",
+    "rust-xnu/kernel/runtime.rs": "26ec4b28df2311c222b4d9ef0f19f6ef374460fbc5a44dcaa75410d6f8f4708b",
+    "rust-xnu/tools/aggregate.py": "b7b2bb9f295083a36adeeaa3d5c277135e136b5a35e8ddc84cc4d455d44c694c"
+  }
+}

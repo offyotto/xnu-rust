@@ -1,0 +1,9 @@
+# Independent read-only integration review
+
+- Reviewed `merge-reviewed-bde` at `ce1d06095efb98beacbc64f79ac21a58a870e890` against common baseline `681ecdb1a52b5e9dd364fac897e257c7237c84f2`. Its three merge commits have the exact B, D, E heads as second parents, in that order. No manual resolutions are shown by `git show --remerge-diff` for any of the commits. `rust-integration` still points to the baseline.
+- The root Makefile is the sole tracked change outside `rust-xnu/`; its one changed line adds two explicitly invoked diagnostic targets. No native C/C++ source, header, or native build configuration changed, so every existing C fallback and native protection guard is retained. This is a source/configuration verification, not a native Apple build claim.
+- `makedefs/MakeInc.rust` is byte-identical (blob `90846b011c8e2d86abedee7c3e11079717d09cab`). Root Make dry-runs rejected `XNU_RUST_ENABLE=1`, `XNU_RUST_ENABLE=bogus`, and `XNU_RUST_COMPONENTS=all` with exit 2 at that file. Mixed candidate/native goals also stop with exit 2. The isolated guard permitted unset and explicit 0, both exit 0. No native build or activation was run.
+- Worker E's production unsafe/panic classification check passed on the merged sources, including line mappings: 458 unsafe blocks (no missing SAFETY comments) and 160 explicit panic sites. This is not the same check as B's separate saved ptrauth inventory metadata, which the main verification flagged as stale after the merge.
+- Full diff whitespace check exits 2 on six pre-existing raw B evidence entries. These are preserved, not corrected: `arm64e-softfloat/elf-candidate-gate.log:1`; `arm64e/build.log:10`; `arm64e/elf-arm64.log:1`; `arm64e/elf-x86.log:1`; `arm64e/target-spec-error.log:5`; `arm64e/workspace-tests.log:1236` (all under `rust-xnu/kernel/verification/`). Excluding raw evidence, the whitespace check exits 0.
+
+See [guard-and-merge-checks.log](guard-and-merge-checks.log) for the command output.

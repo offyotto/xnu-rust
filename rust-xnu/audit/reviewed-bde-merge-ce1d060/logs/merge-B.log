@@ -1,0 +1,97 @@
+$ git merge --no-ff --no-edit -m 'Merge reviewed Worker B arm64e and pointer-authentication verification' a6406b98cd0a4761d686383dec449aa115eff098
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:28:31.907699+00:00
+
+Merge made by the 'ort' strategy.
+ Makefile                                           |    2 +-
+ rust-xnu/Makefile                                  |   11 +-
+ rust-xnu/crates/xnu-bootargs/src/ffi.rs            |    3 +
+ rust-xnu/crates/xnu-bsd-abi/src/lib.rs             |    3 +
+ rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs      |    3 +
+ .../crates/xnu-bsd-lifecycle/src/transition.rs     |    3 +
+ rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs     |    3 +
+ rust-xnu/crates/xnu-iokit-memory/src/lib.rs        |    3 +
+ rust-xnu/crates/xnu-iokit-runtime/src/matching.rs  |    3 +
+ rust-xnu/crates/xnu-priority-queue/src/c_abi.rs    |    3 +
+ rust-xnu/crates/xnu-sort/src/ffi.rs                |    3 +
+ rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs           |    3 +
+ rust-xnu/crates/xnu-vm-map-store/src/ffi.rs        |    3 +
+ rust-xnu/crates/xnu-vm-pager/src/ffi.rs            |    3 +
+ rust-xnu/kernel/PTRAUTH.md                         |   74 +
+ rust-xnu/kernel/README.md                          |   56 +
+ rust-xnu/kernel/runtime.rs                         |    2 +
+ rust-xnu/kernel/targets/arm64e-apple-xnu.json      |   44 +
+ .../arm64e-softfloat/aggregate-build.log           |   93 +
+ .../arm64e-softfloat/candidate-tests.log           |   41 +
+ .../compiler-builtins-float-exports.txt            |    2 +
+ .../arm64e-softfloat/elf-candidate-gate.log        |    3 +
+ .../arm64e-softfloat/evidence-sha256.json          |   18 +
+ .../arm64e-softfloat/integer-witness.disassembly   |   21 +
+ .../arm64e-softfloat/integer-witness.headers       |   38 +
+ .../arm64e-softfloat/integer-witness.relocations   |   10 +
+ .../arm64e-softfloat/make-arm64e-check.log         |  207 +
+ .../verification/arm64e-softfloat/native-gate.log  |    3 +
+ .../arm64e-softfloat/reject-ffi-float.log          |    6 +
+ .../arm64e-softfloat/reject-kernel-code-model.log  |    1 +
+ .../verification/arm64e-softfloat/result.json      | 5990 ++++++++++++++++++++
+ .../arm64e-softfloat/rustc-normalized-target.json  |   40 +
+ .../arm64e-softfloat/strict-lr-examples.txt        |   60 +
+ .../verification/arm64e-softfloat/target-cfg.log   |   57 +
+ .../verification/arm64e-softfloat/witness.rs       |   19 +
+ rust-xnu/kernel/verification/arm64e/build.log      |   10 +
+ rust-xnu/kernel/verification/arm64e/elf-arm64.log  |  490 ++
+ rust-xnu/kernel/verification/arm64e/elf-x86.log    |  488 ++
+ .../verification/arm64e/evidence-sha256.json       |   14 +
+ .../arm64e/initial-missing-json-flag.log           |    1 +
+ .../kernel/verification/arm64e/make-arm64e.log     |   15 +
+ .../kernel/verification/arm64e/make-ptrauth.log    |  176 +
+ rust-xnu/kernel/verification/arm64e/make-tests.log |   36 +
+ .../arm64e/native-qualifier-census.tsv             |  226 +
+ .../verification/arm64e/ptrauth-inventory.json     | 2770 +++++++++
+ rust-xnu/kernel/verification/arm64e/result.json    |   62 +
+ .../verification/arm64e/target-spec-error.log      |    5 +
+ .../kernel/verification/arm64e/workspace-tests.log | 1236 ++++
+ rust-xnu/tools/arm64e_audit.py                     |  190 +
+ rust-xnu/tools/arm64e_probe.py                     |  152 +
+ rust-xnu/tools/ptrauth_guard.py                    |  206 +
+ rust-xnu/tools/test_ptrauth_guard.py               |  175 +
+ 52 files changed, 13084 insertions(+), 2 deletions(-)
+ create mode 100644 rust-xnu/kernel/PTRAUTH.md
+ create mode 100644 rust-xnu/kernel/targets/arm64e-apple-xnu.json
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/aggregate-build.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/candidate-tests.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/compiler-builtins-float-exports.txt
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/elf-candidate-gate.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/evidence-sha256.json
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/integer-witness.disassembly
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/integer-witness.headers
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/integer-witness.relocations
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/make-arm64e-check.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/native-gate.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/reject-ffi-float.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/reject-kernel-code-model.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/result.json
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/rustc-normalized-target.json
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/strict-lr-examples.txt
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/target-cfg.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e-softfloat/witness.rs
+ create mode 100644 rust-xnu/kernel/verification/arm64e/build.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e/elf-arm64.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e/elf-x86.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e/evidence-sha256.json
+ create mode 100644 rust-xnu/kernel/verification/arm64e/initial-missing-json-flag.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e/make-arm64e.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e/make-ptrauth.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e/make-tests.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e/native-qualifier-census.tsv
+ create mode 100644 rust-xnu/kernel/verification/arm64e/ptrauth-inventory.json
+ create mode 100644 rust-xnu/kernel/verification/arm64e/result.json
+ create mode 100644 rust-xnu/kernel/verification/arm64e/target-spec-error.log
+ create mode 100644 rust-xnu/kernel/verification/arm64e/workspace-tests.log
+ create mode 100644 rust-xnu/tools/arm64e_audit.py
+ create mode 100644 rust-xnu/tools/arm64e_probe.py
+ create mode 100644 rust-xnu/tools/ptrauth_guard.py
+ create mode 100644 rust-xnu/tools/test_ptrauth_guard.py
+
+EXIT=0
+ELAPSED_SECONDS=0.041

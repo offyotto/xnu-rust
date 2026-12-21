@@ -1,0 +1,10 @@
+$ python3 rust-xnu/tools/ptrauth_guard.py inventory --out ../../reports/reviewed-merge/evidence/ptrauth-inventory.merged.json
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:30:34.009604+00:00
+
+C callback declarations/stored aliases: 170
+Native protected identifier hits: 0
+Qualifier-bearing native source lines: 225
+
+EXIT=0
+ELAPSED_SECONDS=2.768

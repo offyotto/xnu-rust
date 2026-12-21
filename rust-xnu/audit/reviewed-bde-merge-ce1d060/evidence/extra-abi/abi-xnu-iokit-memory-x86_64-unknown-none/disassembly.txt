@@ -1,0 +1,597 @@
+
+<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/iokit-memory-codegen/x86_64-unknown-none/iokit_memory.o:	file format elf64-x86-64
+
+Disassembly of section .text.xnu_iokit_dma_clear:
+
+0000000000000000 <xnu_iokit_dma_clear>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%rbx
+       9:      	pushq	%rax
+       a:      	movq	%rdx, %rbx
+       d:      	movl	%esi, %r15d
+      10:      	movq	%rdi, %r14
+      13:      	callq	*(%rdx)
+      15:      	testl	%r15d, %r15d
+      18:      	jne	0x25 <xnu_iokit_dma_clear+0x25>
+      1a:      	movl	%eax, %ecx
+      1c:      	movl	$0xe00002d8, %eax       # imm = 0xE00002D8
+      21:      	testl	%ecx, %ecx
+      23:      	jne	0x57 <xnu_iokit_dma_clear+0x57>
+      25:      	movq	%r14, %rdi
+      28:      	callq	*0x8(%rbx)
+      2b:      	movl	%eax, %ecx
+      2d:      	xorl	%eax, %eax
+      2f:      	testl	%ecx, %ecx
+      31:      	jne	0x46 <xnu_iokit_dma_clear+0x46>
+      33:      	jmp	0x57 <xnu_iokit_dma_clear+0x57>
+      35:      	nopw	%cs:(%rax,%rax)
+      40:      	movq	%r14, %rdi
+      43:      	callq	*0x10(%rbx)
+      46:      	movq	%r14, %rdi
+      49:      	callq	*(%rbx)
+      4b:      	testl	%eax, %eax
+      4d:      	jne	0x40 <xnu_iokit_dma_clear+0x40>
+      4f:      	movq	%r14, %rdi
+      52:      	callq	*0x18(%rbx)
+      55:      	xorl	%eax, %eax
+      57:      	addq	$0x8, %rsp
+      5b:      	popq	%rbx
+      5c:      	popq	%r14
+      5e:      	popq	%r15
+      60:      	popq	%rbp
+      61:      	retq
+
+Disassembly of section .text.xnu_iokit_dma_complete:
+
+0000000000000000 <xnu_iokit_dma_complete>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r12
+       a:      	pushq	%rbx
+       b:      	movq	%rcx, %rbx
+       e:      	movl	%edx, %r15d
+      11:      	movl	%esi, %r12d
+      14:      	movq	%rdi, %r14
+      17:      	callq	*(%rcx)
+      19:      	testl	%eax, %eax
+      1b:      	je	0x87 <xnu_iokit_dma_complete+0x87>
+      1d:      	movq	%r14, %rdi
+      20:      	callq	*0x8(%rbx)
+      23:      	movl	%eax, %ecx
+      25:      	xorl	%eax, %eax
+      27:      	testl	%ecx, %ecx
+      29:      	jne	0x8c <xnu_iokit_dma_complete+0x8c>
+      2b:      	movq	%r14, %rdi
+      2e:      	callq	*0x10(%rbx)
+      31:      	movq	%r14, %rdi
+      34:      	callq	*0x18(%rbx)
+      37:      	testl	%r12d, %r12d
+      3a:      	je	0x46 <xnu_iokit_dma_complete+0x46>
+      3c:      	testl	%eax, %eax
+      3e:      	je	0x46 <xnu_iokit_dma_complete+0x46>
+      40:      	movq	%r14, %rdi
+      43:      	callq	*0x20(%rbx)
+      46:      	movq	%r14, %rdi
+      49:      	callq	*0x28(%rbx)
+      4c:      	movl	%eax, %ecx
+      4e:      	xorl	%eax, %eax
+      50:      	testl	%ecx, %ecx
+      52:      	jne	0x66 <xnu_iokit_dma_complete+0x66>
+      54:      	cmpl	$0x1, %r15d
+      58:      	movl	$0x40, %esi
+      5d:      	sbbl	$-0x1, %esi
+      60:      	movq	%r14, %rdi
+      63:      	callq	*0x30(%rbx)
+      66:      	movl	%eax, %r15d
+      69:      	movq	%r14, %rdi
+      6c:      	callq	*0x38(%rbx)
+      6f:      	testl	%eax, %eax
+      71:      	je	0x7c <xnu_iokit_dma_complete+0x7c>
+      73:      	movq	%r14, %rdi
+      76:      	callq	*0x40(%rbx)
+      79:      	movl	%eax, %r15d
+      7c:      	movq	%r14, %rdi
+      7f:      	callq	*0x48(%rbx)
+      82:      	movl	%r15d, %eax
+      85:      	jmp	0x8c <xnu_iokit_dma_complete+0x8c>
+      87:      	movl	$0xe00002d8, %eax       # imm = 0xE00002D8
+      8c:      	popq	%rbx
+      8d:      	popq	%r12
+      8f:      	popq	%r14
+      91:      	popq	%r15
+      93:      	popq	%rbp
+      94:      	retq
+
+Disassembly of section .text.xnu_iokit_dma_set:
+
+0000000000000000 <xnu_iokit_dma_set>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r12
+       a:      	pushq	%rbx
+       b:      	movq	%rcx, %rbx
+       e:      	movl	%edx, %r15d
+      11:      	movq	%rsi, %r12
+      14:      	movq	%rdi, %r14
+      17:      	callq	*(%rcx)
+      19:      	cmpq	%rax, %r12
+      1c:      	je	0x74 <xnu_iokit_dma_set+0x74>
+      1e:      	movq	%r14, %rdi
+      21:      	callq	*(%rbx)
+      23:      	testq	%rax, %rax
+      26:      	je	0x3f <xnu_iokit_dma_set+0x3f>
+      28:      	movq	%r14, %rdi
+      2b:      	callq	*0x8(%rbx)
+      2e:      	movl	%eax, %ecx
+      30:      	movl	$0xe00002d5, %eax       # imm = 0xE00002D5
+      35:      	testl	%ecx, %ecx
+      37:      	jne	0x92 <xnu_iokit_dma_set+0x92>
+      39:      	movq	%r14, %rdi
+      3c:      	callq	*0x18(%rbx)
+      3f:      	testq	%r12, %r12
+      42:      	je	0x90 <xnu_iokit_dma_set+0x90>
+      44:      	movq	%r14, %rdi
+      47:      	movq	%r12, %rsi
+      4a:      	callq	*0x20(%rbx)
+      4d:      	testl	%eax, %eax
+      4f:      	jne	0x92 <xnu_iokit_dma_set+0x92>
+      51:      	testl	%r15d, %r15d
+      54:      	je	0x90 <xnu_iokit_dma_set+0x90>
+      56:      	movq	%r14, %rdi
+      59:      	callq	*0x28(%rbx)
+      5c:      	movl	%eax, %r15d
+      5f:      	movl	$0x0, %eax
+      64:      	testl	%r15d, %r15d
+      67:      	je	0x92 <xnu_iokit_dma_set+0x92>
+      69:      	movq	%r14, %rdi
+      6c:      	callq	*0x18(%rbx)
+      6f:      	movl	%r15d, %eax
+      72:      	jmp	0x92 <xnu_iokit_dma_set+0x92>
+      74:      	xorl	%eax, %eax
+      76:      	testl	%r15d, %r15d
+      79:      	jne	0x92 <xnu_iokit_dma_set+0x92>
+      7b:      	jmp	0x86 <xnu_iokit_dma_set+0x86>
+      7d:      	nopl	(%rax)
+      80:      	movq	%r14, %rdi
+      83:      	callq	*0x10(%rbx)
+      86:      	movq	%r14, %rdi
+      89:      	callq	*0x8(%rbx)
+      8c:      	testl	%eax, %eax
+      8e:      	jne	0x80 <xnu_iokit_dma_set+0x80>
+      90:      	xorl	%eax, %eax
+      92:      	popq	%rbx
+      93:      	popq	%r12
+      95:      	popq	%r14
+      97:      	popq	%r15
+      99:      	popq	%rbp
+      9a:      	retq
+
+Disassembly of section .text.xnu_iokit_multi_complete:
+
+0000000000000000 <xnu_iokit_multi_complete>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r13
+       a:      	pushq	%r12
+       c:      	pushq	%rbx
+       d:      	pushq	%rax
+       e:      	testl	%esi, %esi
+      10:      	je	0x4e <xnu_iokit_multi_complete+0x4e>
+      12:      	movq	%rcx, %r14
+      15:      	movl	%edx, %r13d
+      18:      	movl	%esi, %eax
+      1a:      	movq	%rdi, %r15
+      1d:      	xorl	%r12d, %r12d
+      20:      	xorl	%esi, %esi
+      22:      	movl	%eax, -0x2c(%rbp)
+      25:      	nopw	%cs:(%rax,%rax)
+      30:      	leal	0x1(%rsi), %ebx
+      33:      	movq	%r15, %rdi
+      36:      	movl	%r13d, %edx
+      39:      	callq	*0x8(%r14)
+      3d:      	testl	%eax, %eax
+      3f:      	cmovnel	%eax, %r12d
+      43:      	movl	-0x2c(%rbp), %eax
+      46:      	movl	%ebx, %esi
+      48:      	cmpl	%ebx, %eax
+      4a:      	jne	0x30 <xnu_iokit_multi_complete+0x30>
+      4c:      	jmp	0x51 <xnu_iokit_multi_complete+0x51>
+      4e:      	xorl	%r12d, %r12d
+      51:      	movl	%r12d, %eax
+      54:      	addq	$0x8, %rsp
+      58:      	popq	%rbx
+      59:      	popq	%r12
+      5b:      	popq	%r13
+      5d:      	popq	%r14
+      5f:      	popq	%r15
+      61:      	popq	%rbp
+      62:      	retq
+
+Disassembly of section .text.xnu_iokit_multi_ownership:
+
+0000000000000000 <xnu_iokit_multi_ownership>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r13
+       a:      	pushq	%r12
+       c:      	pushq	%rbx
+       d:      	subq	$0x18, %rsp
+      11:      	movq	%r9, -0x38(%rbp)
+      15:      	movl	%r8d, -0x2c(%rbp)
+      19:      	testl	%esi, %esi
+      1b:      	je	0x53 <xnu_iokit_multi_ownership+0x53>
+      1d:      	movl	%ecx, %r15d
+      20:      	movq	%rdx, %r12
+      23:      	movl	%esi, %r13d
+      26:      	movq	%rdi, %rbx
+      29:      	xorl	%r14d, %r14d
+      2c:      	nopl	(%rax)
+      30:      	movq	%rbx, %rdi
+      33:      	movl	%r14d, %esi
+      36:      	movq	%r12, %rdx
+      39:      	movl	%r15d, %ecx
+      3c:      	movl	-0x2c(%rbp), %r8d
+      40:      	movq	-0x38(%rbp), %rax
+      44:      	callq	*0x28(%rax)
+      47:      	testl	%eax, %eax
+      49:      	jne	0x55 <xnu_iokit_multi_ownership+0x55>
+      4b:      	incl	%r14d
+      4e:      	cmpl	%r14d, %r13d
+      51:      	jne	0x30 <xnu_iokit_multi_ownership+0x30>
+      53:      	xorl	%eax, %eax
+      55:      	addq	$0x18, %rsp
+      59:      	popq	%rbx
+      5a:      	popq	%r12
+      5c:      	popq	%r13
+      5e:      	popq	%r14
+      60:      	popq	%r15
+      62:      	popq	%rbp
+      63:      	retq
+
+Disassembly of section .text.xnu_iokit_multi_page_counts:
+
+0000000000000000 <xnu_iokit_multi_page_counts>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r13
+       a:      	pushq	%r12
+       c:      	pushq	%rbx
+       d:      	subq	$0x48, %rsp
+      11:      	movq	%r9, -0x68(%rbp)
+      15:      	movq	%rdi, -0x60(%rbp)
+      19:      	testl	%esi, %esi
+      1b:      	je	0xbf <xnu_iokit_multi_page_counts+0xbf>
+      21:      	movl	%esi, %r13d
+      24:      	movq	%rdx, -0x30(%rbp)
+      28:      	movq	%rcx, -0x38(%rbp)
+      2c:      	movq	%r8, -0x40(%rbp)
+      30:      	xorl	%ebx, %ebx
+      32:      	xorl	%r12d, %r12d
+      35:      	xorl	%r14d, %r14d
+      38:      	xorl	%r15d, %r15d
+      3b:      	nopl	(%rax,%rax)
+      40:      	movq	$0x0, -0x48(%rbp)
+      48:      	movq	$0x0, -0x50(%rbp)
+      50:      	movq	$0x0, -0x58(%rbp)
+      58:      	movq	-0x60(%rbp), %rdi
+      5c:      	movl	%r15d, %esi
+      5f:      	leaq	-0x48(%rbp), %rdx
+      63:      	leaq	-0x50(%rbp), %rcx
+      67:      	leaq	-0x58(%rbp), %r8
+      6b:      	movq	-0x68(%rbp), %rax
+      6f:      	callq	*0x30(%rax)
+      72:      	testl	%eax, %eax
+      74:      	jne	0x8c <xnu_iokit_multi_page_counts+0x8c>
+      76:      	addq	-0x48(%rbp), %rbx
+      7a:      	addq	-0x50(%rbp), %r12
+      7e:      	incl	%r15d
+      81:      	addq	-0x58(%rbp), %r14
+      85:      	cmpl	%r15d, %r13d
+      88:      	jne	0x40 <xnu_iokit_multi_page_counts+0x40>
+      8a:      	xorl	%eax, %eax
+      8c:      	movq	-0x40(%rbp), %r8
+      90:      	movq	-0x38(%rbp), %rcx
+      94:      	movq	-0x30(%rbp), %rdx
+      98:      	testq	%rdx, %rdx
+      9b:      	je	0xa0 <xnu_iokit_multi_page_counts+0xa0>
+      9d:      	movq	%rbx, (%rdx)
+      a0:      	testq	%rcx, %rcx
+      a3:      	je	0xa8 <xnu_iokit_multi_page_counts+0xa8>
+      a5:      	movq	%r12, (%rcx)
+      a8:      	testq	%r8, %r8
+      ab:      	je	0xb0 <xnu_iokit_multi_page_counts+0xb0>
+      ad:      	movq	%r14, (%r8)
+      b0:      	addq	$0x48, %rsp
+      b4:      	popq	%rbx
+      b5:      	popq	%r12
+      b7:      	popq	%r13
+      b9:      	popq	%r14
+      bb:      	popq	%r15
+      bd:      	popq	%rbp
+      be:      	retq
+      bf:      	xorl	%r14d, %r14d
+      c2:      	xorl	%r12d, %r12d
+      c5:      	xorl	%ebx, %ebx
+      c7:      	xorl	%eax, %eax
+      c9:      	testq	%rdx, %rdx
+      cc:      	jne	0x9d <xnu_iokit_multi_page_counts+0x9d>
+      ce:      	jmp	0xa0 <xnu_iokit_multi_page_counts+0xa0>
+
+Disassembly of section .text.xnu_iokit_multi_preparation:
+
+0000000000000000 <xnu_iokit_multi_preparation>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r13
+       a:      	pushq	%r12
+       c:      	pushq	%rbx
+       d:      	pushq	%rax
+       e:      	movl	$0x2, %ebx
+      13:      	testl	%esi, %esi
+      15:      	je	0x4d <xnu_iokit_multi_preparation+0x4d>
+      17:      	movq	%rdx, %r14
+      1a:      	movl	%esi, %r15d
+      1d:      	movq	%rdi, %r12
+      20:      	xorl	%r13d, %r13d
+      23:      	nopw	%cs:(%rax,%rax)
+      30:      	movq	%r12, %rdi
+      33:      	movl	%r13d, %esi
+      36:      	callq	*0x38(%r14)
+      3a:      	cmpq	$0x1, %rax
+      3e:      	jbe	0x4a <xnu_iokit_multi_preparation+0x4a>
+      40:      	incl	%r13d
+      43:      	cmpl	%r13d, %r15d
+      46:      	jne	0x30 <xnu_iokit_multi_preparation+0x30>
+      48:      	jmp	0x4d <xnu_iokit_multi_preparation+0x4d>
+      4a:      	movq	%rax, %rbx
+      4d:      	movq	%rbx, %rax
+      50:      	addq	$0x8, %rsp
+      54:      	popq	%rbx
+      55:      	popq	%r12
+      57:      	popq	%r13
+      59:      	popq	%r14
+      5b:      	popq	%r15
+      5d:      	popq	%rbp
+      5e:      	retq
+
+Disassembly of section .text.xnu_iokit_multi_prepare:
+
+0000000000000000 <xnu_iokit_multi_prepare>:
+       0:      	testl	%esi, %esi
+       2:      	je	0x4b <xnu_iokit_multi_prepare+0x4b>
+       4:      	pushq	%rbp
+       5:      	movq	%rsp, %rbp
+       8:      	pushq	%r15
+       a:      	pushq	%r14
+       c:      	pushq	%r13
+       e:      	pushq	%r12
+      10:      	pushq	%rbx
+      11:      	pushq	%rax
+      12:      	movq	%rcx, %rbx
+      15:      	movl	%edx, %r14d
+      18:      	movl	%esi, %r13d
+      1b:      	movq	%rdi, %r15
+      1e:      	xorl	%r12d, %r12d
+      21:      	nopw	%cs:(%rax,%rax)
+      30:      	movq	%r15, %rdi
+      33:      	movl	%r12d, %esi
+      36:      	movl	%r14d, %edx
+      39:      	callq	*(%rbx)
+      3b:      	testl	%eax, %eax
+      3d:      	jne	0x51 <xnu_iokit_multi_prepare+0x51>
+      3f:      	incl	%r12d
+      42:      	cmpl	%r12d, %r13d
+      45:      	jne	0x30 <xnu_iokit_multi_prepare+0x30>
+      47:      	xorl	%eax, %eax
+      49:      	jmp	0x78 <xnu_iokit_multi_prepare+0x78>
+      4b:      	movl	$0xe00002c9, %eax       # imm = 0xE00002C9
+      50:      	retq
+      51:      	testl	%r12d, %r12d
+      54:      	je	0x78 <xnu_iokit_multi_prepare+0x78>
+      56:      	movl	%eax, -0x2c(%rbp)
+      59:      	xorl	%esi, %esi
+      5b:      	nopl	(%rax,%rax)
+      60:      	leal	0x1(%rsi), %r13d
+      64:      	movq	%r15, %rdi
+      67:      	movl	%r14d, %edx
+      6a:      	callq	*0x8(%rbx)
+      6d:      	movl	%r13d, %esi
+      70:      	cmpl	%r13d, %r12d
+      73:      	jne	0x60 <xnu_iokit_multi_prepare+0x60>
+      75:      	movl	-0x2c(%rbp), %eax
+      78:      	addq	$0x8, %rsp
+      7c:      	popq	%rbx
+      7d:      	popq	%r12
+      7f:      	popq	%r13
+      81:      	popq	%r14
+      83:      	popq	%r15
+      85:      	popq	%rbp
+      86:      	retq
+
+Disassembly of section .text.xnu_iokit_multi_purgeable:
+
+0000000000000000 <xnu_iokit_multi_purgeable>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r13
+       a:      	pushq	%r12
+       c:      	pushq	%rbx
+       d:      	subq	$0x18, %rsp
+      11:      	testl	%esi, %esi
+      13:      	je	0x7b <xnu_iokit_multi_purgeable+0x7b>
+      15:      	movq	%r8, %r14
+      18:      	movl	%edx, %r15d
+      1b:      	movl	%esi, %r12d
+      1e:      	movq	%rdi, %r13
+      21:      	movq	%rcx, -0x38(%rbp)
+      25:      	xorl	%ebx, %ebx
+      27:      	movl	$0x2, -0x2c(%rbp)
+      2e:      	nop
+      30:      	movl	$0x0, -0x30(%rbp)
+      37:      	movq	%r13, %rdi
+      3a:      	movl	%ebx, %esi
+      3c:      	movl	%r15d, %edx
+      3f:      	leaq	-0x30(%rbp), %rcx
+      43:      	callq	*0x20(%r14)
+      47:      	testl	%eax, %eax
+      49:      	jne	0x8d <xnu_iokit_multi_purgeable+0x8d>
+      4b:      	movl	-0x30(%rbp), %eax
+      4e:      	cmpl	$0x4, %eax
+      51:      	je	0x62 <xnu_iokit_multi_purgeable+0x62>
+      53:      	cmpl	$0x2, -0x2c(%rbp)
+      57:      	je	0x6b <xnu_iokit_multi_purgeable+0x6b>
+      59:      	incl	%ebx
+      5b:      	cmpl	%r12d, %ebx
+      5e:      	jb	0x30 <xnu_iokit_multi_purgeable+0x30>
+      60:      	jmp	0x8b <xnu_iokit_multi_purgeable+0x8b>
+      62:      	movl	$0x4, -0x2c(%rbp)
+      69:      	jmp	0x59 <xnu_iokit_multi_purgeable+0x59>
+      6b:      	xorl	%ecx, %ecx
+      6d:      	cmpl	$0x3, %eax
+      70:      	sete	%cl
+      73:      	orl	$0x2, %ecx
+      76:      	movl	%ecx, -0x2c(%rbp)
+      79:      	jmp	0x59 <xnu_iokit_multi_purgeable+0x59>
+      7b:      	xorl	%eax, %eax
+      7d:      	movl	$0x2, -0x2c(%rbp)
+      84:      	testq	%rcx, %rcx
+      87:      	jne	0x96 <xnu_iokit_multi_purgeable+0x96>
+      89:      	jmp	0x9b <xnu_iokit_multi_purgeable+0x9b>
+      8b:      	xorl	%eax, %eax
+      8d:      	movq	-0x38(%rbp), %rcx
+      91:      	testq	%rcx, %rcx
+      94:      	je	0x9b <xnu_iokit_multi_purgeable+0x9b>
+      96:      	movl	-0x2c(%rbp), %edx
+      99:      	movl	%edx, (%rcx)
+      9b:      	addq	$0x18, %rsp
+      9f:      	popq	%rbx
+      a0:      	popq	%r12
+      a2:      	popq	%r13
+      a4:      	popq	%r14
+      a6:      	popq	%r15
+      a8:      	popq	%rbp
+      a9:      	retq
+
+Disassembly of section .text.xnu_iokit_multi_segment:
+
+0000000000000000 <xnu_iokit_multi_segment>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r15
+       6:      	pushq	%r14
+       8:      	pushq	%r13
+       a:      	pushq	%r12
+       c:      	pushq	%rbx
+       d:      	subq	$0x18, %rsp
+      11:      	movl	%r8d, -0x2c(%rbp)
+      15:      	movq	%rcx, -0x38(%rbp)
+      19:      	movl	%esi, -0x30(%rbp)
+      1c:      	testl	%esi, %esi
+      1e:      	je	0x59 <xnu_iokit_multi_segment+0x59>
+      20:      	movq	%r9, %r12
+      23:      	movq	%rdx, %r15
+      26:      	movq	%rdi, %r13
+      29:      	xorl	%ebx, %ebx
+      2b:      	nopl	(%rax,%rax)
+      30:      	movq	%r13, %rdi
+      33:      	movl	%ebx, %esi
+      35:      	callq	*0x10(%r12)
+      3a:      	cmpq	%rax, %r15
+      3d:      	jb	0x7a <xnu_iokit_multi_segment+0x7a>
+      3f:      	leal	0x1(%rbx), %r14d
+      43:      	movq	%r13, %rdi
+      46:      	movl	%ebx, %esi
+      48:      	callq	*0x10(%r12)
+      4d:      	subq	%rax, %r15
+      50:      	movl	%r14d, %ebx
+      53:      	cmpl	%r14d, -0x30(%rbp)
+      57:      	jne	0x30 <xnu_iokit_multi_segment+0x30>
+      59:      	movq	-0x38(%rbp), %rax
+      5d:      	testq	%rax, %rax
+      60:      	je	0x69 <xnu_iokit_multi_segment+0x69>
+      62:      	movq	$0x0, (%rax)
+      69:      	xorl	%eax, %eax
+      6b:      	addq	$0x18, %rsp
+      6f:      	popq	%rbx
+      70:      	popq	%r12
+      72:      	popq	%r13
+      74:      	popq	%r14
+      76:      	popq	%r15
+      78:      	popq	%rbp
+      79:      	retq
+      7a:      	movq	0x18(%r12), %rax
+      7f:      	movq	%r13, %rdi
+      82:      	movl	%ebx, %esi
+      84:      	movq	%r15, %rdx
+      87:      	movq	-0x38(%rbp), %rcx
+      8b:      	movl	-0x2c(%rbp), %r8d
+      8f:      	addq	$0x18, %rsp
+      93:      	popq	%rbx
+      94:      	popq	%r12
+      96:      	popq	%r13
+      98:      	popq	%r14
+      9a:      	popq	%r15
+      9c:      	popq	%rbp
+      9d:      	jmpq	*%rax
+
+Disassembly of section .text.xnu_iokit_sub_segment:
+
+0000000000000000 <xnu_iokit_sub_segment>:
+       0:      	pushq	%rbp
+       1:      	movq	%rsp, %rbp
+       4:      	pushq	%r14
+       6:      	pushq	%rbx
+       7:      	subq	$0x10, %rsp
+       b:      	movq	0x10(%rbp), %rax
+       f:      	testq	%r8, %r8
+      12:      	je	0x52 <xnu_iokit_sub_segment+0x52>
+      14:      	movq	$0x0, (%r8)
+      1b:      	subq	%rcx, %rdx
+      1e:      	jbe	0x70 <xnu_iokit_sub_segment+0x70>
+      20:      	movq	%rdx, %r14
+      23:      	movq	%r8, %rbx
+      26:      	movq	$0x0, -0x18(%rbp)
+      2e:      	addq	%rsi, %rcx
+      31:      	leaq	-0x18(%rbp), %rdx
+      35:      	movq	%rcx, %rsi
+      38:      	movl	%r9d, %ecx
+      3b:      	callq	*%rax
+      3d:      	testq	%rax, %rax
+      40:      	je	0x70 <xnu_iokit_sub_segment+0x70>
+      42:      	movq	-0x18(%rbp), %rcx
+      46:      	cmpq	%r14, %rcx
+      49:      	cmovbq	%rcx, %r14
+      4d:      	movq	%r14, (%rbx)
+      50:      	jmp	0x72 <xnu_iokit_sub_segment+0x72>
+      52:      	cmpq	%rcx, %rdx
+      55:      	jbe	0x70 <xnu_iokit_sub_segment+0x70>
+      57:      	movq	$0x0, -0x18(%rbp)
+      5f:      	addq	%rsi, %rcx
+      62:      	leaq	-0x18(%rbp), %rdx
+      66:      	movq	%rcx, %rsi
+      69:      	movl	%r9d, %ecx
+      6c:      	callq	*%rax
+      6e:      	jmp	0x72 <xnu_iokit_sub_segment+0x72>
+      70:      	xorl	%eax, %eax
+      72:      	addq	$0x10, %rsp
+      76:      	popq	%rbx
+      77:      	popq	%r14
+      79:      	popq	%rbp
+      7a:      	retq

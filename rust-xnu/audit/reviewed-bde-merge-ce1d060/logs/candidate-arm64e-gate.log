@@ -1,0 +1,10 @@
+$ ../../with-rust make rust-candidate RUST_TARGET=arm64e-apple-xnu
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:30:36.924767+00:00
+
+python3 <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/tools/aggregate.py build --target "arm64e-apple-xnu" --components "all" --out "<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/aggregate-arm64e-apple-xnu" --mach-assert "0" 
+aggregate: No approved candidate ABI for arm64e-apple-xnu; native Apple/arm64e/security targets remain closed
+make: *** [<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/Makefile:23: rust-candidate] Error 1
+
+EXIT=2
+ELAPSED_SECONDS=0.059

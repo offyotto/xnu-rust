@@ -1,0 +1,231 @@
+
+File: <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/vm-map-codegen/x86_64-apple-darwin/map_store.o
+Format: Mach-O 64-bit x86-64
+Arch: x86_64
+AddressSize: 64bit
+MachHeader {
+  Magic: Magic64 (0xFEEDFACF)
+  CpuType: X86-64 (0x1000007)
+  CpuSubType: CPU_SUBTYPE_X86_64_ALL (0x3)
+  FileType: Relocatable (0x1)
+  NumOfLoadCommands: 4
+  SizeOfLoadCommands: 272
+  Flags [ (0x2000)
+    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)
+  ]
+  Reserved: 0x0
+}
+Relocations [
+]
+Symbols [
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store12adjust_count (747)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x0
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_next (417)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x20
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store15set_header_prev (164)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x40
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store3end (1226)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x60
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4next (508)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x70
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store4prev (255)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x80
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store5start (587)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x90
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_next (334)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0xA0
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store8set_prev (81)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0xC0
+  }
+  Symbol {
+    Name: __RNvXNtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB2_11NativeStoreNtB4_5Store9set_count (835)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0xE0
+  }
+  Symbol {
+    Name: __RNvXs_NtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree3end (1304)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x90
+  }
+  Symbol {
+    Name: __RNvXs_NtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree4left (1021)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x100
+  }
+  Symbol {
+    Name: __RNvXs_NtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5entry (1)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x70
+  }
+  Symbol {
+    Name: __RNvXs_NtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5right (941)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x120
+  }
+  Symbol {
+    Name: __RNvXs_NtCsamHcCphJCBr_16xnu_vm_map_store3ffiNtB4_10NativeTreeNtB6_4Tree5start (667)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x80
+  }
+  Symbol {
+    Name: _xnu_rust_vm_map_copy_reset (1100)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x140
+  }
+  Symbol {
+    Name: _xnu_rust_vm_map_first_free (1198)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x180
+  }
+  Symbol {
+    Name: _xnu_rust_vm_map_init (919)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x210
+  }
+  Symbol {
+    Name: _xnu_rust_vm_map_link (1176)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x250
+  }
+  Symbol {
+    Name: _xnu_rust_vm_map_lookup (1128)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x2C0
+  }
+  Symbol {
+    Name: _xnu_rust_vm_map_unlink (1152)
+    Extern
+    Type: Section (0xE)
+    Section: __text (0x1)
+    RefType: UndefinedNonLazy (0x0)
+    Flags [ (0x0)
+    ]
+    Value: 0x360
+  }
+]

@@ -1,0 +1,16 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust sh rust-xnu/crates/xnu-vm-map-store/tools/check_codegen.sh x86_64-apple-darwin
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:32:57.292270+00:00
+
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-vm-map-store v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vm-map-store)
+    Finished `release` profile [optimized] target(s) in 16.88s
+Six C exports; no undefined symbols or vector/reserved-register operands
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+Integer-only C ABI candidate object checked: <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/vm-map-codegen/x86_64-apple-darwin/map_store.o
+
+EXIT=0
+ELAPSED_SECONDS=17.201

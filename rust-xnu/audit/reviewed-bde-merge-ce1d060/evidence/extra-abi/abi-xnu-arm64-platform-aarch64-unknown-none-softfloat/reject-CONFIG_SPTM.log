@@ -1,0 +1,5 @@
+In file included from <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-arm64-platform/tests/abi_caller.c:1:
+<workspace>/astra-xnu/review/merge-reviewed-bde/osfmk/arm64/rust_platform.h:15:2: error: "ARM64 Rust platform: arm64e/PPL/SPTM integration is not verified; retain the original implementation"
+   15 | #error "ARM64 Rust platform: arm64e/PPL/SPTM integration is not verified; retain the original implementation"
+      |  ^
+1 error generated.

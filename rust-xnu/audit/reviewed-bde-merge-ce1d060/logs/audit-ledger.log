@@ -1,0 +1,43 @@
+$ python3 rust-xnu/tools/audit_unsafe_panics.py --check
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:29:25.469260+00:00
+
+PASS: every production unsafe block has SAFETY; all explicit panic sites classified; native assertions cfg-gated
+| Crate | unsafe blocks | without SAFETY | explicit panic sites |
+|---|---:|---:|---:|
+| (shared runtime) | 1 | 0 | 0 |
+| xnu-arm64-platform | 10 | 0 | 0 |
+| xnu-bitmap | 0 | 0 | 0 |
+| xnu-blist | 0 | 0 | 0 |
+| xnu-bootargs | 15 | 0 | 5 |
+| xnu-bsd-abi | 26 | 0 | 2 |
+| xnu-bsd-lifecycle | 10 | 0 | 0 |
+| xnu-bsd-queue | 72 | 0 | 0 |
+| xnu-hash | 0 | 0 | 0 |
+| xnu-inet | 0 | 0 | 1 |
+| xnu-iokit-memory | 11 | 0 | 4 |
+| xnu-iokit-runtime | 5 | 0 | 2 |
+| xnu-ipc | 49 | 0 | 40 |
+| xnu-ipc-hash | 0 | 0 | 0 |
+| xnu-libkern | 36 | 0 | 0 |
+| xnu-logmem | 0 | 0 | 5 |
+| xnu-logmem-abi | 3 | 0 | 4 |
+| xnu-lz4 | 18 | 0 | 0 |
+| xnu-mpsc | 22 | 0 | 7 |
+| xnu-mpsc-ring | 0 | 0 | 1 |
+| xnu-net-buffer | 1 | 0 | 0 |
+| xnu-priority-queue | 29 | 0 | 10 |
+| xnu-refcnt | 0 | 0 | 36 |
+| xnu-scheduler | 51 | 0 | 9 |
+| xnu-sort | 7 | 0 | 0 |
+| xnu-tree | 38 | 0 | 0 |
+| xnu-utfconv | 0 | 0 | 1 |
+| xnu-vfs-vnode | 14 | 0 | 5 |
+| xnu-vm-compressor | 0 | 0 | 0 |
+| xnu-vm-map-store | 22 | 0 | 18 |
+| xnu-vm-pager | 14 | 0 | 10 |
+| xnu-wkdm | 4 | 0 | 0 |
+| **Total** | **458** | **0** | **160** |
+
+EXIT=0
+ELAPSED_SECONDS=0.200

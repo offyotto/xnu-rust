@@ -1,0 +1,8 @@
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+clang: warning: unknown platform, assuming -mfloat-abi=soft
+In file included from <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/target/iokit-memory-codegen/aarch64-unknown-none-softfloat/header-only.c:1:
+<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-iokit-memory/include/xnu_iokit_memory.h:9:2: error: "IOKit memory Rust candidate requires 64-bit ABI"
+    9 | #error "IOKit memory Rust candidate requires 64-bit ABI"
+      |  ^
+1 error generated.

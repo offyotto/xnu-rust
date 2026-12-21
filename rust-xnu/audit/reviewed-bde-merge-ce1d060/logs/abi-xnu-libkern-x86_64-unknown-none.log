@@ -1,0 +1,79 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust python3 rust-xnu/crates/xnu-libkern/tools/check-kext-targets.py --target x86_64-unknown-none --out <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:35:49.768884+00:00
+
++ cargo build --manifest-path <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/project/Cargo.toml --release --target x86_64-unknown-none -Zbuild-std=core,compiler_builtins --offline
+     Locking 1 package to latest Rust 1.97.0 compatible version
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-libkern v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-libkern)
+   Compiling xnu-kernel-aggregate v0.1.0 (<tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/project)
+    Finished `release` profile [optimized] target(s) in 15.95s
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -O2 -Wall -Wextra -Werror -mno-red-zone -fno-omit-frame-pointer -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern -mno-sse -mno-sse2 -mno-avx -std=c11 -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/actual-OSKextVersion.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/x86_64-unknown-none-native.o
++ clang --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -O2 -Wall -Wextra -Werror -mno-red-zone -fno-omit-frame-pointer -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern -mno-sse -mno-sse2 -mno-avx -std=c11 -x c -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/private-and-native-abi.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/x86_64-unknown-none-abi-c.o
++ clang++ --target=x86_64-none-elf -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -O2 -Wall -Wextra -Werror -mno-red-zone -fno-omit-frame-pointer -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern -mno-sse -mno-sse2 -mno-avx -std=c++17 -x c++ -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/private-and-native-abi.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/x86_64-unknown-none-abi-cpp.o
++ ld.lld -r --gc-sections --undefined=OSKextParseVersionString --undefined=OSKextVersionGetString --undefined=kext_abi_parse --undefined=kext_abi_format <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/x86_64-unknown-none-native.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/x86_64-unknown-none-abi-c.o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/cargo/x86_64-unknown-none/release/libxnu_kernel_aggregate.a -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/x86_64-unknown-none-reachable.o
++ clang --target=arm64e-apple-macos11 -ffreestanding -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/fallback-OSKextVersion.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/rejected.o
++ clang --target=armv7-none-eabi -ffreestanding -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/fallback-OSKextVersion.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/rejected.o
++ clang --target=aarch64-none-elf -ffreestanding -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/fallback-OSKextVersion.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/rejected.o -DXNU_RUST_PROTECTED_ABI=1
++ clang --target=aarch64-none-elf -ffreestanding -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/fallback-OSKextVersion.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/rejected.o -DCONFIG_SPTM=1
++ clang --target=aarch64-none-elf -ffreestanding -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/fallback-OSKextVersion.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-libkern-x86_64-unknown-none/rejected.o -DXNU_MONITOR=1
+{
+  "x86_64-unknown-none": {
+    "exports_verified": 6,
+    "native_hooks_verified": 0,
+    "reachable_global_definitions": 15,
+    "panic_handlers": 1,
+    "unresolved_kernel_services": [
+      "panic"
+    ],
+    "disassembly_sha256": "a60fd9cc1f3e79c6394a80302b943d8e03679a32f00087cb46345fa9a21823b8"
+  },
+  "fail_closed_variants": [
+    [
+      "arm64e-apple-macos11",
+      null
+    ],
+    [
+      "armv7-none-eabi",
+      null
+    ],
+    [
+      "aarch64-none-elf",
+      "XNU_RUST_PROTECTED_ABI=1"
+    ],
+    [
+      "aarch64-none-elf",
+      "CONFIG_SPTM=1"
+    ],
+    [
+      "aarch64-none-elf",
+      "XNU_MONITOR=1"
+    ],
+    [
+      "nonkernel",
+      "XNU_RUST_KEXT_VERSION=1"
+    ]
+  ],
+  "inputs": {
+    "libkern/OSKextVersion.c": "b832d2bc72836e6dd2ae84310a1292b4a5d7c327e3d06ba5f1868a0c853bce28",
+    "libkern/OSKextVersion_rust.h": "dd560bf167aebff25a226b281ca8fbefb665b459fcbce800d13ffd7c874c81f7",
+    "rust-xnu/crates/xnu-libkern/src/version.rs": "4519bafec3c1b3f1bf76b6788e11add8296b479b3ae4dfcb5c67468b0a00b146",
+    "rust-xnu/crates/xnu-libkern/src/kext_version_ffi.rs": "1520fa66cea05274e9ff0a6d8be51445b12b7ced443e249554ee3469ae5f1408",
+    "rust-xnu/crates/xnu-libkern/build.rs": "ea3130976eb58af55c11f986f02dddb23b2ed5429de29f0add57d9c4b046677a",
+    "rust-xnu/crates/xnu-libkern/build_kext.rs": "d572341b466bba95103510a90c4b3b15f6c9fece7a5867e90a1cadf1a0655eeb",
+    "rust-xnu/kernel/runtime.rs": "26ec4b28df2311c222b4d9ef0f19f6ef374460fbc5a44dcaa75410d6f8f4708b",
+    "rust-xnu/tools/aggregate.py": "b7b2bb9f295083a36adeeaa3d5c277135e136b5a35e8ddc84cc4d455d44c694c",
+    "rust-xnu/crates/xnu-libkern/tools/check-kext-targets.py": "b183f09d1404a6be96b177ce433b2cb2058dedc1641624609220b8daaa5142d6"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+    "clang": "ClangBuiltLinux clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+    "llvm-nm": "llvm-nm, compatible with GNU nm",
+    "ld.lld": "ClangBuiltLinux LLD 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1) (compatible with GNU linkers)"
+  }
+}
+
+EXIT=0
+ELAPSED_SECONDS=16.326

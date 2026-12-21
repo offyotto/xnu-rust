@@ -1,0 +1,5724 @@
+[
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 45,
+    "kind": "unsafe",
+    "function": "xnu_arm64_phystokv",
+    "text": "let entries = unsafe { core::slice::from_raw_parts(entries, count) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 49,
+    "kind": "unsafe",
+    "function": "xnu_arm64_phystokv",
+    "text": "match aperture::physical_to_virtual(entries, unsafe { *linear }, pa) {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 53,
+    "kind": "unsafe",
+    "function": "xnu_arm64_phystokv",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 75,
+    "kind": "unsafe",
+    "function": "xnu_arm64_phystokv_range",
+    "text": "let entries = unsafe { core::slice::from_raw_parts(entries, count) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 79,
+    "kind": "unsafe",
+    "function": "xnu_arm64_phystokv_range",
+    "text": "let linear = unsafe { *linear };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 83,
+    "kind": "unsafe",
+    "function": "xnu_arm64_phystokv_range",
+    "text": "let max_len = unsafe { &mut *max_len };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 88,
+    "kind": "unsafe",
+    "function": "xnu_arm64_phystokv_range",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 108,
+    "kind": "unsafe",
+    "function": "xnu_arm64_static_vtop",
+    "text": "let entries = unsafe { core::slice::from_raw_parts(entries, count) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 112,
+    "kind": "unsafe",
+    "function": "xnu_arm64_static_vtop",
+    "text": "match aperture::virtual_to_physical(entries, unsafe { *linear }, va) {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-arm64-platform",
+    "path": "rust-xnu/crates/xnu-arm64-platform/src/ffi.rs",
+    "line": 116,
+    "kind": "unsafe",
+    "function": "xnu_arm64_static_vtop",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 17,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::size_of::<Services>() == 3 * core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 18,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::align_of::<Services>() == core::mem::align_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 19,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::offset_of!(Services, lookup_defaults) == 0);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 20,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::offset_of!(Services, get_property) == core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 21,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::offset_of!(Services, io_default) == 2 * core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 31,
+    "kind": "unsafe",
+    "function": "string",
+    "text": "while unsafe { *p.add(len) } != 0 {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 37,
+    "kind": "unsafe",
+    "function": "string",
+    "text": "unsafe { slice::from_raw_parts(p, len) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 49,
+    "kind": "unsafe",
+    "function": "string",
+    "text": "unsafe { self.0.add(n).write(c) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 55,
+    "kind": "unsafe",
+    "function": "string",
+    "text": "unsafe { self.0.add(n).write(0) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 69,
+    "kind": "unsafe",
+    "function": "number",
+    "text": "unsafe { self.0.add(i as usize).write((value >> (8 * i)) as u8) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 97,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_parse",
+    "text": "let args = unsafe { string(args) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 104,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_parse",
+    "text": "let name = unsafe { string(name) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 133,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_range",
+    "text": "let s = unsafe { string(input) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 139,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_range",
+    "text": "unsafe { lower.write(value) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 145,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_range",
+    "text": "unsafe { upper.write(value) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 171,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_get_default",
+    "text": "let services = unsafe { &*services };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 177,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_get_default",
+    "text": "if unsafe { (services.lookup_defaults)(&mut entry) } != 0 {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 184,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_get_default",
+    "text": "if unsafe { (services.get_property)(entry, name, &mut data, &mut size) } == 0 || size > max",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 193,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_get_default",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bootargs",
+    "path": "rust-xnu/crates/xnu-bootargs/src/ffi.rs",
+    "line": 203,
+    "kind": "unsafe",
+    "function": "xnu_bootargs_get_default",
+    "text": "(unsafe { (services.io_default)(name, output, max) } == 0) as u32",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/kernel/src/lib.rs",
+    "line": 15,
+    "kind": "unsafe",
+    "function": "panic",
+    "text": "unsafe { kernel_panic(c\"Rust BSD invariant failed\".as_ptr()) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/inet.rs",
+    "line": 25,
+    "kind": "unsafe",
+    "function": "xnu_rust_inet_aton",
+    "text": "let text = unsafe { CStr::from_ptr(source) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/inet.rs",
+    "line": 34,
+    "kind": "unsafe",
+    "function": "xnu_rust_inet_aton",
+    "text": "unsafe { ptr::copy_nonoverlapping(address.as_ptr(), destination.cast(), 4) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/inet.rs",
+    "line": 62,
+    "kind": "unsafe",
+    "function": "xnu_rust_inet_pton",
+    "text": "let text = unsafe { CStr::from_ptr(source) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/inet.rs",
+    "line": 70,
+    "kind": "unsafe",
+    "function": "xnu_rust_inet_pton",
+    "text": "unsafe { ptr::copy_nonoverlapping(address.as_ptr(), destination.cast(), length) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/inet.rs",
+    "line": 97,
+    "kind": "unsafe",
+    "function": "xnu_rust_inet_ntop",
+    "text": "unsafe { ptr::write_bytes(destination, 0, capacity) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/inet.rs",
+    "line": 109,
+    "kind": "unsafe",
+    "function": "xnu_rust_inet_ntop",
+    "text": "unsafe { ptr::copy_nonoverlapping(source.cast(), address.as_mut_ptr(), length) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/inet.rs",
+    "line": 116,
+    "kind": "unsafe",
+    "function": "xnu_rust_inet_ntop",
+    "text": "unsafe { ptr::copy_nonoverlapping(text.as_ptr(), destination.cast(), written + 1) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/inet.rs",
+    "line": 142,
+    "kind": "unsafe",
+    "function": "xnu_rust_inet_ntoa_r",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 41,
+    "kind": "assert",
+    "function": "write",
+    "text": "assert!(index < self.capacity && index <= self.initialized);",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 44,
+    "kind": "unsafe",
+    "function": "write",
+    "text": "unsafe { self.base.add(index).write(value) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 48,
+    "kind": "assert",
+    "function": "read",
+    "text": "assert!(index < self.initialized);",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 51,
+    "kind": "unsafe",
+    "function": "read",
+    "text": "unsafe { self.base.add(index).read() }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 60,
+    "kind": "unsafe",
+    "function": "input",
+    "text": "unsafe { slice::from_raw_parts(base, length) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 91,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_encodelen",
+    "text": "utf::utf8_encodelen(unsafe { input(source, bytes / 2) }, slash, flags as u32)",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 114,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_encodestr",
+    "text": "let source = unsafe { input(source, bytes / 2) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 118,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_encodestr",
+    "text": "let mut output = unsafe { KernelOutput::new(destination, capacity) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 123,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_encodestr",
+    "text": "unsafe { written.write(result.written) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 147,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_decodestr",
+    "text": "let source = unsafe { input(source, bytes) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 151,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_decodestr",
+    "text": "let mut output = unsafe { KernelOutput::new(destination, capacity / 2) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 156,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_decodestr",
+    "text": "unsafe { written.write(result.written) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 170,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_validatestr",
+    "text": "match utf::utf8_validatestr(unsafe { input(source, bytes) }) {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 190,
+    "kind": "unsafe",
+    "function": "drop",
+    "text": "unsafe { (self.free)(self.pointer, self.bytes) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 227,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_normalizestr",
+    "text": "let source = unsafe { input(source, bytes) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 251,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_normalizestr",
+    "text": "let pointer = unsafe { allocate(scratch_bytes) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 267,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_normalizestr",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 277,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_normalizestr",
+    "text": "let mut output = unsafe { KernelOutput::new(destination, capacity) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-abi",
+    "path": "rust-xnu/crates/xnu-bsd-abi/src/lib.rs",
+    "line": 282,
+    "kind": "unsafe",
+    "function": "xnu_rust_utf8_normalizestr",
+    "text": "unsafe { written.write(result.written) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/kernel/src/lib.rs",
+    "line": 10,
+    "kind": "unsafe",
+    "function": "panic_handler",
+    "text": "unsafe { panic(b\"Rust BSD lifecycle invariant failed\\0\".as_ptr().cast()) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+    "line": 74,
+    "kind": "unsafe",
+    "function": "xnu_rust_fork1",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/fork.rs",
+    "line": 148,
+    "kind": "unsafe",
+    "function": "xnu_rust_fork",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+    "line": 42,
+    "kind": "unsafe",
+    "function": "xnu_rust_proc_transstart",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+    "line": 82,
+    "kind": "unsafe",
+    "function": "xnu_rust_proc_transcommit",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+    "line": 106,
+    "kind": "unsafe",
+    "function": "xnu_rust_proc_transend",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+    "line": 125,
+    "kind": "unsafe",
+    "function": "wake_waiters",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/transition.rs",
+    "line": 147,
+    "kind": "unsafe",
+    "function": "xnu_rust_proc_transwait",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+    "line": 57,
+    "kind": "unsafe",
+    "function": "out",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-lifecycle",
+    "path": "rust-xnu/crates/xnu-bsd-lifecycle/src/wait4.rs",
+    "line": 86,
+    "kind": "unsafe",
+    "function": "xnu_rust_wait4",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 42,
+    "kind": "unsafe",
+    "function": "init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 54,
+    "kind": "unsafe",
+    "function": "next",
+    "text": "unsafe { (*A::entry(node)).next }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 63,
+    "kind": "unsafe",
+    "function": "previous",
+    "text": "unsafe { (*A::entry(node)).previous }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 72,
+    "kind": "unsafe",
+    "function": "check_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 91,
+    "kind": "unsafe",
+    "function": "check_next",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 110,
+    "kind": "unsafe",
+    "function": "check_previous",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 129,
+    "kind": "unsafe",
+    "function": "insert_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 150,
+    "kind": "unsafe",
+    "function": "insert_tail",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 173,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 199,
+    "kind": "unsafe",
+    "function": "insert_before",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 225,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 258,
+    "kind": "unsafe",
+    "function": "new",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/circleq.rs",
+    "line": 274,
+    "kind": "unsafe",
+    "function": "advance",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/legacy.rs",
+    "line": 24,
+    "kind": "unsafe",
+    "function": "init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/legacy.rs",
+    "line": 35,
+    "kind": "unsafe",
+    "function": "check_next",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/legacy.rs",
+    "line": 50,
+    "kind": "unsafe",
+    "function": "check_previous",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/legacy.rs",
+    "line": 67,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/legacy.rs",
+    "line": 84,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/lib.rs",
+    "line": 183,
+    "kind": "unsafe",
+    "function": "entry",
+    "text": "unsafe { node.cast::<u8>().add(Self::OFFSET).cast() }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 40,
+    "kind": "unsafe",
+    "function": "init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 51,
+    "kind": "unsafe",
+    "function": "next",
+    "text": "unsafe { (*A::entry(node)).next }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 60,
+    "kind": "unsafe",
+    "function": "check_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 76,
+    "kind": "unsafe",
+    "function": "check_next",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 94,
+    "kind": "unsafe",
+    "function": "check_previous",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 113,
+    "kind": "unsafe",
+    "function": "insert_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 135,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 158,
+    "kind": "unsafe",
+    "function": "insert_before",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 178,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 202,
+    "kind": "unsafe",
+    "function": "swap",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 228,
+    "kind": "unsafe",
+    "function": "new",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/list.rs",
+    "line": 242,
+    "kind": "unsafe",
+    "function": "advance",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 41,
+    "kind": "unsafe",
+    "function": "init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 52,
+    "kind": "unsafe",
+    "function": "next",
+    "text": "unsafe { (*A::entry(node)).next }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 61,
+    "kind": "unsafe",
+    "function": "insert_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 73,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 86,
+    "kind": "unsafe",
+    "function": "remove_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 102,
+    "kind": "unsafe",
+    "function": "remove_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 121,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 152,
+    "kind": "unsafe",
+    "function": "new",
+    "text": "unsafe { Self::from_first((*head).first) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 169,
+    "kind": "unsafe",
+    "function": "advance",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 195,
+    "kind": "unsafe",
+    "function": "new",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 209,
+    "kind": "unsafe",
+    "function": "current",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/slist.rs",
+    "line": 224,
+    "kind": "unsafe",
+    "function": "advance",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 36,
+    "kind": "unsafe",
+    "function": "init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 48,
+    "kind": "unsafe",
+    "function": "last",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 64,
+    "kind": "unsafe",
+    "function": "insert_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 79,
+    "kind": "unsafe",
+    "function": "insert_tail",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 96,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 112,
+    "kind": "unsafe",
+    "function": "remove_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 128,
+    "kind": "unsafe",
+    "function": "remove_head_until",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 146,
+    "kind": "unsafe",
+    "function": "remove_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 168,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 195,
+    "kind": "unsafe",
+    "function": "concat",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 215,
+    "kind": "unsafe",
+    "function": "swap",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/stailq.rs",
+    "line": 237,
+    "kind": "unsafe",
+    "function": "cursor",
+    "text": "unsafe { Cursor::from_first((*head).first) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 42,
+    "kind": "unsafe",
+    "function": "init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 56,
+    "kind": "unsafe",
+    "function": "init_after_zero",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 67,
+    "kind": "unsafe",
+    "function": "next",
+    "text": "unsafe { (*A::entry(node)).next }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 77,
+    "kind": "unsafe",
+    "function": "last",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 96,
+    "kind": "unsafe",
+    "function": "previous",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 112,
+    "kind": "unsafe",
+    "function": "check_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 128,
+    "kind": "unsafe",
+    "function": "check_next",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 146,
+    "kind": "unsafe",
+    "function": "check_previous",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 166,
+    "kind": "unsafe",
+    "function": "insert_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 193,
+    "kind": "unsafe",
+    "function": "insert_tail",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 218,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 251,
+    "kind": "unsafe",
+    "function": "insert_before",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 278,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 311,
+    "kind": "unsafe",
+    "function": "concat",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 338,
+    "kind": "unsafe",
+    "function": "swap",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 368,
+    "kind": "unsafe",
+    "function": "new",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-bsd-queue",
+    "path": "rust-xnu/crates/xnu-bsd-queue/src/tailq.rs",
+    "line": 388,
+    "kind": "unsafe",
+    "function": "advance",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-inet",
+    "path": "rust-xnu/crates/xnu-inet/src/lib.rs",
+    "line": 419,
+    "kind": "unwrap",
+    "function": "as_str",
+    "text": "core::str::from_utf8(self.as_bytes()).unwrap()",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 42,
+    "kind": "unsafe",
+    "function": "xnu_iokit_multi_prepare",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 72,
+    "kind": "unsafe",
+    "function": "xnu_iokit_multi_complete",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 96,
+    "kind": "unsafe",
+    "function": "xnu_iokit_multi_segment",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 122,
+    "kind": "unsafe",
+    "function": "xnu_iokit_multi_purgeable",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 160,
+    "kind": "unsafe",
+    "function": "xnu_iokit_multi_ownership",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 183,
+    "kind": "unsafe",
+    "function": "xnu_iokit_multi_page_counts",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 219,
+    "kind": "unsafe",
+    "function": "xnu_iokit_multi_preparation",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 244,
+    "kind": "unsafe",
+    "function": "xnu_iokit_sub_segment",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 280,
+    "kind": "unsafe",
+    "function": "xnu_iokit_dma_set",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 329,
+    "kind": "unsafe",
+    "function": "xnu_iokit_dma_clear",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 367,
+    "kind": "unsafe",
+    "function": "xnu_iokit_dma_complete",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 392,
+    "kind": "assert",
+    "function": "xnu_iokit_dma_complete",
+    "text": "assert!(core::mem::size_of::<MultiOps>() == 8 * core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 393,
+    "kind": "assert",
+    "function": "xnu_iokit_dma_complete",
+    "text": "assert!(core::mem::size_of::<DmaSetOps>() == 6 * core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 394,
+    "kind": "assert",
+    "function": "xnu_iokit_dma_complete",
+    "text": "assert!(core::mem::size_of::<DmaClearOps>() == 4 * core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-iokit-memory",
+    "path": "rust-xnu/crates/xnu-iokit-memory/src/lib.rs",
+    "line": 395,
+    "kind": "assert",
+    "function": "xnu_iokit_dma_complete",
+    "text": "assert!(core::mem::size_of::<DmaCompleteOps>() == 10 * core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-iokit-runtime",
+    "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+    "line": 25,
+    "kind": "unsafe",
+    "function": "xnu_iokit_compare_property",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-runtime",
+    "path": "rust-xnu/crates/xnu-iokit-runtime/src/matching.rs",
+    "line": 65,
+    "kind": "unsafe",
+    "function": "xnu_iokit_compare_properties",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-runtime",
+    "path": "rust-xnu/crates/xnu-iokit-runtime/src/object.rs",
+    "line": 5,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "const _: () = assert!(core::mem::size_of::<AtomicU32>() == 4);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-iokit-runtime",
+    "path": "rust-xnu/crates/xnu-iokit-runtime/src/object.rs",
+    "line": 6,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "const _: () = assert!(core::mem::align_of::<AtomicU32>() <= core::mem::align_of::<u32>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-iokit-runtime",
+    "path": "rust-xnu/crates/xnu-iokit-runtime/src/object.rs",
+    "line": 91,
+    "kind": "unsafe",
+    "function": "xnu_iokit_object_count",
+    "text": "count(unsafe { &*raw.cast::<AtomicU32>() })",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-runtime",
+    "path": "rust-xnu/crates/xnu-iokit-runtime/src/object.rs",
+    "line": 108,
+    "kind": "unsafe",
+    "function": "xnu_iokit_object_try_retain",
+    "text": "unsafe { &*raw.cast::<AtomicU32>() },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-iokit-runtime",
+    "path": "rust-xnu/crates/xnu-iokit-runtime/src/object.rs",
+    "line": 130,
+    "kind": "unsafe",
+    "function": "xnu_iokit_object_release",
+    "text": "unsafe { &*raw.cast::<AtomicU32>() },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/circle.rs",
+    "line": 19,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::size_of::<QueueEntry>() == 2 * core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/circle.rs",
+    "line": 20,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::align_of::<QueueEntry>() == core::mem::align_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/circle.rs",
+    "line": 21,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::offset_of!(QueueEntry, next) == 0);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/circle.rs",
+    "line": 22,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(core::mem::offset_of!(QueueEntry, prev) == core::mem::size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/circle.rs",
+    "line": 44,
+    "kind": "unsafe",
+    "function": "enqueue_tail",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/circle.rs",
+    "line": 84,
+    "kind": "unsafe",
+    "function": "dequeue",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/circle.rs",
+    "line": 128,
+    "kind": "unsafe",
+    "function": "concat_tail",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 54,
+    "kind": "unsafe",
+    "function": "lock",
+    "text": "unsafe { xnu_ipc_space_lock(self.0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 61,
+    "kind": "unsafe",
+    "function": "unlock",
+    "text": "unsafe { xnu_ipc_space_unlock(self.0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 68,
+    "kind": "unsafe",
+    "function": "active",
+    "text": "unsafe { xnu_ipc_space_active(self.0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 82,
+    "kind": "unsafe",
+    "function": "state",
+    "text": "unsafe { xnu_ipc_space_state(self.0, &mut state) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 88,
+    "kind": "unsafe",
+    "function": "maximum_count",
+    "text": "unsafe { xnu_ipc_entry_maximum_count() }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 100,
+    "kind": "unsafe",
+    "function": "entry",
+    "text": "if unsafe { xnu_ipc_entry_read(self.0, index, &mut snapshot) } {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 115,
+    "kind": "unsafe",
+    "function": "set_bits",
+    "text": "unsafe { xnu_ipc_entry_set_bits(self.0, index, bits) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 122,
+    "kind": "unsafe",
+    "function": "set_request",
+    "text": "unsafe { xnu_ipc_entry_set_request(self.0, index, request) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 129,
+    "kind": "unsafe",
+    "function": "set_object",
+    "text": "unsafe { xnu_ipc_entry_set_object(self.0, index, object) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 136,
+    "kind": "unsafe",
+    "function": "set_free",
+    "text": "unsafe { xnu_ipc_space_set_free(self.0, free) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 143,
+    "kind": "unsafe",
+    "function": "set_modified_bounds",
+    "text": "unsafe { xnu_ipc_space_set_modified(self.0, low, high) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 150,
+    "kind": "unsafe",
+    "function": "random_roll_bits",
+    "text": "unsafe { xnu_ipc_entry_random_roll(self.0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 157,
+    "kind": "unsafe",
+    "function": "check_object_claim_lock",
+    "text": "unsafe { xnu_ipc_entry_check_claim(object) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 164,
+    "kind": "unsafe",
+    "function": "check_object_dealloc_lock",
+    "text": "unsafe { xnu_ipc_entry_check_dealloc(object) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 171,
+    "kind": "unsafe",
+    "function": "check_limit_exceeded",
+    "text": "unsafe { xnu_ipc_space_check_limit(self.0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 178,
+    "kind": "unsafe",
+    "function": "trace_modified",
+    "text": "unsafe { xnu_ipc_entry_trace(self.0, name, bits) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 185,
+    "kind": "unsafe",
+    "function": "grow",
+    "text": "unsafe { xnu_ipc_entry_grow(self.0, target) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 190,
+    "kind": "unsafe",
+    "function": "invariant_failure",
+    "text": "unsafe { xnu_ipc_entry_invariant_failure(reason as u32) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 228,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_entry_claim",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 251,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_entry_alloc",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/ffi.rs",
+    "line": 275,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_entry_alloc_name",
+    "text": "unsafe { index.write(found) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs",
+    "line": 25,
+    "kind": "unsafe",
+    "function": "enqueue",
+    "text": "unsafe { xnu_ipc_kmsg_enqueue_native(self.0, message) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs",
+    "line": 31,
+    "kind": "unsafe",
+    "function": "first",
+    "text": "unsafe { xnu_ipc_kmsg_first_native(self.0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs",
+    "line": 37,
+    "kind": "unsafe",
+    "function": "previous",
+    "text": "unsafe { xnu_ipc_kmsg_previous_native(message) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs",
+    "line": 43,
+    "kind": "unsafe",
+    "function": "qos",
+    "text": "unsafe { xnu_ipc_kmsg_qos_native(message) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs",
+    "line": 49,
+    "kind": "unsafe",
+    "function": "set_qos",
+    "text": "unsafe { xnu_ipc_kmsg_set_qos_native(message, qos) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs",
+    "line": 66,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_circle_enqueue",
+    "text": "match unsafe { circle::enqueue_tail(head, entry) } {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs",
+    "line": 83,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_circle_dequeue",
+    "text": "match unsafe { circle::dequeue(head, entry) } {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/kmsg_ffi.rs",
+    "line": 100,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_circle_concat",
+    "text": "match unsafe { circle::concat_tail(destination, source) } {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs",
+    "line": 40,
+    "kind": "unsafe",
+    "function": "should_send",
+    "text": "unsafe { xnu_ipc_notify_active(port) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs",
+    "line": 52,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_notify_message",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs",
+    "line": 59,
+    "kind": "panic",
+    "function": "xnu_rs_ipc_notify_message",
+    "text": "_ => panic!(\"invalid native notification selector\"),",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs",
+    "line": 76,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_notify_port_destroyed",
+    "text": "unsafe { xnu_ipc_notify_mach_port_destroyed(port, right) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs",
+    "line": 93,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_notify_prepare",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs",
+    "line": 130,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_notify_kobject",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs",
+    "line": 147,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_notify_emit",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/notify_ffi.rs",
+    "line": 167,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_notify_send_once_unlock",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 124,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_lookup_read",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 182,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_lookup_write",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 185,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_lookup_write",
+    "text": "assert!(!space.is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 216,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_lookup_two_write",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 219,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_lookup_two_write",
+    "text": "assert!(!space.is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 256,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 259,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "assert!(xnu_ipc_right_space_active(space));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 266,
+    "kind": "assert_ne",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "assert_ne!(name, 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 270,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "assert!(!entry.is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 273,
+    "kind": "assert_ne",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "assert_ne!(xnu_ipc_right_entry_bits(entry) & RECEIVE, 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 276,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "assert_eq!(xnu_ipc_right_entry_port(entry), port);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 286,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "assert!(!entry.is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 289,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "assert_eq!(xnu_ipc_right_entry_bits(entry) & TYPE_MASK, SEND);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 292,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_reverse",
+    "text": "assert_eq!(xnu_ipc_right_entry_port(entry), port);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 311,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_request_cancel",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 329,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_inuse",
+    "text": "unsafe { xnu_ipc_right_entry_bits(entry) & TYPE_MASK != 0 }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 347,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_check",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 350,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_check",
+    "text": "assert!(xnu_ipc_right_space_active(space));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 353,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_check",
+    "text": "assert_eq!(xnu_ipc_right_entry_port(entry), port);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 365,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_check",
+    "text": "assert_eq!(bits & RECEIVE, 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 368,
+    "kind": "assert_ne",
+    "function": "xnu_rs_ipc_right_check",
+    "text": "assert_ne!(bits & UREFS, 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 372,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_check",
+    "text": "assert_eq!(bits & TYPE_MASK, SEND);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 378,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_check",
+    "text": "assert_eq!(bits & TYPE_MASK, SEND_ONCE);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 381,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_check",
+    "text": "assert_eq!(bits & UREFS, 1);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 409,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_terminate",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 413,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_terminate",
+    "text": "assert!(!xnu_ipc_right_space_active(space));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 418,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_terminate",
+    "text": "assert_eq!(xnu_ipc_right_entry_request(entry), 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 421,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_terminate",
+    "text": "assert!(xnu_ipc_right_entry_object(entry).is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 427,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_terminate",
+    "text": "assert_eq!(xnu_ipc_right_entry_request(entry), 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 445,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_terminate",
+    "text": "assert_eq!(xnu_ipc_right_receiver_name(port), name);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 448,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_terminate",
+    "text": "assert!(xnu_ipc_right_in_space(port, space));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 455,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_terminate",
+    "text": "assert!(!xnu_ipc_right_in_space(port, space));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 483,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 488,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert!(xnu_ipc_right_space_active(space));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 493,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert_eq!(xnu_ipc_right_entry_request(entry), 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 496,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert!(xnu_ipc_right_entry_object(entry).is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 504,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert_eq!(xnu_ipc_right_entry_request(entry), 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 507,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert!(!pset.is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 511,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert!(xnu_ipc_right_pset_active(pset));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 541,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert_eq!(kind & RECEIVE, 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 556,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert!(xnu_ipc_right_in_space(port, space));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 563,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_destroy",
+    "text": "assert!(!xnu_ipc_right_in_space(port, space));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 593,
+    "kind": "unsafe",
+    "function": "xnu_rs_ipc_right_info",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 601,
+    "kind": "assert",
+    "function": "xnu_rs_ipc_right_info",
+    "text": "assert!(xnu_ipc_right_port_valid(port));",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-ipc",
+    "path": "rust-xnu/crates/xnu-ipc/src/right_ffi.rs",
+    "line": 620,
+    "kind": "assert_eq",
+    "function": "xnu_rs_ipc_right_info",
+    "text": "assert_eq!(bits & TYPE_MASK, DEAD_NAME);",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/kext_version_ffi.rs",
+    "line": 28,
+    "kind": "unsafe",
+    "function": "xnu_kext_parse_version",
+    "text": "unsafe { input.add(position).read() as u8 }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/kext_version_ffi.rs",
+    "line": 58,
+    "kind": "unsafe",
+    "function": "xnu_kext_format_version",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 60,
+    "kind": "unsafe",
+    "function": "initialize",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 72,
+    "kind": "unsafe",
+    "function": "is_empty",
+    "text": "unsafe { ptr::eq((*head).next, head) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 82,
+    "kind": "unsafe",
+    "function": "first",
+    "text": "unsafe { (*head).next }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 92,
+    "kind": "unsafe",
+    "function": "last",
+    "text": "unsafe { (*head).prev }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 108,
+    "kind": "unsafe",
+    "function": "field",
+    "text": "Ok(unsafe { object.cast::<u8>().add(offset).cast::<QueueEntry>() })",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 120,
+    "kind": "unsafe",
+    "function": "validate",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 144,
+    "kind": "unsafe",
+    "function": "insert_before",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 174,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 203,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 233,
+    "kind": "unsafe",
+    "function": "rebase",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 266,
+    "kind": "unsafe",
+    "function": "validate",
+    "text": "unsafe { super::validate(entry, entry, 0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 282,
+    "kind": "unsafe",
+    "function": "enqueue_head",
+    "text": "unsafe { super::insert_after(head, entry, head, 0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 297,
+    "kind": "unsafe",
+    "function": "enqueue_tail",
+    "text": "unsafe { super::insert_before(head, entry, head, 0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 313,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe { super::insert_after(predecessor, entry, predecessor, 0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 327,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe { super::remove(ptr::null_mut(), entry, 0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 340,
+    "kind": "unsafe",
+    "function": "dequeue_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 359,
+    "kind": "unsafe",
+    "function": "dequeue_tail",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 385,
+    "kind": "unsafe",
+    "function": "requeue_head",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 408,
+    "kind": "unsafe",
+    "function": "requeue_tail",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 427,
+    "kind": "unsafe",
+    "function": "move_queue",
+    "text": "unsafe { rebase(old, new, 0, true) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 440,
+    "kind": "unsafe",
+    "function": "enclosing",
+    "text": "unsafe { link.cast::<u8>().sub(offset).cast::<T>() }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 464,
+    "kind": "unsafe",
+    "function": "validate",
+    "text": "unsafe { super::validate(head, object, offset) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 480,
+    "kind": "unsafe",
+    "function": "field",
+    "text": "unsafe { super::field(head, object, offset) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 498,
+    "kind": "unsafe",
+    "function": "insert_before",
+    "text": "unsafe { super::insert_before(head, object, current, offset) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 515,
+    "kind": "unsafe",
+    "function": "insert_after",
+    "text": "unsafe { super::insert_after(head, object, current, offset) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 531,
+    "kind": "unsafe",
+    "function": "enter",
+    "text": "unsafe { insert_before(head, object, head, offset) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 547,
+    "kind": "unsafe",
+    "function": "enter_first",
+    "text": "unsafe { insert_after(head, object, head, offset) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 564,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe { super::remove(head, object, offset) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 580,
+    "kind": "unsafe",
+    "function": "remove_first",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 601,
+    "kind": "unsafe",
+    "function": "remove_last",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 626,
+    "kind": "unsafe",
+    "function": "new_head",
+    "text": "unsafe { rebase(old, new, offset, false) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 643,
+    "kind": "unsafe",
+    "function": "assign",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 676,
+    "kind": "unsafe",
+    "function": "new",
+    "text": "let next = unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-libkern",
+    "path": "rust-xnu/crates/xnu-libkern/src/queue.rs",
+    "line": 705,
+    "kind": "unsafe",
+    "function": "next",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-logmem",
+    "path": "rust-xnu/crates/xnu-logmem/src/lib.rs",
+    "line": 333,
+    "kind": "expect",
+    "function": "free",
+    "text": "let layout = self.layout.expect(\"validated initialized arena\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-logmem",
+    "path": "rust-xnu/crates/xnu-logmem/src/lib.rs",
+    "line": 335,
+    "kind": "expect",
+    "function": "free",
+    "text": ".expect(\"validated buddy-tree storage\")",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-logmem",
+    "path": "rust-xnu/crates/xnu-logmem/src/lib.rs",
+    "line": 337,
+    "kind": "expect",
+    "function": "free",
+    "text": ".expect(\"validated allocation handle\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-logmem",
+    "path": "rust-xnu/crates/xnu-logmem/src/tree.rs",
+    "line": 56,
+    "kind": "expect",
+    "function": "marked",
+    "text": "bitstr_test(self.bitmap, block ^ 7).expect(\"validated buddy-tree node\")",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-logmem",
+    "path": "rust-xnu/crates/xnu-logmem/src/tree.rs",
+    "line": 65,
+    "kind": "expect",
+    "function": "mark",
+    "text": "result.expect(\"validated buddy-tree node\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-logmem-abi",
+    "path": "rust-xnu/crates/xnu-logmem-abi/src/lib.rs",
+    "line": 36,
+    "kind": "assert",
+    "function": "layout",
+    "text": "assert!(view.capacity_order < 31 && view.maximum_order < view.capacity_order);",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-logmem-abi",
+    "path": "rust-xnu/crates/xnu-logmem-abi/src/lib.rs",
+    "line": 43,
+    "kind": "expect",
+    "function": "layout",
+    "text": ".expect(\"valid native logmem geometry\")",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-logmem-abi",
+    "path": "rust-xnu/crates/xnu-logmem-abi/src/lib.rs",
+    "line": 49,
+    "kind": "unsafe",
+    "function": "counter",
+    "text": "unsafe { AtomicU32::from_ptr(view.counters[index]) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-logmem-abi",
+    "path": "rust-xnu/crates/xnu-logmem-abi/src/lib.rs",
+    "line": 73,
+    "kind": "unsafe",
+    "function": "xnu_logmem_allocate",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-logmem-abi",
+    "path": "rust-xnu/crates/xnu-logmem-abi/src/lib.rs",
+    "line": 94,
+    "kind": "expect",
+    "function": "xnu_logmem_allocate",
+    "text": ".expect(\"native metadata size\")",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-logmem-abi",
+    "path": "rust-xnu/crates/xnu-logmem-abi/src/lib.rs",
+    "line": 133,
+    "kind": "unsafe",
+    "function": "xnu_logmem_release",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-logmem-abi",
+    "path": "rust-xnu/crates/xnu-logmem-abi/src/lib.rs",
+    "line": 157,
+    "kind": "expect",
+    "function": "xnu_logmem_release",
+    "text": ".expect(\"native metadata size\")",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 19,
+    "kind": "unsafe",
+    "function": "source",
+    "text": "Some(unsafe { core::slice::from_raw_parts(ptr, len) })",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 31,
+    "kind": "unsafe",
+    "function": "destination",
+    "text": "Some(unsafe { core::slice::from_raw_parts_mut(ptr, len) })",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 55,
+    "kind": "unsafe",
+    "function": "lz4raw_encode_buffer",
+    "text": "let (Some(input), Some(output)) = (unsafe { source(src, src_size) }, unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 55,
+    "kind": "unsafe",
+    "function": "lz4raw_encode_buffer",
+    "text": "let (Some(input), Some(output)) = (unsafe { source(src, src_size) }, unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 62,
+    "kind": "unsafe",
+    "function": "lz4raw_encode_buffer",
+    "text": "let scratch = unsafe { &mut *table.cast::<HashTable>() };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 82,
+    "kind": "unsafe",
+    "function": "lz4raw_decode_buffer",
+    "text": "let (Some(input), Some(output)) = (unsafe { source(src, src_size) }, unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 82,
+    "kind": "unsafe",
+    "function": "lz4raw_decode_buffer",
+    "text": "let (Some(input), Some(output)) = (unsafe { source(src, src_size) }, unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 114,
+    "kind": "unsafe",
+    "function": "lz4_encode_2gb",
+    "text": "let (dst, src) = unsafe { (*dst_ptr, *src_ptr) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 119,
+    "kind": "unsafe",
+    "function": "lz4_encode_2gb",
+    "text": "let start = unsafe { src.offset_from(src_begin) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 131,
+    "kind": "unsafe",
+    "function": "lz4_encode_2gb",
+    "text": "let (Some(input), Some(output)) = (unsafe { source(src_begin, end) }, unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 131,
+    "kind": "unsafe",
+    "function": "lz4_encode_2gb",
+    "text": "let (Some(input), Some(output)) = (unsafe { source(src_begin, end) }, unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 137,
+    "kind": "unsafe",
+    "function": "lz4_encode_2gb",
+    "text": "let scratch = unsafe { &mut *table.cast::<HashTable>() };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 148,
+    "kind": "unsafe",
+    "function": "lz4_encode_2gb",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 179,
+    "kind": "unsafe",
+    "function": "lz4_decode",
+    "text": "let (dst, src) = unsafe { (*dst_ptr, *src_ptr) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 184,
+    "kind": "unsafe",
+    "function": "lz4_decode",
+    "text": "let (history, out_len, in_len) = unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 195,
+    "kind": "unsafe",
+    "function": "lz4_decode",
+    "text": "let (Some(input), Some(output)) = (unsafe { source(src, in_len as usize) }, unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 195,
+    "kind": "unsafe",
+    "function": "lz4_decode",
+    "text": "let (Some(input), Some(output)) = (unsafe { source(src, in_len as usize) }, unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-lz4",
+    "path": "rust-xnu/crates/xnu-lz4/src/ffi.rs",
+    "line": 205,
+    "kind": "unsafe",
+    "function": "lz4_decode",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/daemon.rs",
+    "line": 257,
+    "kind": "unsafe",
+    "function": "initialize",
+    "text": "unsafe { self.map_unchecked_mut(|this| &mut this.queue) }.initialize()",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/daemon.rs",
+    "line": 262,
+    "kind": "unsafe",
+    "function": "queue",
+    "text": "unsafe { self.map_unchecked(|this| &this.queue) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/daemon.rs",
+    "line": 295,
+    "kind": "unsafe",
+    "function": "enqueue",
+    "text": "if unsafe { self.queue().append(node) } {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/daemon.rs",
+    "line": 323,
+    "kind": "unsafe",
+    "function": "drain",
+    "text": "while let Some(mut batch) = unsafe { self.queue().dequeue_batch() } {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/daemon.rs",
+    "line": 327,
+    "kind": "unsafe",
+    "function": "drain",
+    "text": "unsafe { node.as_ref().poison() };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 37,
+    "kind": "unsafe",
+    "function": "xnu_mpsc_queue_init",
+    "text": "unsafe { queue.write(Queue::new()) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 39,
+    "kind": "unsafe",
+    "function": "xnu_mpsc_queue_init",
+    "text": "unsafe { Pin::new_unchecked(&mut *queue) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 41,
+    "kind": "expect",
+    "function": "xnu_mpsc_queue_init",
+    "text": ".expect(\"newly initialized queue\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 55,
+    "kind": "unsafe",
+    "function": "xnu_mpsc_queue_append",
+    "text": "unsafe { Pin::new_unchecked(&*queue).append(NonNull::new_unchecked(node)) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 71,
+    "kind": "unsafe",
+    "function": "xnu_mpsc_queue_append_list",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 89,
+    "kind": "unsafe",
+    "function": "mpsc_queue_dequeue_batch",
+    "text": "let batch = unsafe { Pin::new_unchecked(&*queue).dequeue_batch() };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 92,
+    "kind": "unsafe",
+    "function": "mpsc_queue_dequeue_batch",
+    "text": "unsafe { tail_out.write(batch.last.as_ptr()) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 93,
+    "kind": "expect",
+    "function": "mpsc_queue_dequeue_batch",
+    "text": "batch.first.expect(\"nonempty batch\").as_ptr()",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 98,
+    "kind": "unsafe",
+    "function": "mpsc_queue_dequeue_batch",
+    "text": "unsafe { tail_out.write(ptr::null_mut()) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 120,
+    "kind": "unsafe",
+    "function": "mpsc_queue_batch_next",
+    "text": "wait_for_next(unsafe { &(*current).next }, &mut core::hint::spin_loop).as_ptr()",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/ffi.rs",
+    "line": 135,
+    "kind": "unsafe",
+    "function": "mpsc_queue_restore_batch",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 190,
+    "kind": "assert",
+    "function": "begin_append",
+    "text": "assert!(self.is_initialized(), \"MPSC queue not initialized\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 192,
+    "kind": "unsafe",
+    "function": "begin_append",
+    "text": "unsafe { last.as_ref() }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 198,
+    "kind": "expect",
+    "function": "begin_append",
+    "text": "previous: NonNull::new(previous).expect(\"initialized tail\"),",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 212,
+    "kind": "unsafe",
+    "function": "append",
+    "text": "unsafe { self.begin_append(node, node) }.complete()",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 227,
+    "kind": "unsafe",
+    "function": "append_list",
+    "text": "unsafe { self.begin_append(first, last) }.complete()",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 240,
+    "kind": "unsafe",
+    "function": "dequeue_batch",
+    "text": "unsafe { self.dequeue_batch_with_wait(core::hint::spin_loop) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 256,
+    "kind": "assert",
+    "function": "dequeue_batch_with_wait",
+    "text": "assert!(self.is_initialized(), \"MPSC queue not initialized\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 267,
+    "kind": "expect",
+    "function": "dequeue_batch_with_wait",
+    "text": "last: NonNull::new(last).expect(\"nonempty tail\"),",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 282,
+    "kind": "unsafe",
+    "function": "restore",
+    "text": "unsafe { self.restore_with_wait(batch, core::hint::spin_loop) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 290,
+    "kind": "assert",
+    "function": "restore_with_wait",
+    "text": "assert!(self.is_initialized(), \"MPSC queue not initialized\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 294,
+    "kind": "unsafe",
+    "function": "restore_with_wait",
+    "text": "let last_link = unsafe { &batch.last.as_ref().next };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 350,
+    "kind": "unsafe",
+    "function": "publish",
+    "text": "unsafe { self.previous.as_ref() }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc",
+    "path": "rust-xnu/crates/xnu-mpsc/src/lib.rs",
+    "line": 398,
+    "kind": "unsafe",
+    "function": "pop_with_wait",
+    "text": "Some(wait_for_next(unsafe { &current.as_ref().next }, &mut wait))",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-mpsc-ring",
+    "path": "rust-xnu/crates/xnu-mpsc-ring/src/owned.rs",
+    "line": 53,
+    "kind": "expect",
+    "function": "ring",
+    "text": ".expect(\"OwnedStorage construction validated invariant dimensions\")",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-net-buffer",
+    "path": "rust-xnu/crates/xnu-net-buffer/kernel/src/lib.rs",
+    "line": 12,
+    "kind": "unsafe",
+    "function": "failed",
+    "text": "unsafe { panic(c\"Rust network buffer invariant failed\".as_ptr()) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 49,
+    "kind": "assert",
+    "function": "compare",
+    "text": "assert!(!self.0.is_null(), \"null priority queue comparator block\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 53,
+    "kind": "unsafe",
+    "function": "compare",
+    "text": "unsafe { ((*self.0).invoke)(self.0, a, b) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 69,
+    "kind": "unsafe",
+    "function": "insert",
+    "text": "unsafe { (&mut *q.cast::<Heap>()).insert(e) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 77,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe { (&mut *q.cast::<Heap>()).remove(e) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 85,
+    "kind": "unsafe",
+    "function": "pop",
+    "text": "unsafe { (&mut *q.cast::<Heap>()).pop().map_or(ptr::null_mut(), |p| p.as_ptr()) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 93,
+    "kind": "unsafe",
+    "function": "increased",
+    "text": "unsafe { (&mut *q.cast::<Heap>()).entry_increased(e) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 101,
+    "kind": "unsafe",
+    "function": "decreased",
+    "text": "unsafe { (&mut *q.cast::<Heap>()).entry_decreased(e) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 107,
+    "kind": "assert",
+    "function": "destroy",
+    "text": "assert!(!callback.is_null(), \"null priority queue destruction block\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/c_abi.rs",
+    "line": 112,
+    "kind": "unsafe",
+    "function": "destroy",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 339,
+    "kind": "unsafe",
+    "function": "compare",
+    "text": "unsafe { self(a, b) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 352,
+    "kind": "unsafe",
+    "function": "compare",
+    "text": "if unsafe { (*a).deadline < (*b).deadline } {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 368,
+    "kind": "unsafe",
+    "function": "compare",
+    "text": "unsafe { (*b).comparison_key() - (*a).comparison_key() }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 380,
+    "kind": "unsafe",
+    "function": "compare",
+    "text": "let (a, b) = unsafe { (&*a, &*b) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 467,
+    "kind": "assert",
+    "function": "reinitialize",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 475,
+    "kind": "assert",
+    "function": "assert_live",
+    "text": "assert!(!self.is_destroyed(), \"destroyed priority queue\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 488,
+    "kind": "assert",
+    "function": "insert",
+    "text": "assert!(!entry.is_null(), \"null priority queue entry\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 489,
+    "kind": "assert",
+    "function": "insert",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 498,
+    "kind": "unsafe",
+    "function": "insert",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 518,
+    "kind": "unsafe",
+    "function": "pop",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 531,
+    "kind": "assert",
+    "function": "remove",
+    "text": "assert!(!entry.is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 537,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 556,
+    "kind": "assert",
+    "function": "entry_increased",
+    "text": "assert!(!entry.is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 562,
+    "kind": "unsafe",
+    "function": "entry_increased",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 579,
+    "kind": "assert",
+    "function": "entry_decreased",
+    "text": "assert!(!entry.is_null());",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 585,
+    "kind": "unsafe",
+    "function": "entry_decreased",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 615,
+    "kind": "unsafe",
+    "function": "destroy",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 640,
+    "kind": "unsafe",
+    "function": "child",
+    "text": "ptr::with_exposed_provenance_mut(encoding::unpack(unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 651,
+    "kind": "unsafe",
+    "function": "set_child",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 663,
+    "kind": "unsafe",
+    "function": "list_clear",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 681,
+    "kind": "unsafe",
+    "function": "merge_pair",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 708,
+    "kind": "unsafe",
+    "function": "meld_pairs",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 746,
+    "kind": "unsafe",
+    "function": "list_remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 751,
+    "kind": "assert",
+    "function": "list_remove",
+    "text": "assert!(!previous.is_null(), \"unlinked entry passed to heap removal\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 770,
+    "kind": "unsafe",
+    "function": "insert_subtree",
+    "text": "self.root = unsafe { self.merge_pair(self.root, entry) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 780,
+    "kind": "unsafe",
+    "function": "remove_root",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 797,
+    "kind": "unsafe",
+    "function": "remove_non_root",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 817,
+    "kind": "unsafe",
+    "function": "sift_up",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 830,
+    "kind": "unsafe",
+    "function": "sift_down",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-priority-queue",
+    "path": "rust-xnu/crates/xnu-priority-queue/src/lib.rs",
+    "line": 863,
+    "kind": "unsafe",
+    "function": "container_of",
+    "text": "unsafe { entry.cast::<u8>().sub(offset).cast() }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/group.rs",
+    "line": 254,
+    "kind": "assert",
+    "function": "release_live",
+    "text": "assert!(self.release() != 0, \"os_refcnt: unexpected final release\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/group.rs",
+    "line": 257,
+    "kind": "assert",
+    "function": "release_last",
+    "text": "assert!(self.release() == 0, \"os_refcnt: expected final release\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/group.rs",
+    "line": 355,
+    "kind": "assert",
+    "function": "release_live_raw",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/group.rs",
+    "line": 367,
+    "kind": "assert",
+    "function": "release_last_raw",
+    "text": "assert!(raw >> B == 0, \"os_refcnt: expected final release\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 23,
+    "kind": "assert",
+    "function": "check_retain",
+    "text": "assert!(value < MAX_COUNT, \"os_refcnt: overflow\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 24,
+    "kind": "assert",
+    "function": "check_retain",
+    "text": "assert!(value >= floor, \"os_refcnt: attempted resurrection\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 36,
+    "kind": "assert",
+    "function": "new",
+    "text": "assert!(count != 0, \"os_refcnt: underflow\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 54,
+    "kind": "assert",
+    "function": "retain_floor",
+    "text": "assert!(floor != 0, \"refcount floor must be >= 1\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 64,
+    "kind": "assert",
+    "function": "retain_floor_try",
+    "text": "assert!(floor != 0, \"refcount floor must be >= 1\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 88,
+    "kind": "assert",
+    "function": "release_live",
+    "text": "assert!(self.release() != 0, \"os_refcnt: unexpected final release\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 92,
+    "kind": "assert",
+    "function": "release_last",
+    "text": "assert!(self.release() == 0, \"os_refcnt: expected final release\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 100,
+    "kind": "assert",
+    "function": "retain_floor_locked",
+    "text": "assert!(floor != 0, \"refcount floor must be >= 1\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 109,
+    "kind": "assert",
+    "function": "release_locked",
+    "text": "assert!(*value >= 1, \"os_refcnt: underflow\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 115,
+    "kind": "assert",
+    "function": "release_live_locked",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 123,
+    "kind": "assert",
+    "function": "validate_load_order",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 134,
+    "kind": "assert",
+    "function": "release",
+    "text": "assert!(old >= n, \"os_refcnt: underflow\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 153,
+    "kind": "assert",
+    "function": "try_retain",
+    "text": "assert!(old < MAX_COUNT, \"os_refcnt: overflow\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 168,
+    "kind": "assert",
+    "function": "try_retain",
+    "text": "const VALID_BITS: () = assert!(B <= 26, \"bitwise reference count limited to 26 bits\");",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 179,
+    "kind": "assert",
+    "function": "new",
+    "text": "assert!(bits < n, \"bits out of range\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": true
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 182,
+    "kind": "assert",
+    "function": "new",
+    "text": "assert!(shifted >= n, \"os_refcnt: underflow\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 263,
+    "kind": "assert",
+    "function": "release_live_raw",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 276,
+    "kind": "assert",
+    "function": "release_last_raw",
+    "text": "assert!(raw >> B == 0, \"os_refcnt: expected final release\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 286,
+    "kind": "assert",
+    "function": "update_bits",
+    "text": "assert!((clear | set) & !Self::FLAGS == 0, \"bits out of range\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/lib.rs",
+    "line": 289,
+    "kind": "expect",
+    "function": "update_bits",
+    "text": ".expect(\"unconditional update\")",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 39,
+    "kind": "assert",
+    "function": "new",
+    "text": "assert!(!slots.is_empty(), \"per-CPU refcount needs CPU zero\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 106,
+    "kind": "assert",
+    "function": "retain_slow",
+    "text": "assert!(previous != 0, \"os_pcpu_ref: attempted resurrection\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 107,
+    "kind": "assert",
+    "function": "retain_slow",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 161,
+    "kind": "assert",
+    "function": "release_live_slow",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 198,
+    "kind": "expect",
+    "function": "release_slow",
+    "text": ".expect(\"os_pcpu_ref: over-release\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 203,
+    "kind": "expect",
+    "function": "release_slow",
+    "text": ".expect(\"missing scheduler for enrolled waiter\")",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 226,
+    "kind": "assert",
+    "function": "kill",
+    "text": "assert!(previous & LIVE != 0, \"os_pcpu_ref: double-kill\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 233,
+    "kind": "assert",
+    "function": "kill",
+    "text": "assert!(next & LIVE == 0, \"os_pcpu_ref: double-kill\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 234,
+    "kind": "assert",
+    "function": "kill",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 257,
+    "kind": "expect",
+    "function": "wait_for_death",
+    "text": ".expect(\"wait_for_death needs a scheduler bridge\");",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 261,
+    "kind": "assert",
+    "function": "wait_for_death",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-refcnt",
+    "path": "rust-xnu/crates/xnu-refcnt/src/percpu.rs",
+    "line": 297,
+    "kind": "assert",
+    "function": "destroy",
+    "text": "assert!(",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 18,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<RunQueue>() == 816 && align_of::<RunQueue>() == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 19,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(RunQueue, bitmap) == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 20,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(RunQueue, count) == 24 && offset_of!(RunQueue, urgency) == 28);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 21,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(RunQueue, queues) == 32 && offset_of!(RunQueue, stats) == 800);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 22,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<Timer>() == 16 && offset_of!(Timer, all_bits) == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 23,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<RunQueueStats>() == 16 && align_of::<RunQueueStats>() == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 24,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<QueueEntry>() == 16 && offset_of!(QueueEntry, prev) == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 25,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<StableMax>() == 8 && size_of::<SchedulerMax>() == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 26,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<StableEntry>() == 32 && size_of::<SchedulerEntry>() == 24);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 48,
+    "kind": "unsafe",
+    "function": "priority",
+    "text": "unsafe { xnu_sched_thread_priority(t) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 55,
+    "kind": "unsafe",
+    "function": "links",
+    "text": "unsafe { xnu_sched_thread_links(t) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 62,
+    "kind": "unsafe",
+    "function": "thread",
+    "text": "unsafe { xnu_sched_thread_from_links(e) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 69,
+    "kind": "unsafe",
+    "function": "validate",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 78,
+    "kind": "unsafe",
+    "function": "assert_runq_nonnull",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 87,
+    "kind": "unsafe",
+    "function": "clear_runq",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 94,
+    "kind": "unsafe",
+    "function": "urgent",
+    "text": "unsafe { xnu_sched_priority_urgent(p) != 0 }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 101,
+    "kind": "unsafe",
+    "function": "stats_change",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 119,
+    "kind": "unsafe",
+    "function": "fatal",
+    "text": "unsafe { xnu_sched_fail(code, entry) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 132,
+    "kind": "unsafe",
+    "function": "xnu_sched_runq_init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 148,
+    "kind": "unsafe",
+    "function": "xnu_sched_runq_enqueue",
+    "text": "unsafe { i32::from(fatal(run_queue::enqueue::<Kernel>(rq, thread, options))) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 158,
+    "kind": "unsafe",
+    "function": "xnu_sched_runq_dequeue",
+    "text": "unsafe { fatal(run_queue::dequeue::<Kernel>(rq, options)) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 168,
+    "kind": "unsafe",
+    "function": "xnu_sched_runq_remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 180,
+    "kind": "unsafe",
+    "function": "xnu_sched_runq_peek",
+    "text": "unsafe { fatal(run_queue::peek::<Kernel>(rq)) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 191,
+    "kind": "unsafe",
+    "function": "xnu_sched_timer_init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 206,
+    "kind": "unsafe",
+    "function": "timer_timestamp",
+    "text": "unsafe { core::sync::atomic::AtomicU64::from_ptr(&raw mut (*timer).tstamp) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 213,
+    "kind": "unsafe",
+    "function": "timer_accumulator",
+    "text": "unsafe { core::sync::atomic::AtomicU64::from_ptr(&raw mut (*timer).all_bits) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 224,
+    "kind": "unsafe",
+    "function": "xnu_sched_timer_start",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 237,
+    "kind": "unsafe",
+    "function": "xnu_sched_timer_stop",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 252,
+    "kind": "unsafe",
+    "function": "xnu_sched_timer_update",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 267,
+    "kind": "unsafe",
+    "function": "xnu_sched_stats_update",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 300,
+    "kind": "unsafe",
+    "function": "clutch_insert",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/abi.rs",
+    "line": 342,
+    "kind": "unsafe",
+    "function": "clutch_remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/clutch.rs",
+    "line": 34,
+    "kind": "unsafe",
+    "function": "insert",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/clutch.rs",
+    "line": 68,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 112,
+    "kind": "unsafe",
+    "function": "initialize",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 132,
+    "kind": "unsafe",
+    "function": "circle_insert",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 157,
+    "kind": "unsafe",
+    "function": "circle_remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 180,
+    "kind": "unsafe",
+    "function": "stats",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 189,
+    "kind": "unsafe",
+    "function": "became_empty",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 214,
+    "kind": "unsafe",
+    "function": "enqueue",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 250,
+    "kind": "unsafe",
+    "function": "dequeue",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 299,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/run_queue.rs",
+    "line": 332,
+    "kind": "unsafe",
+    "function": "peek",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 32,
+    "kind": "unsafe",
+    "function": "read",
+    "text": "unsafe { xnu_sched_wait_read(self.0, f) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 39,
+    "kind": "unsafe",
+    "function": "write",
+    "text": "unsafe { xnu_sched_wait_write(self.0, f, v) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 46,
+    "kind": "unsafe",
+    "function": "op",
+    "text": "unsafe { xnu_sched_wait_op(self.0, null_mut(), op, v) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 53,
+    "kind": "unsafe",
+    "function": "context",
+    "text": "unsafe { xnu_sched_wait_op(self.0, context, op, 0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 61,
+    "kind": "unsafe",
+    "function": "increment",
+    "text": "unsafe { self.write(f, self.read(f).wrapping_add(1)) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 68,
+    "kind": "unsafe",
+    "function": "decrement",
+    "text": "unsafe { self.write(f, self.read(f).wrapping_sub(1)) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 81,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_timer_expire",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 103,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_unblock",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 198,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_allowed_handoff",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 218,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_go",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 243,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_mark",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 296,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_interrupt_level",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 312,
+    "kind": "unsafe",
+    "function": "eligible",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 329,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_remove_handoff",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 355,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_prepare_handoff",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/src/wait.rs",
+    "line": 383,
+    "kind": "unsafe",
+    "function": "xnu_sched_wait_quantum_init",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-scheduler",
+    "path": "rust-xnu/crates/xnu-scheduler/tools/kernel-static/src/lib.rs",
+    "line": 14,
+    "kind": "unsafe",
+    "function": "panic",
+    "text": "unsafe { xnu_sched_fail(5, core::ptr::null_mut()) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-sort",
+    "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+    "line": 47,
+    "kind": "unsafe",
+    "function": "compare",
+    "text": "let result = unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-sort",
+    "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+    "line": 60,
+    "kind": "unsafe",
+    "function": "swap",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-sort",
+    "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+    "line": 122,
+    "kind": "unsafe",
+    "function": "bsearch_raw",
+    "text": "unsafe { compare(key, base.add(index * record_size).cast()).cmp(&0) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-sort",
+    "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+    "line": 126,
+    "kind": "unsafe",
+    "function": "bsearch_raw",
+    "text": "Some(index) => unsafe { base.add(index * record_size).cast() },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-sort",
+    "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+    "line": 143,
+    "kind": "unsafe",
+    "function": "qsort",
+    "text": "let _ = unsafe { sort_raw(array, num_elements, element_size, compare) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-sort",
+    "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+    "line": 158,
+    "kind": "unsafe",
+    "function": "kx_qsort",
+    "text": "let _ = unsafe { sort_raw(array, num_elements, element_size, compare) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-sort",
+    "path": "rust-xnu/crates/xnu-sort/src/ffi.rs",
+    "line": 174,
+    "kind": "unsafe",
+    "function": "bsearch",
+    "text": "unsafe { bsearch_raw(key, array, num_elements, element_size, compare) }.unwrap_or(ptr::null())",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 100,
+    "kind": "unsafe",
+    "function": "parent",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 116,
+    "kind": "unsafe",
+    "function": "color",
+    "text": "if unsafe { (*A::entry(node)).parent_color.addr() } & 1 == 0 {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 133,
+    "kind": "unsafe",
+    "function": "set_parent",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 151,
+    "kind": "unsafe",
+    "function": "set_color",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 164,
+    "kind": "unsafe",
+    "function": "left",
+    "text": "unsafe { (*A::entry(node)).left }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 171,
+    "kind": "unsafe",
+    "function": "right",
+    "text": "unsafe { (*A::entry(node)).right }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 178,
+    "kind": "unsafe",
+    "function": "put_left",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 187,
+    "kind": "unsafe",
+    "function": "put_right",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 196,
+    "kind": "unsafe",
+    "function": "black",
+    "text": "node.is_null() || unsafe { color::<A>(node) } == Color::Black",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 238,
+    "kind": "unsafe",
+    "function": "set",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 257,
+    "kind": "unsafe",
+    "function": "rotate_left",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 294,
+    "kind": "unsafe",
+    "function": "rotate_right",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 332,
+    "kind": "unsafe",
+    "function": "insert_color",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 389,
+    "kind": "unsafe",
+    "function": "remove_color",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 474,
+    "kind": "unsafe",
+    "function": "insert",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 516,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 608,
+    "kind": "unsafe",
+    "function": "find",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 632,
+    "kind": "unsafe",
+    "function": "nfind",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 659,
+    "kind": "unsafe",
+    "function": "minmax",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 680,
+    "kind": "unsafe",
+    "function": "minimum",
+    "text": "unsafe { self.minmax(false) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 690,
+    "kind": "unsafe",
+    "function": "maximum",
+    "text": "unsafe { self.minmax(true) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 704,
+    "kind": "unsafe",
+    "function": "next",
+    "text": "unsafe { Self::neighbor(node, false) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 717,
+    "kind": "unsafe",
+    "function": "prev",
+    "text": "unsafe { Self::neighbor(node, true) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 726,
+    "kind": "unsafe",
+    "function": "neighbor",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/rb.rs",
+    "line": 801,
+    "kind": "unsafe",
+    "function": "advance",
+    "text": "self.next = unsafe { Tree::<A>::neighbor(node, self.reverse) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 83,
+    "kind": "unsafe",
+    "function": "rotate_left",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 102,
+    "kind": "unsafe",
+    "function": "rotate_right",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 122,
+    "kind": "unsafe",
+    "function": "splay_by",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 180,
+    "kind": "unsafe",
+    "function": "splay",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 195,
+    "kind": "unsafe",
+    "function": "minmax",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 217,
+    "kind": "unsafe",
+    "function": "minimum",
+    "text": "unsafe { self.minmax(false) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 230,
+    "kind": "unsafe",
+    "function": "maximum",
+    "text": "unsafe { self.minmax(true) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 246,
+    "kind": "unsafe",
+    "function": "insert",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 286,
+    "kind": "unsafe",
+    "function": "remove_found",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 317,
+    "kind": "unsafe",
+    "function": "remove",
+    "text": "if unsafe { self.remove_found(key) }.is_null() {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 337,
+    "kind": "unsafe",
+    "function": "find",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 358,
+    "kind": "unsafe",
+    "function": "search",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-tree",
+    "path": "rust-xnu/crates/xnu-tree/src/splay.rs",
+    "line": 382,
+    "kind": "unsafe",
+    "function": "next",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-utfconv",
+    "path": "rust-xnu/crates/xnu-utfconv/src/lib.rs",
+    "line": 428,
+    "kind": "debug_assert",
+    "function": "utf8_encodestr_into",
+    "text": "debug_assert!(seq_len > 0);",
+    "evaluation": "runtime",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/kernel/src/lib.rs",
+    "line": 11,
+    "kind": "unsafe",
+    "function": "panic",
+    "text": "unsafe { kernel_panic(c\"Rust VFS vnode invariant failed\".as_ptr()) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 28,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<State>() == 28);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 29,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(State, references) == 20);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 30,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(State, deadfs) == 24);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 31,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<Hooks>() == 18 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 32,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, list_add) == 17 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 46,
+    "kind": "unsafe",
+    "function": "(module)",
+    "text": "unsafe { (self.hooks.$name)(self.vnode) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 56,
+    "kind": "unsafe",
+    "function": "(module)",
+    "text": "unsafe { (self.hooks.$name)(self.vnode) != 0 }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 65,
+    "kind": "unsafe",
+    "function": "read",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 85,
+    "kind": "unsafe",
+    "function": "set_iocount",
+    "text": "unsafe { (self.hooks.set_iocount)(self.vnode, count) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 89,
+    "kind": "unsafe",
+    "function": "set_references",
+    "text": "unsafe { (self.hooks.set_references)(self.vnode, references) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 93,
+    "kind": "unsafe",
+    "function": "update_lflag",
+    "text": "unsafe { (self.hooks.update_lflag)(self.vnode, set, clear) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 98,
+    "kind": "unsafe",
+    "function": "sleep",
+    "text": "unsafe { (self.hooks.sleep)(self.vnode, terminate.into(), interruptible.into()) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 102,
+    "kind": "unsafe",
+    "function": "trace",
+    "text": "unsafe { (self.hooks.trace)(self.vnode, delta) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 107,
+    "kind": "unsafe",
+    "function": "inactive",
+    "text": "unsafe { (self.hooks.inactive)(self.vnode, self.context) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 125,
+    "kind": "unsafe",
+    "function": "xnu_rust_vnode_get_locked",
+    "text": "hooks: unsafe { &*hooks },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 148,
+    "kind": "unsafe",
+    "function": "xnu_rust_vnode_getiocount",
+    "text": "hooks: unsafe { &*hooks },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 170,
+    "kind": "unsafe",
+    "function": "xnu_rust_vnode_dropiocount",
+    "text": "hooks: unsafe { &*hooks },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vfs-vnode",
+    "path": "rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs",
+    "line": 194,
+    "kind": "unsafe",
+    "function": "xnu_rust_vnode_put_locked",
+    "text": "hooks: unsafe { &*hooks },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 30,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<usize>() == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 31,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<StoreHooks>() == 80 && align_of::<StoreHooks>() == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 32,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, next) == 0);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 33,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, prev) == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 34,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, start) == 16);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 35,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, end) == 24);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 36,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, set_next) == 32);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 37,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, set_prev) == 40);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 38,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, set_header_next) == 48);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 39,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, set_header_prev) == 56);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 40,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, adjust_count) == 64);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 41,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(StoreHooks, set_count) == 72);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 42,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<TreeHooks>() == 40 && align_of::<TreeHooks>() == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 43,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(TreeHooks, entry) == 0);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 44,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(TreeHooks, start) == 8);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 45,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(TreeHooks, end) == 16);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 46,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(TreeHooks, left) == 24);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 47,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(TreeHooks, right) == 32);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 57,
+    "kind": "unsafe",
+    "function": "next",
+    "text": "unsafe { (self.0.next)(entry) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 63,
+    "kind": "unsafe",
+    "function": "prev",
+    "text": "unsafe { (self.0.prev)(entry) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 67,
+    "kind": "unsafe",
+    "function": "start",
+    "text": "unsafe { (self.0.start)(entry) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 71,
+    "kind": "unsafe",
+    "function": "end",
+    "text": "unsafe { (self.0.end)(entry) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 75,
+    "kind": "unsafe",
+    "function": "set_next",
+    "text": "unsafe { (self.0.set_next)(entry, next) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 81,
+    "kind": "unsafe",
+    "function": "set_prev",
+    "text": "unsafe { (self.0.set_prev)(entry, prev) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 85,
+    "kind": "unsafe",
+    "function": "set_header_next",
+    "text": "unsafe { (self.0.set_header_next)(header, next) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 91,
+    "kind": "unsafe",
+    "function": "set_header_prev",
+    "text": "unsafe { (self.0.set_header_prev)(header, prev) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 95,
+    "kind": "unsafe",
+    "function": "adjust_count",
+    "text": "unsafe { (self.0.adjust_count)(header, delta) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 99,
+    "kind": "unsafe",
+    "function": "set_count",
+    "text": "unsafe { (self.0.set_count)(header, count) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 109,
+    "kind": "unsafe",
+    "function": "entry",
+    "text": "unsafe { (self.0.entry)(node) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 113,
+    "kind": "unsafe",
+    "function": "start",
+    "text": "unsafe { (self.0.start)(entry) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 119,
+    "kind": "unsafe",
+    "function": "end",
+    "text": "unsafe { (self.0.end)(entry) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 123,
+    "kind": "unsafe",
+    "function": "left",
+    "text": "let next = unsafe { (self.0.left)(node) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 130,
+    "kind": "unsafe",
+    "function": "right",
+    "text": "let next = unsafe { (self.0.right)(node) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 149,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_map_init",
+    "text": "crate::init(&mut NativeStore(unsafe { &*hooks }), header, sentinel);",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 166,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_map_link",
+    "text": "crate::link(&mut NativeStore(unsafe { &*hooks }), header, after, entry);",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 182,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_map_unlink",
+    "text": "crate::unlink(&mut NativeStore(unsafe { &*hooks }), header, entry);",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 196,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_map_copy_reset",
+    "text": "crate::copy_reset(&mut NativeStore(unsafe { &*hooks }), header, sentinel);",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 219,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_map_first_free",
+    "text": "&mut NativeStore(unsafe { &*hooks }),",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 248,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_map_lookup",
+    "text": "&mut NativeTree(unsafe { &*hooks }),",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-map-store",
+    "path": "rust-xnu/crates/xnu-vm-map-store/src/ffi.rs",
+    "line": 254,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_map_lookup",
+    "text": "unsafe { output.write(entry) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 24,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(size_of::<Hooks>() == 9 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 25,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, lookup) == 0);",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 26,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, slot_count) == size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 27,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, occupied) == 2 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 28,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, compressed) == 3 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 29,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, read) == 4 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 30,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, write) == 5 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 31,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, free) == 6 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 32,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, triage) == 7 * size_of::<usize>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 33,
+    "kind": "assert",
+    "function": "(module)",
+    "text": "assert!(offset_of!(Hooks, assert_dont_block) == size_of::<[usize; 8]>());",
+    "evaluation": "compile-time",
+    "mach_assert_gated": false
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 46,
+    "kind": "unsafe",
+    "function": "lookup",
+    "text": "let slot = unsafe { (self.hooks.lookup)(self.pager, i32::from(allocate), offset) };",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 51,
+    "kind": "unsafe",
+    "function": "slot_count",
+    "text": "unsafe { (self.hooks.slot_count)(self.pager) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 55,
+    "kind": "unsafe",
+    "function": "occupied",
+    "text": "unsafe { (self.hooks.occupied)(slot) != 0 }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 61,
+    "kind": "unsafe",
+    "function": "compressed",
+    "text": "unsafe { (self.hooks.compressed)(slot) != 0 }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 65,
+    "kind": "unsafe",
+    "function": "read",
+    "text": "unsafe { (self.hooks.read)(page, slot, flags) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 71,
+    "kind": "unsafe",
+    "function": "write",
+    "text": "unsafe { (self.hooks.write)(page, slot, self.current_head, self.scratch, flags) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 77,
+    "kind": "unsafe",
+    "function": "free",
+    "text": "unsafe { (self.hooks.free)(slot, flags) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 81,
+    "kind": "unsafe",
+    "function": "triage",
+    "text": "unsafe { (self.hooks.triage)(event as u32, result) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 85,
+    "kind": "unsafe",
+    "function": "assert_dont_block",
+    "text": "unsafe { (self.hooks.assert_dont_block)(flags) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 111,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_pager_query",
+    "text": "hooks: unsafe { &*hooks },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 143,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_pager_get",
+    "text": "hooks: unsafe { &*hooks },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 150,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_pager_get",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 190,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_pager_put",
+    "text": "hooks: unsafe { &*hooks },",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-vm-pager",
+    "path": "rust-xnu/crates/xnu-vm-pager/src/ffi.rs",
+    "line": 196,
+    "kind": "unsafe",
+    "function": "xnu_rust_vm_pager_put",
+    "text": "unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-wkdm",
+    "path": "rust-xnu/crates/xnu-wkdm/src/ffi.rs",
+    "line": 29,
+    "kind": "unsafe",
+    "function": "compress_raw",
+    "text": "let (input, output, temporary) = unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-wkdm",
+    "path": "rust-xnu/crates/xnu-wkdm/src/ffi.rs",
+    "line": 46,
+    "kind": "unsafe",
+    "function": "decompress_raw",
+    "text": "let (input, output) = unsafe {",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-wkdm",
+    "path": "rust-xnu/crates/xnu-wkdm/src/ffi.rs",
+    "line": 75,
+    "kind": "unsafe",
+    "function": "decompress_raw",
+    "text": "unsafe { compress_raw(source, destination, scratch, budget, $profile) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "xnu-wkdm",
+    "path": "rust-xnu/crates/xnu-wkdm/src/ffi.rs",
+    "line": 96,
+    "kind": "unsafe",
+    "function": "decompress_raw",
+    "text": "unsafe { decompress_raw(source, destination, bytes, $profile) }",
+    "safety_comment": true
+  },
+  {
+    "crate": "(shared runtime)",
+    "path": "rust-xnu/kernel/runtime.rs",
+    "line": 24,
+    "kind": "unsafe",
+    "function": "panic",
+    "text": "unsafe { kernel_panic(c\"Rust kernel invariant failure\".as_ptr()) }",
+    "safety_comment": true
+  }
+]

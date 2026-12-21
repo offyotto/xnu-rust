@@ -1,0 +1,5 @@
+In file included from <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bootargs/tests/abi_caller.c:2:
+<workspace>/astra-xnu/review/merge-reviewed-bde/pexpert/pexpert/rust_bootargs.h:13:2: error: "Rust bootargs protected integration is not verified; retain original implementation"
+   13 | #error "Rust bootargs protected integration is not verified; retain original implementation"
+      |  ^
+1 error generated.

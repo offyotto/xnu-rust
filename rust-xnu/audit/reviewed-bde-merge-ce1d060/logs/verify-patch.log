@@ -1,0 +1,9 @@
+$ bash -c 'set -eu; index=$(mktemp ../../reports/reviewed-merge/.patch-index.XXXXXX); rm "$index"; trap '"'"'rm -f "$index"'"'"' EXIT; export GIT_INDEX_FILE="$PWD/$index"; git read-tree f6217f891ac0bb64f3d375211650a4c1ff8ca1ea; git apply --check --cached ../../reports/reviewed-merge/integration.patch; git apply --cached --whitespace=nowarn ../../reports/reviewed-merge/integration.patch; expected=$(git rev-parse HEAD^{tree}); actual=$(git write-tree); echo "expected_tree=$expected"; echo "patched_tree=$actual"; test "$actual" = "$expected"'
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:31:03.142202+00:00
+
+expected_tree=bc54a10a4185a91f52adb9d04559f85a3fb2fc7c
+patched_tree=bc54a10a4185a91f52adb9d04559f85a3fb2fc7c
+
+EXIT=0
+ELAPSED_SECONDS=0.204

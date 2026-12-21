@@ -1,0 +1,7 @@
+$ git diff --check 681ecdb1a52b5e9dd364fac897e257c7237c84f2 HEAD -- . ':!rust-xnu/kernel/verification/arm64e/**' ':!rust-xnu/kernel/verification/arm64e-softfloat/**'
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:32:23.358968+00:00
+
+
+EXIT=0
+ELAPSED_SECONDS=0.017

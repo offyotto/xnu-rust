@@ -1,0 +1,13 @@
+$ git bundle verify ../../reports/reviewed-merge/integration.bundle
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:31:02.977827+00:00
+
+../../reports/reviewed-merge/integration.bundle is okay
+The bundle contains this ref:
+ce1d06095efb98beacbc64f79ac21a58a870e890 refs/heads/merge-reviewed-bde
+The bundle requires this ref:
+f6217f891ac0bb64f3d375211650a4c1ff8ca1ea 
+The bundle uses this hash algorithm: sha1
+
+EXIT=0
+ELAPSED_SECONDS=0.011

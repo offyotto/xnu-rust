@@ -1,0 +1,9 @@
+$ python3 -c 'from pathlib import Path; import shutil; p=Path("rust-xnu/target/debug"); assert p.resolve().parent == (Path.cwd()/"rust-xnu/target").resolve(); print("Removing only regenerable debug build cache after all host tests completed:",p); shutil.rmtree(p); print("Source, logs, audit data, bundle and patch untouched")'
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:34:02.918211+00:00
+
+Removing only regenerable debug build cache after all host tests completed: rust-xnu/target/debug
+Source, logs, audit data, bundle and patch untouched
+
+EXIT=0
+ELAPSED_SECONDS=0.213

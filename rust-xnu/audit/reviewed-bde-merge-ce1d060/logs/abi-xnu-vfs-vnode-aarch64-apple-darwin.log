@@ -1,0 +1,28 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust python3 rust-xnu/crates/xnu-vfs-vnode/tools/check-targets.py --target aarch64-apple-darwin --out <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-vfs-vnode-aarch64-apple-darwin
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:33:14.077163+00:00
+
++ cargo build --manifest-path <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/kernel/Cargo.toml --release --target aarch64-apple-darwin -Z build-std=core --offline
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-vfs-vnode v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode)
+error: Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads
+   --> <workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/src/ffi.rs:203:1
+    |
+203 | compile_error!("Apple AArch64 native callback storage is unverified; use C-owned call shims, not Rust function-pointer loads");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `xnu-vfs-vnode` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+Traceback (most recent call last):
+  File "<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/tools/check-targets.py", line 43, in <module>
+    run(['cargo', 'build', '--manifest-path', here/'kernel/Cargo.toml', '--release', '--target', target, '-Z', 'build-std=core', '--offline'], env=env)
+  File "<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/tools/check-targets.py", line 19, in run
+    return subprocess.run(list(map(str, command)), check=True, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cargo', 'build', '--manifest-path', '<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-vfs-vnode/kernel/Cargo.toml', '--release', '--target', 'aarch64-apple-darwin', '-Z', 'build-std=core', '--offline']' returned non-zero exit status 101.
+
+EXIT=1
+ELAPSED_SECONDS=16.122

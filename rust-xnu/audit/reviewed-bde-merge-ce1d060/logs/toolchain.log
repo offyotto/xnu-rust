@@ -1,0 +1,16 @@
+$ ../../with-rust bash -c 'set -eu; command -v clang; clang --version; command -v llvm-objdump; llvm-objdump --version | head -n 3; command -v xcrun || true'
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:28:46.562269+00:00
+
+<workspace>/astra-xnu/toolchain/bin/clang
+ClangBuiltLinux clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: <workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/bin
+<workspace>/astra-xnu/toolchain/bin/llvm-objdump
+LLVM (http://llvm.org/):
+  LLVM version 22.1.8
+  Optimized build.
+
+EXIT=0
+ELAPSED_SECONDS=0.046

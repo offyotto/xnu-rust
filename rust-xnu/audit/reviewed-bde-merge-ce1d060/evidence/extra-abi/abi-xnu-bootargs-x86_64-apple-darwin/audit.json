@@ -1,0 +1,35 @@
+{
+  "exports_verified": 3,
+  "unresolved_leaf_dependencies": [
+    "_memcmp",
+    "_memcpy",
+    "_strlen"
+  ],
+  "native_kernel_verified": false,
+  "status": "MachO_leaf_only_no_runtime_or_native_link_approval",
+  "target": "x86_64-apple-darwin",
+  "flags": [
+    "-Cpanic=abort",
+    "-Cno-redzone=yes",
+    "-Cforce-frame-pointers=yes",
+    "-Ccodegen-units=1",
+    "-Cforce-unwind-tables=no",
+    "-Cno-vectorize-loops",
+    "-Cno-vectorize-slp",
+    "-Crelocation-model=static"
+  ],
+  "source_hashes": {
+    "pexpert/gen/bootargs.c": "9dafc886959978db8176e4e4e2ba827fcab17ecfb4150de9dfa7678b806688f4",
+    "pexpert/pexpert/rust_bootargs.h": "c344a144d525011bd60e89eee327a8e0ec02775f44a402daa7ebc137ccffdca8",
+    "rust-xnu/kernel/runtime.rs": "26ec4b28df2311c222b4d9ef0f19f6ef374460fbc5a44dcaa75410d6f8f4708b",
+    "rust-xnu/crates/xnu-bootargs/src/ffi.rs": "926e8aa1f1674e8095e67c202171a13631181bb249fab07082824628fe0ca79b",
+    "rust-xnu/crates/xnu-bootargs/src/lib.rs": "f5dfae0df319a6d7ce414d64fc62ce1a6676844eea597fc5aeeda83d73bb68ae",
+    "rust-xnu/crates/xnu-bootargs/src/parse.rs": "d84da3b5ce8c24ce3df897632deabb99d668650ae2d7864a69d8af914b4171c2"
+  },
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "clang": "ClangBuiltLinux clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "object_sha256": "bc247f71459fcd756fd8797a43d96b44c267d15f6c5a127d12374ccb7bd33f03",
+  "native_sha256": "1af02dbeb66dfbebca9b3eff4783e31bbe84317b4c974d9b796f08f6600c186c",
+  "sdk_declarations": "explicit_test_shims",
+  "kernel_boot_or_apple_sdk_link": false
+}

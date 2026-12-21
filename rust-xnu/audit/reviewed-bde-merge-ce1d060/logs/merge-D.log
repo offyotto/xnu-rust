@@ -1,0 +1,41 @@
+$ git merge --no-ff --no-edit -m 'Merge reviewed Worker D concurrency contract and IPC interleaving verification' 467a0232ad954b5e5b055829b329931a97e3e9a3
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:28:31.978010+00:00
+
+Merge made by the 'ort' strategy.
+ rust-xnu/crates/xnu-ipc/rights-contracts.md        |    5 +
+ .../crates/xnu-ipc/tests/check-lifecycle-asan.sh   |    3 +-
+ rust-xnu/crates/xnu-ipc/tests/right-dispatch.c     |   25 +
+ rust-xnu/crates/xnu-ipc/tests/right-host.h         |   75 +-
+ .../crates/xnu-ipc/tests/right_interleaving.rs     |  142 +++
+ rust-xnu/verification/vphase-d/contracts.md        |  369 ++++++
+ rust-xnu/verification/vphase-d/line-audit.tsv      | 1239 ++++++++++++++++++++
+ rust-xnu/verification/vphase-d/logs/clippy.log     |   12 +
+ rust-xnu/verification/vphase-d/logs/fmt.log        |    0
+ rust-xnu/verification/vphase-d/logs/ipc-asan.log   |   33 +
+ .../verification/vphase-d/logs/ipc-pager-debug.log |  116 ++
+ .../vphase-d/logs/ipc-pager-release.log            |  118 ++
+ .../vphase-d/logs/right-interleaving.log           |    9 +
+ .../verification/vphase-d/logs/scheduler-debug.log |   39 +
+ .../vphase-d/logs/scheduler-release.log            |   40 +
+ .../verification/vphase-d/logs/source-review.log   |    4 +
+ rust-xnu/verification/vphase-d/provenance.json     |   77 ++
+ rust-xnu/verification/vphase-d/review_map.py       |  282 +++++
+ 18 files changed, 2583 insertions(+), 5 deletions(-)
+ create mode 100644 rust-xnu/crates/xnu-ipc/tests/right_interleaving.rs
+ create mode 100644 rust-xnu/verification/vphase-d/contracts.md
+ create mode 100644 rust-xnu/verification/vphase-d/line-audit.tsv
+ create mode 100644 rust-xnu/verification/vphase-d/logs/clippy.log
+ create mode 100644 rust-xnu/verification/vphase-d/logs/fmt.log
+ create mode 100644 rust-xnu/verification/vphase-d/logs/ipc-asan.log
+ create mode 100644 rust-xnu/verification/vphase-d/logs/ipc-pager-debug.log
+ create mode 100644 rust-xnu/verification/vphase-d/logs/ipc-pager-release.log
+ create mode 100644 rust-xnu/verification/vphase-d/logs/right-interleaving.log
+ create mode 100644 rust-xnu/verification/vphase-d/logs/scheduler-debug.log
+ create mode 100644 rust-xnu/verification/vphase-d/logs/scheduler-release.log
+ create mode 100644 rust-xnu/verification/vphase-d/logs/source-review.log
+ create mode 100644 rust-xnu/verification/vphase-d/provenance.json
+ create mode 100644 rust-xnu/verification/vphase-d/review_map.py
+
+EXIT=0
+ELAPSED_SECONDS=0.047

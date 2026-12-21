@@ -1,0 +1,33 @@
+$ env CARGO_HOME=<workspace>/astra-xnu/cargo-home CARGO_BUILD_JOBS=2 ../../with-rust python3 rust-xnu/crates/xnu-logmem-abi/tools/check-targets.py --target x86_64-apple-darwin --out <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin
+CWD=<workspace>/astra-xnu/review/merge-reviewed-bde
+START=2026-12-19T11:35:17.283223+00:00
+
++ cargo build --manifest-path <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin/project/Cargo.toml --release --target x86_64-apple-darwin -Zbuild-std=core,compiler_builtins --offline
+     Locking 3 packages to latest Rust 1.97.0 compatible versions
+   Compiling compiler_builtins v0.1.160 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling xnu-bitmap v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-bitmap)
+   Compiling core v0.0.0 (<workspace>/astra-xnu/toolchain/llvm-22.1.8-rust-1.97.0-x86_64/lib/rustlib/src/rust/library/core)
+   Compiling xnu-logmem v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-logmem)
+   Compiling xnu-logmem-abi v0.1.0 (<workspace>/astra-xnu/review/merge-reviewed-bde/rust-xnu/crates/xnu-logmem-abi)
+   Compiling xnu-kernel-aggregate v0.1.0 (<tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin/project)
+    Finished `release` profile [optimized] target(s) in 15.84s
++ clang --target=x86_64-apple-darwin -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -O2 -Wall -Wextra -Werror -Wno-sign-compare -mno-red-zone -fno-omit-frame-pointer -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern/os -mno-sse -mno-sse2 -mno-avx -mkernel -std=c11 -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin/actual-log_mem.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin/x86_64-apple-darwin-native.o
++ clang --target=x86_64-apple-darwin -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -O2 -Wall -Wextra -Werror -Wno-sign-compare -mno-red-zone -fno-omit-frame-pointer -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern/os -mno-sse -mno-sse2 -mno-avx -mkernel -std=c11 -x c -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin/private-abi.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin/x86_64-apple-darwin-abi-c.o
++ clang++ --target=x86_64-apple-darwin -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -O2 -Wall -Wextra -Werror -Wno-sign-compare -mno-red-zone -fno-omit-frame-pointer -I <workspace>/astra-xnu/review/merge-reviewed-bde/libkern/os -mno-sse -mno-sse2 -mno-avx -mkernel -std=c++17 -x c++ -c <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin/private-abi.c -o <tmp>/reviewed-merge-abi-rho0n68j/abi-xnu-logmem-abi-x86_64-apple-darwin/x86_64-apple-darwin-abi-cpp.o
+{
+  "x86_64-apple-darwin": {
+    "status": "Mach-O codegen/private ABI only; not kernel ABI or link approved"
+  },
+  "inputs": {
+    "libkern/os/log_mem.c": "aae56a9f0553604b0e697bb2cfe22b1da7fbcd4b54bd82b3b88ce9831541059b",
+    "libkern/os/log_mem.h": "6fb515e76d4a35b3364582e013d688776bc88f55df20bc0b3db28db6b3415e46",
+    "libkern/os/log_mem_rust.h": "beb3c3d82e793d90574e74c784aa72b6a6407801a12e22c2365890a1aede3b4d",
+    "rust-xnu/crates/xnu-logmem-abi/src/lib.rs": "dff4eac4865e3f8dc9ac3413ae0abe102f47cf6daf8b7024d103d8c46464d213",
+    "rust-xnu/crates/xnu-logmem/src/tree.rs": "ec642c9278420d6bc5be78a3a287db9d5de22c58f87c22f229aac0afe6e3d16d",
+    "rust-xnu/kernel/runtime.rs": "26ec4b28df2311c222b4d9ef0f19f6ef374460fbc5a44dcaa75410d6f8f4708b",
+    "rust-xnu/tools/aggregate.py": "b7b2bb9f295083a36adeeaa3d5c277135e136b5a35e8ddc84cc4d455d44c694c"
+  }
+}
+
+EXIT=0
+ELAPSED_SECONDS=16.022
