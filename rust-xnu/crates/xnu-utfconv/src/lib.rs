@@ -118,18 +118,40 @@ pub trait Output<T: Copy> {
     fn write(&mut self, index: usize, value: T);
     /// Read an index initialized by an earlier `write` in the same operation.
     fn read(&self, index: usize) -> T;
+    /// Store a contiguous slice starting at `index`. Default delegates to [`Self::write`].
+    #[inline]
+    fn write_slice(&mut self, index: usize, values: &[T]) {
+        for (offset, &value) in values.iter().enumerate() {
+            self.write(index + offset, value);
+        }
+    }
 }
 
 impl<T: Copy> Output<T> for [T] {
+    #[inline(always)]
     fn capacity(&self) -> usize {
         self.len()
     }
+    #[inline(always)]
     fn write(&mut self, index: usize, value: T) {
         self[index] = value;
     }
+    #[inline(always)]
     fn read(&self, index: usize) -> T {
         self[index]
     }
+    #[inline(always)]
+    fn write_slice(&mut self, index: usize, values: &[T]) {
+        self[index..index + values.len()].copy_from_slice(values);
+    }
+}
+
+#[inline(always)]
+fn ascii_nonzero_8(s: &[u8]) -> bool {
+    let w = u64::from_ne_bytes([s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]]);
+    let high = w & 0x8080_8080_8080_8080;
+    let zero = w.wrapping_sub(0x0101_0101_0101_0101) & !w & 0x8080_8080_8080_8080;
+    (high | zero) == 0
 }
 
 const ALT_NULL: u16 = 0x2400;
@@ -415,7 +437,44 @@ pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
     let mut next = 0;
     let mut sequence = [0; 8];
     let (mut seq_next, mut seq_len) = (0, 0);
+    let native_endian = flags & UTF_REVERSE_ENDIAN == 0;
     while next < input.len() || seq_next < seq_len {
+        if native_endian && seq_next == seq_len {
+            // Fast pure-ASCII path (no NUL, no '/', all < 0x80): 4-wide batch + 1-wide tail.
+            while next + 4 <= input.len() && written + 4 <= limit {
+                let u0 = input[next];
+                let u1 = input[next + 1];
+                let u2 = input[next + 2];
+                let u3 = input[next + 3];
+                if ((u0 | u1 | u2 | u3) & !0x7f) != 0
+                    || u0 == 0
+                    || u1 == 0
+                    || u2 == 0
+                    || u3 == 0
+                    || u0 == b'/' as u16
+                    || u1 == b'/' as u16
+                    || u2 == b'/' as u16
+                    || u3 == b'/' as u16
+                {
+                    break;
+                }
+                output.write_slice(written, &[u0 as u8, u1 as u8, u2 as u8, u3 as u8]);
+                next += 4;
+                written += 4;
+            }
+            while next < input.len() && written < limit {
+                let u = input[next];
+                if u == 0 || u >= 0x80 || u == b'/' as u16 {
+                    break;
+                }
+                output.write(written, u as u8);
+                next += 1;
+                written += 1;
+            }
+            if next >= input.len() {
+                break;
+            }
+        }
         let mut character;
         if seq_next < seq_len {
             character = sequence[seq_next];
@@ -562,8 +621,34 @@ pub fn utf8_decodestr_into<O: Output<u16> + ?Sized>(
     let mut position = 0;
     let mut written = 0;
     let mut combining = 0;
+    let cap = output.capacity();
+    let ascii_fast_ok = flags & UTF_SFM_CONVERSIONS == 0 && altslash == 0;
     while position < input.len() && input[position] != 0 {
-        if written == output.capacity() {
+        if ascii_fast_ok && combining == 0 {
+            while position + 8 <= input.len() && written + 8 <= cap {
+                let s = &input[position..position + 8];
+                if !ascii_nonzero_8(s) {
+                    break;
+                }
+                let wide = [
+                    u16::from(s[0]),
+                    u16::from(s[1]),
+                    u16::from(s[2]),
+                    u16::from(s[3]),
+                    u16::from(s[4]),
+                    u16::from(s[5]),
+                    u16::from(s[6]),
+                    u16::from(s[7]),
+                ];
+                output.write_slice(written, &wide);
+                position += 8;
+                written += 8;
+            }
+            if position >= input.len() || input[position] == 0 {
+                break;
+            }
+        }
+        if written == cap {
             return Conversion::new(written * 2, Some(Error::NameTooLong));
         }
         let byte = input[position];
@@ -661,7 +746,13 @@ pub fn utf8_decodestr_into<O: Output<u16> + ?Sized>(
 /// noncharacters, and ignores bytes after the first literal NUL.
 pub fn utf8_validatestr(input: &[u8]) -> Result<(), Error> {
     let mut position = 0;
-    while position < input.len() && input[position] != 0 {
+    while position < input.len() {
+        while position + 8 <= input.len() && ascii_nonzero_8(&input[position..position + 8]) {
+            position += 8;
+        }
+        if position >= input.len() || input[position] == 0 {
+            break;
+        }
         if input[position] < 0x80 {
             position += 1;
         } else {
@@ -731,11 +822,20 @@ pub fn utf8_normalizestr_into<O: Output<u8> + ?Sized>(
     }
     let mut written = 0;
     let mut error = None;
-    for &byte in input {
+    let cap = output.capacity();
+    while written + 8 <= input.len() && written + 8 <= cap {
+        let s = &input[written..written + 8];
+        if !ascii_nonzero_8(s) {
+            break;
+        }
+        output.write_slice(written, s);
+        written += 8;
+    }
+    for &byte in &input[written..] {
         if byte == 0 {
             break;
         }
-        if written == output.capacity() {
+        if written == cap {
             error = Some(Error::NameTooLong);
             break;
         }

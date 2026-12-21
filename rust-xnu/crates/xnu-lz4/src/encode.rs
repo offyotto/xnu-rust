@@ -194,18 +194,26 @@ pub fn encode_with_options(
     Ok(written)
 }
 
+#[inline(always)]
 fn word(input: &[u8], position: usize) -> u32 {
     // Callers establish a complete four-byte match window before reading.
-    let mut bytes = [0; 4];
-    bytes.copy_from_slice(&input[position..position + 4]);
-    u32::from_le_bytes(bytes)
+    let s = &input[position..position + 4];
+    u32::from_le_bytes([s[0], s[1], s[2], s[3]])
 }
+#[inline(always)]
+fn read_u64(input: &[u8], position: usize) -> u64 {
+    let s = &input[position..position + 8];
+    u64::from_le_bytes([s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]])
+}
+#[inline(always)]
 fn hash(value: u32) -> usize {
     (value.wrapping_mul(HASH_MULTIPLY) >> HASH_SHIFT) as usize
 }
+#[inline(always)]
 fn extension_size(length: usize) -> usize {
     length / 255 + 1
 }
+#[inline]
 fn store_extension(output: &mut [u8], position: &mut usize, mut length: usize) {
     while length >= 255 {
         output[*position] = 255;
@@ -238,9 +246,26 @@ pub(crate) fn block(
         while match_begin < search_end {
             // All four old entries must be read before ANY of the four writes.
             // Colliding hashes are intentionally overwritten in increasing order.
-            let words = core::array::from_fn::<_, 4, _>(|i| word(input, match_begin + i));
-            let indices = words.map(hash);
-            let previous = indices.map(|i| table.0[i]);
+            // SAFETY_MARGIN (128) guarantees match_begin + 8 <= input.len().
+            let w64 = read_u64(input, match_begin);
+            let words = [
+                w64 as u32,
+                (w64 >> 8) as u32,
+                (w64 >> 16) as u32,
+                (w64 >> 24) as u32,
+            ];
+            let indices = [
+                hash(words[0]),
+                hash(words[1]),
+                hash(words[2]),
+                hash(words[3]),
+            ];
+            let previous = [
+                table.0[indices[0]],
+                table.0[indices[1]],
+                table.0[indices[2]],
+                table.0[indices[3]],
+            ];
             for i in 0..4 {
                 table.0[indices[i]] = HashEntry {
                     offset: (match_begin + i) as u32,
@@ -308,12 +333,21 @@ pub(crate) fn block(
         };
         let mut match_end = match_begin + 4;
         while match_end < search_end {
-            let mut n = 0;
-            while n < 32 && input[match_end + n] == input[match_end - distance + n] {
-                n += 1;
+            // 32-byte expansion granularity via four 64-bit XOR + trailing_zeros checks.
+            // SAFETY_MARGIN (128) guarantees match_end + 32 <= input.len().
+            let mut matched_full_32 = true;
+            for step in [0usize, 8, 16, 24] {
+                let diff = read_u64(input, match_end + step)
+                    ^ read_u64(input, match_end - distance + step);
+                if diff != 0 {
+                    match_end += step + (diff.trailing_zeros() >> 3) as usize;
+                    matched_full_32 = false;
+                    break;
+                }
             }
-            match_end += n;
-            if n < 32 {
+            if matched_full_32 {
+                match_end += 32;
+            } else {
                 break;
             }
         }

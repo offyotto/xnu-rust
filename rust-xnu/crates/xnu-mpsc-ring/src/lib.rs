@@ -88,6 +88,10 @@ pub struct WriteReport {
 ///
 /// This is not the original single-u32 C layout; the out-of-domain empty value
 /// and endpoint ownership flag are intentional parts of the safe Rust API.
+/// Aligned to a full cache line (128B on Apple Silicon / AArch64, 64B elsewhere)
+/// to eliminate false sharing across concurrent producer cores.
+#[cfg_attr(target_arch = "aarch64", repr(align(128)))]
+#[cfg_attr(not(target_arch = "aarch64"), repr(align(64)))]
 #[derive(Debug)]
 pub struct WriterSlot {
     hold: AtomicU64,
@@ -150,9 +154,11 @@ pub struct Ring<'storage> {
     consumer_claimed: AtomicBool,
 }
 
+#[inline(always)]
 const fn packed(head: u32, tail: u32) -> u64 {
     ((tail as u64) << 32) | (head as u64)
 }
+#[inline(always)]
 const fn positions(value: u64) -> (u32, u32) {
     (value as u32, (value >> 32) as u32)
 }

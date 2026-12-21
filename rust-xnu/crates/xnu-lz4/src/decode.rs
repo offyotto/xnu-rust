@@ -93,7 +93,13 @@ pub fn decode_with_history(
                 stop: DecodeStop::OutputFull,
             });
         }
-        output[dest..dest + literal].copy_from_slice(&input[source..source + literal]);
+        if literal <= 16 && source + 16 <= input.len() && dest + 16 <= output.len() {
+            let mut tmp = [0u8; 16];
+            tmp.copy_from_slice(&input[source..source + 16]);
+            output[dest..dest + 16].copy_from_slice(&tmp);
+        } else if literal > 0 {
+            output[dest..dest + literal].copy_from_slice(&input[source..source + literal]);
+        }
         source += literal;
         dest += literal;
         if source == input.len() {
@@ -115,10 +121,30 @@ pub fn decode_with_history(
             matched = length(input, &mut source, matched).map_err(error)?;
         }
         let copied = matched.min(output.len() - dest);
-        // Forward byte copying is required for overlapping/repeated matches.
-        // copy_within would implement memmove, which is NOT equivalent here.
-        for i in 0..copied {
-            output[dest + i] = output[dest - distance + i];
+        // Forward byte semantics for overlapping/repeated matches:
+        // inline fixed-width wild copies for common short non-overlapping matches,
+        // vectorized copy_within / fill / exponential doubling for longer or overlapping ones.
+        if copied <= 16 && distance >= 16 && dest + 16 <= output.len() {
+            let mut tmp = [0u8; 16];
+            tmp.copy_from_slice(&output[dest - distance..dest - distance + 16]);
+            output[dest..dest + 16].copy_from_slice(&tmp);
+        } else if copied <= 8 && distance >= 8 && dest + 8 <= output.len() {
+            let mut tmp = [0u8; 8];
+            tmp.copy_from_slice(&output[dest - distance..dest - distance + 8]);
+            output[dest..dest + 8].copy_from_slice(&tmp);
+        } else if distance >= copied {
+            output.copy_within(dest - distance..dest - distance + copied, dest);
+        } else if distance == 1 {
+            let byte = output[dest - 1];
+            output[dest..dest + copied].fill(byte);
+        } else {
+            let mut done = distance;
+            output.copy_within(dest - distance..dest, dest);
+            while done < copied {
+                let chunk = done.min(copied - done);
+                output.copy_within(dest..dest + chunk, dest + done);
+                done += chunk;
+            }
         }
         dest += copied;
         if copied < matched {
@@ -136,6 +162,8 @@ pub fn decode_with_history(
     })
 }
 
+#[cold]
+#[inline(never)]
 fn length(input: &[u8], position: &mut usize, mut total: usize) -> Result<usize, DecodeErrorKind> {
     loop {
         let &next = input
