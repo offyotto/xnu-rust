@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = ["crates/*"]
+exclude = ["kernel/vmapple-klib"]
 
 [profile.release]
 opt-level = 3
