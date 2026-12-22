@@ -24,12 +24,11 @@ fn panic(_: &core::panic::PanicInfo<'_>) -> ! {
 struct KernelOutput<T: Copy> {
     base: *mut T,
     capacity: usize,
-    initialized: usize,
 }
 
 impl<T: Copy> KernelOutput<T> {
     unsafe fn new(base: *mut T, capacity: usize) -> Self {
-        Self { base, capacity, initialized: 0 }
+        Self { base, capacity }
     }
 }
 
@@ -41,7 +40,6 @@ impl<T: Copy> Output<T> for KernelOutput<T> {
         if index < self.capacity {
             // SAFETY: caller grants exclusive aligned writable storage of `capacity` elements.
             unsafe { self.base.add(index).write(value) };
-            if index + 1 > self.initialized { self.initialized = index + 1; }
         }
     }
     #[inline(always)]
@@ -54,7 +52,6 @@ impl<T: Copy> Output<T> for KernelOutput<T> {
         if index + values.len() <= self.capacity {
             // SAFETY: contiguous writable range within `capacity`, disjoint from `values`.
             unsafe { ptr::copy_nonoverlapping(values.as_ptr(), self.base.add(index), values.len()) };
-            if index + values.len() > self.initialized { self.initialized = index + values.len(); }
         }
     }
 }

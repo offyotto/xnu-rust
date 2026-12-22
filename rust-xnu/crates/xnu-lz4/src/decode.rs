@@ -68,6 +68,10 @@ pub fn decode_with_history(
         });
     }
     while source < input.len() {
+        // The fast path stops at the start of any instruction it cannot finish,
+        // so the checked code below alone decides errors and final progress.
+        let (left, written) = decode_fast(&input[source..], output, dest);
+        (source, dest) = (input.len() - left, written);
         let (good_source, good_dest) = (source, dest);
         let error = |kind| DecodeError {
             kind,
@@ -160,6 +164,166 @@ pub fn decode_with_history(
         produced: dest - history,
         stop: DecodeStop::InputEnd,
     })
+}
+
+/// Input a fast step may look at: token, 14 literals, distance, one extension.
+const FAST_INPUT: usize = 32;
+/// Output a fast step may scribble on beyond the bytes it reports.
+const FAST_OUTPUT: usize = 48;
+/// Output a match without extension bytes may touch. A constant here lets the
+/// compiler prove every short copy in bounds.
+const SHORT_COPY: usize = 32;
+
+#[inline(always)]
+fn load<const N: usize>(bytes: &[u8], position: usize) -> Option<[u8; N]> {
+    bytes.get(position..position + N)?.first_chunk().copied()
+}
+
+#[inline(always)]
+fn store<const N: usize>(bytes: &mut [u8], position: usize, value: [u8; N]) -> Option<()> {
+    bytes
+        .get_mut(position..position + N)?
+        .copy_from_slice(&value);
+    Some(())
+}
+
+/// Decode whole instructions while both buffers have room for fixed-width copies.
+///
+/// Returns the input length left and the output cursor, both at the last
+/// instruction boundary. Bytes after the output cursor may already hold part of
+/// the next instruction, which the caller redoes.
+///
+/// Kept out of line so the shrinking slice stays a plain pointer. Merged into
+/// the caller it becomes base plus index, which adds a step to the chain that
+/// links each token to the next one and limits the speed of the whole loop.
+#[inline(never)]
+fn decode_fast(mut rest: &[u8], output: &mut [u8], mut dest: usize) -> (usize, usize) {
+    while let Some((used, next_dest)) = fast_step(rest, output, dest) {
+        let Some(next) = rest.get(used..) else { break };
+        (rest, dest) = (next, next_dest);
+    }
+    (rest.len(), dest)
+}
+
+/// Each slice below is cut to a length the compiler can relate to the offsets
+/// used inside it, which removes all but a few bounds checks per instruction.
+#[inline(always)]
+fn fast_step(rest: &[u8], output: &mut [u8], dest: usize) -> Option<(usize, usize)> {
+    let head = rest.first_chunk::<FAST_INPUT>()?;
+    let space = output.get_mut(dest..)?;
+    let short_match = usize::from(head[0] & 15);
+    let mut literal = usize::from(head[0] >> 4);
+    let (mut used, tail);
+    if literal < 15 {
+        *space.first_chunk_mut::<16>()? = *head[1..].first_chunk::<16>()?;
+        used = 3 + literal;
+        tail = *head[1 + literal..].first_chunk::<4>()?;
+    } else {
+        // Runs with a second length byte are rare enough for the checked path.
+        if head[1] == 255 {
+            return None;
+        }
+        literal += usize::from(head[1]);
+        // Runs up to 64 bytes share one unconditional copy: their exact length
+        // is close to random, so a loop would mispredict its exit on most.
+        let from = &rest[2..];
+        *space.first_chunk_mut::<64>()? = *from.first_chunk::<64>()?;
+        if literal > 64 {
+            let more = (literal - 64).next_multiple_of(32);
+            let from = from[64..].get(..more)?.as_chunks::<32>().0;
+            let to = space[64..].get_mut(..more)?.as_chunks_mut::<32>().0;
+            for (to, from) in to.iter_mut().zip(from) {
+                *to = *from;
+            }
+        }
+        used = 4 + literal;
+        tail = load::<4>(rest, 2 + literal)?;
+    }
+    let at = dest + literal;
+    let tail = u32::from_le_bytes(tail);
+    let distance = usize::from(tail as u16);
+    let extension = usize::from((tail >> 16) as u8);
+    // One comparison rejects both a zero distance and one before the history.
+    if distance.wrapping_sub(1) >= at {
+        return None;
+    }
+    let mut matched = short_match + 4;
+    if short_match == 15 {
+        if extension == 255 {
+            return None;
+        }
+        used += 1;
+        matched += extension;
+    }
+    let history = output.get_mut(at - distance..)?;
+    if history.len() < distance + matched + FAST_OUTPUT {
+        return None;
+    }
+    let window = history.get_mut(..distance + SHORT_COPY)?;
+    // Largest distance multiple below 33. It is an equally valid distance once
+    // that many bytes exist, and lets every later copy move 16 bytes at a time.
+    const FAR: [u8; 16] = [
+        0, 32, 32, 30, 32, 30, 30, 28, 32, 27, 30, 22, 24, 26, 28, 30,
+    ];
+    if distance >= 8 {
+        // Three words cover every match without extension bytes, so the usual
+        // case needs no branch on the length or on distances of 8 to 15.
+        for offset in [0, 8, 16] {
+            store(window, distance + offset, load::<8>(window, offset)?)?;
+        }
+        if matched > 24 {
+            store(history, distance + 24, load::<8>(history, 24)?)?;
+            let far = if distance >= 16 {
+                distance
+            } else {
+                usize::from(FAR[distance & 15])
+            };
+            repeat(history, distance + 32, distance + matched, far)?;
+        }
+    } else {
+        // Multiplying by a repeated one spreads the first `distance` bytes over
+        // a word without reading back bytes that were only just written.
+        const SPREAD: [u64; 8] = [
+            0,
+            0x0101_0101_0101_0101,
+            0x0001_0001_0001_0001,
+            0x0001_0000_0100_0001,
+            0x0000_0001_0000_0001,
+            0x0000_0100_0000_0001,
+            0x0001_0000_0000_0001,
+            0x0100_0000_0000_0001,
+        ];
+        // Largest multiple of the distance that fits in one word.
+        const STEP: [u8; 8] = [0, 8, 8, 6, 8, 5, 6, 7];
+        let first = u64::from_le_bytes(load(window, 0)?);
+        let kept = first & (u64::MAX >> (64 - 8 * distance));
+        let word = kept.wrapping_mul(SPREAD[distance & 7]).to_le_bytes();
+        let step = usize::from(STEP[distance & 7]).min(8);
+        for index in 0..4 {
+            store(window, distance + index * step, word)?;
+        }
+        if matched > 20 {
+            for index in 4..7 {
+                store(history, distance + index * step, word)?;
+            }
+            let far = usize::from(FAR[distance & 7]);
+            repeat(history, distance + 32, distance + matched, far)?;
+        }
+    }
+    Some((used, at + matched))
+}
+
+/// Continue a match from `to` until `end`: at least 32 bytes, in steps of 32.
+#[inline(always)]
+fn repeat(output: &mut [u8], mut to: usize, end: usize, distance: usize) -> Option<()> {
+    loop {
+        store(output, to, load::<16>(output, to - distance)?)?;
+        store(output, to + 16, load::<16>(output, to + 16 - distance)?)?;
+        to += 32;
+        if to >= end {
+            return Some(());
+        }
+    }
 }
 
 #[cold]

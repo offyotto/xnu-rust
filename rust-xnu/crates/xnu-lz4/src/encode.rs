@@ -197,13 +197,13 @@ pub fn encode_with_options(
 #[inline(always)]
 fn word(input: &[u8], position: usize) -> u32 {
     // Callers establish a complete four-byte match window before reading.
-    let s = &input[position..position + 4];
-    u32::from_le_bytes([s[0], s[1], s[2], s[3]])
+    let s = input[position..].first_chunk::<4>();
+    u32::from_le_bytes(*s.expect("complete match window"))
 }
 #[inline(always)]
 fn read_u64(input: &[u8], position: usize) -> u64 {
-    let s = &input[position..position + 8];
-    u64::from_le_bytes([s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]])
+    let s = input[position..].first_chunk::<8>();
+    u64::from_le_bytes(*s.expect("complete match window"))
 }
 #[inline(always)]
 fn hash(value: u32) -> usize {
@@ -224,6 +224,40 @@ fn store_extension(output: &mut [u8], position: &mut usize, mut length: usize) {
     *position += 1;
 }
 
+/// Length of the shared start of two slices, whose lengths are multiples of 8.
+#[inline(always)]
+fn common_prefix(left: &[u8], right: &[u8]) -> usize {
+    let (left, right) = (left.as_chunks::<8>().0, right.as_chunks::<8>().0);
+    for (index, (left, right)) in left.iter().zip(right).enumerate() {
+        let difference = u64::from_le_bytes(*left) ^ u64::from_le_bytes(*right);
+        if difference != 0 {
+            return index * 8 + (difference.trailing_zeros() >> 3) as usize;
+        }
+    }
+    left.len() * 8
+}
+
+/// Copy a literal run, in whole 16-byte pieces when both buffers have room.
+///
+/// Bytes past the run are scratch: a later instruction overwrites them or they
+/// lie beyond the returned byte count, inside the caller's output slice.
+#[inline(always)]
+fn copy_literals(input: &[u8], from: usize, output: &mut [u8], to: usize, length: usize) {
+    // At least one piece, so the many runs of 0 to 16 bytes need no branch.
+    let rounded = length.max(1).next_multiple_of(16);
+    if let (Some(from), Some(to)) = (
+        input.get(from..from + rounded),
+        output.get_mut(to..to + rounded),
+    ) {
+        let (from, to) = (from.as_chunks::<16>().0, to.as_chunks_mut::<16>().0);
+        for (to, from) in to.iter_mut().zip(from) {
+            *to = *from;
+        }
+    } else {
+        output[to..to + length].copy_from_slice(&input[from..from + length]);
+    }
+}
+
 /// Internal worker also used by the opt-in raw ABI. Caller table entries are
 /// checked against the immutable input before trusting a match, so stale scratch
 /// cannot fabricate bytes or create an out-of-range access.
@@ -239,55 +273,44 @@ pub(crate) fn block(
     let (mut source, mut written) = (start, 0usize);
     let output_end = output.len().saturating_sub(SAFETY_MARGIN);
     let search_end = input_end.saturating_sub(SAFETY_MARGIN);
-    let mut evaluate_abort = options.early_abort;
+    let mut abort_from = if options.early_abort { 448 } else { usize::MAX };
     while written < output_end {
-        let mut match_begin = source;
+        let mut position = source;
         let mut found = None;
-        while match_begin < search_end {
+        'search: while position < search_end {
             // All four old entries must be read before ANY of the four writes.
             // Colliding hashes are intentionally overwritten in increasing order.
-            // SAFETY_MARGIN (128) guarantees match_begin + 8 <= input.len().
-            let w64 = read_u64(input, match_begin);
+            // SAFETY_MARGIN (128) guarantees position + 8 <= input.len().
+            let next = read_u64(input, position);
             let words = [
-                w64 as u32,
-                (w64 >> 8) as u32,
-                (w64 >> 16) as u32,
-                (w64 >> 24) as u32,
+                next as u32,
+                (next >> 8) as u32,
+                (next >> 16) as u32,
+                (next >> 24) as u32,
             ];
-            let indices = [
-                hash(words[0]),
-                hash(words[1]),
-                hash(words[2]),
-                hash(words[3]),
-            ];
-            let previous = [
-                table.0[indices[0]],
-                table.0[indices[1]],
-                table.0[indices[2]],
-                table.0[indices[3]],
-            ];
+            let indices = words.map(hash);
+            let previous = indices.map(|index| table.0[index]);
             for i in 0..4 {
                 table.0[indices[i]] = HashEntry {
-                    offset: (match_begin + i) as u32,
+                    offset: (position + i) as u32,
                     word: words[i],
                 };
             }
             for i in 0..4 {
-                let candidate = previous[i].offset as usize;
-                let pos = match_begin + i;
-                if words[i] == previous[i].word
-                    && candidate < pos
-                    && pos - candidate < DISTANCE_BOUND
-                    && word(input, candidate) == words[i]
+                let pos = position + i;
+                // Unsigned wraparound also rejects empty and later entries.
+                let candidate = previous[i].offset;
+                let distance = (pos as u32).wrapping_sub(candidate);
+                let near = distance.wrapping_sub(1) < DISTANCE_BOUND as u32 - 1;
+                // Only a table left over from other input fails the last two.
+                if (words[i] == previous[i].word) & near & ((candidate as usize) < pos)
+                    && word(input, candidate as usize) == words[i]
                 {
-                    found = Some((pos, pos - candidate));
-                    break;
+                    found = Some((pos, distance as usize));
+                    break 'search;
                 }
             }
-            if found.is_some() {
-                break;
-            }
-            if evaluate_abort && match_begin >= 448 {
+            if position >= abort_from {
                 if written == 0 {
                     return EncodeProgress {
                         consumed: source - start,
@@ -295,9 +318,9 @@ pub(crate) fn block(
                         stop: EncodeStop::EarlyAbort,
                     };
                 }
-                evaluate_abort = false;
+                abort_from = usize::MAX;
             }
-            match_begin += 4;
+            position += 4;
         }
         let Some((mut match_begin, distance)) = found else {
             if skip {
@@ -323,7 +346,7 @@ pub(crate) fn block(
             if length >= 15 {
                 store_extension(output, &mut written, length - 15);
             }
-            output[written..written + length].copy_from_slice(&input[source..input_end]);
+            copy_literals(input, source, output, written, length);
             written += length;
             return EncodeProgress {
                 consumed: input_end - start,
@@ -331,25 +354,21 @@ pub(crate) fn block(
                 stop: EncodeStop::InputComplete,
             };
         };
+        // The original expands in 32-byte steps while below `search_end`, so the
+        // last step may pass it. SAFETY_MARGIN (128) keeps that inside the input.
         let mut match_end = match_begin + 4;
-        while match_end < search_end {
-            // 32-byte expansion granularity via four 64-bit XOR + trailing_zeros checks.
-            // SAFETY_MARGIN (128) guarantees match_end + 32 <= input.len().
-            let mut matched_full_32 = true;
-            for step in [0usize, 8, 16, 24] {
-                let diff = read_u64(input, match_end + step)
-                    ^ read_u64(input, match_end - distance + step);
-                if diff != 0 {
-                    match_end += step + (diff.trailing_zeros() >> 3) as usize;
-                    matched_full_32 = false;
-                    break;
-                }
-            }
-            if matched_full_32 {
-                match_end += 32;
+        if match_end < search_end {
+            // Most matches end within the first word, before any loop setup.
+            let difference = read_u64(input, match_end) ^ read_u64(input, match_end - distance);
+            match_end += if difference != 0 {
+                (difference.trailing_zeros() >> 3) as usize
             } else {
-                break;
-            }
+                let most = (search_end - match_end).next_multiple_of(32);
+                common_prefix(
+                    &input[match_end..match_end + most],
+                    &input[match_end - distance..match_end - distance + most],
+                )
+            };
         }
         let minimum = source.max(distance);
         while match_begin > minimum && input[match_begin - 1] == input[match_begin - distance - 1] {
@@ -357,6 +376,21 @@ pub(crate) fn block(
         }
         let literal = match_begin - source;
         let matched = match_end - match_begin - 4;
+        // A token, up to 14 literals and a distance: no length bytes to size or
+        // write. Below `output_end` the 128-byte margin makes room for 32 bytes.
+        if (literal < 15) & (matched < 15)
+            && let (Some(from), Some(to)) = (
+                input[source..].first_chunk::<16>(),
+                output[written..].first_chunk_mut::<32>(),
+            )
+        {
+            to[0] = (literal as u8) << 4 | matched as u8;
+            to[1..17].copy_from_slice(from);
+            to[1 + literal..3 + literal].copy_from_slice(&(distance as u16).to_le_bytes());
+            written += 3 + literal;
+            source = match_end;
+            continue;
+        }
         let literal_extra = if literal < 15 {
             0
         } else {
@@ -377,7 +411,7 @@ pub(crate) fn block(
         if literal >= 15 {
             store_extension(output, &mut written, literal - 15);
         }
-        output[written..written + literal].copy_from_slice(&input[source..match_begin]);
+        copy_literals(input, source, output, written, literal);
         written += literal;
         output[written..written + 2].copy_from_slice(&(distance as u16).to_le_bytes());
         written += 2;

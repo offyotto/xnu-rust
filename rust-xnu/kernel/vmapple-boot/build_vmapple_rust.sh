@@ -21,7 +21,11 @@ TARGET_JSON="$REPO_ROOT/rust-xnu/kernel/targets/arm64e-apple-xnu.json"
 
 echo ">>> [1/2] Building #![no_std] arm64e PAC kernel staticlib (0 FP/NEON, 0 LLVM bitcode)..."
 cd "$KLIB_DIR"
-RUSTFLAGS="-C embed-bitcode=no -Z branch-protection=bti,pac-ret,leaf,b-key" \
+# The shared target forbids unaligned loads, which splits every 8-byte read into
+# byte loads. This library only touches normal memory, and XNU leaves alignment
+# checking off (SCTLR_EL1_DEFAULT has no SCTLR_A_ENABLED), as its own LZ4 assembly
+# requires, so lift the restriction here and leave the shared target alone.
+RUSTFLAGS="-C embed-bitcode=no -C target-feature=-strict-align -Z branch-protection=bti,pac-ret,leaf,b-key" \
   cargo +nightly build --release \
     --target "$TARGET_JSON" \
     -Z json-target-spec \

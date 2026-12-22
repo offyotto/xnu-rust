@@ -17,6 +17,8 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 #![cfg_attr(not(feature = "ffi"), forbid(unsafe_code))]
 
+use core::hint::select_unpredictable;
+
 #[cfg(feature = "ffi")]
 pub mod ffi;
 mod hash;
@@ -158,6 +160,117 @@ pub fn compress(
     if budget > i32::MAX as u32 {
         return Err(CompressError::InvalidBudget);
     }
+    // A constant page size turns every index mask below into a bounds proof.
+    match words {
+        PAGE_4K_WORDS => compress_page::<PAGE_4K_WORDS>(input, output, scratch, budget, profile),
+        _ => compress_page::<PAGE_16K_WORDS>(input, output, scratch, budget, profile),
+    }
+}
+
+/// Words classified per step. It divides both early-abort checkpoints.
+const STEP: usize = 8;
+
+/// The three side lists of a page, kept in the caller's scratch space.
+struct Lists<'a, const N: usize> {
+    tags: &'a mut [u8; N],
+    positions: &'a mut [u8; N],
+    /// Low bits of partial matches grow from the front, word indices of misses
+    /// from the back. A word adds to at most one, so N entries hold both.
+    shared: &'a mut [[u8; 2]; N],
+}
+
+/// List cursors, packed 16 bits apart so one addition advances all of them:
+/// hits, then partial matches, then the entry the next miss goes to.
+#[derive(Clone, Copy)]
+struct Counts(u64);
+
+impl Counts {
+    /// What a word with each tag adds: one hit, partial match or miss.
+    const ADDED: [u64; 4] = [0, 1 | 1 << 16, u64::MAX << 32, 1];
+
+    /// The miss cursor moves down from the last entry, in the topmost field so
+    /// that stepping below zero on a page of misses disturbs nothing else.
+    #[inline(always)]
+    fn new(words: usize) -> Self {
+        Self((words as u64 - 1) << 32)
+    }
+    #[inline(always)]
+    fn miss_entry(self) -> usize {
+        (self.0 >> 32) as usize
+    }
+
+    #[inline(always)]
+    fn hits(self) -> usize {
+        usize::from(self.0 as u16)
+    }
+    #[inline(always)]
+    fn partial(self) -> usize {
+        usize::from((self.0 >> 16) as u16)
+    }
+    #[inline(always)]
+    fn misses(self, words: usize) -> usize {
+        (words as u32 - 1).wrapping_sub((self.0 >> 32) as u32) as usize
+    }
+}
+
+/// Classify `STEP` words starting at index `first`, without branching on data.
+///
+/// Every list entry is written for every word and only the matching counters
+/// advance, because which case comes next is unpredictable on real pages.
+#[inline(always)]
+fn classify<const N: usize>(
+    input: &[u32; N],
+    first: usize,
+    dictionary: &mut [u32; 32],
+    lists: &mut Lists<'_, N>,
+    counts: &mut Counts,
+) {
+    let mask = N - 1;
+    for index in first..first + STEP {
+        let word = input[index & mask];
+        let slot = dictionary_index(word) & 15;
+        let difference = word ^ dictionary[slot];
+        // Zero words go to a spare slot, so no store depends on the load above.
+        dictionary[if word == 0 { 16 } else { slot }] = word;
+        let mut tag = if difference == 0 { 3 } else { 1 };
+        if difference >> 10 != 0 {
+            tag = 2;
+        }
+        if word == 0 {
+            tag = 0;
+        }
+        lists.tags[index & mask] = tag as u8;
+        lists.positions[counts.hits() & mask] = slot as u8;
+        lists.shared[counts.partial() & mask] = ((word & 1023) as u16).to_le_bytes();
+        lists.shared[counts.miss_entry() & mask] = (index as u16).to_le_bytes();
+        counts.0 = counts.0.wrapping_add(Counts::ADDED[tag]);
+    }
+}
+
+fn compress_page<const N: usize>(
+    input: &[u32],
+    output: &mut [u8],
+    scratch: &mut [u8],
+    budget: u32,
+    profile: Profile,
+) -> Result<Compression, CompressError> {
+    let Some(input) = input.first_chunk::<N>() else {
+        return Err(CompressError::WrongPageLength);
+    };
+    let (Some((tags, rest)), words) = (scratch.split_first_chunk_mut::<N>(), N) else {
+        return Err(CompressError::ScratchTooSmall);
+    };
+    let Some((positions, rest)) = rest.split_first_chunk_mut::<N>() else {
+        return Err(CompressError::ScratchTooSmall);
+    };
+    let Some(shared) = rest.as_chunks_mut::<2>().0.first_chunk_mut::<N>() else {
+        return Err(CompressError::ScratchTooSmall);
+    };
+    let mut lists = Lists {
+        tags,
+        positions,
+        shared,
+    };
     let base = profile.header_and_tags_bytes();
     let mut remaining = i64::from(budget) - base as i64;
     // ARM64 has no initial <= 0 check. In particular its zero-page convention
@@ -165,85 +278,38 @@ pub fn compress(
     if profile == Profile::X86_64_4K && remaining <= 0 {
         return Err(CompressError::BudgetExhausted);
     }
-    let (tags, rest) = scratch[..words * 4].split_at_mut(words);
-    let (positions, lows) = rest.split_at_mut(words);
-    let mut dictionary = [0u32; 16];
-    let mut misses = 0;
-    let mut hits = 0;
-    let mut partial = 0;
+    // The original charges each miss as it occurs and stops once nothing is
+    // left. Charging a whole step at a time rejects exactly the same pages.
+    let overspent = |misses: usize| misses != 0 && remaining <= misses as i64 * 4;
+    let mut dictionary = [0u32; 32];
+    let mut counts = Counts::new(words);
     let scale = words / PAGE_4K_WORDS;
     let checkpoint = 104 * scale;
-
-    // Split around the early-abort checkpoint so the hot tail loop has no checkpoint branch.
-    let (head_in, tail_in) = input.split_at(checkpoint);
-    let (head_tags, tail_tags) = tags.split_at_mut(checkpoint);
-    for (dst_tag, &word) in head_tags.iter_mut().zip(head_in.iter()) {
-        let tag;
-        if word == 0 {
-            tag = 0;
-        } else {
-            let slot = dictionary_index(word);
-            let old = dictionary[slot];
-            if word == old {
-                tag = 3;
-                positions[hits] = slot as u8;
-                hits += 1;
-            } else if (word ^ old) >> 10 == 0 {
-                tag = 1;
-                positions[hits] = slot as u8;
-                hits += 1;
-                let lb = ((word & 1023) as u16).to_le_bytes();
-                lows[partial * 2] = lb[0];
-                lows[partial * 2 + 1] = lb[1];
-                partial += 1;
-                dictionary[slot] = word;
-            } else {
-                remaining -= 4;
-                if remaining <= 0 {
-                    return Err(CompressError::BudgetExhausted);
-                }
-                tag = 2;
-                misses += 1;
-                dictionary[slot] = word;
-            }
+    for first in (0..words).step_by(STEP) {
+        if first == checkpoint
+            && estimated_payload(counts.misses(words), counts.hits(), counts.partial())
+                > 400 * scale
+        {
+            return Err(CompressError::CheckpointRejected);
         }
-        *dst_tag = tag;
-    }
-    if estimated_payload(misses, hits, partial) > 400 * scale {
-        return Err(CompressError::CheckpointRejected);
-    }
-    for (dst_tag, &word) in tail_tags.iter_mut().zip(tail_in.iter()) {
-        let tag;
-        if word == 0 {
-            tag = 0;
-        } else {
-            let slot = dictionary_index(word);
-            let old = dictionary[slot];
-            if word == old {
-                tag = 3;
-                positions[hits] = slot as u8;
-                hits += 1;
-            } else if (word ^ old) >> 10 == 0 {
-                tag = 1;
-                positions[hits] = slot as u8;
-                hits += 1;
-                let lb = ((word & 1023) as u16).to_le_bytes();
-                lows[partial * 2] = lb[0];
-                lows[partial * 2 + 1] = lb[1];
-                partial += 1;
-                dictionary[slot] = word;
-            } else {
-                remaining -= 4;
-                if remaining <= 0 {
-                    return Err(CompressError::BudgetExhausted);
-                }
-                tag = 2;
-                misses += 1;
-                dictionary[slot] = word;
-            }
+        classify(input, first, &mut dictionary, &mut lists, &mut counts);
+        if overspent(counts.misses(words)) {
+            return Err(CompressError::BudgetExhausted);
         }
-        *dst_tag = tag;
     }
+    let (misses, hits, partial) = (counts.misses(words), counts.hits(), counts.partial());
+    remaining -= misses as i64 * 4;
+    // Only the last word can find both list ends in one entry. The miss index is
+    // written second, so restore the low bits if they were what was needed.
+    if lists.tags[words - 1] == 1 {
+        let low = (input[words - 1] & 1023) as u16;
+        lists.shared[(partial - 1) & (N - 1)] = low.to_le_bytes();
+    }
+    let Lists {
+        tags,
+        positions,
+        shared,
+    } = lists;
 
     if (misses == 0 && hits == 0)
         || (partial == 0 && hits == words - 1 && misses == 1 && tags[0] == 2)
@@ -257,18 +323,24 @@ pub fn compress(
         if sparse_bytes > budget as usize {
             return Err(CompressError::BudgetExhausted);
         }
-        if output.len() < sparse_bytes {
+        let Some(output) = output.get_mut(..sparse_bytes) else {
             return Err(CompressError::OutputTooSmall {
                 needed: sparse_bytes,
             });
-        }
+        };
         write_word(output, 0, SPARSE_MAGIC);
-        let mut next = 4;
-        for (index, &word) in input.iter().enumerate() {
-            if word != 0 {
-                write_word(output, next, word);
-                output[next + 4..next + 6].copy_from_slice(&((index * 4) as u16).to_le_bytes());
-                next += 6;
+        let mut records = output[4..].as_chunks_mut::<6>().0.iter_mut();
+        for (group, tags) in tags.as_chunks::<8>().0.iter().enumerate() {
+            // Nonzero tag bytes mark nonzero words, and most groups have none.
+            let mut left = u64::from_le_bytes(*tags);
+            while left != 0 {
+                let lane = left.trailing_zeros() as usize / 8;
+                left &= !(255 << (lane * 8));
+                let index = group * 8 + lane;
+                let Some(record) = records.next() else { break };
+                let word = u64::from(input[index & (N - 1)]);
+                let packed = (word | (index as u64 * 4) << 32).to_le_bytes();
+                record.copy_from_slice(&packed[..6]);
             }
         }
         return Ok(Compression::Encoded {
@@ -291,64 +363,63 @@ pub fn compress(
         }
     }
     let bytes = end * 4;
-    if output.len() < bytes {
+    let Some(output) = output.get_mut(..bytes) else {
         return Err(CompressError::OutputTooSmall { needed: bytes });
-    }
-    write_word(output, 0, qpos_start as u32);
-    write_word(output, 4, low_start as u32);
-    write_word(output, 8, end as u32);
+    };
+    let (header, output) = output.split_at_mut(12);
+    write_word(header, 0, qpos_start as u32);
+    write_word(header, 4, low_start as u32);
+    write_word(header, 8, end as u32);
+    let (tag_out, output) = output.split_at_mut(base - 12);
+    let (miss_out, output) = output.split_at_mut(misses * 4);
+    let (position_out, low_out) = output.split_at_mut(hits.div_ceil(8) * 4);
 
-    // Tag/index order is byte-lane interleaved, not consecutive bit fields.
-    for (dst, c) in output[12..base]
-        .chunks_exact_mut(4)
-        .zip(tags.chunks_exact(16))
+    // Tag/index order is byte-lane interleaved, not consecutive bit fields, so
+    // four or eight lanes can be shifted into place with one word operation.
+    for (packed, tags) in tag_out
+        .as_chunks_mut::<4>()
+        .0
+        .iter_mut()
+        .zip(tags.as_chunks::<16>().0)
     {
-        dst[0] = c[0] | (c[4] << 2) | (c[8] << 4) | (c[12] << 6);
-        dst[1] = c[1] | (c[5] << 2) | (c[9] << 4) | (c[13] << 6);
-        dst[2] = c[2] | (c[6] << 2) | (c[10] << 4) | (c[14] << 6);
-        dst[3] = c[3] | (c[7] << 2) | (c[11] << 4) | (c[15] << 6);
+        let tags = u128::from_le_bytes(*tags);
+        let (low, high) = (tags as u64, (tags >> 64) as u64);
+        let pairs = (low | low >> 30) as u32 | ((high | high >> 30) as u32) << 4;
+        *packed = pairs.to_le_bytes();
     }
-    let mut next = base;
-    for (&tag, &word) in tags.iter().zip(input.iter()) {
-        if tag == 2 {
-            write_word(output, next, word);
-            next += 4;
+    for (packed, index) in miss_out
+        .as_chunks_mut::<4>()
+        .0
+        .iter_mut()
+        .zip(shared.iter().rev())
+    {
+        let index = usize::from(u16::from_le_bytes(*index));
+        *packed = input[index & (N - 1)].to_le_bytes();
+    }
+    // Clear what the unconditional writes left behind the last real entry.
+    let used = hits.next_multiple_of(8);
+    positions[hits..used].fill(0);
+    for (packed, slots) in position_out
+        .as_chunks_mut::<4>()
+        .0
+        .iter_mut()
+        .zip(positions[..used].as_chunks::<8>().0)
+    {
+        let slots = u64::from_le_bytes(*slots);
+        *packed = ((slots | slots >> 28) as u32).to_le_bytes();
+    }
+    let (full, rest) = shared[..partial].as_chunks::<3>();
+    let (low_full, low_rest) = low_out.split_at_mut(full.len() * 4);
+    for (packed, low) in low_full.as_chunks_mut::<4>().0.iter_mut().zip(full) {
+        let [first, second, third] = low.map(|low| u32::from(u16::from_le_bytes(low)));
+        *packed = (first | second << 10 | third << 20).to_le_bytes();
+    }
+    if let Some(packed) = low_rest.first_chunk_mut::<4>() {
+        let mut word = 0;
+        for (index, &low) in rest.iter().enumerate() {
+            word |= u32::from(u16::from_le_bytes(low)) << (10 * index);
         }
-    }
-    let qpos_chunks = positions[..hits].chunks_exact(8);
-    let qpos_rem = qpos_chunks.remainder();
-    let mut qpos_off = qpos_start * 4;
-    for c in qpos_chunks {
-        let dst = &mut output[qpos_off..qpos_off + 4];
-        dst[0] = c[0] | (c[4] << 4);
-        dst[1] = c[1] | (c[5] << 4);
-        dst[2] = c[2] | (c[6] << 4);
-        dst[3] = c[3] | (c[7] << 4);
-        qpos_off += 4;
-    }
-    if !qpos_rem.is_empty() {
-        let mut packed = 0u32;
-        for (index, &slot) in qpos_rem.iter().enumerate() {
-            packed |= u32::from(slot) << (8 * (index & 3) + 4 * (index >> 2));
-        }
-        write_word(output, qpos_off, packed);
-    }
-    let low_chunks = lows[..partial * 2].chunks_exact(6);
-    let low_rem = low_chunks.remainder();
-    let mut low_off = low_start * 4;
-    for c in low_chunks {
-        let l0 = u32::from(u16::from_le_bytes([c[0], c[1]]));
-        let l1 = u32::from(u16::from_le_bytes([c[2], c[3]]));
-        let l2 = u32::from(u16::from_le_bytes([c[4], c[5]]));
-        write_word(output, low_off, l0 | (l1 << 10) | (l2 << 20));
-        low_off += 4;
-    }
-    if !low_rem.is_empty() {
-        let mut packed = u32::from(u16::from_le_bytes([low_rem[0], low_rem[1]]));
-        if low_rem.len() >= 4 {
-            packed |= u32::from(u16::from_le_bytes([low_rem[2], low_rem[3]])) << 10;
-        }
-        write_word(output, low_off, packed);
+        *packed = word.to_le_bytes();
     }
     Ok(Compression::Encoded {
         bytes,
@@ -380,14 +451,14 @@ pub fn decompress(
         if input.len() <= 4 || !(input.len() - 4).is_multiple_of(6) {
             return Err(DecodeError::InvalidSparseLength);
         }
-        for record in input[4..].chunks_exact(6) {
+        for record in input[4..].as_chunks::<6>().0 {
             let offset = u16::from_le_bytes([record[4], record[5]]) as usize;
             if offset >= profile.page_bytes() || !offset.is_multiple_of(4) {
                 return Err(DecodeError::InvalidSparseOffset);
             }
         }
         output.fill(0);
-        for record in input[4..].chunks_exact(6) {
+        for record in input[4..].as_chunks::<6>().0 {
             let index = u16::from_le_bytes([record[4], record[5]]) as usize / 4;
             output[index] = read_word(record, 0);
         }
@@ -408,69 +479,197 @@ pub fn decompress(
     {
         return Err(DecodeError::InvalidBoundaries);
     }
-    // Branchless SWAR count of all 16 two-bit tags per 32-bit tag word.
-    let mut misses = 0usize;
-    let mut hits = 0usize;
-    let mut partial = 0usize;
     let tag_bytes = &input[12..base];
-    for c in tag_bytes.chunks_exact(4) {
-        let w = u32::from_le_bytes([c[0], c[1], c[2], c[3]]);
-        let lo = w & 0x5555_5555;
-        let hi = (w >> 1) & 0x5555_5555;
-        hits += lo.count_ones() as usize;
-        partial += (lo & !hi).count_ones() as usize;
-        misses += (hi & !lo).count_ones() as usize;
-    }
+    let TagCounts {
+        misses,
+        hits,
+        partial,
+    } = count_tags(tag_bytes);
     if qpos_start - base / 4 != misses
         || low_start - qpos_start != hits.div_ceil(8)
         || end - low_start != partial.div_ceil(3)
     {
         return Err(DecodeError::InconsistentSections);
     }
-    let mut dictionary = [0u32; 16];
-    let mut full_off = base;
-    let mut qpos_off = qpos_start * 4;
-    let mut qpos_bytes = [0u8; 4];
-    let mut qpos_sub = 8usize;
-    let mut low_off = low_start * 4;
-    let mut low_word = 0u32;
-    let mut low_rem = 0usize;
-
-    for (tb, out_chunk) in tag_bytes.chunks_exact(4).zip(output.chunks_exact_mut(16)) {
-        for (j, word) in out_chunk.iter_mut().enumerate() {
-            let tag = (tb[j & 3] >> ((j >> 2) << 1)) & 3;
-            *word = match tag {
-                0 => 0,
-                2 => {
-                    let full = read_word(input, full_off);
-                    full_off += 4;
-                    dictionary[dictionary_index(full)] = full;
-                    full
-                }
-                _ => {
-                    if qpos_sub == 8 {
-                        let s = &input[qpos_off..qpos_off + 4];
-                        qpos_bytes = [s[0], s[1], s[2], s[3]];
-                        qpos_off += 4;
-                        qpos_sub = 0;
-                    }
-                    let slot = ((qpos_bytes[qpos_sub & 3] >> ((qpos_sub >> 2) << 2)) & 15) as usize;
-                    qpos_sub += 1;
-                    if tag == 1 {
-                        if low_rem == 0 {
-                            low_word = read_word(input, low_off);
-                            low_off += 4;
-                            low_rem = 3;
-                        }
-                        let low = low_word & 1023;
-                        low_word >>= 10;
-                        low_rem -= 1;
-                        dictionary[slot] = (dictionary[slot] & !1023) | low;
-                    }
-                    dictionary[slot]
-                }
-            };
-        }
-    }
+    let sections = Sections {
+        tags: tag_bytes,
+        misses: input[base..].as_chunks().0,
+        slots: input[qpos_start * 4..].as_chunks().0,
+        lows: input[low_start * 4..].as_chunks().0,
+    };
+    rebuild(sections, output);
     Ok(Format::Dictionary)
+}
+
+/// How many tags of each kind that has side data a stream holds.
+struct TagCounts {
+    misses: usize,
+    hits: usize,
+    partial: usize,
+}
+
+/// The low bit of every tag, set for the two kinds that name a dictionary slot.
+const ODD_BITS: u64 = 0x5555_5555_5555_5555;
+
+/// Add up fields of one bit in every two, over words that arrive in fours.
+///
+/// The kernel target has no population-count instruction without NEON, so the
+/// words share the later and costlier steps of the usual bit-counting tree.
+#[inline(always)]
+fn count_pairs(words: [u64; 4]) -> usize {
+    const PAIRS: u64 = 0x3333_3333_3333_3333;
+    const NIBBLES: u64 = 0x0f0f_0f0f_0f0f_0f0f;
+    let mut sums = 0;
+    for word in words {
+        sums += (word & PAIRS) + (word >> 2 & PAIRS);
+    }
+    let sums = (sums & NIBBLES) + (sums >> 4 & NIBBLES);
+    (sums.wrapping_mul(0x0101_0101_0101_0101) >> 56) as usize
+}
+
+#[inline(always)]
+fn tag_words(tags: &[u8; 32]) -> [u64; 4] {
+    let mut words = [0; 4];
+    for (word, tags) in words.iter_mut().zip(tags.as_chunks::<8>().0) {
+        *word = u64::from_le_bytes(*tags);
+    }
+    words
+}
+
+fn count_tags(tags: &[u8]) -> TagCounts {
+    let (mut hits, mut high, mut exact) = (0, 0, 0);
+    for tags in tags.as_chunks::<32>().0 {
+        let tags = tag_words(tags);
+        hits += count_pairs(tags.map(|tags| tags & ODD_BITS));
+        high += count_pairs(tags.map(|tags| tags >> 1 & ODD_BITS));
+        exact += count_pairs(tags.map(|tags| tags & tags >> 1 & ODD_BITS));
+    }
+    TagCounts {
+        misses: high - exact,
+        hits,
+        partial: hits - exact,
+    }
+}
+
+/// The validated parts of a dictionary stream, as little-endian words. Each
+/// slice runs on to the end of the stream, so fixed-size reads usually fit.
+struct Sections<'a> {
+    tags: &'a [u8],
+    misses: &'a [[u8; 4]],
+    slots: &'a [[u8; 4]],
+    lows: &'a [[u8; 4]],
+}
+
+/// Words rebuilt per block. Slots and low bits are unpacked a block at a time,
+/// which keeps the buffers small enough for a kernel stack.
+const BLOCK: usize = 128;
+
+/// Rebuild a page from validated sections.
+///
+/// Runs of four or more equal tags are common enough to be worth a branch. Other
+/// tags are close to random, so those words are rebuilt without branching.
+fn rebuild(sections: Sections<'_>, output: &mut [u32]) {
+    let Sections {
+        tags,
+        misses,
+        mut slots,
+        mut lows,
+    } = sections;
+    // The 16 real entries come first. The rest absorb stores that must not count.
+    let mut dictionary = [0u32; 32];
+    let mut slot_buffer = [0u8; 2 * BLOCK];
+    let mut low_buffer = [[0u8; 2]; 2 * BLOCK];
+    let (mut hit, mut partial, mut miss) = (0usize, 0usize, 0usize);
+    let blocks = tags.as_chunks::<{ BLOCK / 4 }>().0;
+    for (tags, words) in blocks.iter().zip(output.as_chunks_mut::<BLOCK>().0) {
+        // Up to seven slots of the first group belong to the block before. The
+        // count is fixed because a varying one costs a misprediction per block.
+        for (buffer, packed) in slot_buffer.as_chunks_mut::<8>().0[..BLOCK / 8 + 1]
+            .iter_mut()
+            .zip(slots)
+        {
+            let packed = u64::from(u32::from_le_bytes(*packed));
+            *buffer = ((packed | packed << 28) & 0x0f0f_0f0f_0f0f_0f0f).to_le_bytes();
+        }
+        let mut partials = partial;
+        for tags in tags.as_chunks::<32>().0 {
+            partials += count_pairs(tag_words(tags).map(|tags| tags & !(tags >> 1) & ODD_BITS));
+        }
+        // Rounding up makes the length of this loop easier to predict.
+        let groups = partials.div_ceil(3).next_multiple_of(8).min(lows.len());
+        for (buffer, packed) in low_buffer
+            .as_chunks_mut::<3>()
+            .0
+            .iter_mut()
+            .zip(&lows[..groups])
+        {
+            let packed = u32::from_le_bytes(*packed);
+            *buffer =
+                [packed, packed >> 10, packed >> 20].map(|low| ((low & 1023) as u16).to_le_bytes());
+        }
+
+        for (tags, words) in tags
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .zip(words.as_chunks_mut::<16>().0)
+        {
+            let tags = u32::from_le_bytes(*tags);
+            if tags == 0 {
+                *words = [0; 16];
+                continue;
+            }
+            for (row, words) in words.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                // Tags are interleaved across the four bytes, a row at a time.
+                let tags = tags >> (2 * row) & 0x0303_0303;
+                if tags == 0 {
+                    *words = [0; 4];
+                    continue;
+                }
+                if tags == 0x0202_0202
+                    && let Some(fulls) = misses.get(miss..).and_then(|rest| rest.first_chunk::<4>())
+                {
+                    for (word, full) in words.iter_mut().zip(fulls) {
+                        *word = u32::from_le_bytes(*full);
+                        dictionary[dictionary_index(*word) & 15] = *word;
+                    }
+                    miss += 4;
+                    continue;
+                }
+                for (lane, word) in words.iter_mut().enumerate() {
+                    let tag = tags >> (8 * lane) & 3;
+                    let slot = usize::from(slot_buffer[hit % (2 * BLOCK)]) & 15;
+                    let low = u16::from_le_bytes(low_buffer[partial % (2 * BLOCK)]);
+                    let full = match misses.get(miss) {
+                        Some(full) => u32::from_le_bytes(*full),
+                        None => past_end(),
+                    };
+                    let old = dictionary[slot];
+                    let merged = old & !1023 | u32::from(low) & 1023;
+                    let missed = dictionary_index(full) & 15;
+                    // One store would have to wait for the load of `old` even on
+                    // a miss, and would hold up later loads of the same entry.
+                    dictionary[select_unpredictable(tag == 1, slot, 16)] = merged;
+                    dictionary[select_unpredictable(tag == 2, missed, 17)] = full;
+                    let value = select_unpredictable(tag == 1, merged, old);
+                    let value = select_unpredictable(tag == 2, full, value);
+                    *word = select_unpredictable(tag == 0, 0, value);
+                    hit += usize::from(tag & 1 != 0);
+                    partial += usize::from(tag == 1);
+                    miss += usize::from(tag == 2);
+                }
+            }
+        }
+        slots = slots.get(hit / 8..).unwrap_or(&[]);
+        lows = lows.get(partial / 3..).unwrap_or(&[]);
+        hit %= 8;
+        partial %= 3;
+    }
+}
+
+/// The value after the last miss of a stream that ends with one. The tags never
+/// select it, and keeping it out of line keeps the check for it cheap.
+#[cold]
+fn past_end() -> u32 {
+    0
 }

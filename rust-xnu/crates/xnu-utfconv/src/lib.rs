@@ -146,13 +146,37 @@ impl<T: Copy> Output<T> for [T] {
     }
 }
 
+/// Mark the bytes that are zero or not ASCII with their top bit. Bytes above the
+/// lowest marked one can be marked wrongly, because the subtraction borrows.
 #[inline(always)]
-fn ascii_nonzero_8(s: &[u8]) -> bool {
-    let w = u64::from_ne_bytes([s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]]);
-    let high = w & 0x8080_8080_8080_8080;
-    let zero = w.wrapping_sub(0x0101_0101_0101_0101) & !w & 0x8080_8080_8080_8080;
-    (high | zero) == 0
+fn special_bytes(word: u64) -> u64 {
+    (word | word.wrapping_sub(0x0101_0101_0101_0101)) & 0x8080_8080_8080_8080
 }
+
+/// Zero-extend eight bytes, two words at a time rather than unit by unit.
+#[inline(always)]
+fn widen(bytes: [u8; 8]) -> [u16; 8] {
+    let word = u64::from_le_bytes(bytes);
+    let [low, high] = [word & 0xffff_ffff, word >> 32].map(|half| {
+        let pairs = (half | half << 16) & 0x0000_ffff_0000_ffff;
+        (pairs | pairs << 8) & 0x00ff_00ff_00ff_00ff
+    });
+    let unit = |half: u64, index: u32| (half >> (16 * index)) as u16;
+    [
+        unit(low, 0),
+        unit(low, 1),
+        unit(low, 2),
+        unit(low, 3),
+        unit(high, 0),
+        unit(high, 1),
+        unit(high, 2),
+        unit(high, 3),
+    ]
+}
+
+/// ASCII bytes to pass one at a time before trying eight at once again. Without
+/// this, text that switches between scripts pays for a failed try each time.
+const WIDE_RETRY: usize = 8;
 
 const ALT_NULL: u16 = 0x2400;
 const HANGUL_SBASE: u16 = 0xac00;
@@ -166,6 +190,7 @@ const HANGUL_TCOUNT: u16 = 28;
 const HANGUL_NCOUNT: u16 = HANGUL_VCOUNT * HANGUL_TCOUNT;
 const HEX: &[u8; 16] = b"0123456789ABCDEF";
 
+#[inline(always)]
 fn bitmap_contains(bitmap: &[u8], character: u16) -> bool {
     match bitmap[usize::from(character >> 8)] {
         0 => false,
@@ -178,11 +203,13 @@ fn bitmap_contains(bitmap: &[u8], character: u16) -> bool {
 }
 
 /// True for the pinned combining-character set, including Hangul Jamo.
+#[inline]
 pub fn unicode_combinable(character: u16) -> bool {
     character >= 0x0300 && bitmap_contains(&COMBINING, character)
 }
 
 /// XNU's deliberately spelled `decomposeable` predicate, Unicode 3.2.
+#[inline]
 pub fn unicode_decomposeable(character: u16) -> bool {
     character >= 0x00c0 && bitmap_contains(&DECOMPOSABLE, character)
 }
@@ -287,6 +314,7 @@ fn combine(base: u16, combining: u16) -> u16 {
     lookup16(&PRECOMP_DESTINATION[offset..offset + length * 2], base)
 }
 
+#[inline(never)]
 fn priority_sort<O: Output<u16> + ?Sized>(output: &mut O, start: usize, end: usize) {
     // Stable bubble sort exactly matches the original's class-zero barriers.
     if end - start < 2 {
@@ -313,6 +341,7 @@ fn priority_sort<O: Output<u16> + ?Sized>(output: &mut O, start: usize, end: usi
     }
 }
 
+#[inline(always)]
 fn push<O: Output<u16> + ?Sized>(
     character: u16,
     output: &mut O,
@@ -420,6 +449,51 @@ pub fn utf8_encodestr(input: &[u16], output: &mut [u8], altslash: u16, flags: u3
     utf8_encodestr_into(input, output, altslash, flags)
 }
 
+#[inline(always)]
+fn two_bytes(character: u16) -> [u8; 2] {
+    [
+        0xc0 | (character >> 6) as u8,
+        0x80 | (character & 0x3f) as u8,
+    ]
+}
+
+#[inline(always)]
+fn three_bytes(character: u16) -> [u8; 3] {
+    [
+        0xe0 | (character >> 12) as u8,
+        0x80 | (character >> 6 & 0x3f) as u8,
+        0x80 | (character & 0x3f) as u8,
+    ]
+}
+
+/// Whether a unit outside ASCII stands for itself under `flags`.
+#[inline(always)]
+fn plain_unit(unit: u16, flags: u32) -> bool {
+    unit & 0xf800 != 0xd800
+        && unit < 0xfffe
+        && flags & UTF_SFM_CONVERSIONS == 0
+        && (flags & UTF_DECOMPOSED == 0 || !unicode_decomposeable(unit))
+}
+
+/// Narrow four units to bytes if all are ASCII and none is NUL or a slash.
+#[inline(always)]
+fn narrow_plain(units: &[u16; 4]) -> Option<[u8; 4]> {
+    const EACH: u64 = 0x0001_0001_0001_0001;
+    let word = units
+        .iter()
+        .rev()
+        .fold(0, |word, unit| word << 16 | u64::from(*unit));
+    // A unit that is zero, or equal to a slash, turns negative here. Borrows only
+    // reach further units after that, so they never cause a false match.
+    let zero = word.wrapping_sub(EACH);
+    let slash = (word ^ (EACH * b'/' as u64)).wrapping_sub(EACH);
+    if (word | zero | slash) & (EACH * 0xff80) != 0 {
+        return None;
+    }
+    let pairs = (word | word >> 8) & 0x0000_ffff_0000_ffff;
+    Some(((pairs | pairs >> 16) as u32).to_le_bytes())
+}
+
 /// Buffer-adapter variant of [`utf8_encodestr`]. Reads no output storage.
 pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
     input: &[u16],
@@ -438,38 +512,48 @@ pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
     let mut sequence = [0; 8];
     let (mut seq_next, mut seq_len) = (0, 0);
     let native_endian = flags & UTF_REVERSE_ENDIAN == 0;
+    let mut wide_from = 0;
     while next < input.len() || seq_next < seq_len {
         if native_endian && seq_next == seq_len {
             // Fast pure-ASCII path (no NUL, no '/', all < 0x80): 4-wide batch + 1-wide tail.
-            while next + 4 <= input.len() && written + 4 <= limit {
-                let u0 = input[next];
-                let u1 = input[next + 1];
-                let u2 = input[next + 2];
-                let u3 = input[next + 3];
-                if ((u0 | u1 | u2 | u3) & !0x7f) != 0
-                    || u0 == 0
-                    || u1 == 0
-                    || u2 == 0
-                    || u3 == 0
-                    || u0 == b'/' as u16
-                    || u1 == b'/' as u16
-                    || u2 == b'/' as u16
-                    || u3 == b'/' as u16
+            if next >= wide_from {
+                while written + 4 <= limit
+                    && let Some(units) = input[next..].first_chunk::<4>()
+                    && let Some(bytes) = narrow_plain(units)
                 {
-                    break;
+                    output.write_slice(written, &bytes);
+                    next += 4;
+                    written += 4;
                 }
-                output.write_slice(written, &[u0 as u8, u1 as u8, u2 as u8, u3 as u8]);
-                next += 4;
-                written += 4;
+                wide_from = next + WIDE_RETRY;
             }
-            while next < input.len() && written < limit {
-                let u = input[next];
-                if u == 0 || u >= 0x80 || u == b'/' as u16 {
+            while next < wide_from
+                && let Some(&unit) = input.get(next)
+            {
+                if unit < 0x80 {
+                    if unit == 0 || unit == b'/' as u16 || written == limit {
+                        break;
+                    }
+                    output.write(written, unit as u8);
+                    written += 1;
+                    next += 1;
+                    continue;
+                }
+                if !plain_unit(unit, flags) || limit - written < 3 {
                     break;
                 }
-                output.write(written, u as u8);
+                if unit < 0x800 {
+                    output.write_slice(written, &two_bytes(unit));
+                    written += 2;
+                } else {
+                    output.write_slice(written, &three_bytes(unit));
+                    written += 3;
+                }
                 next += 1;
-                written += 1;
+                wide_from = next + WIDE_RETRY;
+            }
+            if next == wide_from {
+                continue;
             }
             if next >= input.len() {
                 break;
@@ -482,6 +566,7 @@ pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
         } else {
             character = swap_if(input[next], flags);
             next += 1;
+            wide_from = next + WIDE_RETRY;
             if flags & UTF_DECOMPOSED != 0 && unicode_decomposeable(character) {
                 seq_len = decompose(character, &mut sequence);
                 debug_assert!(seq_len > 0);
@@ -500,15 +585,20 @@ pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
             character = ALT_NULL;
         }
 
-        let mut bytes = [0u8; 4];
-        let count;
         if character < 0x80 {
-            bytes[0] = character as u8;
-            count = 1;
+            if written == limit {
+                error = Some(Error::NameTooLong);
+                break;
+            }
+            output.write(written, character as u8);
+            written += 1;
         } else if character < 0x800 {
-            bytes[0] = 0xc0 | (character >> 6) as u8;
-            bytes[1] = 0x80 | (character & 0x3f) as u8;
-            count = 2;
+            if limit - written < 2 {
+                error = Some(Error::NameTooLong);
+                break;
+            }
+            output.write_slice(written, &two_bytes(character));
+            written += 2;
         } else {
             if character == 0xfffe || character == 0xffff {
                 error = Some(Error::Invalid);
@@ -526,10 +616,13 @@ pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
                         error = Some(Error::NameTooLong);
                         break;
                     }
-                    output.write(written, 0xf0 | (pair >> 18) as u8);
-                    output.write(written + 1, 0x80 | ((pair >> 12) & 0x3f) as u8);
-                    output.write(written + 2, 0x80 | ((pair >> 6) & 0x3f) as u8);
-                    output.write(written + 3, 0x80 | (pair & 0x3f) as u8);
+                    let bytes = [
+                        0xf0 | (pair >> 18) as u8,
+                        0x80 | ((pair >> 12) & 0x3f) as u8,
+                        0x80 | ((pair >> 6) & 0x3f) as u8,
+                        0x80 | (pair & 0x3f) as u8,
+                    ];
+                    output.write_slice(written, &bytes);
                     written += 4;
                     next += 1;
                     continue;
@@ -546,19 +639,13 @@ pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
                     continue;
                 }
             }
-            bytes[0] = 0xe0 | (character >> 12) as u8;
-            bytes[1] = 0x80 | ((character >> 6) & 0x3f) as u8;
-            bytes[2] = 0x80 | (character & 0x3f) as u8;
-            count = 3;
+            if limit - written < 3 {
+                error = Some(Error::NameTooLong);
+                break;
+            }
+            output.write_slice(written, &three_bytes(character));
+            written += 3;
         }
-        if limit - written < count {
-            error = Some(Error::NameTooLong);
-            break;
-        }
-        for (offset, &byte) in bytes[..count].iter().enumerate() {
-            output.write(written + offset, byte);
-        }
-        written += count;
     }
     if nullterm {
         output.write(written, 0);
@@ -568,32 +655,31 @@ pub fn utf8_encodestr_into<O: Output<u8> + ?Sized>(
 
 // Parse one non-ASCII sequence without reading outside the declared slice.
 // The special XNU rejection of the two BMP noncharacters is preserved.
+#[inline(always)]
 fn scalar(input: &[u8]) -> Option<(u32, usize)> {
-    let first = *input.first()?;
-    let (count, minimum, mask) = match first {
-        0xc0..=0xdf => (2, 0x80, 0x1f),
-        0xe0..=0xef => (3, 0x800, 0x0f),
-        0xf0..=0xf7 => (4, 0x10000, 0x07),
-        _ => return None,
+    let bytes = match input.first_chunk::<4>() {
+        Some(bytes) => *bytes,
+        // Zeros are never continuation bytes, so padding cannot complete one.
+        None => [0, 1, 2, 3].map(|index| input.get(index).copied().unwrap_or(0)),
     };
-    let bytes = input.get(..count)?;
-    let mut value = u32::from(first & mask);
-    for &byte in &bytes[1..] {
-        if byte >> 6 != 2 {
-            return None;
-        }
-        value = (value << 6) | u32::from(byte & 0x3f);
+    let word = u32::from_be_bytes(bytes);
+    if word & 0xf0c0_c000 == 0xe080_8000 {
+        let value = word >> 12 & 0xf000 | word >> 10 & 0x0fc0 | word >> 8 & 0x3f;
+        let valid = value >= 0x800 && value & 0xf800 != 0xd800 && value < 0xfffe;
+        return valid.then_some((value, 3));
     }
-    if value < minimum
-        || value > 0x10ffff
-        || (0xd800..=0xdfff).contains(&value)
-        || value == 0xfffe
-        || value == 0xffff
-    {
-        None
-    } else {
-        Some((value, count))
+    if word & 0xe0c0_0000 == 0xc080_0000 {
+        let value = word >> 18 & 0x07c0 | word >> 16 & 0x3f;
+        return (value >= 0x80).then_some((value, 2));
     }
+    if word & 0xf8c0_c0c0 == 0xf080_8080 {
+        let high = word >> 6 & 0x1c_0000 | word >> 4 & 0x3_f000;
+        let value = high | word >> 2 & 0x0fc0 | word & 0x3f;
+        return (0x1_0000..=0x10_ffff)
+            .contains(&value)
+            .then_some((value, 4));
+    }
+    None
 }
 
 /// Decode through the first NUL byte or end of slice. No output terminator.
@@ -623,35 +709,28 @@ pub fn utf8_decodestr_into<O: Output<u16> + ?Sized>(
     let mut combining = 0;
     let cap = output.capacity();
     let ascii_fast_ok = flags & UTF_SFM_CONVERSIONS == 0 && altslash == 0;
-    while position < input.len() && input[position] != 0 {
-        if ascii_fast_ok && combining == 0 {
-            while position + 8 <= input.len() && written + 8 <= cap {
-                let s = &input[position..position + 8];
-                if !ascii_nonzero_8(s) {
-                    break;
-                }
-                let wide = [
-                    u16::from(s[0]),
-                    u16::from(s[1]),
-                    u16::from(s[2]),
-                    u16::from(s[3]),
-                    u16::from(s[4]),
-                    u16::from(s[5]),
-                    u16::from(s[6]),
-                    u16::from(s[7]),
-                ];
-                output.write_slice(written, &wide);
+    let mut wide_from = 0;
+    loop {
+        if position >= wide_from && ascii_fast_ok && combining == 0 {
+            while written + 8 <= cap
+                && let Some(chunk) = input[position..].first_chunk::<8>()
+                && special_bytes(u64::from_le_bytes(*chunk)) == 0
+            {
+                output.write_slice(written, &widen(*chunk));
                 position += 8;
                 written += 8;
             }
-            if position >= input.len() || input[position] == 0 {
-                break;
-            }
+            wide_from = position + WIDE_RETRY;
+        }
+        let Some(&byte) = input.get(position) else {
+            break;
+        };
+        if byte == 0 {
+            break;
         }
         if written == cap {
             return Conversion::new(written * 2, Some(Error::NameTooLong));
         }
-        let byte = input[position];
         let mut character;
         if byte < 0x80 {
             position += 1;
@@ -684,6 +763,7 @@ pub fn utf8_decodestr_into<O: Output<u16> + ?Sized>(
                 }
             };
             position += consumed;
+            wide_from = position + WIDE_RETRY;
             if value > 0xffff {
                 let offset = value - 0x10000;
                 push(
@@ -745,22 +825,46 @@ pub fn utf8_decodestr_into<O: Output<u16> + ?Sized>(
 /// Unlike `core::str::from_utf8`, XNU rejects U+FFFE/U+FFFF but accepts other
 /// noncharacters, and ignores bytes after the first literal NUL.
 pub fn utf8_validatestr(input: &[u8]) -> Result<(), Error> {
-    let mut position = 0;
-    while position < input.len() {
-        while position + 8 <= input.len() && ascii_nonzero_8(&input[position..position + 8]) {
-            position += 8;
+    let continues = |byte: u8| byte & 0xc0 == 0x80;
+    let mut rest = input;
+    loop {
+        while let Some((chunk, after)) = rest.split_first_chunk::<8>()
+            && special_bytes(u64::from_le_bytes(*chunk)) == 0
+        {
+            rest = after;
         }
-        if position >= input.len() || input[position] == 0 {
-            break;
-        }
-        if input[position] < 0x80 {
-            position += 1;
-        } else {
-            let (_, consumed) = scalar(&input[position..]).ok_or(Error::Invalid)?;
-            position += consumed;
+        let mut plain = 0;
+        while plain < WIDE_RETRY {
+            rest = match *rest {
+                [] | [0, ..] => return Ok(()),
+                [0x01..=0x7f, ref after @ ..] => {
+                    plain += 1;
+                    after
+                }
+                [0xc2..=0xdf, second, ref after @ ..] if continues(second) => {
+                    plain = 0;
+                    after
+                }
+                [lead @ 0xe0..=0xef, second, third, ref after @ ..]
+                    if continues(second) && continues(third) =>
+                {
+                    let value = u32::from(lead & 15) << 12
+                        | u32::from(second & 63) << 6
+                        | u32::from(third & 63);
+                    if value < 0x800 || value & 0xf800 == 0xd800 || value >= 0xfffe {
+                        return Err(Error::Invalid);
+                    }
+                    plain = 0;
+                    after
+                }
+                _ => {
+                    let (_, used) = scalar(rest).ok_or(Error::Invalid)?;
+                    plain = 0;
+                    rest.get(used..).unwrap_or(&[])
+                }
+            };
         }
     }
-    Ok(())
 }
 
 /// Required normalization scratch in UTF-16 units (no scratch for all ASCII).
@@ -823,12 +927,11 @@ pub fn utf8_normalizestr_into<O: Output<u8> + ?Sized>(
     let mut written = 0;
     let mut error = None;
     let cap = output.capacity();
-    while written + 8 <= input.len() && written + 8 <= cap {
-        let s = &input[written..written + 8];
-        if !ascii_nonzero_8(s) {
-            break;
-        }
-        output.write_slice(written, s);
+    while written + 8 <= cap
+        && let Some(chunk) = input[written..].first_chunk::<8>()
+        && special_bytes(u64::from_le_bytes(*chunk)) == 0
+    {
+        output.write_slice(written, chunk);
         written += 8;
     }
     for &byte in &input[written..] {
